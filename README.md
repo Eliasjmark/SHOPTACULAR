@@ -1,12 +1,43 @@
 # SHOPTACULAR!
 
-**[▶ Spela senaste versionen](https://eliasjmark.github.io/SHOPTACULAR/)** · [Alla versioner](https://eliasjmark.github.io/SHOPTACULAR/docs/) · [Ladda ner v0.2.0 som ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.2.0/SHOPTACULAR-v0.2.0.zip)
+**[▶ Spela senaste versionen](https://eliasjmark.github.io/SHOPTACULAR/)** · [Alla versioner](https://eliasjmark.github.io/SHOPTACULAR/docs/) · [Ladda ner v0.3.0 som ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.3.0/SHOPTACULAR-v0.3.0.zip)
 
-I natt ska du sälja en hårfön i direktsändning. Programledarens hår står på ända, telefonköerna växer och någon har blåst ut manuset över studiogolvet. Vilket jobb tar du först?
+## Spela tillsammans i v0.3.0
 
-![Hair-O-Matic i direktsändning på Channel 34](docs/v0.2.0/broadcast.jpg)
+Vem räddar sändningen när mixern exploderar? Samla ett gäng på 1–6 spelare i samma tv-studio. Alla behöver en datorwebbläsare med WebGL 2 och WebRTC. För en första omgång rekommenderas **Quick Show** med full bemanning.
 
-## Börja spela
+1. **Värden** öppnar [spelet](https://eliasjmark.github.io/SHOPTACULAR/), väljer **PLAY WITH FRIENDS**, anger ett smeknamn och väljer **CREATE ROOM**.
+2. Välj **COPY INVITE** och skicka länken privat till dina vänner. Du kan också dela de sex tecknen uppe till höger. Koden i skärmbilden är ett exempel från ett avslutat test.
+3. **Vännerna** öppnar länken, skriver sina namn och väljer **JOIN ROOM**. Den som bara har koden öppnar **PLAY WITH FRIENDS** och fyller i den där.
+4. Välj roller på tavlan. Gästerna trycker på **I’M READY**. Värden väljer **START SHOW**. Med färre än sex spelare kan fler ansluta mitt i sändningen.
+5. Tryck Esc för att öppna tavlan och bjuda in fler. Sändningen fortsätter under tiden. Klicka på en ledig roll för att ta den eller på en väns roll för att föreslå ett byte. Vännen accepterar genom att välja din roll inom 15 sekunder.
+
+![Sex spelare väljer roller i lobbyn](docs/v0.3.0/lobby.jpg)
+
+## Vad är nytt i M2?
+
+- Värden kan välja mellan **QUICK SHOW** och **CAREER**. Karriärläget använder det avsnitt, den personal och de produkter som värden valt före spelstart. Bara värdens karriär uppdateras efter en avslutad sändning.
+- I **ROTATING HOST** flyttar programledarrollen vidare efter varje segment. Samma dator fortsätter att vara rumsvärd. Resultattavlan visar vilka som sålde mest som programledare och städade mest.
+- Med fler spelare ringer fler tittare och olyckor kan inträffa samtidigt. Om minst fyra är med vid start får ni en fjärde produkt. Antalet segment ändras sedan inte när någon ansluter eller lämnar. Efter ett sändningsavbrott röjs synlig röra och telefonkön töms.
+- Värden kan låsa upp till två jobb för bottar i lobbyn. När en spelare lämnar ett bemannat jobb tar en bot över. En tjänst som värden aldrig tillsatt i karriären blir ledig. I Quick Show har alla roller en ersättare.
+- Behåll värdens spelflik öppen och aktiv. Om värden stänger rummet eller lämnar sidan tar sändningen slut. Efter resultatet kan värden samla gruppen igen med **BACK TO LOBBY**.
+
+![Samma direktsändning sedd från programledarens dator](docs/v0.3.0/online.jpg)
+
+### Om anslutningen krånglar
+
+Kontrollera att alla använder samma version och att värden har kvar rummet. Om ni tappar kontakten försöker gästens spel ansluta igen. Vid behov kan gästen öppna inbjudan på nytt och ta en ledig roll. Nät som blockerar WebRTC kan kräva att ni byter nät.
+
+Om själva rumstjänsten är otillgänglig kan ni skapa ett separat rum med **DIRECT PAIRING**. Det här alternativet använder två privata engångstexter i stället för en rumskod.
+
+1. Alla öppnar **PLAY WITH FRIENDS**, skriver sina namn och väljer **DIRECT PAIRING**.
+2. Värden väljer **HOST A ROOM → PAIR FRIEND → COPY INVITE** och skickar texten till en vän. Lämna dialogen öppen.
+3. Vännen klistrar in texten, väljer **MAKE REPLY → COPY REPLY** och skickar svaret till värden.
+4. Värden klistrar in svaret och väljer **CONNECT**. Upprepa med en ny inbjudan per vän.
+
+Dela bara inbjudningar och svar med personer ni litar på. Spelarna ser varandras smeknamn. WebRTC kan dela nätverksadresser med motparten. Spelet behöver ingen kamera eller mikrofon. Den vanliga rumskoden använder PeerJS publika signalering. Direct Pairing hoppar över den tjänsten. Båda använder WebRTC och kan behöva externa STUN- eller TURN-tjänster för att koppla ihop olika nätverk.
+
+## Spela själv
 
 1. Öppna spelet på dator med WebGL 2. Välj **CAREER → GO LIVE**. **QUICK SHOW** ger en fristående omgång med full bemanning. **WATCH THE CREW** låter dig titta på bottarna och hoppa in när du vill.
 2. Börja som Host och låt Maja hämta mixern. Tryck Enter när **GO LIVE** visas för att korta ned förberedelserna. Välj repliken som passar produkten med 1, 2 eller 3. Tryck E när **NOW!** visas i närbild.
@@ -15,7 +46,7 @@ I natt ska du sälja en hårfön i direktsändning. Programledarens hår står p
 
 **Sparning** sker lokalt i samma webbläsarprofil efter avslutade karriärsändningar och ändringar på kontoret. Avbryter du mitt i ett avsnitt förloras den omgångens försäljning. Om **SESSION ONLY** visas fungerar sparningen bara tills du stänger eller laddar om sidan. Använd helst Pages-länken för en sammanhängande karriär. En uppackad HTML-fil kan ha en egen sparning som beror på webbläsare och filsökväg.
 
-## Vad är nytt i v0.2.0?
+## Karriär och kontor
 
 - **TV GUIDE** har fem avsnitt och 15 stjärnor. Varje avsnitt har tre försäljningsmål, ett bonusmål och en egen kombination av händelser. Pausa med Esc för att följa målen. Vid noll hype avbryts sändningen i tio sekunder och du tappar tittare.
 - **THE OFFICE** har åtta tjänster. Fem är tillsatta från start. Du har 1 400 dollar att använda. En anställning kostar 600 och utbildning kostar 450 respektive 850. Du får 12 % av försäljningen och 500 i eventuell bonus. Lönerna dras efter sändningen och saldot kan aldrig bli negativt.
@@ -45,6 +76,7 @@ Alla versioner går att starta direkt i webbläsaren. För att spela offline pac
 
 | Version | Spela | Bilder | Ändringar |
 | --- | --- | --- | --- |
+| M2 · v0.3.0 | [Starta](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.3.0/) · [ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.3.0/SHOPTACULAR-v0.3.0.zip) | [Inbjudan](docs/v0.3.0/invite.jpg) · [Lobby](docs/v0.3.0/lobby.jpg) · [Studio](docs/v0.3.0/online.jpg) | [Multiplayer](CHANGELOG.md#v030) |
 | M1 · v0.2.0 | [Starta](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.2.0/) · [ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.2.0/SHOPTACULAR-v0.2.0.zip) | [Tablå](docs/v0.2.0/guide.jpg) · [Kontor](docs/v0.2.0/office.jpg) · [Resultat](docs/v0.2.0/results.jpg) | [Fem sändningar](CHANGELOG.md#v020) |
 | M0 · v0.1.0 | [Starta](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.1.0/) · [ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.1.0/SHOPTACULAR-v0.1.0.zip) | [Start](docs/v0.1.0/title.jpg) · [Sändning](docs/v0.1.0/broadcast.jpg) · [Resultat](docs/v0.1.0/results.jpg) | [Första prototypen](CHANGELOG.md#v010) |
 
@@ -60,7 +92,7 @@ Alla versioner går att starta direkt i webbläsaren. För att spela offline pac
 | Sälj insamlat skrot | O | Styrkors ned |
 | Lämna tillbaka lådan | Q | LT |
 | Växla till tv-bilden | V eller klick på bilden | View |
-| Pausa, gå tillbaka | Esc | Menu, B i menyer |
+| Pausa i solo, öppna rolltavlan online, gå tillbaka | Esc | Menu, B i menyer |
 
 Vid låg bildfrekvens väljer du **SETTINGS → QUALITY → LOW**.
 
@@ -85,7 +117,11 @@ Bygget skapar `dist/index.html`. Testerna kör fem avsnitt med styrda knapptryck
 
 ### Nätverkstest för utvecklare
 
-Efter bygget, kör `npm run studio` och öppna [den lokala studion](http://127.0.0.1:8090/#studio) i två flikar. Välj **QUICK SHOW** i båda. Den första klienten styr, den andra tittar. Node-servern räknar spelets tillstånd. När spelaren kopplar från fortsätter bottarna. En ny anslutning kan ta över. Servern lyssnar enbart på den egna datorn. Den fristående HTML-filen kör spelet helt lokalt.
+Värdens webbläsare kör simuleringen i 30 steg per sekund. I `src/room.js` fördelas roller och spelarens kommandon. Gäster skickar styrning och tar emot uppdateringar via WebRTC i `src/online.js`. Värden skickar normalt omkring 15 uppdateringar per sekund under sändningen. `src/pair.js` hanterar manuell anslutning och `src/lobby.js` visar spelarna och rolltavlan.
+
+Efter bygget kan du köra `npm run studio` och öppna [den lokala studion](http://127.0.0.1:8090/?local=1) i flera flikar. Spelet använder port 8090 och lokal PeerServer använder 8091. Båda lyssnar på 127.0.0.1. GitHub Pages använder det fristående HTML-bygget med publik signalering för rumskoder.
+
+`test-room.js` kontrollerar 1–6 platser, rollås, samtidiga kommandon och övertagande. `test-server.js` öppnar isolerade Chromium-sessioner, testar rumskod, inbjudningslänk, full lobby, återinträde, gemensamt resultat, ny omgång och manuell parkoppling. Testet använder en tillfällig lokal PeerServer och TURN-server. Det mäter inte hur den publika förbindelsen fungerar mellan skilda nätverk.
 
 ### Lägg till en ny provversion
 
@@ -98,8 +134,7 @@ Versionsmenyn i `docs/index.html` fungerar även efter nedladdning av hela repot
 
 ## Vad återstår?
 
-- **M1** behöver provspelning med människor för att finjustera mål, bemanning och tempo. Fysisk handkontroll är ännu inte testad. Händelserna har fasta typer per avsnitt och varierande starttid. Figurerna och fysiken är förenklade.
-- **M2** ska ge 1–6 spelare varsin roll online med möjlighet att hoppa in och ut. Den publicerade versionen är för en spelare med bottar.
+- **M2** behöver provspelning från olika nät med verklig fördröjning. Det finns ingen automatisk flytt av värdskapet. Den nuvarande studion har en plats per roll. Handkontroll är testad med simulerade menytryck, inte med fysisk utrustning.
 - **M3–M5** omfattar fler studior, rival, leverantörer, sponsorer, personalens egenskaper och stress, större katalog, extralägen, garderob, musik, röster och mobilstöd.
 
 ## Material och licenser
@@ -107,4 +142,4 @@ Versionsmenyn i `docs/index.html` fungerar även efter nedladdning av hela repot
 - Spelidé, referensmaterial, figurbilder och ursprunglig studioskiss kommer från Elias SHOPTACULAR-paket. Nya spelmodeller, animationer, gränssnitt, effekter och ljud skapas i projektet med kod. Ingen fri licens för själva spelet eller dess grafik har angivits. Rättigheterna förbehålls respektive rättighetshavare.
 - Three.js, MIT. Se [licenstext](lib/THREE-LICENSE).
 - Barlow Semi Condensed 500 och 700, SIL Open Font License 1.1. Se [licenstext](fonts/barlow-semi-condensed-LICENSE.txt). Båda licenstexterna är även inbäddade i spelbygget.
-- Utvecklingsberoenden är esbuild (MIT), Playwright (Apache-2.0) och ws (MIT) för den valfria utvecklingsservern. De ingår inte som körbara bibliotek i den fristående filen. Inga externa musikspår, ljudinspelningar eller röster ingår.
+- PeerJS 1.5.5 (MIT) ingår i bygget. Licenser för klienten och medföljande bibliotek finns i HTML-filen. PeerServer och node-turn används lokalt för utveckling och test. Byggverktyget är esbuild och webbläsartesterna använder Playwright.

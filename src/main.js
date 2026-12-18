@@ -1,3 +1,7 @@
+import { makePair, finishPair } from "./pair.js";
+import { Online, cleanCode } from "./online.js";
+import { cleanName } from "./room.js";
+import { door, board, displayCode, awards } from "./lobby.js";
 import { studio } from "./studio.js";
 import { Show, products, roles, names, cuts, sounds, crowd, callers, replies } from "./game.js";
 import { Career, levels, money, progress, bonusMet } from "./career.js";
@@ -35,32 +39,249 @@ let game,
   lastMoney = 0,
   stamp = 0,
   dirty = true;
-// I den fristående filen körs samma simulering direkt i webbläsaren.
-const network =
-  location.protocol === "http:" && location.hostname === "127.0.0.1" && location.hash === "#studio";
-let socket,
-  control = true;
-function send(packet) {
-  if (socket?.readyState === 1) socket.send(JSON.stringify(packet));
+let net = null,
+  alias = "",
+  pin = cleanCode(new URLSearchParams(location.hash.slice(1)).get("room")),
+  status = "",
+  confirmLeave = false,
+  phase = "",
+  lastRole = -1,
+  identity = "";
+try {
+  alias = cleanName(localStorage.getItem("channel34.nickname"));
+} catch {}
+const screens = ["door", "lobby"];
+function renderRoom() {
+  const lobby = screen === "lobby";
+  html("panel", lobby ? board(net, confirmLeave) : door(alias, pin, status, !!net));
 }
-function connect(mode) {
-  const ws = (socket = new WebSocket("ws://" + location.host + "/studio"));
-  ws.onopen = () => send({ join: mode });
-  ws.onmessage = (e) => {
-    if (ws !== socket) return;
-    const msg = JSON.parse(e.data);
-    control = msg.control;
-    game.s = msg.s;
-    game.shot.set(msg.s.cut);
-  };
-  ws.onclose = () => {
-    if (ws === socket) {
-      socket = null;
-      menu("title");
-      html("edition", "SIGNAL LOST • RECONNECT WITH QUICK SHOW");
+function change() {
+  if (!net?.open || !net.me) return;
+  if (net.direct && !net.host && dialog.open) dialog.close();
+  const b = net.board;
+  if (net.game) game = net.game;
+  if (net.me.role !== lastRole) {
+    to = null;
+    keys = {};
+    lastRole = net.me.role;
+  }
+  if (phase !== b.phase) {
+    phase = b.phase;
+    confirmLeave = false;
+    if (phase === "lobby") menu("lobby");
+    if (phase === "show") {
+      lastMoney = 0;
+      lastNote = "";
+      audioMark = 0;
+      elapsed = 0;
+      menu("play");
+      jingle();
     }
-  };
+    if (phase === "results") {
+      jingle();
+      menu("results");
+    }
+  }
+  if (screen === "lobby") {
+    const stamp = JSON.stringify([
+      b.players.map((p) => [p.id, p.role, p.name, p.ready, p.ask]),
+      b.locks,
+      b.mode,
+      b.rotating,
+      net.retry,
+      net.signalLost,
+      confirmLeave,
+    ]);
+    if (stamp !== identity) {
+      identity = stamp;
+      renderRoom();
+    }
+  }
 }
+function disconnect(msg = "") {
+  if (dialog.open) dialog.close();
+  if (net && !net.host && !net.direct) pin = net.code;
+  net?.close();
+  net = null;
+  phase = "";
+  identity = "";
+  lastRole = -1;
+  confirmLeave = false;
+  status = msg;
+  menu(msg ? "door" : "title");
+}
+// Om den vanliga rumstjänsten ligger nere kan vännerna utbyta två engångstexter.
+const dialog = $("pair");
+function cancelPair() {
+  if (net?.direct && !net.host && !net.open) disconnect("Direct pairing cancelled.");
+  else {
+    net?.pending?.close();
+    if (net) net.pending = null;
+  }
+  dialog.close();
+}
+dialog.oncancel = (e) => {
+  e.preventDefault();
+  cancelPair();
+};
+async function pairing(a) {
+  const note = (t) => ($("pairInfo").textContent = t);
+  if (a === "cancel") {
+    cancelPair();
+    return;
+  }
+  if (a === "direct") {
+    alias = cleanName($("alias").value);
+    if (!alias) {
+      status = "Enter an on-air name first.";
+      renderRoom();
+      $("alias").focus();
+      return;
+    }
+    dialog.innerHTML =
+      '<h2>DIRECT PAIRING</h2><p>Use this if room codes are unavailable. Exchange private connection details with one friend at a time. Only share these with someone you trust.</p><button class="ok" data-act="mp-make">HOST A ROOM</button><p>Joining instead? Paste the host’s invite below.</p><textarea id="offerText" aria-label="Private invite" placeholder="TV3-…" maxlength="26000"></textarea><button data-act="mp-answer">MAKE REPLY</button><button data-act="mp-cancel">CANCEL</button><p id="pairInfo"></p>';
+    dialog.showModal();
+    return;
+  }
+  if (a === "make") {
+    net = new Online(career, alias, "", change, disconnect, true);
+    change();
+    dialog.close();
+    return;
+  }
+  if (a === "export") {
+    const el = $("pairOut");
+    el.select();
+    try {
+      await navigator.clipboard.writeText(el.value);
+      note("Copied. Share privately with your friend.");
+    } catch {
+      note("Press Ctrl+C or Cmd+C to copy.");
+    }
+    return;
+  }
+  if (a === "apply") {
+    try {
+      await finishPair(net, $("replyText").value);
+      dialog.close();
+      if ($("roomNote"))
+        $("roomNote").textContent = "Connecting… If your friend does not appear, use a fresh invite.";
+    } catch {
+      note("Check the reply. Each invite needs its own reply.");
+    }
+    return;
+  }
+  const guest = a === "answer";
+  const offer = guest ? $("offerText").value : "";
+  if (guest) net = new Online(career, alias, "DIRECT", change, disconnect, true);
+  const current = net;
+  dialog.innerHTML =
+    '<h2>DIRECT PAIRING</h2><p id="pairInfo">Preparing your connection…</p><button data-act="mp-cancel">CANCEL</button>';
+  if (!dialog.open) dialog.showModal();
+  try {
+    const out = await makePair(current, offer);
+    if (net !== current || !dialog.open) return;
+    dialog.innerHTML =
+      "<h2>DIRECT PAIRING</h2><p>" +
+      (guest
+        ? "Send your reply to the host. Keep this window open until the host connects."
+        : "Send this one-time invite privately. Your friend enters their name, opens DIRECT PAIRING and pastes it there.") +
+      '</p><textarea id="pairOut" readonly aria-label="Connection text"></textarea><button class="ok" data-act="mp-export">COPY ' +
+      (guest ? "REPLY" : "INVITE") +
+      "</button>" +
+      (guest
+        ? ""
+        : '<textarea id="replyText" aria-label="Private reply" maxlength="26000" placeholder="Paste their reply here"></textarea><button class="ok" data-act="mp-apply">CONNECT</button>') +
+      '<button data-act="mp-cancel">CANCEL</button><p id="pairInfo"></p>';
+    $("pairOut").value = out;
+  } catch (error) {
+    console.warn(error.message);
+    if (dialog.open) note("Cannot pair. Check the invitation and network, then cancel and try again.");
+  }
+}
+
+async function multiplayer(a) {
+  if (["direct", "make", "answer", "export", "apply", "cancel"].includes(a)) {
+    await pairing(a);
+    return;
+  }
+
+  if (a === "door") {
+    status = "";
+    menu("door");
+    return;
+  }
+  if (a === "back") {
+    disconnect();
+    pin = "";
+    history.replaceState(null, "", location.href.split("#")[0]);
+    return;
+  }
+  if (a === "host" || a === "join") {
+    if (net) return;
+    alias = cleanName($("alias").value);
+    pin = cleanCode($("pin").value);
+    if (!alias) {
+      status = "Enter an on-air name first.";
+      renderRoom();
+      $("alias").focus();
+      return;
+    }
+    if (a === "join" && pin.length !== 6) {
+      status = "Enter all six letters and numbers of your room code.";
+      renderRoom();
+      $("pin").focus();
+      return;
+    }
+    try {
+      localStorage.setItem("channel34.nickname", alias);
+    } catch {}
+    status = a === "host" ? "Opening a room…" : "Connecting to " + displayCode(pin) + "…";
+    try {
+      net = new Online(career, alias, a === "join" ? pin : "", change, disconnect);
+      renderRoom();
+    } catch {
+      disconnect("WebRTC unavailable. Open the game in a current desktop browser.");
+    }
+    return;
+  }
+  if (!net?.open) return;
+  if (a === "copy") {
+    if (net.direct) {
+      if (net.host) await pairing("offer");
+      return;
+    }
+
+    const link = net.link;
+    try {
+      await navigator.clipboard.writeText(link);
+      if ($("roomNote")) $("roomNote").textContent = "Invite copied! Send the link to your friends.";
+    } catch {
+      window.prompt("Copy this invite link", link);
+    }
+    return;
+  }
+  if (a === "resume") {
+    menu("play");
+    return;
+  }
+  if (a === "confirm" || a === "stay") {
+    confirmLeave = a === "confirm";
+    renderRoom();
+    return;
+  }
+  if (a === "leave") {
+    disconnect();
+    return;
+  }
+  if (a === "board") {
+    confirmLeave = false;
+    menu("lobby");
+    return;
+  }
+  net.command(a);
+}
+window.addEventListener("pagehide", () => net?.close());
 const test = new URLSearchParams(location.search).has("test");
 function fit() {
   const k = Math.min(innerWidth / 1920, innerHeight / 1080);
@@ -100,14 +321,8 @@ function button(a, t, k = "", cls = "") {
   );
 }
 function menu(next, sel = 0) {
-  if (network && socket) {
-    if (next === "pause" || next === "play") send({ pause: next === "pause" });
-    if (next === "title" || next === "results") {
-      if (next === "title") send({ quit: true });
-      socket.close();
-      socket = null;
-    }
-  }
+  $("wrap").dataset.net = net ? "yes" : "no";
+  $("panel").classList.toggle("online", screens.includes(next));
   screen = next;
   $("wrap").dataset.page = next;
   const isOffice = next === "guide" || next === "staff";
@@ -127,6 +342,13 @@ function menu(next, sel = 0) {
   const s = game.s,
     goals = game.goals;
   items = [];
+  if (screens.includes(next)) {
+    html("nav", "");
+    html("hints", "");
+    if (next === "lobby") net.input({ x: 0, z: 0 });
+    renderRoom();
+    return;
+  }
   if (isOffice) {
     const view = office(next, career, feedback);
     html("nav", "");
@@ -147,17 +369,10 @@ function menu(next, sel = 0) {
   }
   if (next === "title") {
     items = [
-      ...(network
-        ? []
-        : [
-            [
-              "CAREER",
-              "guide",
-              "Channel 34　•　" + career.total + " / 15 stars　•　" + money(career.data.cash),
-            ],
-          ]),
+      ["CAREER", "guide", "Channel 34　•　" + career.total + " / 15 stars　•　" + money(career.data.cash)],
+      ["PLAY WITH FRIENDS", "mp-door", "Online　•　1–6 players"],
       ["QUICK SHOW", "start", "Pilot episode  •  No career progress"],
-      ...(network ? [] : [["THE OFFICE", "staff"]]),
+      ["THE OFFICE", "staff"],
       ["HOW TO PLAY", "help"],
       ["SETTINGS", "settings"],
       ["WATCH THE CREW", "auto", "Hands-off broadcast  •  All bots"],
@@ -247,7 +462,7 @@ function menu(next, sel = 0) {
       "</b> outages<p></p>" +
       (stars === 3 ? "★ Prime-time material!" : "Next star at " + dollars(goals[stars]));
     if (s.sale) info += "<p>OOPS SALE included　" + money(s.sale) + "</p>";
-    if (s.career && career.receipt) {
+    if (s.career && (!net || net.host) && career.receipt) {
       const bill = career.receipt;
       info +=
         "<hr><h2>CHANNEL ACCOUNT</h2>12% share " +
@@ -291,6 +506,15 @@ function menu(next, sel = 0) {
       ["MAIN MENU", "title"],
     ];
   }
+  if (net && next === "results") {
+    panel += awards(net.board);
+    items = net.host
+      ? [
+          ["BACK TO LOBBY", "mp-again"],
+          ["CLOSE ROOM", "mp-leave"],
+        ]
+      : [["LEAVE ROOM", "mp-leave", "Wait here for the host to restart"]];
+  }
   if (title)
     panel +=
       "<h1>" +
@@ -330,6 +554,34 @@ function act(a) {
   if (!audio && !test && window.AudioContext) audio = new AudioContext();
   if (audio?.state === "suspended") audio.resume();
   sound(295, 0.1, "sine", 0.065);
+  if (a.startsWith("mp-")) {
+    multiplayer(a.slice(3));
+    return;
+  }
+  if (a === "escape" && screen === "door") {
+    multiplayer("back");
+    return;
+  }
+  if (net && a === "escape") {
+    if (screen === "play" && opts.full) {
+      opts.full = false;
+      return;
+    }
+    if (screen === "results") {
+      if (net.host) net.command("again");
+      return;
+    }
+    if (screen === "lobby" && confirmLeave) {
+      multiplayer("stay");
+      return;
+    }
+    if (screen === "lobby" && phase === "lobby") {
+      multiplayer("confirm");
+      return;
+    }
+    menu(screen === "play" ? "lobby" : "play");
+    return;
+  }
   if (a === "guide" || a === "staff") {
     feedback = "";
     menu(a, a === "guide" ? -1 : 0);
@@ -377,7 +629,7 @@ function act(a) {
     lastMoney = 0;
     lastNote = "";
     menu("play");
-    if (network) connect(a);
+
     jingle();
     return;
   }
@@ -421,14 +673,35 @@ function act(a) {
   if (screen !== "play") return;
   const s = game.s;
   if (a === "use" && pad && s.phase === "prep" && s.ready && s.role === 0) a = "skip";
-  if (a === "tv") opts.full = !opts.full;
-  if (a.startsWith("role")) to = null;
+  if (a === "tv") {
+    opts.full = !opts.full;
+    return;
+  }
+  if (a.startsWith("role")) {
+    if (net?.board.locks.includes(+a.slice(-1))) return;
+    to = null;
+  }
   if (a === "skip") jingle();
-  if (network) send({ action: a });
+  if (net) net.command(a);
   else game.command(a);
 }
 function key(k) {
   if (k === "Escape") return act("escape");
+  if (screens.includes(screen)) {
+    const controls = Array.from($("panel").querySelectorAll("input,button:not([disabled])"));
+    const focused = document.activeElement,
+      index = controls.indexOf(focused);
+    if (k === "Enter" || k === " ") {
+      if (index >= 0 && focused.tagName === "BUTTON") focused.click();
+      else if (screen === "door") act($("pin").value ? "mp-join" : "mp-host");
+      else if (!confirmLeave) act(phase === "show" ? "mp-resume" : net.host ? "mp-begin" : "mp-ready");
+      return;
+    }
+    if (screen === "lobby" && k === "i") act("mp-copy");
+    const step = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1, Tab: 1 }[k];
+    if (step) controls[(index + step + controls.length) % controls.length]?.focus();
+    return;
+  }
   if (screen !== "play") {
     if (k === "Enter" || k === " ") return act(items[selection]?.[1] || "title");
     if (screen === "staff" || screen === "guide") {
@@ -452,6 +725,13 @@ function key(k) {
     return;
   }
   const s = game.s;
+  if (net && (k === "Tab" || k === "[")) {
+    for (let n = 1; n < 8; n++) {
+      const i = (s.role + (k === "[" ? 7 : 1) * n) % 8;
+      if (!net.board.locks.includes(i) && !game.human(i)) return act("role" + i);
+    }
+    return;
+  }
   if (k === "Tab" || k === "[") return act("role" + ((s.role + (k === "[" ? 7 : 1)) % 8));
   if ("123".includes(k)) return act("say" + (Number(k) - 1));
   if (["e", " ", "Enter"].includes(k))
@@ -463,21 +743,25 @@ function key(k) {
   if ("wasd".includes(k) || k.startsWith("Arrow")) to = null;
 }
 window.onkeydown = (e) => {
-  if (!stage || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (dialog.open || !stage || e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  if (e.target.tagName === "INPUT" && !["Enter", "Escape"].includes(k)) return;
   if (["Tab", " ", "Enter", "ArrowDown", "ArrowUp"].includes(k)) e.preventDefault();
   keys[k] = true;
   if (e.repeat) return;
   if (pad) {
     pad = false;
-    if (screen !== "play") menu(screen, selection);
+    if (screen !== "play" && !screens.includes(screen)) menu(screen, selection);
   }
   key(k);
 };
 window.onkeyup = (e) => (keys[e.key.length === 1 ? e.key.toLowerCase() : e.key] = false);
 window.onblur = () => {
   keys = {};
-  if (screen === "play" && !test) menu("pause");
+  if (net) {
+    to = null;
+    net.input({ x: 0, z: 0 });
+  } else if (screen === "play" && !test) menu("pause");
 };
 document.onclick = (e) => {
   const b = e.target.closest("[data-act]");
@@ -505,7 +789,7 @@ function gamepad() {
   dash = b[7];
   if (!pad && (b.some(Boolean) || axis.some(Boolean))) {
     pad = true;
-    if (screen !== "play") menu(screen, selection);
+    if (screen !== "play" && !screens.includes(screen)) menu(screen, selection);
   }
   if (axis.some(Boolean)) to = null;
   const bindings =
@@ -549,25 +833,46 @@ function hud() {
       time(s.black || s.left) +
       "</i><span>SEGMENT " +
       (s.index + 1) +
-      " / 3</span>" +
-      button("escape", "Ⅱ"),
+      " / " +
+      s.ids.length +
+      "</span>" +
+      button("escape", net ? "☰" : "Ⅱ"),
+  );
+  const roster = net?.board.players || [];
+  const asked = roster.find((p) => p.ask === r);
+  html(
+    "team",
+    net
+      ? button(
+          "mp-board",
+          (net.direct ? "DIRECT" : displayCode(net.code)) + "　•　" + roster.length + "/6　 CREW　 ESC",
+        )
+      : "",
   );
   html("score", Math.ceil(s.hype));
   $("meter").firstElementChild.style.width = s.hype + "%";
   html("loss", s.camLoss ? "−" + s.camLoss.toFixed(1) + "/s " + (s.dirt ? "MESS" : "CREW") + " IN SHOT" : "");
   html(
     "msg",
-    network && !control
-      ? "STUDIO MONITOR • SPECTATING"
-      : s.time < s.until
-        ? s.notice
-        : !s.ready && on
-          ? "PRODUCT MISSING!"
-          : !s.hostIn && on
-            ? "HOST OUT OF SHOT"
-            : s.auto
-              ? "BOT SHOW  •  SELECT A ROLE TO JOIN"
-              : "",
+    net?.retry
+      ? "RECONNECTING…"
+      : asked
+        ? cleanName(asked.name) + " WANTS TO SWAP · CLICK " + roles[asked.role]
+        : net && net.me.ask >= 0
+          ? "SWAP REQUEST SENT"
+          : net && s.crew[r].until > s.time
+            ? "CHANGING ROLES"
+            : net?.signalLost
+              ? "INVITES OFFLINE · RECONNECTING"
+              : s.time < s.until
+                ? s.notice
+                : !s.ready && on
+                  ? "PRODUCT MISSING!"
+                  : !s.hostIn && on
+                    ? "HOST OUT OF SHOT"
+                    : s.auto
+                      ? "BOT SHOW  •  SELECT A ROLE TO JOIN"
+                      : "",
   );
   html(
     "sales",
@@ -576,7 +881,14 @@ function hud() {
   html(
     "roles",
     roles
-      .map((role, i) => button("role" + i, role, "", r === i ? "active" : game.staffed(i) ? "" : "vacant"))
+      .map((role, i) =>
+        button(
+          "role" + i,
+          role,
+          "",
+          r === i ? "active" : net?.board.locks.includes(i) ? "reserved" : game.staffed(i) ? "" : "vacant",
+        ),
+      )
       .join(""),
   );
   const goal = game.goals.find((v) => v > Math.round(s.money));
@@ -694,7 +1006,9 @@ function hud() {
       "</p>";
   if (pre)
     body += s.ready
-      ? button("skip", "GO LIVE", pad ? "↑" : "ENTER", "yes")
+      ? net && !net.host
+        ? "<p>Ready · Waiting for room host</p>"
+        : button("skip", "GO LIVE", pad ? "↑" : "ENTER", "yes")
       : "<p>Preparing " + p.name + "…</p>";
   html("choices", "<label>" + label + "</label>" + body);
   html(
@@ -703,6 +1017,13 @@ function hud() {
       ? "STICK  Move　 A  Use　 LB / RB  Role　 VIEW  TV　 MENU  Pause"
       : "WASD  Move　 SHIFT  Run　 E  Use　 TAB  Role　 V  TV　 ESC  Pause",
   );
+  if (net)
+    html(
+      "foot",
+      pad
+        ? "STICK  Move　 A  Use　 LB / RB  Role　 VIEW  TV　 MENU  Crew"
+        : "WASD  Move　 SHIFT  Run　 E  Use　 TAB  Role　 V  TV　 ESC  Crew",
+    );
   $("ui").classList.toggle("tvonly", opts.full);
   $("tv").classList.toggle("big", opts.full);
   html(
@@ -721,9 +1042,16 @@ function hud() {
   };
   let tags = s.crew
     .map((a, i) =>
-      !game.staffed(i) || (i >= 5 && i !== r)
+      !game.staffed(i) || (i >= 5 && !game.human(i))
         ? ""
-        : tag(a, 3.35, (r === i ? "P1" : "BOT") + " · " + roles[i], r === i ? "me" : ""),
+        : net && game.human(i)
+          ? tag(
+              a,
+              3.35,
+              (r === i ? "YOU" : cleanName(roster.find((p) => p.role === i)?.name)) + " · " + roles[i],
+              "player" + s.humans[i] + (r === i ? " me" : ""),
+            )
+          : tag(a, 3.35, (r === i ? "P1" : "BOT") + " · " + roles[i], r === i ? "me" : ""),
     )
     .join("");
 
@@ -750,7 +1078,7 @@ function hud() {
 let elapsed = 0,
   prior = 0;
 function update(dt) {
-  gamepad();
+  if (!dialog.open) gamepad();
   if (screen === "play") {
     const down = (a, b) => Number(!!(keys[a] || keys[b]));
     const input = {
@@ -760,15 +1088,15 @@ function update(dt) {
       to,
     };
     if (to && game.s.role >= 0 && dist(game.s.crew[game.s.role], to) < 0.3) to = null;
-    if (network) send(input);
+    if (net) net.input(input);
     else elapsed += dt;
-    while (elapsed >= 1 / 30) {
+    while (!net && elapsed >= 1 / 30) {
       game.tick(1 / 30, input);
       elapsed -= 1 / 30;
     }
     if (game.s.phase === "done") {
       jingle();
-      if (!network) career.finish(game.s);
+      if (!net) career.finish(game.s);
       menu("results");
       return;
     }
@@ -804,16 +1132,16 @@ async function start() {
   demo = new Show(true, 1);
   demo.s.stock = 1;
   demo.go();
-  html(
-    "edition",
-    "CHANNEL 34   /   LATE NIGHT DEALS   •   V" + VERSION + (network ? "  /  LOCAL SERVER" : ""),
-  );
-  menu("title");
+  html("edition", "CHANNEL 34   /   LATE NIGHT DEALS   •   V" + VERSION);
+  menu(pin.length === 6 ? "door" : "title");
   update(0);
   $("load").textContent = "";
   if (test)
     window.pilot = {
       career,
+      get online() {
+        return net;
+      },
       get game() {
         return game;
       },

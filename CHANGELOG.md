@@ -1,5 +1,18 @@
 # Ändringslogg
 
+## v0.3.0
+
+**18 december 2026 · M2 · Spela med vänner**
+
+[Spela v0.3.0](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.3.0/) · [Lobby](docs/v0.3.0/lobby.jpg) · [Sändning](docs/v0.3.0/online.jpg) · [Lagresultat](docs/v0.3.0/team-results.jpg)
+
+- WebRTC för 1–6 personer, sexställiga rumskoder, inbjudningslänkar och manuell parkoppling. Värden kör en gemensam sändning med åtta roller.
+- Spelare kan ansluta mitt i sändningen, byta jobb med varandras godkännande och lämna över till anställda bottar. Värden kan låsa roller och låta programledarjobbet rotera. Svårighet och antal produkter anpassas till gruppen.
+- Quick Show och värdens karriär stöds. Tidigare sparformat och arkiverade spelversioner finns kvar.
+- Testat lokalt med sex Chromium-sessioner, en sjunde som nekades plats, frånkoppling, återinträde, rollbyten, gemensamt resultat, ny lobby, direkt parkoppling och separat sparning. Den publika PeerJS-anslutningen kunde inte verifieras från testmiljön.
+
+HTML-filens SHA-256 är `25c09944e44f1e0b18a9624d98d2ed52e5d4fef47024d2dd5fcbc05fc2e369be`.
+
 ## v0.2.0
 
 **18 december 2026 · M1 · Fem kvällar på Channel 34**

@@ -1,0 +1,64 @@
+import { Room } from "./src/room.js";
+import { Career } from "./src/career.js";
+import assert from "node:assert/strict";
+
+const store = { getItem() {}, setItem() {} };
+for (let n = 1; n <= 6; n++) {
+  const room = new Room(new Career(store), "Host");
+  room.command(0, "lock7");
+  for (let i = 1; i < n; i++) assert.equal(room.join("P" + i), i);
+  if (n > 1) {
+    room.command(1, "begin");
+    room.command(0, "begin");
+    assert.equal(room.board.phase, "lobby");
+    room.command(1, "mode");
+    assert.equal(room.board.mode, "QUICK SHOW");
+    room.command(1, "role7");
+    assert.equal(room.players[1].role, 1);
+    room.command(1, "role0");
+    assert.equal(room.at(0).id, 0);
+    room.command(0, "role1");
+    assert.equal(room.at(0).id, 1);
+    room.command(0, "role0");
+    room.command(1, "role1");
+  }
+  for (let i = 1; i < n; i++) room.command(i, "ready");
+  room.command(0, "begin");
+  const g = room.game,
+    s = g.s;
+  assert.equal(s.count, n);
+  assert.equal(new Set(room.players.map((p) => p.role)).size, n);
+  assert.equal(s.ids.length, n >= 4 ? 4 : 3);
+  assert.equal(new Set(s.ids).size, s.ids.length);
+  assert.equal(g.human(7), false);
+  if (n === 6) {
+    assert.equal(room.join("Extra"), -1);
+    const x = s.crew[0].x;
+    room.input(1, { role: 0, x: 1, z: 0 });
+    room.input(0, { role: 0, x: Infinity, z: 0 });
+    room.tick();
+    assert.equal(s.crew[0].x, x);
+    room.input(1, { role: 1, x: 1, z: 0 });
+    room.input(2, { role: 2, x: -1, z: 0 });
+    room.tick();
+    assert.ok(s.crew[1].x > -8 && s.crew[2].x < 4.6);
+    room.leave(1);
+    for (let i = 0; i < 450; i++) room.tick();
+    assert.ok(s.ready);
+    room.command(2, "skip");
+    assert.equal(s.phase, "prep");
+    room.command(0, "skip");
+    assert.equal(s.phase, "live");
+    assert.equal(room.join("Late arrival"), 1);
+    assert.equal(g.human(1), true);
+    room.command(0, "role6");
+    room.command(0, "say2");
+    assert.equal(s.audioCue, 0);
+    room.command(4, "say2");
+    assert.equal(s.cut, 2);
+    for (let i = 0; i < 32; i++) room.tick();
+    room.command(0, "say2");
+    assert.equal(s.audioCue, 1);
+  }
+}
+console.log("Rum med 1–6 spelare, lås, samtidiga inmatningar och botövertagande OK");

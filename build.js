@@ -22,7 +22,13 @@ doc = doc.replace(
   "</body>",
   () =>
     '<template id="licenses">' +
-    ["lib/THREE-LICENSE", "fonts/barlow-semi-condensed-LICENSE.txt"]
+    [
+      "lib/THREE-LICENSE",
+      "fonts/barlow-semi-condensed-LICENSE.txt",
+      ...["peerjs", "peerjs-js-binarypack", "eventemitter3", "sdp", "webrtc-adapter", "@msgpack/msgpack"].map(
+        (dep) => "node_modules/" + dep + "/LICENSE" + (dep === "webrtc-adapter" ? ".md" : ""),
+      ),
+    ]
       .map((p) => read(p, "utf8").replaceAll("&", "&amp;").replaceAll("<", "&lt;"))
       .join("\n") +
     "</template></body>",

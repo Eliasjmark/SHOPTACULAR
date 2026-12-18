@@ -1,39 +1,234 @@
-import { WebSocket } from "ws";
+import { chromium } from "playwright";
+import { mkdirSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import assert from "node:assert/strict";
+import Turn from "node-turn";
+import { randomUUID } from "node:crypto";
+
+// Lokala WebRTC-kanaler med riktig TURN-trafik, även på maskiner utan externa nätverkskort.
+const password = randomUUID();
+const relay = new Turn({
+  listeningIps: ["127.0.0.1"],
+  relayIps: ["127.0.0.1"],
+  listeningPort: 18347,
+  authMech: "long-term",
+  credentials: { test: password },
+});
+relay.start();
 const proc = spawn(process.execPath, ["server.js"], { env: { ...process.env, PORT: "18094" } });
-const clients = [];
+proc.stderr.pipe(process.stderr);
 const timer = setTimeout(() => {
   proc.kill();
   process.exit(1);
-}, 12000);
-async function join() {
-  const w = new WebSocket("ws://127.0.0.1:18094/studio", { origin: "http://127.0.0.1:18094" });
-  clients.push(w);
-  await once(w, "open");
-  w.send(JSON.stringify({ join: "start" }));
-  return w;
-}
-async function state(w) {
-  return JSON.parse((await once(w, "message"))[0]);
+}, 175000);
+const base = "http://127.0.0.1:18094/?local=1&test=1";
+let browser;
+const errors = [];
+mkdirSync(".test", { recursive: true });
+const shot = async (p, id) => p.screenshot({ path: ".test/" + id + ".jpg", quality: 84 });
+const click = (p, a) =>
+  p
+    .locator('[data-act="mp-' + a + '"]')
+    .first()
+    .click({ timeout: 8000 });
+const wait = async (p, f, a) => p.waitForFunction(f, a, { timeout: 16000 });
+async function player(name, url = base) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 810 } });
+  page.on("pageerror", (e) => {
+    errors.push(e.message);
+    console.log(String(e).slice(0, 200));
+  });
+  page.on("console", (m) => {
+    if (m.type() === "warning") console.log(name, m.text().slice(0, 200));
+  });
+
+  await page.addInitScript((password) => {
+    window.RTCPeerConnection = class extends RTCPeerConnection {
+      constructor(options) {
+        super({
+          ...options,
+          iceServers: [{ urls: "turn:127.0.0.1:18347", username: "test", credential: password }],
+        });
+      }
+    };
+  }, password);
+  await page.goto(url);
+  await wait(page, () => !!window.pilot);
+  if (url === base) await click(page, "door");
+  await page.fill("#alias", name);
+  return page;
 }
 try {
   await once(proc.stdout, "data");
-  const host = await join();
-  assert.equal((await state(host)).control, true);
-  const guest = await join();
-  assert.equal((await state(guest)).control, false);
-  host.send(JSON.stringify({ action: "role2" }));
-  for (let i = 0; i < 5; i++) await state(guest);
-  assert.equal((await state(guest)).s.role, 2);
-  host.close();
-  await once(host, "close");
-  for (let i = 0; i < 5; i++) await state(guest);
-  assert.equal((await state(guest)).s.role, -1);
-  console.log("Server, åskådare och botövertagande OK");
+  browser = await chromium.launch({
+    executablePath: process.env.CHROMIUM,
+    args: [
+      "--allow-loopback-in-peer-connection",
+      "--disable-features=WebRtcHideLocalIpsWithMdns",
+      "--enable-unsafe-swiftshader",
+      "--use-angle=swiftshader",
+      "--disable-background-timer-throttling",
+      "--disable-renderer-backgrounding",
+    ],
+  });
+  const host = await player("Lou");
+  await shot(host, "invite");
+  await click(host, "host");
+  await wait(host, () => pilot.screen === "lobby");
+  const url = await host.evaluate(() => pilot.online.link);
+  const code = await host.evaluate(() => pilot.online.code);
+  console.log("Lobby", code);
+  await click(host, "rotate");
+  await click(host, "lock7");
+  const guests = [];
+  for (const name of ["Sam", "Alex", "Kim", "Zoe", "Rio"]) {
+    const guest = await player(name, guests.length ? url : base);
+    if (!guests.length) await guest.fill("#pin", code);
+    await click(guest, "join");
+    await wait(guest, () => pilot.screen === "lobby").catch(async (e) => {
+      console.log(
+        await guest.evaluate(() => [
+          pilot.screen,
+          pilot.online?.id,
+          document.querySelector(".message")?.innerText,
+        ]),
+      );
+      throw e;
+    });
+    guests.push(guest);
+    await click(guest, "ready");
+    await wait(
+      host,
+      (n) => pilot.online.board.players.filter((p) => p.ready).length === n,
+      guests.length + 1,
+    );
+    console.log("Anslutna", guests.length + 1);
+  }
+  await shot(host, "lobby");
+  const seventh = await player("Pat", url);
+  await click(seventh, "join");
+  await wait(
+    seventh,
+    () => document.querySelector(".message")?.textContent.includes("Room full. Six players") && !pilot.online,
+  );
+  await seventh.close();
+  await click(guests[0], "role0");
+  await wait(host, () => pilot.online.board.players[1].ask === 0);
+  assert.equal(await host.evaluate(() => pilot.online.me.role), 0);
+  await click(host, "role1");
+  await wait(guests[0], () => pilot.online.me.role === 0);
+  await click(host, "begin");
+  await Promise.all([host, ...guests].map((p) => wait(p, () => pilot.screen === "play")));
+  console.log("Alla i studion");
+  await host.evaluate(() => pilot.advance(0));
+  await shot(host, "crew");
+  await guests[0].keyboard.down("a");
+  await guests[0].evaluate(() => pilot.advance(0));
+  await wait(host, () => pilot.game.s.crew[0].x < -2);
+  await guests[0].keyboard.up("a");
+  await guests[0].evaluate(() => pilot.advance(0));
+  await guests[0].close();
+  await wait(host, () => pilot.game.s.count === 5 && !pilot.game.human(0));
+  const rejoin = await player("Sam", url);
+  await click(rejoin, "join");
+  await wait(rejoin, () => pilot.screen === "play" && pilot.game.s.role === 0);
+  await wait(host, () => pilot.game.s.count === 6);
+  console.log("Återansluten under sändning");
+  await host.evaluate(() => pilot.act("role6"));
+  await wait(host, () => pilot.game.s.ready);
+  await host.keyboard.press("Enter");
+  await wait(rejoin, () => pilot.game.s.phase === "live");
+  await rejoin.evaluate(() => pilot.act("say" + pilot.game.s.answer));
+  await wait(host, () => pilot.game.s.good === 1);
+  await guests[3].evaluate(() => pilot.act("say2"));
+  await wait(host, () => pilot.game.s.cut === 2);
+  await wait(rejoin, () => pilot.game.s.cut === 2);
+  await rejoin.evaluate(() => pilot.advance(0));
+  await shot(rejoin, "online");
+  await host.evaluate(() => {
+    const r = pilot.online.room;
+    for (let i = 0; i < 18000 && r.game.s.index === 0; i++) r.tick();
+    pilot.online.publish();
+  });
+  await wait(rejoin, () => pilot.game.s.index === 1 && pilot.game.s.role !== 0);
+  console.log("Roterande programledare OK");
+  await host.evaluate(() => {
+    const r = pilot.online.room;
+    for (let i = 0; i < 70000 && r.board.phase === "show"; i++) {
+      if (i % 30 === 0) r.command(r.at(0)?.id, "say" + r.game.s.answer);
+      r.tick();
+    }
+    pilot.online.publish();
+  });
+  await wait(rejoin, () => pilot.screen === "results");
+  await shot(host, "team-results");
+  assert.ok(
+    Math.abs(
+      (await host.evaluate(() => pilot.game.s.money)) - (await rejoin.evaluate(() => pilot.game.s.money)),
+    ) < 0.005,
+  );
+  await click(host, "again");
+  await wait(rejoin, () => pilot.screen === "lobby");
+  await click(host, "confirm");
+  await click(host, "leave");
+  await wait(rejoin, () => pilot.screen === "door");
+  // Prova reservvägen utan PeerServer i ett karriärrum.
+  await click(host, "door");
+  await click(host, "direct");
+  await click(host, "make");
+  await click(host, "mode");
+  await click(host, "copy");
+  const message = async (p) => {
+    await p
+      .locator("#pairOut")
+      .waitFor({ timeout: 17000 })
+      .catch(async (e) => {
+        console.log(
+          await p.locator("#pair").innerText(),
+          await p.evaluate(() => [pilot.screen, pilot.online?.open]),
+        );
+        throw e;
+      });
+    return p.locator("#pairOut").inputValue();
+  };
+  const invite = await message(host);
+  await click(rejoin, "direct");
+  await rejoin.fill("#offerText", invite);
+  await click(rejoin, "answer");
+  const reply = await message(rejoin);
+  await host.fill("#replyText", reply);
+  await click(host, "apply");
+  await wait(rejoin, () => pilot.screen === "lobby");
+  await click(rejoin, "ready");
+  await click(host, "begin");
+  await wait(rejoin, () => pilot.screen === "play" && pilot.game.s.career);
+  await rejoin.keyboard.press("Escape");
+  await click(rejoin, "confirm");
+  await click(rejoin, "leave");
+  await wait(host, () => pilot.game.s.count === 1);
+  await host.evaluate(() => {
+    const r = pilot.online.room;
+    for (let i = 0; i < 32000 && r.board.phase === "show"; i++) {
+      const g = r.game;
+      if (g.live && !g.s.answered && g.s.stage % 11 > 4) {
+        r.command(0, "say" + g.s.answer);
+        if (g.wow) r.command(0, "use");
+      }
+      r.tick();
+    }
+    pilot.online.publish();
+  });
+  assert.equal(await host.evaluate(() => pilot.career.data.nights), 1);
+  assert.equal(await rejoin.evaluate(() => pilot.career.data.nights), 0);
+  console.log("Direktanslutning och separat sparning OK");
+  assert.deepEqual(errors, []);
+  console.log("Rollbyten, omspel, resultat och stängning OK");
 } finally {
-  clients.forEach((c) => c.terminate());
+  await browser?.close();
   proc.kill();
+  relay.stop();
   clearTimeout(timer);
 }
+// Biblioteket för lokal TURN behåller interna tidsgränser även efter stop().
+process.exit(0);

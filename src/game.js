@@ -117,8 +117,12 @@ export class Show {
   get goals() {
     return this.s.career ? this.level.goals : [15000, 20000, 25000];
   }
+  // I solospel gäller den lokala rollen. Online kan varje plats ha sin egen styrning.
+  human(i) {
+    return this.s.humans ? this.s.humans[i] >= 0 : this.s.role === i;
+  }
   staffed(i) {
-    return this.s.role === i || this.s.ranks[i] > 0;
+    return this.human(i) || this.s.ranks[i] > 0;
   }
   get freight() {
     return this.s.carrying
@@ -137,7 +141,7 @@ export class Show {
   }
   get saleReady() {
     const s = this.s;
-    return this.live && s.index === 2 && s.beat === 9 && s.boxes > 0 && !s.oops;
+    return this.live && s.index === s.ids.length - 1 && s.beat === 9 && s.boxes > 0 && !s.oops;
   }
   station(i, bot = false) {
     const s = this.s,
@@ -246,7 +250,7 @@ export class Show {
   get prep() {
     const s = this.s,
       i = s.ready ? s.index + 1 : s.index;
-    if (i >= 3 || s.stock > i) return null;
+    if (i >= s.ids.length || s.stock > i) return null;
     return {
       ...stations[s.step],
       title: ["Collect " + this.lineup[i].name, this.lineup[i].task, "Deliver to the counter"][s.step],
@@ -283,7 +287,8 @@ export class Show {
   }
   options() {
     const s = this.s;
-    return [0, 1, 2].map((n) => this.cue.lines[(n + s.index + 3 - s.answer) % 3]);
+    const lines = this.cue.lines;
+    return [0, 1, 2].map((n) => lines[(s.index + ((n + 3 - s.answer) % 3)) % lines.length]);
   }
   get wow() {
     return this.live && [1, 4, 7].includes(this.s.beat) && !this.s.used && this.s.ready;
@@ -335,7 +340,7 @@ export class Show {
     if (good) s.good++;
     if (s.beat === 8) s.deal = good;
     this.note(
-      good ? ["GREAT PITCH!", "SOLD!", "THEY LOVE IT!"][s.index] : "WRONG PITCH!",
+      good ? ["GREAT PITCH!", "SOLD!", "THEY LOVE IT!", "ENCORE!"][s.index] : "WRONG PITCH!",
       good ? (bot ? 5 : 8) : -8,
     );
   }
@@ -477,16 +482,17 @@ export class Show {
       if (!this.staffed(i) || [3, 4, 6, 7].includes(i)) return;
       a.wait = Math.max(0, a.wait - dt);
       a.walk = false;
-      if (s.swap > 0 || a.wait > 0) return;
-      if (i === s.role) {
+      if ((s.humans ? (a.until || 0) > s.time : s.swap > 0) || a.wait > 0) return;
+      if (this.human(i)) {
+        const controls = s.humans ? input[i] || {} : input;
         const slip = s.mess.some(
           (m) => ["FOAM", "SUDS", "CHOCO", "STATIC"].includes(m.kind) && dist(m, a) < m.r + 0.26,
         );
-        const v = (input.run ? 7 : 4.7) * (slip ? 0.55 : 1);
-        if (input.x || input.z) {
-          move(a, input.x, input.z, v, dt);
+        const v = (controls.run ? 7 : 4.7) * (slip ? 0.55 : 1);
+        if (controls.x || controls.z) {
+          move(a, controls.x, controls.z, v, dt);
           a.path = [];
-        } else if (input.to) approach(a, input.to, dt, v, 0.23);
+        } else if (controls.to) approach(a, controls.to, dt, v, 0.23);
         else if (i === 0) a.rot = 0.26;
       } else if (i === 0) {
         if (approach(a, home, dt, 3.8, 0.33)) {
@@ -517,7 +523,7 @@ export class Show {
     const beatTime = s.stage % 11;
     let cut = 0;
     if (this.live) {
-      if (s.role === 4) cut = s.manualCut ?? 0;
+      if (this.human(4)) cut = s.manualCut ?? 0;
       else if (this.staffed(4)) {
         if ((this.desired === 1 && beatTime >= 3 - 0.4 * (s.ranks[4] - 1) && beatTime < 8) || s.beat === 8)
           cut = 1;
@@ -546,9 +552,9 @@ export class Show {
     if (!this.live) return;
     if (s.stage >= s.nextCall) {
       s.calls++;
-      s.nextCall += s.storm > 0 ? 1.25 : s.beat === 9 ? 1.65 : 4.7;
+      s.nextCall += (s.storm > 0 ? 1.25 : s.beat === 9 ? 1.65 : 4.7) / (1 + 0.14 * ((s.count || 1) - 1));
     }
-    if (s.calls && s.role !== 3 && this.staffed(3) && s.stage >= s.nextPick) {
+    if (s.calls && !this.human(3) && this.staffed(3) && s.stage >= s.nextPick) {
       s.nextPick = s.stage + 2.55 - 0.42 * (s.ranks[3] - 1);
       this.call(true, true);
     }
@@ -560,13 +566,18 @@ export class Show {
       s.eventFired = true;
       const events = this.level.events;
       if (s.career && s.index < events.length) this.trigger(events[s.index]);
+      else if (s.count > 1) this.trigger(["CALL RUSH", "PAPER STORM", "POWER SURGE", "STAGE FIRE"][s.index]);
     }
-    if (s.outage > 0 && this.staffed(6) && s.role !== 6 && s.outage < 5) {
+    if (s.count >= 3 && s.stage >= 65 && s.extra !== s.index) {
+      s.extra = s.index;
+      this.trigger(s.count >= 5 ? "STAGE FIRE" : "PAPER STORM");
+    }
+    if (s.outage > 0 && this.staffed(6) && !this.human(6) && s.outage < 5) {
       s.outage = 0;
       s.eventUntil = 0;
     }
-    if (beatTime >= 4.5 && s.role !== 6 && this.staffed(6)) this.cueTeam(6, this.soundIndex, true);
-    if (beatTime >= 5.5 && s.role !== 7 && this.staffed(7)) this.cueTeam(7, this.crowdIndex, true);
+    if (beatTime >= 4.5 && !this.human(6) && this.staffed(6)) this.cueTeam(6, this.soundIndex, true);
+    if (beatTime >= 5.5 && !this.human(7) && this.staffed(7)) this.cueTeam(7, this.crowdIndex, true);
     s.audience = clamp(s.audience - dt * 0.24);
     s.hype = clamp(
       s.hype -
@@ -577,6 +588,7 @@ export class Show {
             Math.max(0, s.calls - 2) * 0.48 +
             (s.outage > 0 ? 1.6 : 0)),
     );
+    if (s.humans && s.time - s.recovered < 18) s.hype = Math.max(s.hype, 15);
     if (!s.hype) {
       s.black = 10;
       s.failures++;
@@ -612,7 +624,15 @@ export class Show {
     s.flash = Math.max(0, s.flash - dt);
     if (s.black > 0) {
       s.black = Math.max(0, s.black - dt);
-      if (!s.black) s.hype = 32;
+      if (!s.black) {
+        s.hype = 32;
+        // I gruppläget röjer studion scenen under nödsändningen. Ingen får poäng för detta.
+        if (s.humans) {
+          s.mess = s.mess.filter((m) => !m.visible && m.kind !== "FIRE");
+          s.calls = 0;
+          s.recovered = s.time;
+        }
+      }
     } else {
       s.left -= dt;
       if (s.phase === "live") {
@@ -622,7 +642,7 @@ export class Show {
       }
       if (s.left <= 0.00001) {
         if (s.phase !== "live") this.go();
-        else if (s.index === 2) {
+        else if (s.index === s.ids.length - 1) {
           s.phase = "done";
           return;
         } else {
