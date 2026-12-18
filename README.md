@@ -1,37 +1,52 @@
 # SHOPTACULAR!
 
-**[▶ Spela direkt i webbläsaren](https://eliasjmark.github.io/SHOPTACULAR/)** · [Alla spelversioner](https://eliasjmark.github.io/SHOPTACULAR/docs/)
+**[▶ Spela senaste versionen](https://eliasjmark.github.io/SHOPTACULAR/)** · [Alla versioner](https://eliasjmark.github.io/SHOPTACULAR/docs/) · [Ladda ner v0.2.0 som ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.2.0/SHOPTACULAR-v0.2.0.zip)
 
-GitHub Pages öppnar den senaste versionen. Klicka på **GO LIVE** för att börja. Du behöver en datorwebbläsare med WebGL 2.
+I natt ska du sälja en hårfön i direktsändning. Programledarens hår står på ända, telefonköerna växer och någon har blåst ut manuset över studiogolvet. Vilket jobb tar du först?
 
-Ett TV-shopspel i 3D för dator. Du säljer prylar i direktsändning på Channel 34. En mixer kan fylla scenen med skum, men tittarna bryr sig först när skummet hamnar i bild.
+![Hair-O-Matic i direktsändning på Channel 34](docs/v0.2.0/broadcast.jpg)
 
-### Spela offline
+## Börja spela
 
-**[Ladda ner och provspela v0.1.0 (ZIP)](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.1.0/SHOPTACULAR-v0.1.0.zip)**
+1. Öppna spelet på dator med WebGL 2. Välj **CAREER → GO LIVE**. **QUICK SHOW** ger en fristående omgång med full bemanning. **WATCH THE CREW** låter dig titta på bottarna och hoppa in när du vill.
+2. Börja som Host och låt Maja hämta mixern. Tryck Enter när **GO LIVE** visas för att korta ned förberedelserna. Välj repliken som passar produkten med 1, 2 eller 3. Tryck E när **NOW!** visas i närbild.
+3. När locket flyger av, jämför studion med tv-rutan. Skum och personal kostar hype när de hamnar i bild. Välj **CLEANUP**, gå fram till skummet och tryck E. Vince tar över försäljningen så länge.
+4. Sälj för minst 10 500 dollar för att låsa upp nästa sändning. Gå till **THE OFFICE** och prova att anställa Doris för att hålla lagret fyllt. Två produkter är bokade i varje avsnitt. Den tredje väljer du själv.
 
-1. Packa upp ZIP-filen och dubbelklicka på `SHOPTACULAR-v0.1.0.html`. Använd en datorwebbläsare med WebGL 2. Ingen installation eller inloggning behövs.
-2. Välj **GO LIVE**. Du börjar som Host. Låt rekvisitören hämta mixern. När **GO LIVE** dyker upp igen kan du trycka Enter för att hoppa över resten av förberedelserna.
-3. Välj rätt replik med 1, 2 eller 3. Spara demonstrationen till närbilden och tryck E när det står **NOW!**. Första stjärnan kräver 15 000 dollar.
-4. När locket flyger av, jämför studion med tv-rutan. Hoppa till Cleanup med Tab två gånger med en sekund mellan bytena, eller klicka på **CLEANUP**. Gå fram till skummet och tryck E. En bot sköter programledaren under tiden.
+**Sparning** sker lokalt i samma webbläsarprofil efter avslutade karriärsändningar och ändringar på kontoret. Avbryter du mitt i ett avsnitt förloras den omgångens försäljning. Om **SESSION ONLY** visas fungerar sparningen bara tills du stänger eller laddar om sidan. Använd helst Pages-länken för en sammanhängande karriär. En uppackad HTML-fil kan ha en egen sparning som beror på webbläsare och filsökväg.
 
-![Spelbild med skum i sändningen](docs/v0.1.0/studio.jpg)
+## Vad är nytt i v0.2.0?
+
+- **TV GUIDE** har fem avsnitt och 15 stjärnor. Varje avsnitt har tre försäljningsmål, ett bonusmål och en egen kombination av händelser. Pausa med Esc för att följa målen. Vid noll hype avbryts sändningen i tio sekunder och du tappar tittare.
+- **THE OFFICE** har åtta tjänster. Fem är tillsatta från start. Du har 1 400 dollar att använda. En anställning kostar 600 och utbildning kostar 450 respektive 850. Du får 12 % av försäljningen och 500 i eventuell bonus. Lönerna dras efter sändningen och saldot kan aldrig bli negativt.
+- **Katalogen** har åtta produkter. Nya är Hair-O-Matic, Bouncy Boots, Chill-O-Fan, Fondue Fountain och Foam Party 9000. Köp en ny finalprodukt för 400 dollar eller lås upp den genom att sälja den i ett avsnitt. Varje sändning med försäljning av produkten höjer dess försäljningstakt med 3,5 % upp till tre steg.
+- **Studion** kan drabbas av telefonrusning, strömfel, brand och flygande manus. Städar du upp exempelvis bröd eller en trasig robot kan du sälja fynden för 145 dollar styck under de sista elva sekunderna. Tryck O när **OOPS SALE** visas.
+
+![Sändning med alla åtta rollerna och tv-bilden i hörnet](docs/v0.2.0/studio.jpg)
+
+## Välj roll
+
+Klicka på ett rollnamn eller använd Tab. Ett byte tar en sekund. En anställd tar automatiskt tillbaka sin plats när du byter. Streckade rutor visar lediga jobb som du kan sköta själv.
+
+| Roll | Uppgift |
+| --- | --- |
+| Host | Välj rätt replik med 1–3. Visa produkten med E i närbild. |
+| Props | Följ den gula ringen från lagret via arbetsbordet till disken. Använd E vid varje stopp. |
+| Cleanup | Ta bort röra och släck bränder med E. Börja med det som syns i rutan. |
+| Phones | Läs frågan och svara med 1–3 innan kön växer. |
+| Camera | Välj helbild, närbild eller sidokamera med 1–3. Titta på regissörens instruktion. |
+| Loader | Hämta gods vid lastbilen och leverera till lagret med E. En leverans ger 140 enheter. |
+| Sound | Tajma ljudet med 1–3. Återställ strömmen med E vid fel. |
+| Co-host | Få publiken att vinka, klappa eller jubla med 1–3 när det står NOW! |
 
 ## Versionsarkiv
 
-Varje rad länkar till en fryst, komplett spelversion. ZIP innehåller spelet och en kort startguide. För en enskild HTML-fil öppnar du filen på GitHub och väljer **Download raw file**. GitHubs kodvy kör inte spelet.
+Alla versioner går att starta direkt i webbläsaren. För att spela offline packar du upp respektive ZIP-fil och dubbelklickar på HTML-filen.
 
-| Version | Provspela | Bilder | Ändringar |
+| Version | Spela | Bilder | Ändringar |
 | --- | --- | --- | --- |
-| M0 · v0.1.0 · 2026-12-18 | [ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.1.0/SHOPTACULAR-v0.1.0.zip) · [HTML](docs/v0.1.0/index.html) | [Start](docs/v0.1.0/title.jpg) · [Sändning](docs/v0.1.0/broadcast.jpg) · [Resultat](docs/v0.1.0/results.jpg) | [Första prototypen](CHANGELOG.md#v010) |
-
-## Vad är nytt i M0?
-
-- En spelare och fem bemannade roller i den förenklade Channel 34-studion. Du kan styra Host, Props och Cleanup. Sara tar samtalen och kameraboten väljer utsnitt. **WATCH THE CREW** kör alla roller automatiskt. Klicka på en roll för att hoppa in.
-- 60 sekunders förberedelse, tre segment på 110 sekunder och två reklampauser på 15 sekunder. Ett avbrott vid noll hype tar tio sekunder och kostar tittare.
-- Ultra Blender 3000 sprutar skum, Turbo Toast skjuter bröd och Robo-Vac Deluxe rymmer. När presenterad produkt och replik passar ihop får du mer hype. Titta efter de ljusa punkterna på golvet. De visar den del av scenens golv som kameran ser. Även en figur utanför markeringen kan sticka in i bild.
-- Tv-ruta och studio renderas från samma scen. Kamerans synfält och ett siktprov mot disken och väggen avgör vilka missar som påverkar tittarna.
-- Försäljning per produkt, stjärnor vid 15 000, 20 000 och 25 000 dollar och omspel. Engelska speltexter, 70-talsstil C, tre grafiklägen och ljud skapade med Web Audio.
+| M1 · v0.2.0 | [Starta](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.2.0/) · [ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.2.0/SHOPTACULAR-v0.2.0.zip) | [Tablå](docs/v0.2.0/guide.jpg) · [Kontor](docs/v0.2.0/office.jpg) · [Resultat](docs/v0.2.0/results.jpg) | [Fem sändningar](CHANGELOG.md#v020) |
+| M0 · v0.1.0 | [Starta](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.1.0/) · [ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.1.0/SHOPTACULAR-v0.1.0.zip) | [Start](docs/v0.1.0/title.jpg) · [Sändning](docs/v0.1.0/broadcast.jpg) · [Resultat](docs/v0.1.0/results.jpg) | [Första prototypen](CHANGELOG.md#v010) |
 
 ## Kontroller
 
@@ -39,14 +54,15 @@ Varje rad länkar till en fryst, komplett spelversion. ZIP innehåller spelet oc
 | --- | --- | --- |
 | Välj i menyn | Piltangenter, Enter eller klick | Styrkors, A |
 | Gå eller spring | WASD eller klick på golvet, Shift | Vänster spak, RT |
-| Välj replik | 1, 2, 3 eller klick | X, Y, B |
+| Välj replik eller stationsknapp | 1, 2, 3 eller klick | X, Y, B |
 | Visa produkt, hämta, förbered, leverera eller städa | E eller klick på åtgärden | A |
 | Byt roll | Tab, eller klick på rollnamnet | LB / RB |
+| Sälj insamlat skrot | O | Styrkors ned |
 | Lämna tillbaka lådan | Q | LT |
 | Växla till tv-bilden | V eller klick på bilden | View |
 | Pausa, gå tillbaka | Esc | Menu, B i menyer |
 
-Ett rollbyte tar en sekund. Som Props följer du den gula ringen från lagret till arbetsbordet och sedan till scenen. Använd E vid varje stopp. Som Cleanup kan du även fånga roboten. Vid låg bildfrekvens väljer du **SETTINGS → QUALITY → LOW**.
+Vid låg bildfrekvens väljer du **SETTINGS → QUALITY → LOW**.
 
 ## Hjälp till att provspela
 
@@ -54,7 +70,7 @@ Första frågan är om det är roligt att välja mellan att fortsätta sälja oc
 
 ## Utveckling
 
-Källan finns i `src/`. Tre viktiga filer är `game.js` för den fasta simuleringen i 30 steg per sekund, `shot.js` för kameran och synligheten och `show.json` för produkterna och målen. `studio.js` bygger Three.js-scenen och `main.js` sköter inmatning, ljud och menyer.
+Källan finns i `src/`. Tre viktiga filer är `game.js` för den fasta simuleringen i 30 steg per sekund, `shot.js` för kameran och synligheten och `show.json` för produkterna och målen. `studio.js` bygger Three.js-scenen och `main.js` sköter inmatning, ljud och menyer. I `career.js` finns ekonomi och sparning. `office.js` ritar tablån och kontoret och `props.js` bygger de nya produkterna.
 
 Med Node.js 22.12 eller senare och npm kör du följande i projektmappen.
 
@@ -65,11 +81,11 @@ npx playwright install chromium
 npm test
 ```
 
-Bygget skapar `dist/index.html`. Testet använder Playwright med ett styrt spelur, spelar en hel botsändning, kontrollerar rollbyten, synlig röra, försäljning, omstart och sparar bilder i `.test/`. Miljövariabeln `CHROMIUM` kan ange en befintlig Chromium-fil. Det går också att välja **WATCH THE CREW** för att se en sändning i normal hastighet.
+Bygget skapar `dist/index.html`. Testerna kör fem avsnitt med styrda knapptryckningar och kontrollerar även upplåsning, bonusförsäljning och lokalt sparande. Webbläsartestet använder Playwright med ett styrt spelur, spelar en hel botsändning, kontrollerar rollbyten, synlig röra, försäljning, omstart och sparar bilder i `.test/`. Miljövariabeln `CHROMIUM` kan ange en befintlig Chromium-fil. Det går också att välja **WATCH THE CREW** för att se en sändning i normal hastighet.
 
 ### Nätverkstest för utvecklare
 
-Efter bygget, kör `npm run studio` och öppna [den lokala studion](http://127.0.0.1:8090/#studio) i två flikar. Välj **GO LIVE** i båda. Den första klienten styr, den andra tittar. Node-servern räknar spelets tillstånd. När spelaren kopplar från fortsätter bottarna. En ny anslutning kan ta över. Servern lyssnar enbart på den egna datorn. Den fristående HTML-filen kör spelet helt lokalt.
+Efter bygget, kör `npm run studio` och öppna [den lokala studion](http://127.0.0.1:8090/#studio) i två flikar. Välj **QUICK SHOW** i båda. Den första klienten styr, den andra tittar. Node-servern räknar spelets tillstånd. När spelaren kopplar från fortsätter bottarna. En ny anslutning kan ta över. Servern lyssnar enbart på den egna datorn. Den fristående HTML-filen kör spelet helt lokalt.
 
 ### Lägg till en ny provversion
 
@@ -82,10 +98,9 @@ Versionsmenyn i `docs/index.html` fungerar även efter nedladdning av hela repot
 
 ## Vad återstår?
 
-- **M0** behöver mänsklig återkoppling om tempot och svårighetsgraden. Figurerna bygger på skisserna. Olyckorna kommer vid fasta tidpunkter. Fullständig fysik, fler uttryck, verktyg och varierad kameraregi återstår. Telefon och kamera styrs av enkla regler.
-- **M1** utökar till åtta produkter, fler roller, fem banor, kontor, personal, sparning och händelser. OOPS SALE-lådan är än så länge dekor.
-- **M2** ger online för 1–6 spelare med egna roller och in- och uthopp.
-- **M3–M5** omfattar karriär, rival, fler studior, extralägen, garderob, musik, röster, balans och mobilstöd.
+- **M1** behöver provspelning med människor för att finjustera mål, bemanning och tempo. Fysisk handkontroll är ännu inte testad. Händelserna har fasta typer per avsnitt och varierande starttid. Figurerna och fysiken är förenklade.
+- **M2** ska ge 1–6 spelare varsin roll online med möjlighet att hoppa in och ut. Den publicerade versionen är för en spelare med bottar.
+- **M3–M5** omfattar fler studior, rival, leverantörer, sponsorer, personalens egenskaper och stress, större katalog, extralägen, garderob, musik, röster och mobilstöd.
 
 ## Material och licenser
 

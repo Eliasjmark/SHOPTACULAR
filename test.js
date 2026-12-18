@@ -59,14 +59,14 @@ try {
   await page.waitForFunction(() => window.pilot !== undefined, null, { timeout: 16000 });
   mkdirSync(".test", { recursive: true });
   const snap = async (name) => {
-    await page.screenshot({ path: ".test/" + name + ".jpg", quality: 90 });
+    await page.screenshot({ path: ".test/" + name + ".jpg", quality: 85 });
     console.log(name);
   };
   const step = async (n) => page.evaluate((n) => window.pilot.advance(n), n);
   const key = (k) => page.keyboard.press(k);
   await snap("title");
-  await key("ArrowDown");
-  await key("Enter");
+  const click = async (a) => page.locator('[data-act="' + a + '"]').click({ timeout: 8000 });
+  await click("help");
   assert.equal(await page.evaluate(() => pilot.screen), "help");
   await key("Escape");
   await page.evaluate(() => {
@@ -75,7 +75,7 @@ try {
     window.fakePad.buttons[13].pressed = true;
     pilot.advance(0);
   });
-  assert.equal(await page.locator("#nav .sel").textContent(), "HOW TO PLAY");
+  assert.match(await page.locator("#nav .sel").textContent(), /QUICK SHOW/);
   await page.evaluate(() => {
     window.fakePad.buttons[13].pressed = false;
     pilot.advance(0);
@@ -84,7 +84,7 @@ try {
     window.fakePad = null;
     pilot.advance(0);
   });
-  await key("Enter");
+  await click("start");
   await step(11);
   await snap("prep");
   await key("Enter");
@@ -119,7 +119,7 @@ try {
   await snap("toast");
   await step(125);
   await snap("vacuum");
-  await step(75.5);
+  await step(260);
   const result = await page.evaluate(() => ({ screen: pilot.screen, ...pilot.game.s }));
   console.log(result.screen, result.by, result.seen, result.cleaned, result.orders);
   assert.equal(result.screen, "results");
@@ -128,6 +128,56 @@ try {
   await key("Enter");
   await step(1);
   assert.equal(await page.evaluate(() => pilot.game.s.money), 0);
+  assert.equal(await page.evaluate(() => pilot.career.data.nights), 0);
+  await page.evaluate(() => pilot.act("title"));
+  await click("guide");
+  await step(0);
+  await snap("guide");
+  await click("staff");
+  await snap("office");
+  await click("employee5");
+  await click("product6");
+  assert.equal(await page.evaluate(() => pilot.career.data.cash), 400);
+  await click("careerStart");
+  await step(12);
+  await key("Enter");
+  // Spela som programledare och svara fyra sekunder in i varje replik.
+  const pitchUntil = async (seconds) =>
+    page.evaluate((seconds) => {
+      const g = pilot.game,
+        s = g.s;
+      for (let i = 0; i < seconds * 30 && s.phase !== "done"; i++) {
+        g.tick(1 / 30);
+        if (g.live && s.stage % 11 > 4 && !s.answered) {
+          g.command("say" + s.answer);
+          if (g.wow) g.command("use");
+        }
+        if (g.saleReady) g.command("sale");
+      }
+      pilot.advance(0);
+      return s.phase;
+    }, seconds);
+  assert.equal(await pitchUntil(600), "done");
+  assert.equal(await page.evaluate(() => pilot.screen), "results");
+  await snap("results");
+  const saved = await page.evaluate(() => pilot.career.data);
+  assert.equal(saved.selected, 1);
+  assert.ok(saved.cash > 400 && saved.nights === 1 && saved.staff[5] === 1 && saved.finale[0] === 6);
+  await page.reload();
+  await page.waitForFunction(() => window.pilot !== undefined, null, { timeout: 16000 });
+  assert.deepEqual(await page.evaluate(() => pilot.career.data), saved);
+  await key("Enter");
+  await step(0);
+  assert.equal(await page.evaluate(() => pilot.screen), "guide");
+  await key("Enter");
+  await step(12);
+  await key("Enter");
+  assert.equal(await page.evaluate(() => pilot.game.s.level), 1);
+  assert.equal(await pitchUntil(33.5), "live");
+  await snap("studio");
+  await key("v");
+  await step(0);
+  await snap("broadcast");
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();

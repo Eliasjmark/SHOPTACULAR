@@ -1,3 +1,4 @@
+import { makeProducts } from "./props.js";
 import * as THREE from "../lib/three.module.js";
 export function studio() {
   const STYLE = "C";
@@ -1032,7 +1033,46 @@ export function studio() {
   );
   scene.add(dots);
   let lastShot = null;
-  const model = [host, loader, prop, bot, op];
+  const runner = person({
+    skin: PAL.skin[1],
+    shirt: C2.orange,
+    hair: PAL.hair[2],
+    cap: C2.teal,
+    mouth: "grin",
+  });
+  const cohost = person({
+    skin: PAL.skin[2],
+    shirt: C2.teal,
+    hair: PAL.hair[1],
+    hairStyle: "bun",
+    mouth: "grin",
+    tie: C2.cream,
+  });
+  scene.add(runner, cohost);
+  const shipment = parcel.clone();
+  runner.userData.body.add(shipment);
+  const extras = makeProducts(scene, M, mat, C2);
+  const models = [blender, toaster, robo, ...extras.models];
+  const model = [host, loader, prop, bot, op, runner, director, cohost];
+  const crate = parcel.clone();
+  oops.add(crate);
+  crate.position.set(0, 0.92, 0);
+  crate.rotation.z = 0.35;
+  const halo = new THREE.Group();
+  host.userData.head.add(halo);
+  for (let j = 0; j < 9; j++) {
+    const a = j * 0.34 - 1.36;
+    M(
+      new THREE.ConeGeometry(0.108, 0.48, 7),
+      mat(PAL.hair[3]),
+      Math.sin(a) * 0.56,
+      Math.cos(a) * 0.56,
+      0,
+      halo,
+    ).rotation.z = -a;
+  }
+  const people = scene.children.filter((g) => g.userData?.head && g.position.x >= 9);
+
   const obj = new THREE.Object3D();
   function pool(geo, color, n) {
     const p = new THREE.InstancedMesh(geo, mat(color), n);
@@ -1045,7 +1085,14 @@ export function studio() {
   const foam = pool(new THREE.SphereGeometry(1, 9, 7), 0xfff6df, 600),
     bread = pool(new THREE.BoxGeometry(0.56, 0.14, 0.56), 0xf5ae45, 80),
     vac = pool(new THREE.CylinderGeometry(0.47, 0.47, 0.29, 16), C2.teal, 18),
-    sparks = pool(new THREE.BoxGeometry(0.11, 0.11, 0.11), 0xffdf7a, 40);
+    sparks = pool(new THREE.BoxGeometry(0.11, 0.11, 0.11), 0xffdf7a, 220),
+    paper = pool(new THREE.BoxGeometry(0.61, 0.04, 0.48), C2.cream, 80),
+    balls = pool(new THREE.SphereGeometry(0.32, 14, 10), C2.red, 40),
+    syrup = pool(new THREE.CylinderGeometry(1, 1, 0.085, 18), 0x6a2f1e, 60),
+    suds = pool(new THREE.SphereGeometry(0.33, 12, 8), 0xacecea, 250),
+    fire = pool(new THREE.ConeGeometry(0.25, 1.12, 9), 0xff521d, 55),
+    ember = pool(new THREE.ConeGeometry(0.18, 0.67, 9), 0xffd24c, 55);
+  const batches = [foam, bread, vac, sparks, paper, balls, syrup, suds, fire, ember];
   function instance(p, x, y, z, r = 1, rx = 0, ry = 0) {
     obj.position.set(x, y, z);
     obj.rotation.set(rx, ry, 0);
@@ -1055,7 +1102,7 @@ export function studio() {
   }
   // Samla stillastående kopior i gemensamma anrop till grafikkortet.
   const groups = new Map(),
-    moving = new Set([...model, robo, blender, toaster, ring, targetRing, onair, dots]);
+    moving = new Set([...model, ...people, ...models, oops, applause, ring, targetRing, onair, dots]);
   scene.updateMatrixWorld(true);
   for (const root of [...scene.children]) {
     if (moving.has(root) || root.isInstancedMesh) continue;
@@ -1106,8 +1153,8 @@ export function studio() {
     renderer.shadowMap.enabled = opts.quality > 0;
     renderer.shadowMap.autoUpdate = false;
     renderer.shadowMap.needsUpdate = opts.quality > 0;
-    if (lastShot !== s.close) {
-      lastShot = s.close;
+    if (lastShot !== s.cut) {
+      lastShot = s.cut;
       dots.count = 0;
       for (let x = -5.8; x < 5.9; x += 0.31)
         for (let z = -0.85; z <= 3; z += 0.31) {
@@ -1118,12 +1165,40 @@ export function studio() {
     }
     dots.visible = opts.field && game.live;
     onair.visible = game.live;
+    extras.animate(t);
+    halo.visible = t - s.hair < 3;
+    crate.visible = s.boxes > 0;
+    people.forEach((a, i) => {
+      const u = a.userData;
+      const lift = s.cheers > 0 ? 2.45 + 0.4 * Math.sin(t * 13 + i) : 0.24 + 0.15 * Math.sin(t * 3 + i);
+      u.armL.rotation.z = -lift;
+      u.armR.rotation.z = lift;
+      u.body.position.y = 0.62 + (s.cheers > 0 ? 0.15 * Math.abs(Math.sin(t * 7 + i)) : 0);
+    });
+    applause.scale.setScalar(s.cheers > 0 ? 1.18 : 1);
     s.crew.forEach((a, i) => {
       const p = model[i],
         u = p.userData,
         c = Math.sin(t * 13 + i),
         walk = a.walk ? c : 0;
-      p.position.set(a.x, ground(a.x, a.z), a.z);
+      p.visible = game.staffed(i);
+      p.position.set(
+        a.x,
+        ground(a.x, a.z) + (i === 0 ? Math.max(0, 1.16 - 4 * (t - (s.jump ?? -5) - 0.52) ** 2) : 0),
+        a.z,
+      );
+      if (i === 3) return;
+      if (i === 5) {
+        shipment.visible = s.carrying;
+        u.armL.rotation.x = s.carrying ? -1.42 : 0.45 * walk;
+        u.armR.rotation.x = s.carrying ? -1.42 : -0.45 * walk;
+      }
+      if (i === 6 || i === 7) {
+        const up = i === 7 ? s.cheers > 0 : s.cueSound && s.stage % 11 < 6;
+        u.armL.rotation.z = up ? -2.8 : -0.5;
+        u.armR.rotation.z = up ? 2.8 : 0.6;
+      }
+
       p.rotation.y = a.rot;
       u.legL.rotation.x = 0.65 * walk;
       u.legR.rotation.x = -0.65 * walk;
@@ -1152,21 +1227,21 @@ export function studio() {
       const a = s.crew[s.role];
       ring.position.set(a.x, ground(a.x, a.z) + 0.037, a.z);
     }
-    const dest = s.role === 1 ? game.prep : s.role === 2 ? game.target : null;
+    const dest = s.role === 1 ? game.prep : s.role === 2 ? game.target : s.role === 5 ? game.freight : null;
     targetRing.visible = !!dest;
     if (dest) {
       targetRing.position.set(dest.x, ground(dest.x, dest.z) + 0.045, dest.z);
       targetRing.scale.setScalar(1.25 + 0.13 * Math.cos(t * 8));
     }
     const age = s.burst == null ? 20 : t - s.burst;
-    [blender, toaster, robo].forEach((p, i) => {
-      p.visible = s.index === i && s.ready && !(i === 2 && s.mess.some((m) => m.kind === "ROBOT"));
+    models.forEach((p, i) => {
+      p.visible = s.ids[s.index] === i && s.ready && !(i === 2 && s.mess.some((m) => m.kind === "ROBOT"));
       p.rotation.y = 0.23 * Math.sin(t * 3);
       p.position.y = 1.48 + (s.flash > 0 ? 0.1 * Math.abs(Math.sin(t * 10)) : 0);
     });
     lid.position.y = 1.08 + Math.max(0, 1.8 - 1.8 * (age - 1) ** 2);
     lid.rotation.set(0, 0, age < 2 ? age * Math.PI : 0);
-    for (const p of [foam, bread, vac, sparks]) p.count = 0;
+    for (const p of batches) p.count = 0;
     if (age < 1.6)
       for (let j = 0; j < 32; j++)
         instance(
@@ -1180,6 +1255,37 @@ export function studio() {
         );
     for (const m of s.mess) {
       const y = ground(m.x, m.z) + m.y;
+      if (m.kind === "FIRE") {
+        for (let j = 0; j < 4; j++) {
+          const x = m.x + 0.26 * Math.cos(j * 1.58),
+            z = m.z + 0.22 * Math.sin(j * 1.58);
+          instance(fire, x, y + 0.52, z, 0.96 + 0.22 * Math.sin(t * 11 + j), 0.19 * Math.sin(t * 5 + j));
+          instance(ember, x, y + 0.31, z + 0.1, 1 + 0.28 * Math.sin(t * 9 + j));
+        }
+      }
+      if (m.kind === "STATIC")
+        for (let j = 0; j < 9; j++)
+          instance(
+            sparks,
+            m.x + 0.35 * Math.cos(t * 7 + j),
+            y + 0.45 + 0.36 * Math.sin(t * 9 + j),
+            m.z + Math.sin(j) * 0.25,
+            1.2,
+            t * 6,
+            j,
+          );
+      if (m.kind === "BALL") instance(balls, m.x, y + 0.32, m.z);
+      if (m.kind === "PAPER") instance(paper, m.x, y + 0.06, m.z, m.y + 0.96, m.y * 3, m.id + m.y);
+      if (m.kind === "CHOCO") instance(syrup, m.x, y + 0.053, m.z, m.r);
+      if (m.kind === "SUDS")
+        for (let j = 0; j < 8; j++)
+          instance(
+            suds,
+            m.x + m.r * 0.51 * Math.cos(j),
+            y + 0.18 + m.r * 0.28 * (j % 3),
+            m.z + 0.34 * Math.sin(j),
+            m.r,
+          );
       if (m.kind === "FOAM")
         for (let j = 0; j < 12; j++)
           instance(
@@ -1195,7 +1301,7 @@ export function studio() {
         instance(sparks, m.x, y + 0.35, m.z, 1.45);
       }
     }
-    for (const p of [foam, bread, vac, sparks]) p.instanceMatrix.needsUpdate = true;
+    for (const p of batches) p.instanceMatrix.needsUpdate = true;
     camera.updateMatrixWorld();
     renderer.setScissorTest(false);
     renderer.setViewport(0, 0, W * scale, H * scale);
@@ -1206,7 +1312,11 @@ export function studio() {
     renderer.setScissorTest(true);
     renderer.setScissor(...rect);
     renderer.setViewport(...rect);
+    const ambient = scene.children.find((c) => c.isAmbientLight);
+    const power = ambient?.intensity;
+    if (ambient && s.outage > 0) ambient.intensity = 0.03;
     renderer.render(scene, shot.cam);
+    if (ambient) ambient.intensity = power;
     renderer.setScissorTest(false);
   }
   return { draw, project, floorPoint, canvas: renderer.domElement };

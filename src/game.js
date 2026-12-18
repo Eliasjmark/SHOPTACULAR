@@ -1,19 +1,57 @@
 import data from "./show.json" with { type: "json" };
 import { createShot } from "./shot.js";
 import { dist, approach, move } from "./path.js";
-export const { products, roles, goals } = data;
+export const { products, roles, levels } = data;
+export const cuts = ["Wide shot", "Close-up", "Side camera"];
+export const sounds = ["Applause", "Drumroll", "Sales jingle"];
+export const crowd = ["Wave", "Clap", "Cheer"];
+export const callers = ["Can I order one?", "It arrived broken!", "How much is it?"];
+export const replies = ["Take the order", "Offer a refund", "Quote the price"];
 const pos = (x, z) => ({ x, z }),
   home = pos(-1.85, 1.22),
   wing = pos(4.5, 2.4);
 const stations = [pos(-9, -5), pos(-4.3, -3), pos(0.85, 1.7)];
 const crew = (x, z, rot) => ({ x, z, rot, walk: false, wait: 0 });
 const clamp = (n) => Math.min(100, Math.max(0, n));
-export const names = { FOAM: "Sweep foam", TOAST: "Pick up toast", ROBOT: "Catch the vacuum" };
+export const names = {
+  FOAM: "Sweep foam",
+  TOAST: "Pick up toast",
+  ROBOT: "Catch the vacuum",
+  STATIC: "Ground the sparks",
+  BALL: "Catch bouncing balls",
+  PAPER: "Gather the scripts",
+  CHOCO: "Mop the chocolate",
+  SUDS: "Pop the bubbles",
+  FIRE: "Put out the fire",
+};
 export class Show {
-  constructor(auto = false, seed = Math.floor(Math.random() * 1e6)) {
+  constructor(auto = false, seed = Math.floor(Math.random() * 1e6), config = null) {
     this.shot = createShot();
     this.s = {
       seed,
+      career: !!config,
+      level: config?.level ?? 0,
+      ids: config?.ids ?? [0, 1, 2],
+      ranks: config?.ranks ?? [1, 1, 1, 1, 1, 1, 1, 1],
+      mastery: config?.mastery ?? Array(8).fill(0),
+      cut: 0,
+      cameraPoint: false,
+      cueSound: false,
+      cueCrowd: false,
+      cheers: 0,
+      audioCue: 0,
+      audience: 60,
+      caller: 0,
+      supply: 280,
+      loaded: 0,
+      carrying: false,
+      storm: 0,
+      outage: 0,
+      event: "",
+      eventUntil: 0,
+      boxes: 0,
+      sale: 0,
+      oops: false,
       auto,
       role: auto ? -1 : 0,
       time: 0,
@@ -32,7 +70,16 @@ export class Show {
       failures: 0,
       viewers: 1,
       seen: 0,
-      crew: [crew(home.x, home.z, 0.26), crew(-8, -4.7, 0), crew(4.6, 2.5, -1.4)],
+      crew: [
+        crew(home.x, home.z, 0.26),
+        crew(-8, -4.7, 0),
+        crew(4.6, 2.5, -1.4),
+        crew(5, -3.35, Math.PI),
+        crew(-3.4, 6, Math.PI + 0.35),
+        crew(7.7, -5.7, 1.4),
+        crew(-11.7, -0.6, 1.57),
+        crew(7.2, 1.7, 1.57),
+      ],
       mess: [],
       seq: 0,
       swap: 0,
@@ -59,7 +106,132 @@ export class Show {
     return s.seed / 4294967296;
   }
   get product() {
-    return products[this.s.index];
+    return products[this.s.ids[this.s.index]];
+  }
+  get lineup() {
+    return this.s.ids.map((id) => products[id]);
+  }
+  get level() {
+    return levels[this.s.level];
+  }
+  get goals() {
+    return this.s.career ? this.level.goals : [15000, 20000, 25000];
+  }
+  staffed(i) {
+    return this.s.role === i || this.s.ranks[i] > 0;
+  }
+  get freight() {
+    return this.s.carrying
+      ? { x: -8.5, z: -5, title: "Stock the shelves" }
+      : { x: 7.7, z: -5.75, title: "Unload the truck" };
+  }
+  get desired() {
+    const s = this.s;
+    return [1, 4, 7, 8].includes(s.beat) ? 1 : [3, 6].includes(s.beat) ? 2 : 0;
+  }
+  get soundIndex() {
+    return [3, 6, 8].includes(this.s.beat) ? 1 : [0, 9].includes(this.s.beat) ? 2 : 0;
+  }
+  get crowdIndex() {
+    return [0, 3, 6].includes(this.s.beat) ? 0 : [1, 4, 7, 9].includes(this.s.beat) ? 2 : 1;
+  }
+  get saleReady() {
+    const s = this.s;
+    return this.live && s.index === 2 && s.beat === 9 && s.boxes > 0 && !s.oops;
+  }
+  station(i, bot = false) {
+    const s = this.s,
+      r = s.role;
+    if (!this.live || s.swap > 0 || i < 0 || i > 2) return;
+    if (r === 3 && s.calls) {
+      this.call(i === s.caller);
+      return;
+    }
+    if (r === 4) {
+      s.manualCut = i;
+      this.frame(i);
+      if (i === this.desired && !s.cameraPoint) {
+        s.cameraPoint = true;
+        this.note("PERFECT CUT!", 4);
+      } else this.note(cuts[i].toUpperCase());
+    }
+    if (r === 6 || r === 7) this.cueTeam(r, i, bot);
+  }
+  frame(i) {
+    const s = this.s;
+    if (i === s.cut) return;
+    s.cut = i;
+    s.close = i === 1;
+    this.shot.set(i);
+  }
+  cueTeam(r, i, bot) {
+    const s = this.s,
+      isSound = r === 6,
+      flag = isSound ? "cueSound" : "cueCrowd";
+    if (s[flag]) return;
+    s[flag] = true;
+    const correct = i === (isSound ? this.soundIndex : this.crowdIndex);
+    const hit = correct && s.stage % 11 >= 2 && s.stage % 11 < 8;
+    if (isSound) {
+      s.audioCue++;
+      s.effect = i;
+    } else {
+      s.cheers = 2.1;
+      s.audience = clamp(s.audience + (hit ? 12 : correct ? 3 : -10));
+    }
+    if (bot) {
+      if (hit) s.hype = clamp(s.hype + 0.35 * s.ranks[r]);
+      return;
+    }
+    this.note(
+      hit ? "PERFECT TIMING!" : correct ? "RIGHT CUE, OFF BEAT" : "MISSED CUE!",
+      hit ? 5 : correct ? 1 : -4,
+    );
+  }
+  call(ok, bot = false) {
+    const s = this.s;
+    if (!s.calls) return;
+    s.calls--;
+    if (ok) {
+      s.picked++;
+      const n = bot ? 1 : 3;
+      s.orders += n;
+      s.money += this.product.price * n;
+      s.by[s.index] += this.product.price * n;
+    }
+    if (!bot) this.note(ok ? "CALL HANDLED!" : "CALLER HUNG UP!", ok ? 1 : -3);
+    s.caller = (s.caller + 1 + Math.floor(this.random() * 2)) % 3;
+  }
+  add(kind, x, z, vx = 0, vz = 0) {
+    const s = this.s;
+    s.mess.push({
+      kind,
+      x,
+      z,
+      vx,
+      vz,
+      r: 0.38,
+      height: kind === "FIRE" ? 1.35 : kind === "FOAM" ? 0.5 : 0.28,
+      y: 0,
+      age: 0,
+      id: ++s.seq,
+    });
+  }
+  trigger(event) {
+    const s = this.s;
+    s.event = event;
+    s.eventUntil = s.time + (event === "CALL RUSH" ? 13 : 10);
+    if (event === "CALL RUSH") {
+      s.storm = 13;
+      s.calls += 3;
+    }
+    if (event === "POWER SURGE") {
+      s.outage = 9;
+      s.cueSound = false;
+    }
+    if (event === "PAPER STORM") for (let j = 0; j < 4; j++) this.add("PAPER", -2 + j * 1.6, 2);
+    if (event === "STAGE FIRE") this.add("FIRE", 1.8, 2.1);
+    this.note(event + "!");
   }
   get live() {
     return this.s.phase === "live" && this.s.black <= 0;
@@ -77,7 +249,7 @@ export class Show {
     if (i >= 3 || s.stock > i) return null;
     return {
       ...stations[s.step],
-      title: ["Collect " + products[i].name, products[i].task, "Deliver to the counter"][s.step],
+      title: ["Collect " + this.lineup[i].name, this.lineup[i].task, "Deliver to the counter"][s.step],
     };
   }
   get target() {
@@ -89,13 +261,13 @@ export class Show {
     const s = this.s,
       p = this.product,
       b = s.beat;
-    const lines = products.map((q) => q.lines[[0, 1, 1, 2, 3, 1, 2, 3, 0, 0][b] ?? 0]);
+    const lines = this.lineup.map((q) => q.lines[[0, 1, 1, 2, 3, 1, 2, 3, 0, 0][b] ?? 0]);
     if (b === 8)
-      return { title: "REVEAL THE PRICE", lines: products.map((q) => "Tonight only, $" + q.price + "!") };
+      return { title: "REVEAL THE PRICE", lines: this.lineup.map((q) => "Tonight only, $" + q.price + "!") };
     if (b === 9)
       return {
         title: "CLOSE THE SALE",
-        lines: ["Call now for ice-cold deals!", "Dial now for hot toast!", "Call now for spotless floors!"],
+        lines: this.lineup.map((q) => q.lines[4]),
       };
     return {
       title:
@@ -121,8 +293,19 @@ export class Show {
     if (s.phase === "done") return;
     if (a === "skip" && s.phase === "prep" && s.ready) this.go();
     if (a === "use") this.action();
-    if (/^say[0-2]$/.test(a)) this.pitch(+a.slice(-1));
-    if (/^role[0-2]$/.test(a)) this.switch(+a.slice(-1));
+    if (/^say[0-2]$/.test(a)) {
+      if (s.role === 0) this.pitch(+a.slice(-1));
+      else this.station(+a.slice(-1));
+    }
+    if (a === "sale" && this.saleReady) {
+      s.oops = true;
+      s.sale = s.boxes * 145;
+      s.money += s.sale;
+      s.by[s.index] += s.sale;
+      s.boxes = 0;
+      this.note("OOPS SALE  +$" + s.sale, 4);
+    }
+    if (/^role[0-7]$/.test(a)) this.switch(+a.slice(-1));
     if (a === "drop" && s.role === 1 && s.step) {
       s.step = 0;
       this.note("BOX RETURNED TO STORAGE");
@@ -130,10 +313,11 @@ export class Show {
   }
   switch(i) {
     const s = this.s;
-    if (s.swap > 0 || i === s.role || ![0, 1, 2].includes(i)) return;
+    if (s.swap > 0 || i === s.role || !Number.isInteger(i) || i < 0 || i >= roles.length) return;
     s.auto = false;
     s.swap = 1;
     s.role = i;
+    s.manualCut = s.cut;
     s.crew.forEach((a) => (a.path = []));
     this.note("SWITCHING TO " + roles[i]);
   }
@@ -171,9 +355,30 @@ export class Show {
       s.used = true;
       s.flash = 1.5;
       s.wows++;
-      const hit = s.stage % 11 >= 3 && s.stage % 11 < 8;
+      const hit = s.close && s.stage % 11 >= 3 && s.stage % 11 < 8;
       this.note(hit ? "PERFECT CLOSE-UP!" : "NICE DEMO", hit ? 7 : 2);
-      if (s.index === 2) s.mess = s.mess.filter((m) => m.kind !== "FOAM");
+      if (this.product.hazard === "ROBOT") s.mess = s.mess.filter((m) => !["FOAM", "SUDS"].includes(m.kind));
+      if (this.product.hazard === "BALL") s.jump = s.time;
+      if (this.product.hazard === "STATIC") s.hair = s.time;
+    }
+    if (role === 6 && s.outage > 0) {
+      s.outage = 0;
+      s.eventUntil = 0;
+      this.note("POWER RESTORED", 2);
+    }
+    if (role === 5) {
+      const f = this.freight;
+      if (dist(f, a) > 1.65) {
+        if (!bot) this.note("FOLLOW THE GOLD RING");
+        return;
+      }
+      if (s.carrying) {
+        s.supply += 140;
+        s.loaded++;
+        if (!bot) this.note("STOCK +140", 2);
+      } else if (!bot) this.note("DELIVER TO STORAGE");
+      s.carrying = !s.carrying;
+      a.wait = 0.5;
     }
     if (role === 1) {
       const t = this.prep;
@@ -197,7 +402,8 @@ export class Show {
       }
       s.mess.splice(s.mess.indexOf(t), 1);
       s.cleaned++;
-      a.wait = bot ? 1.6 : 0.32;
+      a.wait = bot ? 1.6 - 0.28 * (s.ranks[2] - 1) : 0.32;
+      if (["ROBOT", "BALL", "STATIC", "TOAST"].includes(t.kind)) s.boxes++;
       this.note(t.kind === "ROBOT" ? "VACUUM CAUGHT!" : "ALL CLEAN!", this.live ? (bot ? 1 : 4) : 0);
     }
   }
@@ -211,6 +417,13 @@ export class Show {
     s.ready = s.stock > s.index;
     s.calls = 0;
     s.nextCall = 4;
+    s.storm = 0;
+    s.outage = 0;
+    s.eventUntil = 0;
+    s.eventAt = 15 + Math.floor(this.random() * 11);
+    s.eventFired = false;
+    // En liten reserv följer varje ny produkt. Extra leveranser håller tempot uppe.
+    s.supply = Math.max(80, s.supply);
     s.nextPick = 7;
     this.beat(0);
     this.score(0);
@@ -223,8 +436,11 @@ export class Show {
     s.answered = false;
     s.choice = -1;
     s.used = false;
+    s.cameraPoint = false;
+    s.cueSound = false;
+    s.cueCrowd = false;
     s.answer = Math.floor(this.random() * 3);
-    s.botAnswer = this.random() > 0.15 ? s.answer : (s.answer + 1) % 3;
+    s.botAnswer = this.random() > 0.15 - 0.045 * (s.ranks[0] - 1) ? s.answer : (s.answer + 1) % 3;
     if ([3, 6].includes(b)) this.accident();
   }
   accident() {
@@ -232,40 +448,40 @@ export class Show {
       p = this.product;
     this.note(p.alert);
     s.burst = s.time;
-    const add = (kind, x, z, vx = 0, vz = 0) =>
-      s.mess.push({
-        kind,
-        x,
-        z,
-        vx,
-        vz,
-        r: 0.38,
-        height: kind === "FOAM" ? 0.5 : 0.28,
-        y: 0,
-        age: 0,
-        id: ++s.seq,
-      });
-    if (s.index === 0) {
-      add("FOAM", 0.35, 1.84);
-      add("FOAM", 1.45, 1.84);
-      add("FOAM", 4.95, 2.35);
+    const h = p.hazard;
+    const add = (...args) => this.add(...args);
+    if (h === "FOAM" || h === "SUDS") {
+      add(h, 0.35, 1.84);
+      add(h, 1.45, 1.84);
+      add(h, 4.95, 2.35);
+      if (h === "SUDS") add(h, -1.56, 2.37);
     }
-    if (s.index === 1)
-      for (let i = 0; i < 4; i++)
-        add("TOAST", 0.9, 0.55, [-3.8, 1.2, 4.1, -0.6][i], 1.35 + this.random() * 1.7);
-    if (s.index === 2) {
-      add("ROBOT", 1.2, 2.3);
+    if (h === "TOAST")
+      for (let i = 0; i < 4; i++) add(h, 0.9, 0.55, [-3.8, 1.2, 4.1, -0.6][i], 1.35 + this.random() * 1.7);
+    if (h === "ROBOT") {
+      add(h, 1.2, 2.3);
       add("FOAM", -0.3, 2.1);
     }
+    if (h === "STATIC") {
+      s.hair = s.time;
+      add(h, -1.3, 1.9);
+      add(h, 2.5, 2.4);
+    }
+    if (h === "PAPER") for (let i = 0; i < 5; i++) add(h, i * 1.55 - 3, 1.9);
+    if (h === "BALL") for (let i = 0; i < 3; i++) add(h, i - 1, 2.1);
+    if (h === "CHOCO") for (let i = 0; i < 3; i++) add(h, 1 - i * 1.28, 1.78 + i * 0.27);
   }
   runCrew(dt, input) {
     const s = this.s;
     s.crew.forEach((a, i) => {
+      if (!this.staffed(i) || [3, 4, 6, 7].includes(i)) return;
       a.wait = Math.max(0, a.wait - dt);
       a.walk = false;
       if (s.swap > 0 || a.wait > 0) return;
       if (i === s.role) {
-        const slip = s.mess.some((m) => m.kind === "FOAM" && dist(m, a) < m.r + 0.26);
+        const slip = s.mess.some(
+          (m) => ["FOAM", "SUDS", "CHOCO", "STATIC"].includes(m.kind) && dist(m, a) < m.r + 0.26,
+        );
         const v = (input.run ? 7 : 4.7) * (slip ? 0.55 : 1);
         if (input.x || input.z) {
           move(a, input.x, input.z, v, dt);
@@ -281,11 +497,15 @@ export class Show {
       } else if (i === 1) {
         const t = this.prep;
         if (t && (!s.ready || s.stage > 67 || s.phase === "break")) {
-          if (approach(a, t, dt, 2.5, 1.1)) this.action(1, true);
+          if (approach(a, t, dt, 2.5 + 0.55 * (s.ranks[1] - 1), 1.1)) this.action(1, true);
         } else if (approach(a, pos(-5.5, -2.5), dt, 3)) a.rot = 0.5;
+      } else if (i === 5) {
+        if (s.supply < 230 || s.carrying) {
+          if (approach(a, this.freight, dt, 3.8 + 0.65 * (s.ranks[5] - 1), 1.2)) this.action(5, true);
+        } else approach(a, pos(7.6, -5.7), dt, 3);
       } else {
         const t = this.target;
-        if (t && t.age > 2.7) {
+        if (t && t.age > 2.7 - 0.35 * (s.ranks[2] - 1)) {
           if (approach(a, t, dt, 2.6, 1.15)) this.action(2, true);
         } else if (approach(a, wing, dt, 3)) a.rot = -1.25;
       }
@@ -294,18 +514,20 @@ export class Show {
   score(dt) {
     const s = this.s,
       p = this.product;
-    const close =
-      this.live &&
-      (((this.wow || (s.used && [1, 4, 7].includes(s.beat))) && s.stage % 11 >= 3 && s.stage % 11 < 8) ||
-        s.beat === 8 ||
-        (s.mess.some((m) => m.age > 4 && Math.abs(m.x) < 3.1) && s.stage % 9 > 5));
-    if (close !== s.close) {
-      s.close = close;
-      this.shot.set(close);
+    const beatTime = s.stage % 11;
+    let cut = 0;
+    if (this.live) {
+      if (s.role === 4) cut = s.manualCut ?? 0;
+      else if (this.staffed(4)) {
+        if ((this.desired === 1 && beatTime >= 3 - 0.4 * (s.ranks[4] - 1) && beatTime < 8) || s.beat === 8)
+          cut = 1;
+        else if (this.desired === 2 && beatTime > 4) cut = 2;
+      }
     }
+    this.frame(cut);
     const body = (a) => this.shot.visible({ ...a, height: 2.7 });
     s.hostIn = body(s.crew[0]);
-    const staff = s.crew.slice(1).filter(body).length;
+    const staff = [1, 2, 5].filter((i) => this.staffed(i) && body(s.crew[i])).length;
     let mess = 0;
     for (const m of s.mess) {
       const yes = this.shot.visible(m);
@@ -314,25 +536,46 @@ export class Show {
         if (s.until < s.time) this.note("MESS IN SHOT!");
       }
       m.visible = yes;
-      if (yes) mess += m.kind === "ROBOT" ? 3 : m.kind === "FOAM" ? 1.7 : 0.9;
+      if (yes)
+        mess +=
+          { FIRE: 3.5, ROBOT: 2.6, FOAM: 1.55, CHOCO: 1.6, STATIC: 1.7, SUDS: 1.45, BALL: 1.3 }[m.kind] ??
+          0.84;
     }
     s.camLoss = this.live ? mess + staff * 1.1 : 0;
     s.dirt = mess;
     if (!this.live) return;
     if (s.stage >= s.nextCall) {
       s.calls++;
-      s.nextCall += s.beat === 9 ? 1.55 : 4.2;
+      s.nextCall += s.storm > 0 ? 1.25 : s.beat === 9 ? 1.65 : 4.7;
     }
-    if (s.calls && s.stage >= s.nextPick) {
+    if (s.calls && s.role !== 3 && this.staffed(3) && s.stage >= s.nextPick) {
+      s.nextPick = s.stage + 2.55 - 0.42 * (s.ranks[3] - 1);
+      this.call(true, true);
+    }
+    if (s.calls > 6) {
       s.calls--;
-      s.picked++;
-      s.nextPick = s.stage + 2.6;
-      s.orders++;
-      s.money += p.price;
-      s.by[s.index] += p.price;
+      s.hype = clamp(s.hype - 3);
     }
+    if (!s.eventFired && s.stage >= s.eventAt) {
+      s.eventFired = true;
+      const events = this.level.events;
+      if (s.career && s.index < events.length) this.trigger(events[s.index]);
+    }
+    if (s.outage > 0 && this.staffed(6) && s.role !== 6 && s.outage < 5) {
+      s.outage = 0;
+      s.eventUntil = 0;
+    }
+    if (beatTime >= 4.5 && s.role !== 6 && this.staffed(6)) this.cueTeam(6, this.soundIndex, true);
+    if (beatTime >= 5.5 && s.role !== 7 && this.staffed(7)) this.cueTeam(7, this.crowdIndex, true);
+    s.audience = clamp(s.audience - dt * 0.24);
     s.hype = clamp(
-      s.hype - dt * (s.camLoss + (s.hostIn ? 0.14 : 2) + (s.ready ? 0 : 1.6) + Math.max(0, s.calls - 2)),
+      s.hype -
+        dt *
+          (s.camLoss +
+            (s.hostIn ? 0.14 : 2) +
+            (s.ready ? 0 : 1.6) +
+            Math.max(0, s.calls - 2) * 0.48 +
+            (s.outage > 0 ? 1.6 : 0)),
     );
     if (!s.hype) {
       s.black = 10;
@@ -341,9 +584,20 @@ export class Show {
       this.note("TECHNICAL DIFFICULTIES");
       return;
     }
-    s.delay += dt * p.rate * (0.2 + 0.018 * s.hype) * (s.deal ? 1.45 : 1) * s.viewers * (s.ready ? 1 : 0.1);
+    s.delay +=
+      dt *
+      p.rate *
+      (0.2 + 0.018 * s.hype) *
+      (s.deal ? 1.45 : 1) *
+      s.viewers *
+      (s.ready ? 1 : 0.1) *
+      (s.supply > 0 ? 1 : 0.4) *
+      (s.outage > 0 ? 0.45 : 1) *
+      (1 + Math.min(s.mastery[s.ids[s.index]], 3) * 0.035) *
+      (0.93 + s.audience * 0.0014);
     if (s.delay >= 1) {
       s.delay--;
+      s.supply = Math.max(0, s.supply - 1);
       s.orders++;
       s.money += p.price;
       s.by[s.index] += p.price;
@@ -353,6 +607,7 @@ export class Show {
     const s = this.s;
     if (s.phase === "done") return;
     s.time += dt;
+    for (const k of ["cheers", "storm", "outage"]) s[k] = Math.max(0, s[k] - dt);
     s.swap = Math.max(0, s.swap - dt);
     s.flash = Math.max(0, s.flash - dt);
     if (s.black > 0) {
@@ -388,6 +643,24 @@ export class Show {
       if (m.kind === "ROBOT") {
         m.x = 3.65 * Math.sin(m.age * 1.18);
         m.z = 2.21 + 0.53 * Math.cos(m.age * 2);
+      }
+      if (m.kind === "FIRE" && !m.spread && m.age > 7) {
+        m.spread = true;
+        if (s.mess.filter((m) => m.kind === "FIRE").length < 4) this.add("FIRE", m.x - 0.9, 2.3);
+      }
+      if (m.kind === "BALL") {
+        m.x = Math.sin(m.age * 1.55 + m.id * 2) * 3.3;
+        m.z = 2.32 + 0.52 * Math.cos(m.age * 2 + m.id);
+        m.y = 1.5 * Math.abs(Math.sin(m.age * 3 + m.id));
+      }
+      if (m.kind === "PAPER") {
+        m.y = Math.max(0, 1 - m.age * 0.2) * (1 + Math.sin(m.age * 3 + m.id));
+        m.x += dt * m.y * 0.52;
+      }
+      if (m.kind === "CHOCO") m.r = Math.min(0.94, m.r + dt * 0.07);
+      if (m.kind === "SUDS") {
+        m.r = Math.min(1, m.r + dt * 0.09);
+        m.height = m.r * 1.2;
       }
       if (m.kind === "FOAM") {
         m.r = Math.min(0.83, m.r + 0.055 * dt);

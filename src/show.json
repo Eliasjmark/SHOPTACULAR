@@ -1,6 +1,14 @@
 {
-  "goals": [15000, 20000, 25000],
-  "roles": ["HOST", "PROPS", "CLEANUP", "PHONES", "CAMERA"],
+  "roles": [
+    "HOST",
+    "PROPS",
+    "CLEANUP",
+    "PHONES",
+    "CAMERA",
+    "LOADER",
+    "SOUND",
+    "CO-HOST"
+  ],
   "products": [
     {
       "name": "ULTRA BLENDER 3000",
@@ -14,8 +22,10 @@
         "Meet the king of smoothies!",
         "From ice to snow in one second!",
         "That's not foam, that's freshness!",
-        "Three speeds. Four if you're brave!"
-      ]
+        "Three speeds. Four if you're brave!",
+        "Call for ice-cold deals!"
+      ],
+      "quirk": "Blows its lid at speed four"
     },
     {
       "name": "TURBO TOAST",
@@ -29,8 +39,10 @@
         "Put breakfast on fast forward!",
         "Four golden slices a second!",
         "Breakfast delivered by air!",
-        "Even the crust comes out smiling!"
-      ]
+        "Even the crust comes out smiling!",
+        "Dial now for hot toast!"
+      ],
+      "quirk": "Launches breakfast into orbit"
     },
     {
       "name": "ROBO-VAC DELUXE",
@@ -44,8 +56,240 @@
         "Your carpet just hired a butler!",
         "See that foam? Gone in one pass!",
         "It's chasing dirt across the county!",
-        "It even cleans under the couch!"
+        "It even cleans under the couch!",
+        "Call for spotless floors!"
+      ],
+      "quirk": "Runs away during the demo"
+    },
+    {
+      "name": "HAIR-O-MATIC",
+      "price": 34.99,
+      "rate": 1.43,
+      "task": "Connect the dryer",
+      "wow": "Style a perm",
+      "hazard": "STATIC",
+      "alert": "STATIC ON THE SET!",
+      "quirk": "Leaves a trail of static",
+      "lines": [
+        "Big hair starts here!",
+        "One perm in ten seconds!",
+        "That tingle means volume!",
+        "Every day is a salon day!",
+        "Dial for a brand new look!"
       ]
+    },
+    {
+      "name": "BOUNCY BOOTS",
+      "price": 44.99,
+      "rate": 1.11,
+      "task": "Fit the springs",
+      "wow": "Launch a high jump",
+      "hazard": "BALL",
+      "alert": "LOOSE SPRINGS!",
+      "quirk": "Sends rubber balls bouncing",
+      "lines": [
+        "Put spring in your step!",
+        "Leap the counter in one bound!",
+        "That bounce is included!",
+        "Reach the top shelf in style!",
+        "Call for a pair of boots!"
+      ]
+    },
+    {
+      "name": "CHILL-O-FAN",
+      "price": 29.99,
+      "rate": 1.68,
+      "task": "Attach the blades",
+      "wow": "Start a cool breeze",
+      "hazard": "PAPER",
+      "alert": "SCRIPTS IN THE AIR!",
+      "quirk": "Blows the scripts across the set",
+      "lines": [
+        "A breeze in a box!",
+        "Feel that mountain air!",
+        "Our scripts are taking flight!",
+        "Stay cool all summer!",
+        "Call for a cooler home!"
+      ]
+    },
+    {
+      "name": "FONDUE FOUNTAIN",
+      "price": 54.99,
+      "rate": 0.96,
+      "task": "Melt the chocolate",
+      "wow": "Start the waterfall",
+      "hazard": "CHOCO",
+      "alert": "CHOCOLATE OVERFLOW!",
+      "quirk": "Floods the stage with chocolate",
+      "lines": [
+        "Dessert is served!",
+        "Watch that chocolate cascade!",
+        "Free samples on the floor!",
+        "Dip a whole dozen berries!",
+        "Dial for a sweeter night!"
+      ]
+    },
+    {
+      "name": "FOAM PARTY 9000",
+      "price": 49.99,
+      "rate": 1.1,
+      "task": "Fill the soap tank",
+      "wow": "Launch the bubbles",
+      "hazard": "SUDS",
+      "alert": "BUBBLE OVERLOAD!",
+      "quirk": "Spreads giant bubbles on stage",
+      "lines": [
+        "A party in every bottle!",
+        "A bathtub full of bubbles!",
+        "The party just got bigger!",
+        "Turn bath time into showtime!",
+        "Call for a mountain of suds!"
+      ]
+    }
+  ],
+  "staff": [
+    [
+      "Vince",
+      120,
+      "Better pitches"
+    ],
+    [
+      "Maja",
+      90,
+      "Faster prep"
+    ],
+    [
+      "Bengt",
+      95,
+      "Quicker cleanup"
+    ],
+    [
+      "Sara",
+      85,
+      "Faster calls"
+    ],
+    [
+      "Igor",
+      100,
+      "Better framing"
+    ],
+    [
+      "Doris",
+      115,
+      "Faster freight"
+    ],
+    [
+      "Otis",
+      95,
+      "Extra hype"
+    ],
+    [
+      "Rita",
+      105,
+      "Bigger cheers"
+    ]
+  ],
+  "levels": [
+    {
+      "name": "Grand Opening Night",
+      "time": "01:00",
+      "ids": [
+        0,
+        1,
+        2
+      ],
+      "goals": [
+        10500,
+        18000,
+        24500
+      ],
+      "events": [
+        "CALL RUSH"
+      ],
+      "bonus": "Land 4 demos",
+      "goal": 4
+    },
+    {
+      "name": "Hair Today, Gone Tomorrow",
+      "time": "01:30",
+      "ids": [
+        3,
+        5,
+        0
+      ],
+      "goals": [
+        12500,
+        19500,
+        26500
+      ],
+      "events": [
+        "PAPER STORM",
+        "CALL RUSH"
+      ],
+      "bonus": "Make 20 great pitches",
+      "goal": 20
+    },
+    {
+      "name": "Spring Cleaning Special",
+      "time": "02:00",
+      "ids": [
+        7,
+        2,
+        5
+      ],
+      "goals": [
+        14000,
+        21500,
+        28000
+      ],
+      "events": [
+        "POWER SURGE",
+        "CALL RUSH"
+      ],
+      "bonus": "Finish without an outage",
+      "goal": 0
+    },
+    {
+      "name": "Kitchen Catastrophe",
+      "time": "02:30",
+      "ids": [
+        6,
+        0,
+        1
+      ],
+      "goals": [
+        15500,
+        23000,
+        29500
+      ],
+      "events": [
+        "STAGE FIRE",
+        "PAPER STORM",
+        "CALL RUSH"
+      ],
+      "bonus": "Clean up 12 hazards",
+      "goal": 12
+    },
+    {
+      "name": "The Midnight Bounce",
+      "time": "03:00",
+      "ids": [
+        4,
+        7,
+        6
+      ],
+      "goals": [
+        17500,
+        26000,
+        32000
+      ],
+      "events": [
+        "CALL RUSH",
+        "STAGE FIRE",
+        "POWER SURGE"
+      ],
+      "bonus": "Make 25 great pitches",
+      "goal": 25
     }
   ]
 }

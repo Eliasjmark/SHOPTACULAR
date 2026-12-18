@@ -10,7 +10,7 @@ assert re.fullmatch(r'v\d+\.\d+\.\d+',version)
 game = Path('dist/index.html').read_bytes()
 assert version[1:].encode() in game
 out = Path('docs') / version
-shots = ('title', 'studio', 'broadcast', 'results')
+shots = ('title', 'guide', 'office', 'studio', 'broadcast', 'results')
 images = {p: Path('.test',p+'.jpg').read_bytes() for p in shots}
 out.mkdir(parents=True,exist_ok=False)
 (out/'index.html').write_bytes(game)
@@ -19,7 +19,7 @@ for name, data in images.items():
 name = 'SHOPTACULAR-'+version
 with zipfile.ZipFile(out/(name+'.zip'),'w',compression=zipfile.ZIP_DEFLATED) as z:
     z.writestr(name+'.html',game)
-    z.writestr('START.txt', 'Packa upp båda filerna. Öppna '+name+'.html i en datorwebbläsare med WebGL 2.\nVälj GO LIVE. När produkten är klar kan du trycka Enter för att börja direkt.\nVälj repliker med 1, 2, 3. E demonstrerar. Tab byter roll. Esc pausar.\n')
+    z.writestr('START.txt', 'Packa upp båda filerna. Öppna '+name+'.html i en datorwebbläsare med WebGL 2.\nVälj CAREER och GO LIVE. Använd samma webbläsare och fil för ditt sparspel. När produkten är klar kan du trycka Enter för att börja direkt.\nVälj repliker med 1, 2, 3. E demonstrerar. Tab byter roll. Esc pausar.\n')
 with zipfile.ZipFile(out/(name+'.zip')) as z:
     assert z.testzip() is None and z.read(name+'.html')==game
 print(version,hashlib.sha256(game).hexdigest())

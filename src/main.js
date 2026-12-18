@@ -1,5 +1,11 @@
 import { studio } from "./studio.js";
-import { Show, products, roles, names, goals } from "./game.js";
+import { Show, products, roles, names, cuts, sounds, crowd, callers, replies } from "./game.js";
+import { Career, levels, money, progress, bonusMet } from "./career.js";
+import { office } from "./office.js";
+const career = new Career();
+let feedback = "",
+  audioMark = 0,
+  teaser = null;
 import { dist } from "./path.js";
 const $ = (id) => document.getElementById(id);
 const html = (id, str) => {
@@ -45,13 +51,13 @@ function connect(mode) {
     const msg = JSON.parse(e.data);
     control = msg.control;
     game.s = msg.s;
-    game.shot.set(msg.s.close);
+    game.shot.set(msg.s.cut);
   };
   ws.onclose = () => {
     if (ws === socket) {
       socket = null;
       menu("title");
-      html("edition", "SIGNAL LOST • RECONNECT WITH GO LIVE");
+      html("edition", "SIGNAL LOST • RECONNECT WITH QUICK SHOW");
     }
   };
 }
@@ -103,6 +109,10 @@ function menu(next, sel = 0) {
     }
   }
   screen = next;
+  $("wrap").dataset.page = next;
+  const isOffice = next === "guide" || next === "staff";
+  $("panel").classList.toggle("office", isOffice);
+  if (!isOffice) feedback = "";
   selection = next === "help" ? 3 : sel;
   dirty = true;
   keys = {};
@@ -114,11 +124,40 @@ function menu(next, sel = 0) {
     title = "",
     info = "",
     description = "";
-  const s = game.s;
+  const s = game.s,
+    goals = game.goals;
   items = [];
+  if (isOffice) {
+    const view = office(next, career, feedback);
+    html("nav", "");
+    html("panel", view.body);
+    items = view.actions;
+    selection = sel < 0 ? items.findIndex((i) => i[1] === "careerStart") : Math.min(items.length - 1, sel);
+    highlight();
+    html(
+      "hints",
+      pad ? "D-PAD   Move　 A   Select　 B   Back" : "↑ ↓ ← →   Move　 ENTER   Select　 ESC   Back",
+    );
+    if (next === "guide") {
+      teaser = new Show(true, 1, career.start());
+      teaser.s.stock = 1;
+      teaser.go();
+    }
+    return;
+  }
   if (next === "title") {
     items = [
-      ["GO LIVE", "start", "Channel 34  •  Solo with crew bots"],
+      ...(network
+        ? []
+        : [
+            [
+              "CAREER",
+              "guide",
+              "Channel 34　•　" + career.total + " / 15 stars　•　" + money(career.data.cash),
+            ],
+          ]),
+      ["QUICK SHOW", "start", "Pilot episode  •  No career progress"],
+      ...(network ? [] : [["THE OFFICE", "staff"]]),
       ["HOW TO PLAY", "help"],
       ["SETTINGS", "settings"],
       ["WATCH THE CREW", "auto", "Hands-off broadcast  •  All bots"],
@@ -131,6 +170,12 @@ function menu(next, sel = 0) {
       goals.map((v, i) => "<p><b>" + "★".repeat(i + 1) + "</b> " + dollars(v) + "</p>").join("") +
       "Current sales • " +
       dollars(s.money);
+    if (s.career)
+      info +=
+        "<hr><h2>BONUS　+$500</h2>" +
+        game.level.bonus +
+        "　•　" +
+        (s.level === 2 ? (bonusMet(s) ? "On track" : "Missed") : progress(s) + " / " + game.level.goal);
     items = [
       ["RESUME", "play"],
       ["HOW TO PLAY", "help"],
@@ -146,11 +191,11 @@ function menu(next, sel = 0) {
     ];
   } else if (next === "help") {
     title = "HOW TO PLAY";
-    description = "SELL $15,000 TO EARN YOUR FIRST STAR";
+    description = "EARN A STAR TO UNLOCK THE NEXT SHOW";
     info =
       "<h2>THE CAMERA DECIDES</h2><p><b>HOST</b> • Pick the line that fits the product. Hit " +
       (pad ? "A" : "E") +
-      " during a close-up for a big demo. Stay in shot.</p><p><b>PROPS</b> • Follow the gold marker. Collect a box, prep it and bring it to the counter.</p><p><b>CLEANUP</b> • Sweep foam, grab toast and catch the vacuum. Mess and crew on TV cost hype every second.</p><p><b>CREW</b> • Bots cover the other jobs. Swap any time. Use ad breaks to clean up.</p>";
+      " during a close-up for a big demo. Stay in shot.</p><p><b>PROPS</b> • Follow the gold marker. Collect a box, prep it and bring it to the counter.</p><p><b>CLEANUP</b> • Sweep foam, grab toast and catch the vacuum. Mess and crew on TV cost hype every second.</p><p><b>CREW</b> • Hired bots cover jobs. Use 1–3 at Phones, Camera, Sound and Co-host. Load stock as Loader. Use ad breaks to clean up.</p>";
     items = [
       [pad ? "LEFT STICK" : "WASD / CLICK", "back", "Move  •  " + (pad ? "RT" : "Shift") + " to run"],
       [pad ? "X   Y   B" : "1   2   3", "back", "Choose a line"],
@@ -173,10 +218,11 @@ function menu(next, sel = 0) {
   } else if (next === "results") {
     title = "THAT’S A WRAP!";
     description = "CHANNEL 34  /  LATE NIGHT DEALS";
-    const stars = goals.filter((v) => s.money >= v).length;
+    const stars = goals.filter((v) => Math.round(s.money) >= v).length;
+    if (s.career) description = game.level.name.toUpperCase() + "　/　CHANNEL 34";
     info =
       "<h2>SALES BY SEGMENT</h2>" +
-      products
+      game.lineup
         .map(
           (p, i) =>
             "<span>" +
@@ -200,14 +246,48 @@ function menu(next, sel = 0) {
       s.failures +
       "</b> outages<p></p>" +
       (stars === 3 ? "★ Prime-time material!" : "Next star at " + dollars(goals[stars]));
-    panel =
+    if (s.sale) info += "<p>OOPS SALE included　" + money(s.sale) + "</p>";
+    if (s.career && career.receipt) {
+      const bill = career.receipt;
+      info +=
+        "<hr><h2>CHANNEL ACCOUNT</h2>12% share " +
+        money(bill.share) +
+        "　•　Bonus " +
+        money(bill.bonus) +
+        "　•　Payroll −" +
+        money(bill.salary) +
+        "<br><b>Net " +
+        money(bill.profit) +
+        "　 /　 Balance " +
+        money(career.data.cash) +
+        "</b>";
+      panel =
+        '<div style="position:absolute;left:110px;top:370px;font-size:29px">' +
+        (bill.unlocked
+          ? "★ UNLOCKED　" + levels[s.level + 1].name
+          : stars && s.level === 4
+            ? "★ CHANNEL 34 COMPLETE!"
+            : bill.record
+              ? "NEW PERSONAL BEST"
+              : "SHOW COMPLETE") +
+        "<small>" +
+        career.status +
+        "</small></div>";
+    }
+    panel +=
       '<div style="position:absolute;left:110px;top:230px;font-size:80px;color:var(--y)">' +
       ("★".repeat(stars) + "☆".repeat(3 - stars)) +
       "  " +
       dollars(s.money) +
       "</div>";
     items = [
-      ["REPLAY", s.auto ? "auto" : "start"],
+      ...(s.career
+        ? [
+            ["TV GUIDE", "guide"],
+            ["THE OFFICE", "staff"],
+            ["REPLAY", "replay"],
+          ]
+        : [["REPLAY", s.auto ? "auto" : "start"]]),
       ["MAIN MENU", "title"],
     ];
   }
@@ -241,13 +321,59 @@ function menu(next, sel = 0) {
           (next === "title" ? "" : "   <kbd>" + (pad ? "B" : "ESC") + "</kbd> BACK"),
   );
 }
+function highlight() {
+  const buttons = Array.from(document.querySelectorAll("#panel.office button:not([disabled]),#nav button"));
+  buttons.forEach((b, i) => b.classList.toggle("sel", selection === i));
+}
 function act(a) {
   if (!stage) return;
   if (!audio && !test && window.AudioContext) audio = new AudioContext();
   if (audio?.state === "suspended") audio.resume();
   sound(295, 0.1, "sine", 0.065);
-  if (a === "start" || a === "auto") {
-    game = new Show(a === "auto", test ? 1 : undefined);
+  if (a === "guide" || a === "staff") {
+    feedback = "";
+    menu(a, a === "guide" ? -1 : 0);
+    return;
+  }
+  if (a.startsWith("list")) {
+    const i = +a.slice(4);
+    if (career.open(i)) {
+      career.data.selected = i;
+      career.save();
+      menu("guide", -1);
+    }
+    return;
+  }
+  if (a.startsWith("employee") || a.startsWith("product")) {
+    const i = +a.slice(-1),
+      person = a.startsWith("employee");
+    const position = items.findIndex((v) => v[1] === a);
+    const success = person ? career.train(i) : career.product(i);
+    feedback = success
+      ? person
+        ? roles[i] +
+          "　•　LEVEL " +
+          career.data.staff[i] +
+          "　 /　 " +
+          (career.data.staff[i] === 1 ? "HIRED" : "TRAINED")
+        : products[i].name + "　•　BOOKED FOR THE FINALE"
+      : "Not enough cash. Complete a show to earn more.";
+    sound(success ? 540 : 115, 0.22);
+    menu("staff", position);
+    return;
+  }
+  if (["start", "auto", "careerStart", "replay"].includes(a)) {
+    if (a === "replay") {
+      career.data.selected = game.s.level;
+      career.save();
+    }
+    game = new Show(
+      a === "auto",
+      test ? 1 : undefined,
+      a === "careerStart" || a === "replay" ? career.start() : null,
+    );
+    elapsed = 0;
+    audioMark = 0;
     lastMoney = 0;
     lastNote = "";
     menu("play");
@@ -261,8 +387,21 @@ function act(a) {
       return;
     }
     a =
-      { play: "pause", pause: "play", end: "pause", help: back, settings: back, results: "title" }[screen] ||
-      "title";
+      {
+        play: "pause",
+        pause: "play",
+        end: "pause",
+        help: back,
+        settings: back,
+        results: game.s.career ? "guide" : "title",
+        guide: "title",
+        staff: "guide",
+      }[screen] || "title";
+  }
+  if (a === "guide") {
+    feedback = "";
+    menu(a, -1);
+    return;
   }
   if (a === "back") a = back;
   if (a === "help" || a === "settings") back = screen;
@@ -281,7 +420,7 @@ function act(a) {
   }
   if (screen !== "play") return;
   const s = game.s;
-  if (a === "use" && pad && s.phase === "prep" && s.ready) a = "skip";
+  if (a === "use" && pad && s.phase === "prep" && s.ready && s.role === 0) a = "skip";
   if (a === "tv") opts.full = !opts.full;
   if (a.startsWith("role")) to = null;
   if (a === "skip") jingle();
@@ -292,6 +431,19 @@ function key(k) {
   if (k === "Escape") return act("escape");
   if (screen !== "play") {
     if (k === "Enter" || k === " ") return act(items[selection]?.[1] || "title");
+    if (screen === "staff" || screen === "guide") {
+      const delta = { ArrowDown: 1, ArrowUp: -1, ArrowLeft: -1, ArrowRight: 1, w: -1, s: 1, a: -1, d: 1 }[k];
+      if (!delta) return;
+      if (screen === "guide" && (k === "ArrowUp" || k === "ArrowDown" || k === "w" || k === "s")) {
+        const available = levels.filter((l, i) => career.open(i)).length;
+        act("list" + ((career.data.selected + delta + available) % available));
+        return;
+      }
+      selection = (selection + delta + items.length) % items.length;
+      highlight();
+      sound(226, 0.07);
+      return;
+    }
     if (screen !== "help" && ["ArrowDown", "ArrowUp", "w", "s"].includes(k)) {
       selection = (selection + (["ArrowDown", "s"].includes(k) ? 1 : -1) + items.length) % items.length;
       Array.from($("nav").children).forEach((b, i) => b.classList.toggle("sel", selection === i));
@@ -300,11 +452,13 @@ function key(k) {
     return;
   }
   const s = game.s;
-  if (k === "Tab" || k === "[") return act("role" + ((s.role + (k === "[" ? 2 : 1)) % 3));
+  if (k === "Tab" || k === "[") return act("role" + ((s.role + (k === "[" ? 7 : 1)) % 8));
   if ("123".includes(k)) return act("say" + (Number(k) - 1));
   if (["e", " ", "Enter"].includes(k))
     return act(s.phase === "prep" && s.ready && k === "Enter" ? "skip" : "use");
   if (k === "q") act("drop");
+  if (k === "o") act("sale");
+  if (k === "g" && s.phase === "prep" && s.ready) act("skip");
   if (k === "v") act("tv");
   if ("wasd".includes(k) || k.startsWith("Arrow")) to = null;
 }
@@ -356,7 +510,7 @@ function gamepad() {
   if (axis.some(Boolean)) to = null;
   const bindings =
     screen === "play"
-      ? ["e", "3", "1", "2", "[", "Tab", "q", null, "v", "Escape", null, null, null, null, null, null]
+      ? ["e", "3", "1", "2", "[", "Tab", "q", null, "v", "Escape", null, null, "g", "o", null, null]
       : [
           "Enter",
           "Escape",
@@ -372,6 +526,8 @@ function gamepad() {
           null,
           "ArrowUp",
           "ArrowDown",
+          "ArrowLeft",
+          "ArrowRight",
         ];
   bindings.forEach((v, i) => {
     if (v && b[i] && !previous[i]) key(v);
@@ -420,11 +576,26 @@ function hud() {
   html(
     "roles",
     roles
-      .slice(0, 3)
-      .map((role, i) => button("role" + i, role, "", r === i ? "active" : ""))
+      .map((role, i) => button("role" + i, role, "", r === i ? "active" : game.staffed(i) ? "" : "vacant"))
       .join(""),
   );
-  const goal = goals.find((v) => v > s.money);
+  const goal = game.goals.find((v) => v > Math.round(s.money));
+  html(
+    "event",
+    s.outage > 0
+      ? "POWER SURGE　•　SOUND: RESET THE BREAKER"
+      : s.time < s.eventUntil
+        ? s.event + "　•　" + Math.ceil(s.eventUntil - s.time) + "s"
+        : "",
+  );
+  html("sale", game.saleReady ? button("sale", "OOPS SALE　+$" + s.boxes * 145, pad ? "↓" : "O") : "");
+  if (s.audioCue !== audioMark) {
+    audioMark = s.audioCue;
+    if (s.effect === 2) jingle();
+    else
+      for (let j = 0; j < 7; j++)
+        sound((s.effect === 1 ? 116 : 330) + j * 13, 0.16, "triangle", 0.065, 0.063 * j);
+  }
   html(
     "tasks",
     "<b>CREW TASKS</b>" +
@@ -442,6 +613,12 @@ function hud() {
             .join("")
         : "✓ Floor clear<br>") +
       (game.prep ? "□ " + game.prep.title : "✓ Line-up ready") +
+      "<br>" +
+      (s.supply ? "Stock " + s.supply : "<em>Restock!</em>") +
+      " · OOPS " +
+      s.boxes +
+      " · Crowd " +
+      Math.round(s.audience) +
       "<br>★ " +
       (goal ? "Reach " + dollars(goal) : "All goals met!"),
   );
@@ -463,14 +640,47 @@ function hud() {
     if (s.answered) body = body.replaceAll("<button ", "<button disabled ");
     if (game.wow)
       body += button("use", p.wow + (s.close ? " · NOW!" : " · wait for close-up"), k, s.close ? "yes" : "");
-  } else if (r === 1 || r === 2) {
-    const t = r === 1 ? game.prep : game.target;
+  } else if (r === 1 || r === 2 || r === 5) {
+    const t = r === 1 ? game.prep : r === 5 ? game.freight : game.target;
     body = t
       ? "<p>Follow the gold ring · " +
         dist(t, s.crew[r]).toFixed(1) +
         " m</p>" +
         button("use", t.title || names[t.kind], k, dist(t, s.crew[r]) < 1.65 ? "yes" : "")
       : "<p>All clear. Switch to Host or stay ready.</p>";
+  } else if ([3, 4, 6, 7].includes(r)) {
+    const controls = (list) =>
+      list.map((line, i) => button("say" + i, line, pad ? ["X", "Y", "B"][i] : i + 1)).join("");
+    if (!on) body = "<p>Stand by. Your station goes live with the show.</p>";
+    else if (r === 3)
+      body = s.calls
+        ? "<p>“" + callers[s.caller] + "”　•　" + s.calls + " waiting</p>" + controls(replies)
+        : "<p>Lines clear　•　" +
+          s.picked +
+          " calls handled</p><small>Next caller in " +
+          Math.ceil(s.nextCall - s.stage) +
+          "s</small>";
+    else if (r === 4)
+      body =
+        "<p>Director wants: " +
+        cuts[game.desired] +
+        "</p>" +
+        controls(cuts.map((t, i) => t + (s.cut === i ? "　• LIVE" : "")));
+    else {
+      const isSound = r === 6,
+        choices = isSound ? sounds : crowd,
+        beat = s.stage % 11;
+      const used = isSound ? s.cueSound : s.cueCrowd;
+      body = used
+        ? "<p>Cue sent. Next in " + Math.ceil(11 - beat) + "s.</p>"
+        : "<p>" +
+          choices[isSound ? game.soundIndex : game.crowdIndex] +
+          "　•　" +
+          (beat < 2 ? "Get ready" : beat < 8 ? "NOW!" : "Late") +
+          "</p>" +
+          controls(choices);
+      if (isSound && s.outage > 0) body = button("use", "Reset the breaker", k, "yes") + body;
+    }
   } else
     body =
       "<p>" +
@@ -484,8 +694,8 @@ function hud() {
       "</p>";
   if (pre)
     body += s.ready
-      ? button("skip", "GO LIVE", pad ? "A" : "ENTER", "yes")
-      : "<p>Props is preparing the blender…</p>";
+      ? button("skip", "GO LIVE", pad ? "↑" : "ENTER", "yes")
+      : "<p>Preparing " + p.name + "…</p>";
   html("choices", "<label>" + label + "</label>" + body);
   html(
     "foot",
@@ -495,7 +705,12 @@ function hud() {
   );
   $("ui").classList.toggle("tvonly", opts.full);
   $("tv").classList.toggle("big", opts.full);
-  html("channel", (opts.full ? "SHOPTACULAR!  •  " : "") + "● ON AIR · " + (s.close ? "CLOSE-UP" : "CAM 1"));
+  html(
+    "channel",
+    (opts.full ? "SHOPTACULAR!  •  " : "") +
+      "● ON AIR · " +
+      (s.close ? "CLOSE-UP" : s.cut === 2 ? "CAM 2" : "CAM 1"),
+  );
   html("lower", p.name + "  •  $" + p.price + "  •  CALL 555-SHOP");
   $("price").hidden = s.beat < 8;
   html("price", "$" + p.price);
@@ -505,10 +720,14 @@ function hud() {
     return '<div class="' + cls + '" style="left:' + x + "px;top:" + y + 'px">' + name + "</div>";
   };
   let tags = s.crew
-    .map((a, i) => tag(a, 3.35, (r === i ? "P1" : "BOT") + " · " + roles[i], r === i ? "me" : ""))
+    .map((a, i) =>
+      !game.staffed(i) || (i >= 5 && i !== r)
+        ? ""
+        : tag(a, 3.35, (r === i ? "P1" : "BOT") + " · " + roles[i], r === i ? "me" : ""),
+    )
     .join("");
-  tags += tag({ x: 5, z: -3.35 }, 3, "SARA · PHONES") + tag({ x: -3.4, z: 6 }, 3, "BOT · CAM");
-  const dest = r === 1 ? game.prep : r === 2 ? game.target : null;
+
+  const dest = r === 1 ? game.prep : r === 2 ? game.target : r === 5 ? game.freight : null;
   if (dest && dist(dest, s.crew[r]) > 1.65) tags += tag(dest, 1.3, "▼ " + (dest.kind || "HERE"), "target");
   html("tags", tags);
   if (s.calls > phoneCount) {
@@ -549,11 +768,16 @@ function update(dt) {
     }
     if (game.s.phase === "done") {
       jingle();
+      if (!network) career.finish(game.s);
       menu("results");
       return;
     }
     stage.draw(game, opts);
     hud();
+  } else if (screen === "guide" && dirty) {
+    dirty = false;
+    stage.draw(teaser, { ...opts, quality: 0, full: true });
+    $("teaser").getContext("2d").drawImage(stage.canvas, 0, 0, 640, 360);
   } else if (screen === "title" && (dirty || stamp - prior > 100)) {
     prior = stamp;
     dirty = false;
@@ -580,12 +804,16 @@ async function start() {
   demo = new Show(true, 1);
   demo.s.stock = 1;
   demo.go();
-  html("edition", "CHANNEL 34   /   PILOT SHOW   •   V" + VERSION + (network ? "  /  LOCAL SERVER" : ""));
+  html(
+    "edition",
+    "CHANNEL 34   /   LATE NIGHT DEALS   •   V" + VERSION + (network ? "  /  LOCAL SERVER" : ""),
+  );
   menu("title");
   update(0);
   $("load").textContent = "";
   if (test)
     window.pilot = {
+      career,
       get game() {
         return game;
       },
@@ -596,7 +824,7 @@ async function start() {
       },
       stage,
     };
-  requestAnimationFrame(frame);
+  if (!test) requestAnimationFrame(frame);
 }
 start().catch((e) => {
   console.error(e);

@@ -1,11 +1,11 @@
 {
-  "name": "shoptacular-m0",
-  "version": "0.1.0",
+  "name": "shoptacular",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node build.js",
-    "test": "node test-server.js && node test.js",
+    "test": "node test-server.js && node test-career.js && node test.js",
     "studio": "node server.js"
   },
   "devDependencies": {
