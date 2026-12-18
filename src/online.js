@@ -223,7 +223,7 @@ export class Online {
       if (
         typeof m.action === "string" &&
         m.round === this.board.round &&
-        /^(ready|role[0-7]|use|drop|sale|say[0-2])$/.test(m.action)
+        /^(ready|role[0-7]|use|drop|sale|boost|break|shove|say[0-2])$/.test(m.action)
       ) {
         this.room.command(id, m.action);
         this.publish();
@@ -291,7 +291,7 @@ export class Online {
           this.view ??= new Show();
           this.view.s = m.s;
           m.s.role = this.me.role;
-          this.view.shot.set(m.s.cut);
+          this.view.shot.set(m.s.cut, m.s.rig);
         } else this.view = null;
         this.open = true;
         this.retry = 0;

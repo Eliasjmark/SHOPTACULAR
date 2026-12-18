@@ -477,7 +477,7 @@ export function studio() {
     });
     return s;
   }
-  const cam1 = tvCam(-3.0, 5.0, 0.35);
+  const cam1 = tvCam(-6.2, 6.65, -0.74);
   tvCam(2.8, 5.2, -0.3);
   // Kameraoperatör (P2)
   const op = person({
@@ -1092,7 +1092,31 @@ export function studio() {
     suds = pool(new THREE.SphereGeometry(0.33, 12, 8), 0xacecea, 250),
     fire = pool(new THREE.ConeGeometry(0.25, 1.12, 9), 0xff521d, 55),
     ember = pool(new THREE.ConeGeometry(0.18, 0.67, 9), 0xffd24c, 55);
-  const batches = [foam, bread, vac, sparks, paper, balls, syrup, suds, fire, ember];
+  const vinyl = pool(new THREE.CylinderGeometry(0.36, 0.36, 0.065, 24), 0x24172e, 40),
+    sticker = pool(new THREE.CylinderGeometry(0.14, 0.14, 0.08, 16), 0xf85c96, 40),
+    neon = pool(new THREE.CylinderGeometry(1, 1, 0.08, 17), 0x51ffae, 64),
+    soup = pool(new THREE.CylinderGeometry(1, 1, 0.1, 17), 0xf95321, 64),
+    head = pool(new THREE.SphereGeometry(0.19, 12, 10), 0xd9e4ed, 20),
+    handle = pool(new THREE.CylinderGeometry(0.11, 0.08, 0.46, 12), 0x622048, 20);
+  neon.material.emissive.setHex(0x35cc98);
+  const batches = [
+    vinyl,
+    sticker,
+    neon,
+    soup,
+    head,
+    handle,
+    foam,
+    bread,
+    vac,
+    sparks,
+    paper,
+    balls,
+    syrup,
+    suds,
+    fire,
+    ember,
+  ];
   function instance(p, x, y, z, r = 1, rx = 0, ry = 0) {
     obj.position.set(x, y, z);
     obj.rotation.set(rx, ry, 0);
@@ -1135,6 +1159,129 @@ export function studio() {
     scene.add(batch);
   }
   groups.clear();
+  // Kuliss för handkameran. Ensidiga väggar lämnar spelplanen öppen ovanifrån.
+  const scenery = new THREE.Group();
+  scene.add(scenery);
+  const panel = document.createElement("canvas");
+  panel.width = 1024;
+  panel.height = 512;
+  const ink = panel.getContext("2d");
+  ink.fillStyle = "#482734";
+  ink.fillRect(0, 0, 1024, 512);
+  for (let i = 0; i < 32; i++) {
+    ink.fillStyle = i % 2 ? "#623431" : "#733c33";
+    ink.fillRect(32 * i, 100, 29, 400);
+    if (i % 4 === 0) {
+      ink.fillStyle = "#ffdf98";
+      ink.beginPath();
+      ink.arc(16 + 32 * i, 75, 9, 0, Math.PI * 2);
+      ink.fill();
+    }
+  }
+  for (const [j, color] of ["#e8522d", "#ff9c36", "#ffda83", "#34b4a1"].entries()) {
+    ink.lineWidth = 28;
+    ink.strokeStyle = color;
+    ink.beginPath();
+    ink.moveTo(0, 260 + 28 * j);
+    ink.bezierCurveTo(290, 260 + 28 * j, 310, 148 + 28 * j, 512, 148 + 28 * j);
+    ink.bezierCurveTo(714, 148 + 28 * j, 734, 260 + 28 * j, 1024, 260 + 28 * j);
+    ink.stroke();
+  }
+  for (const [i, color] of ["#4c2722", "#ffdc8a", "#205654"].entries()) {
+    ink.fillStyle = color;
+    ink.beginPath();
+    ink.arc(512, 233, 128 - i * 11, 0, Math.PI * 2);
+    ink.fill();
+  }
+  ink.fillStyle = "#ffdf99";
+  ink.textAlign = "center";
+  ink.font = "bold 28px sans-serif";
+  ink.fillText("CHANNEL", 512, 200);
+  ink.font = "italic 900 126px sans-serif";
+  ink.fillText("34", 508, 294);
+  const wallpaper = new THREE.CanvasTexture(panel);
+  wallpaper.colorSpace = THREE.SRGBColorSpace;
+  wallpaper.wrapS = THREE.RepeatWrapping;
+  wallpaper.repeat.x = 3;
+  const panelMat = new THREE.MeshBasicMaterial({ map: wallpaper });
+  for (const [x, z, turn, width] of [
+    [0, -11, 0, 32],
+    [0, 10, Math.PI, 32],
+    [-15.5, -0.5, Math.PI / 2, 21],
+    [15.5, -0.5, -Math.PI / 2, 21],
+  ]) {
+    M(new THREE.PlaneGeometry(width, 6), panelMat, x, 3, z, scenery, { cast: false }).rotation.y = turn;
+  }
+  const ceiling = M(new THREE.PlaneGeometry(32, 22), mat(0x30202a, { basic: true }), 0, 6, 0, scenery, {
+    cast: false,
+  });
+  ceiling.rotation.x = Math.PI / 2;
+  for (let z = -9; z <= 9; z += 3) {
+    M(new THREE.BoxGeometry(31, 0.08, 0.08), mat(PAL.dark), 0, 5.8, z, scenery, { cast: false });
+    for (let x = -12; x <= 12; x += 6)
+      M(new THREE.BoxGeometry(2, 0.08, 0.36), mat(0xffdfae, { basic: true }), x, 5.75, z, scenery, {
+        cast: false,
+      });
+  }
+  const shoulder = new THREE.Group();
+  op.add(shoulder);
+  shoulder.position.set(0.49, 1.98, 0.31);
+  M(new THREE.BoxGeometry(0.52, 0.46, 0.82), mat(0x24323b), 0, 0, 0, shoulder);
+  M(new THREE.BoxGeometry(0.54, 0.075, 0.68), mat(C2.mustard), 0, 0.085, 0, shoulder);
+  M(new THREE.BoxGeometry(0.29, 0.17, 0.42), mat(PAL.dark), 0, 0.26, -0.04, shoulder);
+  M(new THREE.SphereGeometry(0.082, 10, 8), mat(0xff352e, { basic: true }), 0, 0.37, 0, shoulder);
+  for (const [z, r, color] of [
+    [0.5, 0.19, PAL.metal],
+    [0.65, 0.23, 0x231529],
+    [0.69, 0.16, 0x319fae],
+  ]) {
+    M(new THREE.CylinderGeometry(r, r, 0.18, 16), mat(color), 0, 0, z, shoulder).rotation.x = Math.PI / 2;
+  }
+  const aimArrow = M(new THREE.ConeGeometry(0.22, 0.48, 4), mat(0xffed91, { basic: true }), 0, 0, 0, scene, {
+    cast: false,
+  });
+  aimArrow.rotation.order = "YXZ";
+  const packages = Array.from({ length: 4 }, (_, i) => {
+    const g = new THREE.Group();
+    scene.add(g);
+    M(new THREE.BoxGeometry(0.83, 0.74, 0.77), mat(i % 2 ? 0xb8723c : 0xdb9351), 0, 0.37, 0, g);
+    M(new THREE.BoxGeometry(0.18, 0.75, 0.78), mat(0xffdb9c), 0, 0.37, 0, g);
+    M(new THREE.BoxGeometry(0.84, 0.76, 0.13), mat(C2.teal), 0, 0.37, 0.11, g);
+    M(new THREE.BoxGeometry(0.24, 0.17, 0.02), mat(C2.cream), -0.23, 0.46, 0.39, g);
+    return g;
+  });
+  const contact = document.createElement("canvas");
+  contact.width = contact.height = 64;
+  const pen = contact.getContext("2d"),
+    inkShadow = pen.createRadialGradient(32, 32, 1, 32, 32, 32);
+  inkShadow.addColorStop(0, "#33140a94");
+  inkShadow.addColorStop(1, "#33140a00");
+  pen.fillStyle = inkShadow;
+  pen.fillRect(0, 0, 64, 64);
+  const soft = new THREE.MeshBasicMaterial({
+    map: new THREE.CanvasTexture(contact),
+    transparent: true,
+    depthWrite: false,
+  });
+  const shadows = model.map(() => {
+    const q = M(new THREE.PlaneGeometry(1.7, 1.14), soft, 0, 0, 0, scene, { cast: false });
+    q.rotation.x = -Math.PI / 2;
+    return q;
+  });
+  const rest = model.map((p) => [p.userData.armL.rotation.clone(), p.userData.armR.rotation.clone()]);
+  const footlights = Array.from({ length: 14 }, (_, j) => {
+    const bulb = M(
+      new THREE.CircleGeometry(0.27, 18),
+      mat(0xffdca0, { basic: true, opacity: 0.73 }),
+      0,
+      0.412,
+      0,
+      scene,
+      { cast: false },
+    );
+    bulb.rotation.x = -Math.PI / 2;
+    return bulb;
+  });
   const pointer = new THREE.Raycaster(),
     plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
   function floorPoint(x, y) {
@@ -1153,8 +1300,8 @@ export function studio() {
     renderer.shadowMap.enabled = opts.quality > 0;
     renderer.shadowMap.autoUpdate = false;
     renderer.shadowMap.needsUpdate = opts.quality > 0;
-    if (lastShot !== s.cut) {
-      lastShot = s.cut;
+    if (s.rig || lastShot !== s.cut) {
+      lastShot = s.rig ? -1 : s.cut;
       dots.count = 0;
       for (let x = -5.8; x < 5.9; x += 0.31)
         for (let z = -0.85; z <= 3; z += 0.31) {
@@ -1166,6 +1313,31 @@ export function studio() {
     dots.visible = opts.field && game.live;
     onair.visible = game.live;
     extras.animate(t);
+    footlights.forEach((bulb, j) => {
+      bulb.visible = s.demoLight > t || (s.ids[s.index] === 8 && game.live && s.ready);
+      if (!bulb.visible) return;
+      const angle = t * 1.2 + j * 2.39;
+      bulb.position.x = Math.cos(angle) * 5;
+      bulb.position.z = 1 + Math.sin(angle) * 1.58;
+      bulb.scale.setScalar(0.6 + 0.4 * Math.sin(j + t * 5));
+      bulb.material.color.setHSL((j / 14 + t * 0.22) % 1, 0.96, 0.62);
+    });
+    shoulder.rotation.x = -(s.rig?.pitch || 0);
+    aimArrow.visible = !!s.rig;
+    if (s.rig) {
+      const { x, z, yaw } = s.rig;
+      aimArrow.position.set(x + Math.sin(yaw) * 1.14, 0.58, z + Math.cos(yaw) * 1.14);
+      aimArrow.rotation.set(Math.PI / 2, yaw, 0);
+    }
+    s.loose.forEach((b, j) => {
+      const p = packages[j];
+      p.position.set(b.x, ground(b.x, b.z) + b.y, b.z);
+      p.rotation.set(
+        b.heldBy == null ? b.y * 1.6 : 0,
+        b.heldBy == null ? 0.23 * j + b.y : s.crew[b.heldBy].rot,
+        0,
+      );
+    });
     halo.visible = t - s.hair < 3;
     crate.visible = s.boxes > 0;
     people.forEach((a, i) => {
@@ -1182,9 +1354,17 @@ export function studio() {
         c = Math.sin(t * 13 + i),
         walk = a.walk ? c : 0;
       p.visible = game.staffed(i);
+      shadows[i].visible = p.visible;
+      shadows[i].position.set(a.x, ground(a.x, a.z) + 0.012, a.z);
+      p.rotation.x = a.stagger > 0 ? -0.3 : walk * 0.05;
+      p.rotation.z = a.heldBy != null ? 0.23 * Math.sin(t * 13) : a.stagger > 0 ? 0.36 * c : 0.052 * walk;
+      u.armL.rotation.copy(rest[i][0]);
+      u.armR.rotation.copy(rest[i][1]);
       p.position.set(
         a.x,
-        ground(a.x, a.z) + (i === 0 ? Math.max(0, 1.16 - 4 * (t - (s.jump ?? -5) - 0.52) ** 2) : 0),
+        ground(a.x, a.z) +
+          (a.y || 0) +
+          (i === 0 ? Math.max(0, 1.16 - 4 * (t - (s.jump ?? -5) - 0.52) ** 2) : 0),
         a.z,
       );
       if (i === 3) return;
@@ -1218,6 +1398,13 @@ export function studio() {
       if (i === 2) {
         broom.rotation.z = (a.wait > 0 ? 0.95 : 0.2) * Math.sin(t * 14);
         u.body.rotation.x = a.wait > 0 ? 0.48 : 0.12;
+      }
+      if (a.grip != null || a.reach > 0) {
+        u.armL.rotation.set(-1.42, 0, -0.18);
+        u.armR.rotation.set(-1.42, 0, 0.18);
+      } else if (a.heldBy != null || a.stagger > 0) {
+        u.armL.rotation.z = -2.3 - 0.52 * c;
+        u.armR.rotation.z = 2.3 - 0.52 * c;
       }
     });
     bot.userData.armR.rotation.z = s.calls ? 2.36 : 0.45;
@@ -1255,6 +1442,26 @@ export function studio() {
         );
     for (const m of s.mess) {
       const y = ground(m.x, m.z) + m.y;
+      if (m.kind === "DISCO") {
+        instance(vinyl, m.x, y + 0.21, m.z, 1, 0.35 * Math.sin(t * 7), t * 6);
+        instance(sticker, m.x, y + 0.21, m.z, 1, 0.35 * Math.sin(t * 7), t * 6);
+      }
+      if (m.kind === "MIC") {
+        instance(handle, m.x, y + 0.28, m.z);
+        instance(head, m.x, y + 0.57, m.z);
+      }
+      if (m.kind === "SOUP" || m.kind === "PAINT") {
+        const p = m.kind === "SOUP" ? soup : neon;
+        instance(p, m.x, y + 0.048, m.z, m.r);
+        for (let j = 0; j < 4; j++)
+          instance(
+            p,
+            m.x + Math.cos(j * 2 + m.id) * m.r,
+            y + 0.035,
+            m.z + Math.sin(j * 2 + m.id) * m.r,
+            0.32 * m.r,
+          );
+      }
       if (m.kind === "FIRE") {
         for (let j = 0; j < 4; j++) {
           const x = m.x + 0.26 * Math.cos(j * 1.58),
@@ -1305,7 +1512,9 @@ export function studio() {
     camera.updateMatrixWorld();
     renderer.setScissorTest(false);
     renderer.setViewport(0, 0, W * scale, H * scale);
-    renderer.render(scene, camera);
+    scenery.visible = false;
+    aimArrow.visible = !!s.rig;
+    if (!opts.full) renderer.render(scene, camera);
     dots.visible = ring.visible = targetRing.visible = false;
     const box = opts.full ? [0, 0, W, H] : [1390, 34, 496, 279];
     const rect = box.map((v) => Math.round(v * scale));
@@ -1315,7 +1524,12 @@ export function studio() {
     const ambient = scene.children.find((c) => c.isAmbientLight);
     const power = ambient?.intensity;
     if (ambient && s.outage > 0) ambient.intensity = 0.03;
+    scenery.visible = true;
+    aimArrow.visible = false;
+    const showOp = op.visible;
+    if (s.rig) op.visible = false;
     renderer.render(scene, shot.cam);
+    op.visible = showOp;
     if (ambient) ambient.intensity = power;
     renderer.setScissorTest(false);
   }

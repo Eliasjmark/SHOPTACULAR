@@ -1477,3 +1477,147 @@ h3 {
   color: #b29c88;
   text-decoration: line-through;
 }
+/* Direktsändning och sökare */
+#nowPlaying {
+  position: absolute;
+  bottom: 115px;
+  right: 58px;
+  background: #321c13d4;
+  color: var(--y);
+  font-size: 22px;
+  letter-spacing: 2px;
+  border-left: 7px solid var(--t);
+}
+#director {
+  right: 32px;
+  top: 170px;
+  width: 318px;
+  background: #321c13ed;
+  border-right: 8px solid var(--t);
+  padding: 15px 19px;
+  font-size: 23px;
+}
+#director:empty,
+#finder:empty {
+  display: none;
+}
+#director label {
+  display: block;
+  color: var(--y);
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+#director button {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  padding: 8px 10px;
+  font-size: 23px;
+}
+#director button.yes {
+  background: var(--y);
+}
+#finder {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#finder i {
+  position: absolute;
+  inset: 9% 6%;
+  border: 2px solid #fff4bc9e;
+  clip-path: polygon(
+    0 0,
+    10% 0,
+    10% 18%,
+    90% 18%,
+    90% 0,
+    100% 0,
+    100% 100%,
+    90% 100%,
+    90% 82%,
+    10% 82%,
+    10% 100%,
+    0 100%,
+    0 82%,
+    100% 82%,
+    100% 18%,
+    0 18%
+  );
+}
+#finder b {
+  position: absolute;
+  top: 14px;
+  left: 25px;
+  padding: 3px 8px;
+  font-size: 17px;
+  background: #321c13bd;
+  letter-spacing: 1px;
+}
+#tv.big #finder b {
+  font-size: 27px;
+  top: 48px;
+  left: 65px;
+}
+#tv.big #finder i {
+  border-width: 5px;
+}
+#foot {
+  line-height: 1.26;
+  font-size: 21px;
+}
+.catalog {
+  gap: 11px;
+}
+.item {
+  height: 181px;
+  gap: 4px;
+  padding: 8px;
+}
+.item .pack {
+  height: 50px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 29px;
+  padding-inline: 8px;
+}
+.item .pack small {
+  font-size: 19px;
+}
+.item h4 {
+  font-size: 20px;
+}
+.item > small {
+  font-size: 17px;
+}
+.item .caption {
+  bottom: 8px;
+  font-size: 17px;
+}
+#wrap[data-page="settings"] #nav {
+  top: 352px;
+  gap: 13px;
+}
+#wrap[data-page="settings"] #nav button {
+  padding-block: 11px;
+}
+
+#tv.lens.big:after {
+  display: none;
+}
+#tv.lens #finder i {
+  inset: 15% 6% 18%;
+  clip-path: none;
+  border: 0;
+  background:
+    linear-gradient(currentColor, currentColor) left top/8% 2px,
+    linear-gradient(currentColor, currentColor) left top/2px 10%,
+    linear-gradient(currentColor, currentColor) right top/8% 2px,
+    linear-gradient(currentColor, currentColor) right top/2px 10%,
+    linear-gradient(currentColor, currentColor) left bottom/8% 2px,
+    linear-gradient(currentColor, currentColor) left bottom/2px 10%,
+    linear-gradient(currentColor, currentColor) right bottom/8% 2px,
+    linear-gradient(currentColor, currentColor) right bottom/2px 10%;
+  background-repeat: no-repeat;
+  color: #fff4bca6;
+}

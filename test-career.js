@@ -110,4 +110,46 @@ for (const [i, l] of levels.entries()) {
   assert.equal(season.data.nights, i + 1);
   console.log(l.name, Math.round(state.money), stars(i, state.money), "★");
 }
-assert.ok(season.data.owned.every(Boolean));
+assert.ok(season.data.owned.slice(0, 8).every(Boolean));
+
+// En köpt finalprodukt och tidigare resultat följer med från v0.2/v0.3.
+const legacy = new Career({ getItem() {} }).data;
+legacy.version = 1;
+legacy.owned = legacy.owned.slice(0, 8);
+legacy.mastery = legacy.mastery.slice(0, 8);
+legacy.owned[6] = true;
+legacy.mastery[6] = 7;
+legacy.finale[0] = 6;
+legacy.best[0] = 15300;
+const migrated = new Career({ getItem: () => JSON.stringify(legacy) }).data;
+assert.equal(migrated.owned.length, 12);
+assert.equal(migrated.owned[6], true);
+assert.equal(migrated.owned[11], false);
+assert.equal(migrated.mastery[6], 7);
+assert.equal(migrated.finale[0], 6);
+assert.equal(migrated.best[0], 15300);
+
+// Varje ny vara ska gå att demonstrera, sälja och städa upp.
+for (const [id, hazard] of [
+  [8, "DISCO"],
+  [9, "SOUP"],
+  [10, "PAINT"],
+  [11, "MIC"],
+]) {
+  const game = new Show(false, 45);
+  game.s.ids[0] = id;
+  game.s.stock = 1;
+  game.go();
+  game.command("boost");
+  game.command("break");
+  assert.equal(game.s.special, "boost");
+  for (let j = 0; j < 90; j++) game.tick(1 / 30);
+  assert.ok(Number.isFinite(game.s.delay) && game.s.orders > 0);
+  game.beat(1);
+  game.command("use");
+  assert.ok(game.s.used);
+  game.accident();
+  assert.equal(game.target.kind, hazard);
+  for (let j = 0; j < 30; j++) game.tick(1 / 30);
+  for (const m of game.s.mess) assert.ok(Number.isFinite(m.x + m.y + m.z));
+}

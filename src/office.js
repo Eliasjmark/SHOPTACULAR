@@ -1,6 +1,19 @@
 import { levels, staff, roles, products, money, starText, stars, payroll, wage } from "./career.js";
-const palette = ["#d55a24", "#aa3425", "#2a7f7a", "#b54150", "#517a34", "#287c9c", "#773d24", "#327c7b"];
-const codes = ["UB", "TT", "RV", "HM", "BB", "CF", "FF", "FP"];
+const palette = [
+  "#d55a24",
+  "#aa3425",
+  "#2a7f7a",
+  "#b54150",
+  "#517a34",
+  "#287c9c",
+  "#773d24",
+  "#327c7b",
+  "#783777",
+  "#ac432b",
+  "#357247",
+  "#6c3e88",
+];
+const codes = ["UB", "TT", "RV", "HM", "BB", "CF", "FF", "FP", "DM", "SP", "GP", "KM"];
 export function office(screen, c, feedback) {
   const d = c.data,
     level = levels[d.selected],

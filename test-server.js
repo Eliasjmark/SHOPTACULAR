@@ -76,6 +76,7 @@ try {
   await shot(host, "invite");
   await click(host, "host");
   await wait(host, () => pilot.screen === "lobby");
+  await wait(host, () => !pilot.music.tracks[0].paused && pilot.music.tracks[0].currentTime > 0);
   const url = await host.evaluate(() => pilot.online.link);
   const code = await host.evaluate(() => pilot.online.code);
   console.log("Lobby", code);
@@ -121,6 +122,11 @@ try {
   await click(host, "begin");
   await Promise.all([host, ...guests].map((p) => wait(p, () => pilot.screen === "play")));
   console.log("Alla i studion");
+  await wait(
+    host,
+    () =>
+      !pilot.music.tracks[1].paused && pilot.music.tracks[1].currentTime > 0 && pilot.music.tracks[0].paused,
+  );
   await host.evaluate(() => pilot.advance(0));
   await shot(host, "crew");
   await guests[0].keyboard.down("a");
@@ -141,9 +147,21 @@ try {
   await wait(rejoin, () => pilot.game.s.phase === "live");
   await rejoin.evaluate(() => pilot.act("say" + pilot.game.s.answer));
   await wait(host, () => pilot.game.s.good === 1);
+  await rejoin.evaluate(() => pilot.act("break"));
+  await wait(host, () => pilot.game.s.special === "break");
   await guests[3].evaluate(() => pilot.act("say2"));
   await wait(host, () => pilot.game.s.cut === 2);
-  await wait(rejoin, () => pilot.game.s.cut === 2);
+  await wait(rejoin, () => pilot.game.s.cut === 2 && pilot.game.s.rig?.mode === 2);
+  await guests[3].keyboard.down("ArrowLeft");
+  await guests[3].keyboard.down("w");
+  await guests[3].evaluate(() => pilot.advance(0));
+  await wait(rejoin, () => pilot.game.s.rig?.mode === -1 && pilot.game.s.rig.z < 5.95);
+  await guests[3].keyboard.up("ArrowLeft");
+  await guests[3].keyboard.up("w");
+  await guests[3].evaluate(() => pilot.advance(0));
+  await guests[3].evaluate(() => pilot.act("say0"));
+  await wait(rejoin, () => pilot.game.s.rig?.mode === 0);
+  console.log("Gästens rörliga tv-kamera syns hos övriga spelare");
   await rejoin.evaluate(() => pilot.advance(0));
   await shot(rejoin, "online");
   await host.evaluate(() => {
@@ -153,6 +171,7 @@ try {
   });
   await wait(rejoin, () => pilot.game.s.index === 1 && pilot.game.s.role !== 0);
   console.log("Roterande programledare OK");
+
   await host.evaluate(() => {
     const r = pilot.online.room;
     for (let i = 0; i < 70000 && r.board.phase === "show"; i++) {
@@ -162,6 +181,7 @@ try {
     pilot.online.publish();
   });
   await wait(rejoin, () => pilot.screen === "results");
+  await wait(host, () => !pilot.music.tracks[0].paused && pilot.music.tracks[1].paused);
   await shot(host, "team-results");
   assert.ok(
     Math.abs(

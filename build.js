@@ -36,3 +36,7 @@ doc = doc.replace(
 mkdirSync("dist", { recursive: true });
 write("dist/index.html", doc);
 console.log("Byggde version " + v);
+for (const file of ["shop-tacular.mp3", "sandningen-1974.mp3"]) {
+  mkdirSync("dist/music", { recursive: true });
+  write("dist/music/" + file, read("music/" + file));
+}

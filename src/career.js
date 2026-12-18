@@ -9,7 +9,7 @@ export const wage = (i, rank) => (rank ? staff[i][1] + (rank - 1) * 25 : 0);
 export const payroll = (ranks) => ranks.reduce((v, r, i) => v + wage(i, r), 0);
 const key = "shoptacular.channel34.career";
 const fresh = () => ({
-  version: 1,
+  version: 2,
   cash: 1400,
   nights: 0,
   best: levels.map(() => 0),
@@ -29,18 +29,26 @@ export class Career {
       const raw = this.storage.getItem(key);
       if (!raw) return;
       const c = JSON.parse(raw);
+      // Sparningar från de första två karriärversionerna innehåller åtta produkter.
+      if (c.version === 1 && c.mastery?.length === 8 && c.owned?.length === 8) {
+        while (c.mastery.length < products.length) {
+          c.mastery.push(0);
+          c.owned.push(false);
+        }
+        c.version = 2;
+      }
       const arr = (key, size, max) =>
         Array.isArray(c[key]) &&
         c[key].length === size &&
         c[key].every((n) => Number.isSafeInteger(n) && n >= 0 && n <= max);
       if (
-        c.version !== 1 ||
+        c.version !== 2 ||
         !arr("staff", 8, 3) ||
-        !arr("mastery", 8, 999999) ||
+        !arr("mastery", products.length, 999999) ||
         !arr("best", 5, 1e9) ||
-        !arr("finale", 5, 7) ||
+        !arr("finale", 5, products.length - 1) ||
         !Array.isArray(c.owned) ||
-        c.owned.length !== 8 ||
+        c.owned.length !== products.length ||
         !Number.isSafeInteger(c.selected) ||
         c.selected < 0 ||
         c.selected > 4 ||

@@ -145,6 +145,74 @@
         "Turn bath time into showtime!",
         "Call for a mountain of suds!"
       ]
+    },
+    {
+      "name": "DISCO MOP",
+      "price": 32.99,
+      "rate": 1.58,
+      "task": "Fit the vinyl",
+      "wow": "Spin the mop",
+      "hazard": "DISCO",
+      "alert": "RECORDS ON THE LOOSE!",
+      "quirk": "Spins records across the floor",
+      "lines": [
+        "Dance away the dust!",
+        "One spin and the floor shines!",
+        "Those records are free samples!",
+        "Turn the kitchen into a disco!",
+        "Call for a cleaner dance floor!"
+      ]
+    },
+    {
+      "name": "SELF-STIRRING POT",
+      "price": 48.99,
+      "rate": 1.06,
+      "task": "Pour the stock",
+      "wow": "Whip up a soup",
+      "hazard": "SOUP",
+      "alert": "SOUP IN THE FRONT ROW!",
+      "quirk": "Splashes soup on the stage",
+      "lines": [
+        "Dinner stirs itself!",
+        "Soup in ten seconds flat!",
+        "Just a little extra seasoning!",
+        "Never stir a pot again!",
+        "Call for a hot dinner!"
+      ]
+    },
+    {
+      "name": "GLOW PAINT",
+      "price": 28.99,
+      "rate": 1.81,
+      "task": "Mix the colours",
+      "wow": "Light the set",
+      "hazard": "PAINT",
+      "alert": "NEON SPILL!",
+      "quirk": "Leaves glowing puddles",
+      "lines": [
+        "Paint the night fantastic!",
+        "Daylight in a single coat!",
+        "The floor needed a new colour!",
+        "See your walls in the dark!",
+        "Dial for a brighter room!"
+      ]
+    },
+    {
+      "name": "KARAOKE MIC",
+      "price": 54.99,
+      "rate": 0.98,
+      "task": "Tune the mic",
+      "wow": "Start a singalong",
+      "hazard": "MIC",
+      "alert": "FEEDBACK! CATCH THE MIC!",
+      "quirk": "Bounces into the crowd",
+      "lines": [
+        "Meet your inner rock star!",
+        "Studio sound with one button!",
+        "That squeal means it works!",
+        "A concert in your living room!",
+        "Call to sing your heart out!"
+      ]
     }
   ],
   "staff": [

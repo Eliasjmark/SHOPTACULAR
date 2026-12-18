@@ -62,3 +62,26 @@ for (let n = 1; n <= 6; n++) {
   }
 }
 console.log("Rum med 1–6 spelare, lås, samtidiga inmatningar och botövertagande OK");
+
+// Två spelare griper, bryter sig loss och knuffar varandra i samma simulering.
+{
+  const r = new Room(new Career(store), "Host");
+  r.join("Props");
+  r.command(1, "ready");
+  r.command(0, "begin");
+  const [a, b] = r.game.s.crew;
+  Object.assign(b, { x: -2.7, z: 1.22 });
+  r.input(0, { role: 0, grab: true });
+  r.tick();
+  assert.equal(a.grip, 1);
+  assert.equal(b.heldBy, 0);
+  r.command(1, "shove");
+  assert.equal(a.grip, null);
+  assert.equal(b.heldBy, null);
+  assert.ok(a.stagger > 0);
+  r.input(0, { role: 0, grab: false });
+  for (let i = 0; i < 32; i++) r.tick();
+  Object.assign(b, { x: a.x - 1, z: a.z });
+  r.command(0, "shove");
+  assert.ok(b.kx < 0);
+}

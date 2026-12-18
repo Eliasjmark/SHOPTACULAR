@@ -10,23 +10,30 @@ assert re.fullmatch(r'v\d+\.\d+\.\d+',version)
 game = Path('dist/index.html').read_bytes()
 assert version[1:].encode() in game
 out = Path('docs') / version
-shots = ('title', 'invite', 'lobby', 'studio', 'online', 'team-results')
+shots = ('title', 'office', 'studio', 'camera', 'crowd', 'grab', 'disco')
 images = {p: Path('.test',p+'.jpg').read_bytes() for p in shots}
 out.mkdir(parents=True,exist_ok=False)
 (out/'index.html').write_bytes(game)
 for name, data in images.items():
     (out/(name+'.jpg')).write_bytes(data)
+music = sorted(Path('dist/music').glob('*.mp3'))
+assert len(music)==2
+(out/'music').mkdir()
+for f in music:
+    (out/'music'/f.name).write_bytes(f.read_bytes())
 name = 'SHOPTACULAR-'+version
 with zipfile.ZipFile(out/(name+'.zip'),'w',compression=zipfile.ZIP_DEFLATED) as z:
     z.writestr(name+'.html',game)
-    z.writestr('START.txt', 'Packa upp båda filerna. Öppna '+name+'.html i en datorwebbläsare med WebGL 2.\nVälj CAREER och GO LIVE. Använd samma webbläsare och fil för ditt sparspel. När produkten är klar kan du trycka Enter för att börja direkt.\nVälj repliker med 1, 2, 3. E demonstrerar. Tab byter roll. Esc pausar i sololäge.\nSpela med vänner via https://eliasjmark.github.io/SHOPTACULAR/ och PLAY WITH FRIENDS. Välj CREATE ROOM och COPY INVITE. Gästerna väljer I’M READY, sedan väljer värden START SHOW. Onlinespel kräver internet.\n')
+    for f in music:
+        z.write(f,'music/'+f.name,compress_type=zipfile.ZIP_STORED)
+    z.writestr('START.txt', 'Packa upp allt. Behåll mappen music bredvid spelet. Öppna '+name+'.html i en datorwebbläsare med WebGL 2.\nKlicka för att aktivera musik. M tystar musiken. Välj CAREER och GO LIVE. Använd samma webbläsare och fil för ditt sparspel. När produkten är klar kan du trycka Enter för att börja direkt.\nVälj repliker med 1, 2, 3. E demonstrerar. Tab byter roll. Som CAMERA går du med WASD, filmar med piltangenter och zoomar med Z/X. V visar tv-bilden. Håll F för grepp och tryck R för att knuffa eller kasta. Esc pausar i sololäge.\nSpela med vänner via https://eliasjmark.github.io/SHOPTACULAR/ och PLAY WITH FRIENDS. Välj CREATE ROOM och COPY INVITE. Gästerna väljer I’M READY, sedan väljer värden START SHOW. Onlinespel kräver internet.\n')
 with zipfile.ZipFile(out/(name+'.zip')) as z:
     assert z.testzip() is None and z.read(name+'.html')==game
 print(version,hashlib.sha256(game).hexdigest())
 versions = sorted((p.name for p in Path('docs').glob('v*') if (p/'index.html').is_file()),
                   key=lambda v:tuple(map(int,v[1:].split('.'))),reverse=True)
 def preview(v):
-    return 'lobby.jpg' if (Path('docs')/v/'lobby.jpg').exists() else 'studio.jpg'
+    return 'crowd.jpg' if (Path('docs')/v/'crowd.jpg').exists() else 'lobby.jpg' if (Path('docs')/v/'lobby.jpg').exists() else 'studio.jpg'
 
 rows = ''.join(f'<article><img src="{v}/{preview(v)}" alt="Spelbild från {v}"><h2>{v}</h2><a href="{v}/index.html">Spela</a> <a href="{v}/SHOPTACULAR-{v}.zip">Ladda ner ZIP</a></article>' for v in versions)
 Path('docs/index.html').write_text('''<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SHOPTACULAR! • Spelversioner</title>

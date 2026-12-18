@@ -65,8 +65,17 @@ try {
   const step = async (n) => page.evaluate((n) => window.pilot.advance(n), n);
   const key = (k) => page.keyboard.press(k);
   await snap("title");
+  await page.keyboard.press("m");
+  await page.locator("#nowPlaying").click();
+  await page.waitForFunction(() => pilot.music.tracks[0].volume > 0);
+
   const click = async (a) => page.locator('[data-act="' + a + '"]').click({ timeout: 8000 });
   await click("help");
+  await page.waitForFunction(
+    () => pilot.music.tracks[0].currentTime > 0 && !pilot.music.tracks[0].paused,
+    null,
+    { timeout: 4000 },
+  );
   assert.equal(await page.evaluate(() => pilot.screen), "help");
   await key("Escape");
   await page.evaluate(() => {
@@ -85,6 +94,11 @@ try {
     pilot.advance(0);
   });
   await click("start");
+  await page.waitForFunction(
+    () => pilot.music.tracks[1].currentTime > 0 && !pilot.music.tracks[1].paused,
+    null,
+    { timeout: 4000 },
+  );
   await step(11);
   await snap("prep");
   await key("Enter");
@@ -178,6 +192,54 @@ try {
   await key("v");
   await step(0);
   await snap("broadcast");
+  await key("v");
+  await page.evaluate(() => pilot.act("start"));
+  await key("2");
+  await step(12);
+  assert.equal(await page.evaluate(() => pilot.game.s.ids[0]), 8);
+  await key("Enter");
+  await step(0.8);
+  await key("v");
+  await step(0);
+  await snap("disco");
+  await key("v");
+  await page.evaluate(() => pilot.act("role4"));
+  await step(1.3);
+  await snap("camera");
+  assert.ok(await page.evaluate(() => pilot.game.s.orders > 0));
+  await page.keyboard.down("d");
+  await step(1.46);
+  await page.keyboard.up("d");
+  await step(0.15);
+  await key("3");
+  await key("v");
+  await step(0.15);
+  await snap("crowd");
+  assert.equal(await page.evaluate(() => pilot.game.s.hostIn), false);
+  await page.keyboard.down("ArrowLeft");
+  await page.keyboard.down("z");
+  await page.keyboard.down("s");
+  await step(0.24);
+  await page.keyboard.up("s");
+  await page.keyboard.up("z");
+  await page.keyboard.up("ArrowLeft");
+  const rig = await page.evaluate(() => pilot.game.s.rig);
+  assert.ok(rig.mode === -1 && rig.fov < 34 && rig.x < 3.45);
+  await key("1");
+  await step(0.2);
+  assert.equal(await page.evaluate(() => pilot.game.s.hostIn), true);
+  await key("v");
+  await page.evaluate(() => pilot.act("start"));
+  await step(0.2);
+  await page.keyboard.down("f");
+  await step(0.3);
+  await snap("grab");
+  const grip = await page.evaluate(() => pilot.game.s.crew[0].grip);
+  assert.equal(grip, 99);
+  await key("r");
+  await step(0.18);
+  await page.keyboard.up("f");
+  assert.ok(await page.evaluate(() => pilot.game.s.loose[0].y > 1 && pilot.game.s.crew[0].grip == null));
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();

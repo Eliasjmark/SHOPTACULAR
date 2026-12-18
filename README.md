@@ -1,8 +1,24 @@
 # SHOPTACULAR!
 
-**[▶ Spela senaste versionen](https://eliasjmark.github.io/SHOPTACULAR/)** · [Alla versioner](https://eliasjmark.github.io/SHOPTACULAR/docs/) · [Ladda ner v0.3.0 som ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.3.0/SHOPTACULAR-v0.3.0.zip)
+**[▶ Spela senaste versionen](https://eliasjmark.github.io/SHOPTACULAR/)** · [Alla versioner](https://eliasjmark.github.io/SHOPTACULAR/docs/) · [Ladda ner v0.4.0 som ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.4.0/SHOPTACULAR-v0.4.0.zip)
 
-## Spela tillsammans i v0.3.0
+## Prova den fria kameran i v0.4.0
+
+Starta **QUICK SHOW**, tryck **2** under förberedelserna för **Disco Night** och välj **CAMERA** på rolltavlan. En bot tar över som programledare om du spelar själv. Tryck **V** för att gå in i tv-bilden.
+
+![Kameramannen filmar publiken under Disco Night](docs/v0.4.0/crowd.jpg)
+
+- Gå med **WASD**. I helskärm följer gångriktningen objektivet. Vrid kameran med piltangenterna eller håll inne höger musknapp och dra. Zooma med mushjulet eller **Z/X**.
+- **1** eller **E** följer scenen, **2** tar en närbild och **3** riktar kameran mot publiken. Sikta själv igen för att lämna följeläget. Du kan gå bakom kulisserna och filma personalen, golvet eller vad du vill. Alla i rummet ser samma sändning.
+- Håll programledaren och produkten i bild för att behålla tittare och sälja. När programledaren trycker **N** har du tolv sekunder på dig att filma publiken för extra hype. Programledaren kan också välja **B** för dubbelt ordertempo och fler samtal. Ni får ett av de två valen per segment.
+- Håll **F** nära en låda, ett löst föremål eller en rörlig kollega. Dra med dig det du håller i. Släpp **F** för att släppa taget eller tryck **R** för att kasta. Utan grepp knuffar **R** den närmaste. Om någon håller fast dig kan du ta dig loss med **R**. Phones och Sound stannar vid sina stationer.
+- I Quick Show väljer programledaren mellan **1 Classics**, **2 Disco Night** och **3 Kitchen Chaos** före sändningen. I karriären finns de fyra nya produkterna på **THE OFFICE**.
+
+**Musik** · *Shop-tacular!* spelas i menyerna och lobbyn. *Sändningen från 1974* tar över när du kliver in i studion. Klicka i spelet om webbläsaren spärrar automatisk uppspelning. **M** växlar tyst läge. Volymen under **SETTINGS → MUSIC** sparas separat från ljudeffekterna.
+
+[Se kameravyn](docs/v0.4.0/camera.jpg) · [Discomoppen i tv](docs/v0.4.0/disco.jpg) · [Grepp om en låda](docs/v0.4.0/grab.jpg) · [Hela katalogen](docs/v0.4.0/office.jpg)
+
+## Spela tillsammans i v0.4.0
 
 Vem räddar sändningen när mixern exploderar? Samla ett gäng på 1–6 spelare i samma tv-studio. Alla behöver en datorwebbläsare med WebGL 2 och WebRTC. För en första omgång rekommenderas **Quick Show** med full bemanning.
 
@@ -14,7 +30,7 @@ Vem räddar sändningen när mixern exploderar? Samla ett gäng på 1–6 spelar
 
 ![Sex spelare väljer roller i lobbyn](docs/v0.3.0/lobby.jpg)
 
-## Vad är nytt i M2?
+## Så fungerar multiplayer
 
 - Värden kan välja mellan **QUICK SHOW** och **CAREER**. Karriärläget använder det avsnitt, den personal och de produkter som värden valt före spelstart. Bara värdens karriär uppdateras efter en avslutad sändning.
 - I **ROTATING HOST** flyttar programledarrollen vidare efter varje segment. Samma dator fortsätter att vara rumsvärd. Resultattavlan visar vilka som sålde mest som programledare och städade mest.
@@ -50,10 +66,10 @@ Dela bara inbjudningar och svar med personer ni litar på. Spelarna ser varandra
 
 - **TV GUIDE** har fem avsnitt och 15 stjärnor. Varje avsnitt har tre försäljningsmål, ett bonusmål och en egen kombination av händelser. Pausa med Esc för att följa målen. Vid noll hype avbryts sändningen i tio sekunder och du tappar tittare.
 - **THE OFFICE** har åtta tjänster. Fem är tillsatta från start. Du har 1 400 dollar att använda. En anställning kostar 600 och utbildning kostar 450 respektive 850. Du får 12 % av försäljningen och 500 i eventuell bonus. Lönerna dras efter sändningen och saldot kan aldrig bli negativt.
-- **Katalogen** har åtta produkter. Nya är Hair-O-Matic, Bouncy Boots, Chill-O-Fan, Fondue Fountain och Foam Party 9000. Köp en ny finalprodukt för 400 dollar eller lås upp den genom att sälja den i ett avsnitt. Varje sändning med försäljning av produkten höjer dess försäljningstakt med 3,5 % upp till tre steg.
+- **Katalogen** har tolv produkter. Senast tillkom Disco Mop, Self-Stirring Pot, Glow Paint och Karaoke Mic. Köp en ny finalprodukt för 400 dollar eller lås upp den genom att sälja den i ett avsnitt. Varje sändning med försäljning av produkten höjer dess försäljningstakt med 3,5 % upp till tre steg.
 - **Studion** kan drabbas av telefonrusning, strömfel, brand och flygande manus. Städar du upp exempelvis bröd eller en trasig robot kan du sälja fynden för 145 dollar styck under de sista elva sekunderna. Tryck O när **OOPS SALE** visas.
 
-![Sändning med alla åtta rollerna och tv-bilden i hörnet](docs/v0.2.0/studio.jpg)
+![Sändning med alla åtta rollerna och tv-bilden i hörnet](docs/v0.4.0/studio.jpg)
 
 ## Välj roll
 
@@ -65,17 +81,18 @@ Klicka på ett rollnamn eller använd Tab. Ett byte tar en sekund. En anställd 
 | Props | Följ den gula ringen från lagret via arbetsbordet till disken. Använd E vid varje stopp. |
 | Cleanup | Ta bort röra och släck bränder med E. Börja med det som syns i rutan. |
 | Phones | Läs frågan och svara med 1–3 innan kön växer. |
-| Camera | Välj helbild, närbild eller sidokamera med 1–3. Titta på regissörens instruktion. |
+| Camera | Filma fritt eller låt 1–3 följa scenen, ta en närbild eller rikta kameran mot publiken. |
 | Loader | Hämta gods vid lastbilen och leverera till lagret med E. En leverans ger 140 enheter. |
 | Sound | Tajma ljudet med 1–3. Återställ strömmen med E vid fel. |
 | Co-host | Få publiken att vinka, klappa eller jubla med 1–3 när det står NOW! |
 
 ## Versionsarkiv
 
-Alla versioner går att starta direkt i webbläsaren. För att spela offline packar du upp respektive ZIP-fil och dubbelklickar på HTML-filen.
+Alla versioner går att starta direkt i webbläsaren. För att spela offline packar du upp respektive ZIP-fil och dubbelklickar på HTML-filen. Från v0.4.0 behöver mappen `music` ligga kvar bredvid HTML-filen för att musiken ska höras.
 
 | Version | Spela | Bilder | Ändringar |
 | --- | --- | --- | --- |
+| v0.4.0 | [Starta](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.4.0/) · [ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.4.0/SHOPTACULAR-v0.4.0.zip) | [Kamera](docs/v0.4.0/camera.jpg) · [Publik](docs/v0.4.0/crowd.jpg) · [Disco](docs/v0.4.0/disco.jpg) | [Handkamera och musik](CHANGELOG.md#v040) |
 | M2 · v0.3.0 | [Starta](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.3.0/) · [ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.3.0/SHOPTACULAR-v0.3.0.zip) | [Inbjudan](docs/v0.3.0/invite.jpg) · [Lobby](docs/v0.3.0/lobby.jpg) · [Studio](docs/v0.3.0/online.jpg) | [Multiplayer](CHANGELOG.md#v030) |
 | M1 · v0.2.0 | [Starta](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.2.0/) · [ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.2.0/SHOPTACULAR-v0.2.0.zip) | [Tablå](docs/v0.2.0/guide.jpg) · [Kontor](docs/v0.2.0/office.jpg) · [Resultat](docs/v0.2.0/results.jpg) | [Fem sändningar](CHANGELOG.md#v020) |
 | M0 · v0.1.0 | [Starta](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.1.0/) · [ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.1.0/SHOPTACULAR-v0.1.0.zip) | [Start](docs/v0.1.0/title.jpg) · [Sändning](docs/v0.1.0/broadcast.jpg) · [Resultat](docs/v0.1.0/results.jpg) | [Första prototypen](CHANGELOG.md#v010) |
@@ -90,7 +107,13 @@ Alla versioner går att starta direkt i webbläsaren. För att spela offline pac
 | Visa produkt, hämta, förbered, leverera eller städa | E eller klick på åtgärden | A |
 | Byt roll | Tab, eller klick på rollnamnet | LB / RB |
 | Sälj insamlat skrot | O | Styrkors ned |
-| Lämna tillbaka lådan | Q | LT |
+| Lämna tillbaka leveransen som Props | Q | Tryck vänster spak |
+| Sikta som Camera | Piltangenter eller dra med höger musknapp | Höger spak |
+| Zooma | Z / X eller mushjul | Styrkors vänster / höger |
+| Grip och håll fast | Håll F | Håll LT |
+| Knuffa, kasta eller bryt dig loss | R | Tryck höger spak |
+| Dubbelt ordertempo eller publikpaus som Host | B / N | Styrkors vänster / höger |
+| Tysta eller slå på musik | M | Under Settings |
 | Växla till tv-bilden | V eller klick på bilden | View |
 | Pausa i solo, öppna rolltavlan online, gå tillbaka | Esc | Menu, B i menyer |
 
@@ -102,7 +125,7 @@ Första frågan är om det är roligt att välja mellan att fortsätta sälja oc
 
 ## Utveckling
 
-Källan finns i `src/`. Tre viktiga filer är `game.js` för den fasta simuleringen i 30 steg per sekund, `shot.js` för kameran och synligheten och `show.json` för produkterna och målen. `studio.js` bygger Three.js-scenen och `main.js` sköter inmatning, ljud och menyer. I `career.js` finns ekonomi och sparning. `office.js` ritar tablån och kontoret och `props.js` bygger de nya produkterna.
+Källan finns i `src/`. Tre viktiga filer är `game.js` för den fasta simuleringen i 30 steg per sekund, `shot.js` för kameran och synligheten och `show.json` för produkterna och målen. `studio.js` bygger Three.js-scenen och `main.js` sköter inmatning, ljud och menyer. I `career.js` finns ekonomi och sparning. `office.js` ritar tablån och kontoret och `props.js` bygger de nya produkterna. `motion.js` hanterar grepp och kamerarörelse. `music.js` växlar mellan låtarna i `music/`.
 
 Med Node.js 22.12 eller senare och npm kör du följande i projektmappen.
 
@@ -113,13 +136,13 @@ npx playwright install chromium
 npm test
 ```
 
-Bygget skapar `dist/index.html`. Testerna kör fem avsnitt med styrda knapptryckningar och kontrollerar även upplåsning, bonusförsäljning och lokalt sparande. Webbläsartestet använder Playwright med ett styrt spelur, spelar en hel botsändning, kontrollerar rollbyten, synlig röra, försäljning, omstart och sparar bilder i `.test/`. Miljövariabeln `CHROMIUM` kan ange en befintlig Chromium-fil. Det går också att välja **WATCH THE CREW** för att se en sändning i normal hastighet.
+Bygget skapar `dist/index.html` och `dist/music/`. Testerna kör fem avsnitt med styrda knapptryckningar och kontrollerar även upplåsning, bonusförsäljning och lokalt sparande. Webbläsartestet använder Playwright med ett styrt spelur, spelar en hel botsändning, kontrollerar rollbyten, synlig röra, försäljning, omstart och sparar bilder i `.test/`. Miljövariabeln `CHROMIUM` kan ange en befintlig Chromium-fil. Det går också att välja **WATCH THE CREW** för att se en sändning i normal hastighet.
 
 ### Nätverkstest för utvecklare
 
 Värdens webbläsare kör simuleringen i 30 steg per sekund. I `src/room.js` fördelas roller och spelarens kommandon. Gäster skickar styrning och tar emot uppdateringar via WebRTC i `src/online.js`. Värden skickar normalt omkring 15 uppdateringar per sekund under sändningen. `src/pair.js` hanterar manuell anslutning och `src/lobby.js` visar spelarna och rolltavlan.
 
-Efter bygget kan du köra `npm run studio` och öppna [den lokala studion](http://127.0.0.1:8090/?local=1) i flera flikar. Spelet använder port 8090 och lokal PeerServer använder 8091. Båda lyssnar på 127.0.0.1. GitHub Pages använder det fristående HTML-bygget med publik signalering för rumskoder.
+Efter bygget kan du köra `npm run studio` och öppna [den lokala studion](http://127.0.0.1:8090/?local=1) i flera flikar. Spelet använder port 8090 och lokal PeerServer använder 8091. Båda lyssnar på 127.0.0.1. GitHub Pages använder HTML-bygget med tillhörande musik och publik signalering för rumskoder.
 
 `test-room.js` kontrollerar 1–6 platser, rollås, samtidiga kommandon och övertagande. `test-server.js` öppnar isolerade Chromium-sessioner, testar rumskod, inbjudningslänk, full lobby, återinträde, gemensamt resultat, ny omgång och manuell parkoppling. Testet använder en tillfällig lokal PeerServer och TURN-server. Det mäter inte hur den publika förbindelsen fungerar mellan skilda nätverk.
 
@@ -135,11 +158,12 @@ Versionsmenyn i `docs/index.html` fungerar även efter nedladdning av hela repot
 ## Vad återstår?
 
 - **M2** behöver provspelning från olika nät med verklig fördröjning. Det finns ingen automatisk flytt av värdskapet. Den nuvarande studion har en plats per roll. Handkontroll är testad med simulerade menytryck, inte med fysisk utrustning.
-- **M3–M5** omfattar fler studior, rival, leverantörer, sponsorer, personalens egenskaper och stress, större katalog, extralägen, garderob, musik, röster och mobilstöd.
+- **M3–M5** omfattar fler studior, rival, leverantörer, sponsorer, personalens egenskaper och stress, större katalog, extralägen, garderob, röster och mobilstöd.
 
 ## Material och licenser
 
-- Spelidé, referensmaterial, figurbilder och ursprunglig studioskiss kommer från Elias SHOPTACULAR-paket. Nya spelmodeller, animationer, gränssnitt, effekter och ljud skapas i projektet med kod. Ingen fri licens för själva spelet eller dess grafik har angivits. Rättigheterna förbehålls respektive rättighetshavare.
+- Spelidé, referensmaterial, figurbilder och ursprunglig studioskiss kommer från Elias SHOPTACULAR-paket. Nya spelmodeller, animationer, gränssnitt, effekter och korta ljudsignaler skapas i projektet med kod. Ingen fri licens för själva spelet eller dess grafik har angivits. Rättigheterna förbehålls respektive rättighetshavare.
+- Musiken kommer från de bifogade originalfilerna från Hearth of the Hollow med Treblo. *Shop-tacular!* och *Sändningen från 1974* ligger i spelet i full längd som MP3 i 160 kbit/s stereo.
 - Three.js, MIT. Se [licenstext](lib/THREE-LICENSE).
 - Barlow Semi Condensed 500 och 700, SIL Open Font License 1.1. Se [licenstext](fonts/barlow-semi-condensed-LICENSE.txt). Båda licenstexterna är även inbäddade i spelbygget.
 - PeerJS 1.5.5 (MIT) ingår i bygget. Licenser för klienten och medföljande bibliotek finns i HTML-filen. PeerServer och node-turn används lokalt för utveckling och test. Byggverktyget är esbuild och webbläsartesterna använder Playwright.

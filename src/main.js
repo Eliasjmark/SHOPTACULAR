@@ -1,3 +1,11 @@
+import { soundtrack } from "./music.js";
+import { mobile } from "./motion.js";
+const music = soundtrack();
+let pointer = null,
+  pointerId = 0,
+  rightStick = [0, 0],
+  trigger = false,
+  zoomStick = 0;
 import { makePair, finishPair } from "./pair.js";
 import { Online, cleanCode } from "./online.js";
 import { cleanName } from "./room.js";
@@ -324,6 +332,9 @@ function menu(next, sel = 0) {
   $("wrap").dataset.net = net ? "yes" : "no";
   $("panel").classList.toggle("online", screens.includes(next));
   screen = next;
+  pointer = null;
+  music.scene(next === "play" || (next === "lobby" && phase === "show"));
+
   $("wrap").dataset.page = next;
   const isOffice = next === "guide" || next === "staff";
   $("panel").classList.toggle("office", isOffice);
@@ -410,7 +421,7 @@ function menu(next, sel = 0) {
     info =
       "<h2>THE CAMERA DECIDES</h2><p><b>HOST</b> • Pick the line that fits the product. Hit " +
       (pad ? "A" : "E") +
-      " during a close-up for a big demo. Stay in shot.</p><p><b>PROPS</b> • Follow the gold marker. Collect a box, prep it and bring it to the counter.</p><p><b>CLEANUP</b> • Sweep foam, grab toast and catch the vacuum. Mess and crew on TV cost hype every second.</p><p><b>CREW</b> • Hired bots cover jobs. Use 1–3 at Phones, Camera, Sound and Co-host. Load stock as Loader. Use ad breaks to clean up.</p>";
+      " during a close-up for a big demo. Stay in shot.</p><p><b>PROPS</b> • Follow the gold marker. Collect a box, prep it and bring it to the counter.</p><p><b>CLEANUP</b> • Sweep foam, grab toast and catch the vacuum. Mess and crew on TV cost hype every second.</p><p><b>CREW</b> • Bots cover hired roles. Hold F to grab, R to push or throw.</p><p><b>CAMERA</b> • Walk with WASD, aim with arrows or right drag. Z/X zoom. V fills the screen. E follows the stage.</p>";
     items = [
       [pad ? "LEFT STICK" : "WASD / CLICK", "back", "Move  •  " + (pad ? "RT" : "Shift") + " to run"],
       [pad ? "X   Y   B" : "1   2   3", "back", "Choose a line"],
@@ -422,6 +433,7 @@ function menu(next, sel = 0) {
     description = "CHANNEL 34  /  STUDIO CONTROLS";
     items = [
       ["QUALITY   ·   " + ["LOW", "MEDIUM", "HIGH"][opts.quality], "quality"],
+      ["MUSIC　·　" + music.label(), "music"],
       ...["retro", "field", "sound"].map((k, i) => [
         ["RETRO TV", "CAMERA FIELD", "SOUND"][i] + "   ·   " + (opts[k] ? "ON" : "OFF"),
         k,
@@ -429,7 +441,7 @@ function menu(next, sel = 0) {
       ["BACK", "back"],
     ];
     info =
-      "<h2>STUDIO MONITOR</h2><p>Low turns off shadows. High renders the studio at full resolution.</p><p>Camera field marks the floor visible to the audience.</p><p>Retro TV adds a vignette and scan lines. Sound includes studio cues and jingles.</p>";
+      "<h2>STUDIO MONITOR</h2><p>Low turns off shadows. High renders the studio at full resolution.</p><p>Camera field marks the floor visible to the audience.</p><p>Retro TV adds a vignette and scan lines. Sound controls effects. M mutes music.</p><h2>SOUNDTRACK</h2><p>Menus · Shop-tacular!<br>Shows · Sändningen från 1974</p>";
   } else if (next === "results") {
     title = "THAT’S A WRAP!";
     description = "CHANNEL 34  /  LATE NIGHT DEALS";
@@ -554,6 +566,10 @@ function act(a) {
   if (!audio && !test && window.AudioContext) audio = new AudioContext();
   if (audio?.state === "suspended") audio.resume();
   sound(295, 0.1, "sine", 0.065);
+  if (a === "listen") {
+    music.listen();
+    return;
+  }
   if (a.startsWith("mp-")) {
     multiplayer(a.slice(3));
     return;
@@ -597,7 +613,7 @@ function act(a) {
     return;
   }
   if (a.startsWith("employee") || a.startsWith("product")) {
-    const i = +a.slice(-1),
+    const i = Number(a.match(/\d+$/)[0]),
       person = a.startsWith("employee");
     const position = items.findIndex((v) => v[1] === a);
     const success = person ? career.train(i) : career.product(i);
@@ -657,6 +673,11 @@ function act(a) {
   }
   if (a === "back") a = back;
   if (a === "help" || a === "settings") back = screen;
+  if (a === "music") {
+    music.cycle();
+    menu("settings", 1);
+    return;
+  }
   if (["quality", "retro", "sound", "field"].includes(a)) {
     opts[a] = a === "quality" ? (opts[a] + 1) % 3 : !opts[a];
     $("wrap").classList.toggle("retro", opts.retro);
@@ -677,7 +698,9 @@ function act(a) {
     opts.full = !opts.full;
     return;
   }
+  if (s.role === 4 && /^(say[0-2]|use)$/.test(a)) pointer = null;
   if (a.startsWith("role")) {
+    pointer = null;
     if (net?.board.locks.includes(+a.slice(-1))) return;
     to = null;
   }
@@ -737,6 +760,9 @@ function key(k) {
   if (["e", " ", "Enter"].includes(k))
     return act(s.phase === "prep" && s.ready && k === "Enter" ? "skip" : "use");
   if (k === "q") act("drop");
+  if (k === "r") act("shove");
+  if (k === "b") act("boost");
+  if (k === "n") act("break");
   if (k === "o") act("sale");
   if (k === "g" && s.phase === "prep" && s.ready) act("skip");
   if (k === "v") act("tv");
@@ -749,6 +775,10 @@ window.onkeydown = (e) => {
   if (["Tab", " ", "Enter", "ArrowDown", "ArrowUp"].includes(k)) e.preventDefault();
   keys[k] = true;
   if (e.repeat) return;
+  if (k === "m" && e.target.tagName !== "INPUT") {
+    music.toggle();
+    return;
+  }
   if (pad) {
     pad = false;
     if (screen !== "play" && !screens.includes(screen)) menu(screen, selection);
@@ -775,7 +805,39 @@ document.onclick = (e) => {
     if (p) to = { x: p.x, z: p.z };
   }
 };
+// En rumsgäst skickar sitt önskade utsnitt, aldrig en egen bildström.
+function aim(dx, dy, zoom) {
+  const rig = game.s.rig;
+  if (!rig) return;
+  const prev = pointer && rig.seq !== pointer.seq ? pointer : rig;
+  pointer = {
+    seq: ++pointerId,
+    yaw: prev.yaw - dx * 0.006,
+    pitch: Math.max(-1.14, Math.min(1.14, prev.pitch - dy * 0.005)),
+    fov: Math.max(17, Math.min(82, prev.fov + zoom)),
+  };
+}
+const hasLens = () => screen === "play" && game.s.role === 4;
+window.addEventListener("contextmenu", (e) => {
+  if (hasLens()) e.preventDefault();
+});
+window.addEventListener("pointermove", (e) => {
+  if (hasLens() && e.buttons & 2) aim(e.movementX, e.movementY, 0);
+});
+window.addEventListener(
+  "wheel",
+  (e) => {
+    if (hasLens()) {
+      e.preventDefault();
+      aim(0, 0, Math.sign(e.deltaY) * 3);
+    }
+  },
+  { passive: false },
+);
 function gamepad() {
+  rightStick = [0, 0];
+  trigger = false;
+  zoomStick = 0;
   const g = Array.from(navigator.getGamepads?.() || []).find(Boolean);
   if (!g) {
     axis = [0, 0];
@@ -786,6 +848,9 @@ function gamepad() {
   }
   const b = g.buttons.map((v) => v.pressed);
   axis = [0, 1].map((i) => (Math.abs(g.axes[i]) > 0.23 ? g.axes[i] : 0));
+  rightStick = [2, 3].map((i) => (Math.abs(g.axes[i]) > 0.19 ? g.axes[i] : 0));
+  trigger = !!b[6];
+  zoomStick = Number(!!b[15]) - Number(!!b[14]);
   dash = b[7];
   if (!pad && (b.some(Boolean) || axis.some(Boolean))) {
     pad = true;
@@ -794,7 +859,7 @@ function gamepad() {
   if (axis.some(Boolean)) to = null;
   const bindings =
     screen === "play"
-      ? ["e", "3", "1", "2", "[", "Tab", "q", null, "v", "Escape", null, null, "g", "o", null, null]
+      ? ["e", "3", "1", "2", "[", "Tab", null, null, "v", "Escape", "q", "r", "g", "o", "b", "n"]
       : [
           "Enter",
           "Escape",
@@ -963,7 +1028,16 @@ function hud() {
   } else if ([3, 4, 6, 7].includes(r)) {
     const controls = (list) =>
       list.map((line, i) => button("say" + i, line, pad ? ["X", "Y", "B"][i] : i + 1)).join("");
-    if (!on) body = "<p>Stand by. Your station goes live with the show.</p>";
+    if (r === 4) {
+      const rig = s.rig;
+      label =
+        "CAMERA　·　" + (rig?.mode === -1 ? "FREE" : "TRACKING") + "　·　" + Math.round(rig?.fov || 47) + "°";
+      body =
+        "<p>" +
+        (pad ? "Right stick to aim · D-pad to zoom" : "Arrows or right drag · Z/X zoom") +
+        "</p>" +
+        controls(cuts.map((t, i) => t + (rig?.mode === i ? "　• LIVE" : "")));
+    } else if (!on) body = "<p>Stand by. Your station goes live with the show.</p>";
     else if (r === 3)
       body = s.calls
         ? "<p>“" + callers[s.caller] + "”　•　" + s.calls + " waiting</p>" + controls(replies)
@@ -972,12 +1046,6 @@ function hud() {
           " calls handled</p><small>Next caller in " +
           Math.ceil(s.nextCall - s.stage) +
           "s</small>";
-    else if (r === 4)
-      body =
-        "<p>Director wants: " +
-        cuts[game.desired] +
-        "</p>" +
-        controls(cuts.map((t, i) => t + (s.cut === i ? "　• LIVE" : "")));
     else {
       const isSound = r === 6,
         choices = isSound ? sounds : crowd,
@@ -1011,31 +1079,92 @@ function hud() {
         : button("skip", "GO LIVE", pad ? "↑" : "ENTER", "yes")
       : "<p>Preparing " + p.name + "…</p>";
   html("choices", "<label>" + label + "</label>" + body);
+  const actor = s.crew[r],
+    hands = mobile.includes(r);
   html(
     "foot",
-    pad
-      ? "STICK  Move　 A  Use　 LB / RB  Role　 VIEW  TV　 MENU  Pause"
-      : "WASD  Move　 SHIFT  Run　 E  Use　 TAB  Role　 V  TV　 ESC  Pause",
+    (pad
+      ? "STICK Move　 RT Run　 A Use　 LB/RB Role　 VIEW TV"
+      : "WASD Move　 SHIFT Run　 E Use　 TAB Role　 V TV") +
+      "　" +
+      (net ? "ESC Crew" : "ESC Pause") +
+      (hands
+        ? "<br>" +
+          (actor?.heldBy != null
+            ? "HELD · " + (pad ? "R3" : "R") + " Break free"
+            : actor?.grip != null
+              ? "Release " + (pad ? "LT" : "F") + " to drop　 " + (pad ? "R3" : "R") + " to throw"
+              : pad
+                ? "Hold LT to grab　 R3 Push"
+                : "Hold F to grab　 R Push")
+        : ""),
   );
-  if (net)
-    html(
-      "foot",
-      pad
-        ? "STICK  Move　 A  Use　 LB / RB  Role　 VIEW  TV　 MENU  Crew"
-        : "WASD  Move　 SHIFT  Run　 E  Use　 TAB  Role　 V  TV　 ESC  Crew",
-    );
+  const showLeft = Math.ceil(s.specialEnd - s.time);
+  let director = "";
+  if (pre && r === 0 && !s.career)
+    director =
+      "<label>TONIGHT’S LINE-UP</label>" +
+      ["Classics", "Disco Night", "Kitchen Chaos"]
+        .map((n, i) => button("say" + i, n, pad ? ["X", "Y", "B"][i] : i + 1, s.theme === i ? "yes" : ""))
+        .join("");
+  if (on && s.special && showLeft > 0)
+    director =
+      "<label>" +
+      (s.special === "boost" ? "FLASH SALE ×2" : "CROWD BREAK") +
+      "　·　" +
+      showLeft +
+      "s</label>" +
+      (s.special === "boost" ? "Watch the phones!" : "Film the audience for hype");
+  else if (on && !s.special && r === 0)
+    director =
+      "<label>ONE PER SEGMENT</label>" +
+      button("boost", "Double orders", pad ? "←" : "B") +
+      button("break", "Crowd break", pad ? "→" : "N") +
+      "<small>More calls or a breather?</small>";
+  if (r === 4 && s.rig)
+    director =
+      "<label>VIEWFINDER</label>" +
+      (s.hostIn ? "✓ Host in frame" : "× Host out of shot") +
+      "<br>" +
+      (s.productIn ? "✓ Counter in frame" : "× Counter out of shot") +
+      (s.special === "break" && showLeft > 0
+        ? "<small>Audience shot • " + showLeft + "s</small>"
+        : "<small>V　Full screen · E　Reframe</small>");
+  html("director", director);
+  html(
+    "finder",
+    r === 4 && s.rig
+      ? "<i></i><b>" +
+          (s.rig.mode < 0 ? "FREE" : cuts[s.rig.mode].toUpperCase()) +
+          "　" +
+          Math.round(s.rig.fov) +
+          "°</b>"
+      : "",
+  );
   $("ui").classList.toggle("tvonly", opts.full);
   $("tv").classList.toggle("big", opts.full);
+  $("tv").classList.toggle("lens", r === 4 && !!s.rig);
   html(
     "channel",
     (opts.full ? "SHOPTACULAR!  •  " : "") +
-      "● ON AIR · " +
-      (s.close ? "CLOSE-UP" : s.cut === 2 ? "CAM 2" : "CAM 1"),
+      (on ? "● ON AIR · " : "PREVIEW · ") +
+      (s.rig ? "HANDHELD" : s.close ? "CLOSE-UP" : s.cut === 2 ? "CAM 2" : "CAM 1"),
   );
   html("lower", p.name + "  •  $" + p.price + "  •  CALL 555-SHOP");
   $("price").hidden = s.beat < 8;
   html("price", "$" + p.price);
-  html("off", on ? "" : s.black ? "TECHNICAL DIFFICULTIES" : pre ? "PLEASE STAND BY" : "COMMERCIAL BREAK");
+  html(
+    "off",
+    r === 4 && !on && !s.black
+      ? ""
+      : on
+        ? ""
+        : s.black
+          ? "TECHNICAL DIFFICULTIES"
+          : pre
+            ? "PLEASE STAND BY"
+            : "COMMERCIAL BREAK",
+  );
   const tag = (a, h, name, cls = "") => {
     const [x, y] = stage.project(a, h);
     return '<div class="' + cls + '" style="left:' + x + "px;top:" + y + 'px">' + name + "</div>";
@@ -1081,12 +1210,29 @@ function update(dt) {
   if (!dialog.open) gamepad();
   if (screen === "play") {
     const down = (a, b) => Number(!!(keys[a] || keys[b]));
+    const cam = game.s.role === 4;
     const input = {
       x: axis[0] + down("d", "ArrowRight") - down("a", "ArrowLeft"),
       z: axis[1] + down("s", "ArrowDown") - down("w", "ArrowUp"),
-      run: dash || keys.Shift,
+      grab: !!(trigger || keys.f),
+      run: !!(dash || keys.Shift),
+      pan: cam ? rightStick[0] + down("ArrowRight") - down("ArrowLeft") : 0,
+      tilt: cam ? -rightStick[1] + down("ArrowUp") - down("ArrowDown") : 0,
+      zoom: cam ? zoomStick + down("x") - down("z") : 0,
+      pointer: cam ? pointer : null,
       to,
     };
+    if (cam) {
+      input.x = axis[0] + down("d") - down("a");
+      input.z = axis[1] + down("s") - down("w");
+      if (opts.full) {
+        const yaw = game.s.rig?.yaw ?? Math.PI;
+        const x = input.x,
+          z = input.z;
+        input.x = -Math.cos(yaw) * x - Math.sin(yaw) * z;
+        input.z = Math.sin(yaw) * x - Math.cos(yaw) * z;
+      }
+    }
     if (to && game.s.role >= 0 && dist(game.s.crew[game.s.role], to) < 0.3) to = null;
     if (net) net.input(input);
     else elapsed += dt;
@@ -1133,12 +1279,20 @@ async function start() {
   demo.s.stock = 1;
   demo.go();
   html("edition", "CHANNEL 34   /   LATE NIGHT DEALS   •   V" + VERSION);
+  const track = music.tracks[0];
+  const songText = () =>
+    ($("nowPlaying").textContent = track.paused
+      ? "♫　SHOP-TACULAR!　·　CLICK FOR MUSIC"
+      : "♫　SHOP-TACULAR!　·　TREBLO");
+  track.onplaying = track.onpause = songText;
+  music.start();
   menu(pin.length === 6 ? "door" : "title");
   update(0);
   $("load").textContent = "";
   if (test)
     window.pilot = {
       career,
+      music,
       get online() {
         return net;
       },

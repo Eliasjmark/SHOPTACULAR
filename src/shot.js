@@ -13,7 +13,16 @@ export function createShot() {
     ndc = new Vector3(),
     v = new Vector3(),
     ray = new Ray();
-  function set(mode) {
+  function set(mode, rig = null) {
+    if (rig) {
+      cam.position.set(rig.x, rig.y, rig.z);
+      const h = Math.cos(rig.pitch);
+      cam.lookAt(rig.x + Math.sin(rig.yaw) * h, rig.y + Math.sin(rig.pitch), rig.z + Math.cos(rig.yaw) * h);
+      cam.fov = rig.fov;
+      cam.updateProjectionMatrix();
+      cam.updateMatrixWorld(true);
+      return;
+    }
     const close = mode === 1 || mode === true;
     cam.position.set(close ? -0.25 : -0.7, close ? 2.45 : 2.28, 7.4);
     cam.fov = close ? 23 : 36;

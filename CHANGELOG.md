@@ -1,5 +1,20 @@
 # Ändringslogg
 
+## v0.4.0
+
+**18 december 2026 · Handkamera och studiomusik**
+
+[Spela v0.4.0](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.4.0/) · [Handkamera](docs/v0.4.0/camera.jpg) · [Publiken](docs/v0.4.0/crowd.jpg) · [Kontoret](docs/v0.4.0/office.jpg)
+
+- Kameramannen kan gå genom studion, filma fritt, zooma och följa scen eller publik. Tv-bilden, synlig röra och försäljningen utgår från samma kameravinkel i solo och online.
+- Treblos båda låtar växlar med spelläget. Musiken loopar, tonas in och ut, och kan tystas eller justeras separat. Uppackade spel behöver mappen `music` bredvid HTML-filen.
+- Rörliga roller kan gripa tag i varandra och lösa föremål, knuffa, kasta och bryta sig loss. Studion har fått en axelkamera, fler kulisser, taklampor, scengolv med ljuseffekter och kontaktskuggor.
+- **Disco Mop**, **Self-Stirring Pot**, **Glow Paint** och **Karaoke Mic** har egna modeller, repliker, demonstrationer och olyckor. Programledaren kan välja tema i Quick Show och välja mellan att dubbla ordertempot och att ge plats åt publiken.
+- Karriären läser in sparfiler med åtta produkter och utökar katalogen till tolv. Spela vidare i samma webbläsarprofil.
+- Testat med alla fem karriäravsnitt, båda låtarna, handkameran, föremål och grepp samt sex lokala Chromium-sessioner med WebRTC. Publik signalering och nät mellan olika hushåll återstår att provspela.
+
+HTML-filens SHA-256 är `8dd8e2ea44b70843715b7c412a48d9906f4c05847cff0f457abb4621129ab011`.
+
 ## v0.3.0
 
 **18 december 2026 · M2 · Spela med vänner**

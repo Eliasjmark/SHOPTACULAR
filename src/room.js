@@ -5,7 +5,7 @@ export const cleanName = (v) =>
     .trim()
     .slice(0, 12);
 const validAxis = (n) => (Number.isFinite(n) && Math.abs(n) <= 2 ? n : 0);
-const guestAction = /^(?:say[0-2]|sale|drop|use)$/;
+const guestAction = /^(?:say[0-2]|sale|shove|boost|break|drop|use)$/;
 
 // Endast värden äger Room. Gäster identifieras av sin anslutning, aldrig av ett fält i kommandot.
 export class Room {
@@ -184,11 +184,29 @@ export class Room {
   input(id, v) {
     const p = this.players.find((q) => q.id === id);
     if (!p || !v || this.board.phase !== "show" || v.role !== p.role) return;
-    const t = v.to;
+    const t = v.to,
+      aim = v.pointer;
+    const pointer =
+      aim &&
+      Number.isSafeInteger(aim.seq) &&
+      Number.isFinite(aim.yaw) &&
+      Math.abs(aim.yaw) < 1e5 &&
+      Number.isFinite(aim.pitch) &&
+      Math.abs(aim.pitch) <= 1.16 &&
+      Number.isFinite(aim.fov) &&
+      aim.fov >= 17 &&
+      aim.fov <= 82
+        ? { yaw: aim.yaw, pitch: aim.pitch, fov: aim.fov, seq: aim.seq }
+        : null;
     this.controls[p.role] = {
       x: validAxis(v.x),
       z: validAxis(v.z),
       run: v.run === true,
+      grab: v.grab === true,
+      pan: validAxis(v.pan),
+      tilt: validAxis(v.tilt),
+      zoom: validAxis(v.zoom),
+      pointer,
       to:
         t && Number.isFinite(t.x) && Math.abs(t.x) < 20 && Number.isFinite(t.z) && Math.abs(t.z) < 20
           ? { x: t.x, z: t.z }
