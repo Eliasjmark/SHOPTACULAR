@@ -1,6 +1,12 @@
 # SHOPTACULAR!
 
+**[▶ Spela direkt i webbläsaren](https://eliasjmark.github.io/SHOPTACULAR/)** · [Alla spelversioner](https://eliasjmark.github.io/SHOPTACULAR/docs/)
+
+GitHub Pages öppnar den senaste versionen. Klicka på **GO LIVE** för att börja. Du behöver en datorwebbläsare med WebGL 2.
+
 Ett TV-shopspel i 3D för dator. Du säljer prylar i direktsändning på Channel 34. En mixer kan fylla scenen med skum, men tittarna bryr sig först när skummet hamnar i bild.
+
+### Spela offline
 
 **[Ladda ner och provspela v0.1.0 (ZIP)](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.1.0/SHOPTACULAR-v0.1.0.zip)**
 
@@ -69,10 +75,10 @@ Efter bygget, kör `npm run studio` och öppna [den lokala studion](http://127.0
 
 1. Ändra versionsnumret med exempelvis `npm version patch --no-git-tag-version`. Uppdatera ändringsloggen.
 2. Kör `npm run build` och `npm test`. Kontrollera skärmbilderna och provspela.
-3. Kör `python3 release.py` med Python 3.10 eller senare. Skriptet skapar en ny versionsmapp, kontrollerar ZIP-filen mot bygget och uppdaterar `docs/index.html`. Det avbryter om mappen redan finns.
+3. Kör `python3 release.py` med Python 3.10 eller senare. Skriptet skapar en ny versionsmapp, kontrollerar ZIP-filen mot bygget och uppdaterar både `index.html` och `docs/index.html`. Det avbryter om mappen redan finns.
 4. Lägg till en rad överst i versionsarkivet, uppdatera länken till senaste versionen och checka in kod, dokumentation och den nya mappen. Behåll tidigare versioner oförändrade.
 
-Versionsmenyn i `docs/index.html` fungerar även efter nedladdning av hela repot. Mappen `docs` är förberedd för GitHub Pages från `main`. ZIP-länkarna fungerar oberoende av Pages.
+Versionsmenyn i `docs/index.html` fungerar även efter nedladdning av hela repot. GitHub Pages publicerar från `main` och `/(root)`. Öppna [Settings → Pages](https://github.com/Eliasjmark/SHOPTACULAR/settings/pages) och välj **Visit site**. Rotens `index.html` öppnar den senaste versionen och `docs/index.html` visar hela arkivet.
 
 ## Vad återstår?
 
