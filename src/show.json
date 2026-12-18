@@ -1,0 +1,51 @@
+{
+  "goals": [15000, 20000, 25000],
+  "roles": ["HOST", "PROPS", "CLEANUP", "PHONES", "CAMERA"],
+  "products": [
+    {
+      "name": "ULTRA BLENDER 3000",
+      "price": 39.99,
+      "rate": 1.19,
+      "task": "Load the ice",
+      "wow": "Crush the ice",
+      "hazard": "FOAM",
+      "alert": "SPEED 4! THE LID BLEW OFF",
+      "lines": [
+        "Meet the king of smoothies!",
+        "From ice to snow in one second!",
+        "That's not foam, that's freshness!",
+        "Three speeds. Four if you're brave!"
+      ]
+    },
+    {
+      "name": "TURBO TOAST",
+      "price": 24.99,
+      "rate": 1.85,
+      "task": "Load the bread",
+      "wow": "Fire four slices",
+      "hazard": "TOAST",
+      "alert": "INCOMING TOAST!",
+      "lines": [
+        "Put breakfast on fast forward!",
+        "Four golden slices a second!",
+        "Breakfast delivered by air!",
+        "Even the crust comes out smiling!"
+      ]
+    },
+    {
+      "name": "ROBO-VAC DELUXE",
+      "price": 59.99,
+      "rate": 0.83,
+      "task": "Fit the battery",
+      "wow": "Start the cyclone",
+      "hazard": "ROBOT",
+      "alert": "THE VACUUM IS ON THE RUN",
+      "lines": [
+        "Your carpet just hired a butler!",
+        "See that foam? Gone in one pass!",
+        "It's chasing dirt across the county!",
+        "It even cleans under the couch!"
+      ]
+    }
+  ]
+}
