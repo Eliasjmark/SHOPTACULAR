@@ -1,5 +1,19 @@
 # Ändringslogg
 
+## v0.6.1
+
+**19 december 2026 · Levande startmeny**
+
+[Spela v0.6.1](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.6.1/) · [Startmenyn](docs/v0.6.1/title.jpg)
+
+- Startmenyn pulserar i takt med basen i Shop-tacular!. Ljuset, strålkastarna, ljuskedjorna och loggan följer låten. Utan musik slår studion en lugn takt.
+- Solstrålarna snurrar och studion förskjuts när musen rör sig. Loggans bokstäver faller in med en konfettismäll, tv:n slås på och knapparna glider in.
+- Programledaren byter pose med ett hopp och kompisen studsar. Personal springer förbi eller tittar upp och vinkar. Konfetti med $ och ★ faller hela tiden och extra när man byter knapp.
+- En ON AIR-remsa visar alla 20 produkter med pris. Tv-rutan i menyn visar 20 bilder per sekund. Minskad rörelse i systemet stänger av animationerna.
+- Spelet i övrigt är oförändrat. Testat med hela testsviten i Chrome for Testing 141 med mjukvarurendering.
+
+HTML-filens SHA-256 är `06d502f5b2abc2697afad08ae3be4949e0f883447232f4c34cd4340d822533b4`.
+
 ## v0.6.0
 
 **19 december 2026 · Studio Mayhem**
