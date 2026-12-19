@@ -590,7 +590,9 @@ export class Show {
           return;
         }
         const amount = suppliers[s.supplier].units + (s.express ? 30 : 0) + (bot && s.career ? 5 : 0);
+        const before = Math.round(s.money);
         const saved = restock(s, amount);
+        if (!bot) s.lastLoad = { at: s.time, saved, sales: Math.round(s.money) - before };
         credit(this, 5, saved ? 5 : 3);
         if (s.crateEvent?.phase === "correct") s.crateEvent = null;
         delivered(this, saved);
@@ -598,12 +600,13 @@ export class Show {
         s.manifest = -1;
         s.express = false;
         complete(this, 5);
-        if (!bot) this.note(saved ? saved + " LATE ORDERS SHIPPED!" : "STOCK " + s.supply, 2);
+        if (!bot) this.note(saved ? "HYPE • BACK ORDERS SHIPPED!" : "HYPE • STOCK " + s.supply, 2);
       } else {
         if (s.supply >= 180) {
           if (!bot) this.note("WAREHOUSE FULL");
           return;
         }
+        s.express = null;
         s.manifest = bot ? -1 : Math.floor(this.random() * 3);
         if (!bot) this.note("MATCH THE BAY THEN DELIVER");
       }
@@ -695,6 +698,8 @@ export class Show {
       s.vipAt = s.truckAt = 999;
       if (s.index === 0) s.jobAt = 999;
     }
+    // Lär ut vanlig påfyllning före felmärkta lådor efter Doris vikariat.
+    if (s.career && s.level === 1 && s.index === 0 && !s.humans && !s.ranks[5]) s.truckAt = 999;
     s.nextPick = 7;
     this.beat(0);
     talk(s, "intro" + s.ids[s.index]);
