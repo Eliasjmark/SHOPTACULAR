@@ -105,6 +105,9 @@ export function office(screen, c, feedback) {
     "</span></div>";
   if (screen === "guide") {
     const st = level.studio;
+    const loader = !d.staff[5] && (d.selected === 0 && !stars(0, d.best[0])
+      ? "Solo premiere · Doris ships your orders for free."
+      : "Hire Doris in The Office ($600) or restock as Loader.");
     const tabs = studios
       .map((n, j) =>
         button(
@@ -140,7 +143,10 @@ export function office(screen, c, feedback) {
       rows +
       '<div class="guideNote"><b>★ TO WIN</b> Sell ' + money(level.goals[0]) +
       (level.boss ? " and finish with at least 50% of viewers." : " by the end of the show.") +
-      '<br><b>★ NEXT STUDIO</b> Clear the boss and reach the star requirement.</div></div>';
+      (loader && !level.boss
+        ? "<br><b>LOADER</b>" + loader
+        : "<br><b>★ NEXT STUDIO</b> Clear the boss and reach the star requirement.") +
+      "</div></div>";
     const right =
       '<div class="guideDetails"><h2>TONIGHT　 /　 ' +
       level.time +
