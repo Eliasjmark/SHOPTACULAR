@@ -415,6 +415,23 @@ export class Show {
     const time = this.s.stage % 11;
     return this.s.close && time >= 3 && time < 8;
   }
+  get clearingStage() {
+    const s = this.s;
+    // Props passerar genom tv-bilden efter leverans. En fastnad bot får
+    // aldrig blockera start och en grupp väljer själv när kameran går på.
+    return (
+      s.phase === "prep" &&
+      s.role === 0 &&
+      !s.humans &&
+      s.ready &&
+      s.clearBy > s.time &&
+      this.shot.visible({ ...s.crew[1], height: 2.7 })
+    );
+  }
+  requestLive() {
+    if (this.clearingStage) this.s.startQueued = true;
+    else this.go();
+  }
   command(a) {
     const s = this.s;
     if (s.phase === "done") return;
@@ -452,7 +469,7 @@ export class Show {
       }
       return;
     }
-    if (a === "skip" && s.phase === "prep" && s.ready) this.go();
+    if (a === "skip" && s.phase === "prep" && s.ready) this.requestLive();
     if (a === "use") this.action();
     if (/^say[0-2]$/.test(a)) {
       if (s.role === 0) this.pitch(+a.slice(-1));
@@ -516,7 +533,7 @@ export class Show {
     if (!a || (s.swap > 0 && !bot) || a.wait > 0) return;
     if (role === 0) {
       if (s.phase === "prep" && s.ready) {
-        this.go();
+        this.requestLive();
         return;
       }
       if (!this.wow || !s.hostIn) {
@@ -615,6 +632,7 @@ export class Show {
         s.step = 0;
         s.stock++;
         s.ready = s.stock > s.index;
+        if (bot && s.phase === "prep") s.clearBy = s.time + 3.5;
         this.note("PRODUCT READY!", this.live ? 3 : 0);
       } else this.note(s.step === 1 ? "BOX COLLECTED" : "READY TO DELIVER");
     }
@@ -645,6 +663,7 @@ export class Show {
   }
   go() {
     const s = this.s;
+    s.startQueued = false;
     s.phase = "live";
     s.special = null;
     s.specialEnd = 0;
@@ -980,7 +999,7 @@ export class Show {
         const b = Math.min(9, Math.floor(s.stage / 11));
         if (b !== s.beat) this.beat(b);
       }
-      if (s.left <= 0.00001) {
+      if (s.left <= 0.00001 || (s.startQueued && !this.clearingStage)) {
         if (s.phase !== "live") this.go();
         else if (s.index === s.ids.length - 1) {
           trackOrders(this, true);

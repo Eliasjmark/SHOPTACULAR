@@ -106,10 +106,16 @@ try {
   await key("Enter");
   assert.equal(await page.evaluate(() => pilot.screen), "guide");
   assert.match(await page.locator(".guideNote").innerText(), /Doris/);
-  await key("Enter", 12);
+  await key("Enter", 8);
   assert.match(await page.locator("#director").innerText(), /free shift/);
+  assert.match(await page.locator("#choices").innerText(), /START WHEN CLEAR/);
   await shot("career");
-  await key("Enter", 6.2);
+  await key("Enter");
+  assert.match(await page.locator("#choices").innerText(), /Going live/);
+  await step(1.7);
+  assert.equal(await page.evaluate(() => pilot.game.s.camLoss), 0);
+  await shot("clear");
+  await step(6);
   assert.match(await page.locator("#choices").innerText(), /Slow orders/);
   await key(await page.evaluate(() => String((pilot.game.s.answer + 1) % 3 + 1)));
   assert.match(await page.locator("#choices .miss").innerText(), /Wrong pitch/);
