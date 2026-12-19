@@ -138,7 +138,9 @@ export function office(screen, c, feedback) {
       tabs +
       "</div>" +
       rows +
-      '<div class="guideNote"><b>★ NEXT SHOW</b> Earn one star. Beat MegaMart with 50% of viewers.<br><b>★ NEXT STUDIO</b> Clear the boss and reach the star requirement.</div></div>';
+      '<div class="guideNote"><b>★ TO WIN</b> Sell ' + money(level.goals[0]) +
+      (level.boss ? " and finish with at least 50% of viewers." : " by the end of the show.") +
+      '<br><b>★ NEXT STUDIO</b> Clear the boss and reach the star requirement.</div></div>';
     const right =
       '<div class="guideDetails"><h2>TONIGHT　 /　 ' +
       level.time +

@@ -1,4 +1,5 @@
-import { studios, wonShow, meters } from "./network.js";
+import { studios, gates, meters } from "./network.js";
+import { showGoal, viewerPercent } from "./goals.js";
 import { updates, honours } from "./bulletin.js";
 import { mixer, subtitle } from "./voices.js";
 import { themes } from "./mishaps.js";
@@ -406,10 +407,10 @@ function menu(next, sel = 0) {
     title = "PAUSED";
     description = "CHANNEL 34  /  " + game.product.name;
     info =
-      "<h2>TONIGHT’S TARGETS</h2>" +
+      "<h2>WIN WITH ONE STAR" + (s.boss ? " + 50% OF VIEWERS" : "") + "</h2>" +
       goals.map((v, i) => "<p><b>" + "★".repeat(i + 1) + "</b> " + dollars(v) + "</p>").join("") +
       "Current sales • " +
-      dollars(s.money);
+      dollars(s.money) + (s.boss ? "　•　Viewers " + viewerPercent(s) + "%" : "");
     if (s.career)
       info +=
         "<hr><h2>BONUS　+$500</h2>" +
@@ -457,10 +458,16 @@ function menu(next, sel = 0) {
     info =
       "<h2>STUDIO MONITOR</h2><p>Low turns off shadows. High renders the studio at full resolution.</p><p>Camera field marks the floor visible to the audience.</p><p>Retro TV adds a vignette and scan lines. Sound controls effects. Voices controls dialogue. M mutes music.</p><h2>SOUNDTRACK</h2><p>Menus · Shop-tacular!<br>Shows · Sändningen från 1974</p>";
   } else if (next === "results") {
-    title = "THAT’S A WRAP!";
+    const { won, stars, remaining, target, viewers } = showGoal(s, goals);
+    title = won ? "SHOW WON!" : "SHOW LOST";
     description = "CHANNEL 34  /  LATE NIGHT DEALS";
-    const stars = wonShow(s) ? goals.filter((v) => Math.round(s.money) >= v).length : 0;
     if (s.career) description = game.level.name.toUpperCase() + "　/　" + studios[s.studio].toUpperCase();
+    let advice = stars === 3 ? "★ Prime-time material!" : "Next star at " + dollars(goals[stars]);
+    if (!viewers) advice = "Keep the Host and product in shot to win back viewers.";
+    else if (!won)
+      advice = s.cancelled
+        ? "Restock as Loader. Cancelled orders earn nothing."
+        : "Match each pitch to the product. More hype brings more orders.";
     info =
       "<h2>SALES BY SEGMENT</h2>" +
       game.lineup
@@ -486,11 +493,7 @@ function menu(next, sel = 0) {
       "</b> calls taken  ·  <b>" +
       s.failures +
       "</b> outages<p></p>" +
-      (!wonShow(s)
-        ? "MegaMart wins · Need 50% viewers"
-        : stars === 3
-          ? "★ Prime-time material!"
-          : "Next star at " + dollars(goals[stars]));
+      advice;
     info +=
       "<p><b>" +
       s.sent +
@@ -504,6 +507,7 @@ function menu(next, sel = 0) {
       s.comebacks +
       " comebacks</p>";
     if (s.sale) info += "<p>OOPS SALE included　" + money(s.sale) + "</p>";
+    let outcome = s.career ? "Host’s career" : "Practice show · No career progress";
     if (s.career && (!net || net.host) && career.receipt) {
       const bill = career.receipt;
       info +=
@@ -526,35 +530,28 @@ function menu(next, sel = 0) {
         "　 /　 Balance " +
         money(career.data.cash) +
         "</b>";
-      panel =
-        '<div style="position:absolute;left:110px;top:370px;font-size:29px">' +
-        (bill.unlocked
-          ? "★ UNLOCKED　" + levels[s.level + 1].name
-          : stars && s.level === levels.length - 1
-            ? "★ MEGAMART DEFEATED!"
-            : bill.record
-              ? "NEW PERSONAL BEST"
-              : "SHOW COMPLETE") +
-        "<small>" +
-        career.status +
-        "</small></div>";
+      const next = levels[s.level + 1];
+      outcome = (!won
+        ? "Retry for a star"
+        : bill.unlocked
+          ? "Unlocked · " + next.name
+          : !next
+            ? "MegaMart defeated!"
+            : !career.open(s.level + 1)
+              ? "Next studio · " + career.total + " / " + gates[next.studio] + " ★"
+              : bill.record ? "New personal best" : "Show complete") + "　·　" + career.status;
     }
-    panel +=
-      '<div style="position:absolute;left:110px;top:230px;font-size:80px;color:var(--y)">' +
-      ("★".repeat(stars) + "☆".repeat(3 - stars)) +
-      "  " +
-      dollars(s.money) +
-      "</div>";
-    items = [
-      ...(s.career
-        ? [
-            ["TV GUIDE", "guide"],
-            ["THE OFFICE", "staff"],
-            ["REPLAY", "replay"],
-          ]
-        : [["REPLAY", s.auto ? "auto" : "start"]]),
-      ["MAIN MENU", "title"],
-    ];
+    const saleResult = remaining ? dollars(remaining) + " short of " + dollars(target) : dollars(target) + " goal met";
+    const duel = s.boss ? "　·　" + viewerPercent(s) + "% viewers " + (viewers ? "✓" : "(need 50%)") : "";
+    panel = `<div id="verdict">
+      <strong>${"★".repeat(stars)}${"☆".repeat(3 - stars)}　${dollars(s.money)}</strong>
+      <b class="${won ? "won" : "lost"}">${saleResult}${duel}</b>
+      <div>${outcome}</div></div>`;
+    const replay = ["REPLAY", s.career ? "replay" : s.auto ? "auto" : "start"];
+    items = s.career ? [["TV GUIDE", "guide"], ["THE OFFICE", "staff"]] : [];
+    if (won) items.push(replay);
+    else items.unshift(replay);
+    items.push(["MAIN MENU", "title"]);
   }
   if (next === "results") panel += honours(s, net?.board);
   if (net && next === "results") {
@@ -1033,10 +1030,16 @@ function hud() {
                       ? "BOT SHOW  •  SELECT A ROLE TO JOIN"
                       : "",
   );
-  html(
-    "sales",
-    "SALES<strong>" + dollars(s.money) + "</strong>" + s.orders + " orders · " + s.calls + " calls waiting",
-  );
+  const goal = showGoal(s, game.goals);
+  const targetLabel = goal.remaining ? "SALES GOAL" : "SALES GOAL MET";
+  const status = goal.remaining
+    ? dollars(goal.remaining) + " to go"
+    : !goal.viewers ? "Need 50% of viewers" : "Finish the show";
+  html("sales", `<header>★ ${targetLabel}<span>${status}</span></header>
+    <strong>${dollars(goal.sales)} <i>/ ${dollars(goal.target)}</i></strong>
+    <div role="progressbar" aria-label="Sales goal" aria-valuenow="${Math.min(goal.sales, goal.target)}"
+      aria-valuemax="${goal.target}"><i style="width:${goal.percent}%"></i></div>
+    ${s.orders} orders · ${s.calls} calls waiting`);
   html(
     "roles",
     roles
@@ -1151,7 +1154,6 @@ function hud() {
           ? "<b>SALES　+" + 13 * fast.length + "%</b><div>" + fast.join(" · ") + "</div>"
           : ""),
   );
-  const goal = game.goals.find((v) => v > Math.round(s.money));
   html(
     "event",
     crash
@@ -1196,8 +1198,7 @@ function hud() {
       s.boxes +
       " · Crowd " +
       Math.round(s.audience) +
-      "<br>★ " +
-      (goal ? "Reach " + dollars(goal) : "All goals met!"),
+      (goal.won ? "<br>★ " + (game.goals[goal.stars] ? "Next star at " + dollars(game.goals[goal.stars]) : "All stars earned!") : ""),
   );
   let label = roles[r] || "ALL BOTS",
     body = "";
@@ -1356,7 +1357,7 @@ function hud() {
         : "<small>V　Full screen · E　Reframe</small>");
   if (on && s.muteUntil > s.time && r === 6) director = "<label>MIC CUT OUT</label>E　Restore the sound";
   const reports = updates(game, opts.full);
-  html("station", on ? meters(s) : "");
+  html("station", on || s.boss ? meters(s) : "");
   html("reports", reports);
   html("director", reports && !opts.full && s.role !== 0 ? "" : director);
   $("ui").classList.toggle("news", !!reports);

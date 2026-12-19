@@ -1,6 +1,7 @@
 // Kanalens ekonomi och tittarkampen. Endast värden uppdaterar matchen.
 import data from "./show.json" with { type: "json" };
 import { talk } from "./dispatch.js";
+import { viewerPercent } from "./goals.js";
 export const studios = ["Mom's Garage", "Channel 34", "The Mall"];
 export const gates = [0, 15, 40];
 export const suppliers = [
@@ -28,7 +29,6 @@ export const traits = [
   "Pitch perfect",
   "Charmer",
 ];
-export const wonShow = (s) => !s.boss || s.share >= 50;
 export function channel(config) {
   const level = data.levels[config?.level ?? 0];
   return {
@@ -81,9 +81,9 @@ export function meters(s) {
   const sp = sponsors[s.sponsor];
   const rival = s.boss
     ? '<div class="duel"><b>CH 34　' +
-      Math.round(s.share) +
-      "%</b><b>MEGAMART　" +
-      (100 - Math.round(s.share)) +
+      viewerPercent(s) +
+      "% · NEED 50%</b><b>MEGAMART　" +
+      (100 - viewerPercent(s)).toFixed(1) +
       '%</b><div><i style="width:' +
       s.share +
       '%"></i></div></div>'
