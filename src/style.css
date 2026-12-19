@@ -1948,3 +1948,365 @@ h3 {
   font-size: 21px;
   margin-top: 10px;
 }
+
+/* Levande startmeny. Strålarna snurrar, ljusen pulserar i takt med låten och studion rör sig med musen. */
+#title {
+  --beat: 0;
+  --mx: 0;
+  --my: 0;
+  background: #d9541f;
+  overflow: hidden;
+}
+#title > * {
+  position: absolute;
+}
+.rays {
+  left: calc(52% - 1700px);
+  top: calc(62% - 1700px);
+  width: 3400px;
+  height: 3400px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#e86a33 0 7.5deg, #d9541f 7.5deg 15deg);
+  translate: calc(var(--mx) * -36px) calc(var(--my) * -22px);
+  animation: rays 150s linear infinite;
+  will-change: transform;
+}
+@keyframes rays {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.glow {
+  inset: 0;
+  background: radial-gradient(circle at 52% 58%, #ffd98a 0, #ffc46a66 22%, #0000 52%);
+  opacity: calc(0.22 + var(--beat) * 0.5);
+  pointer-events: none;
+}
+.shade {
+  inset: 0;
+  background: linear-gradient(transparent 62%, #3a2618 92%);
+}
+.beam {
+  top: -160px;
+  width: 560px;
+  height: 1500px;
+  background: linear-gradient(#fff4d0bb, #fff4d000 85%);
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  transform-origin: 50% 0;
+  mix-blend-mode: soft-light;
+  opacity: calc(0.55 + var(--beat) * 0.45);
+  pointer-events: none;
+  animation: sweep 11s ease-in-out infinite alternate;
+}
+.beam.left {
+  left: 620px;
+}
+.beam.right {
+  left: 1240px;
+  animation-delay: -6s;
+  animation-direction: alternate-reverse;
+}
+@keyframes sweep {
+  from {
+    transform: rotate(-28deg);
+  }
+  to {
+    transform: rotate(24deg);
+  }
+}
+.bulbs {
+  left: 0;
+  right: 0;
+  height: 24px;
+  background:
+    radial-gradient(circle, #fff6d2 0 4px, #f2c14e 5px 7px, #0000 8px) 0 0 / 56px 24px repeat-x,
+    radial-gradient(circle, #8a4a1e 0 5px, #0000 6px) 28px 0 / 56px 24px repeat-x;
+  filter: drop-shadow(0 0 calc(4px + var(--beat) * 10px) #ffd66b);
+  animation: chase 0.9s steps(1) infinite;
+}
+.bulbs.top {
+  top: 12px;
+}
+.bulbs.bottom {
+  bottom: 70px;
+  animation-direction: reverse;
+  opacity: 0.85;
+}
+@keyframes chase {
+  50% {
+    background-position:
+      28px 0,
+      0 0;
+  }
+}
+#title .logo {
+  scale: calc(1 + var(--beat) * 0.035);
+  transform-origin: 38% 60%;
+  white-space: nowrap;
+}
+.logo span {
+  display: inline-block;
+}
+#title.live .logo span {
+  animation:
+    letter 0.75s cubic-bezier(0.3, 1.7, 0.5, 1) calc(var(--i) * 55ms) backwards,
+    wave 5s ease-in-out calc(1.4s + var(--i) * 70ms) infinite;
+}
+@keyframes letter {
+  from {
+    transform: translateY(-420px) rotate(-18deg) scale(1.3);
+    opacity: 0;
+  }
+}
+@keyframes wave {
+  0%,
+  14%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  6% {
+    translate: 0 -26px;
+    rotate: -5deg;
+  }
+}
+.sub s {
+  display: inline-block;
+  text-decoration: none;
+  color: var(--y);
+  animation: twinkle 2.8s linear infinite;
+}
+#title.live .sub {
+  animation: rise 0.6s ease-out 0.9s backwards;
+}
+@keyframes twinkle {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+    letter-spacing: 30px;
+  }
+}
+#title .star {
+  width: 619px;
+  height: 825px;
+  translate: calc(var(--mx) * 26px) calc(var(--my) * 10px);
+  scale: 1 calc(1 + var(--beat) * 0.03);
+  transform-origin: 50% 100%;
+  animation: sway 2.6s ease-in-out infinite alternate;
+}
+.star .pose {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+.star.hop .pose {
+  animation: hop 0.5s ease-out;
+}
+@keyframes sway {
+  from {
+    transform: rotate(-2.2deg);
+  }
+  to {
+    transform: rotate(2.2deg) translateY(-10px);
+  }
+}
+@keyframes hop {
+  30% {
+    transform: translateY(-70px) scale(0.96, 1.05);
+  }
+  70% {
+    transform: translateY(0) scale(1.06, 0.93);
+  }
+}
+#title .friend {
+  translate: calc(var(--mx) * 44px) calc(var(--my) * 16px);
+  transform-origin: 50% 100%;
+  animation: bounce 0.74s ease-in-out infinite alternate;
+}
+@keyframes bounce {
+  from {
+    transform: scaleX(-1) rotate(3deg);
+  }
+  to {
+    transform: scaleX(-1) rotate(-2deg) translateY(-14px) scaleY(1.02);
+  }
+}
+#title .set {
+  translate: calc(var(--mx) * -18px) calc(var(--my) * -12px);
+  animation: hover 5s ease-in-out infinite alternate;
+}
+#title.live .set {
+  animation:
+    switchOn 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 0.3s backwards,
+    hover 5s ease-in-out 1s infinite alternate;
+}
+@keyframes hover {
+  from {
+    transform: rotate(2deg);
+  }
+  to {
+    transform: rotate(0.6deg) translateY(-16px);
+  }
+}
+@keyframes switchOn {
+  from {
+    transform: rotate(14deg) scale(0.4);
+    opacity: 0;
+  }
+}
+.set i {
+  animation: onair 1.2s steps(1) infinite;
+}
+@keyframes onair {
+  50% {
+    color: #ffb4a6;
+    box-shadow: 0 0 0 #0000;
+  }
+  0% {
+    box-shadow: 0 0 18px #ff5a3c;
+  }
+}
+.cameo {
+  left: 0;
+  bottom: 150px;
+  height: 330px;
+  opacity: 0;
+  pointer-events: none;
+}
+.cameo.run,
+.cameo.peek {
+  opacity: 1;
+}
+.cameo.peek {
+  bottom: 70px;
+  height: 380px;
+}
+#confetti {
+  inset: 0;
+  pointer-events: none;
+}
+.ticker {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #1f110b;
+  border-top: 5px solid var(--y);
+  font-size: 25px;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+.ticker > b {
+  position: relative;
+  z-index: 1;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  padding: 0 24px;
+  background: var(--r);
+  color: var(--c);
+  letter-spacing: 4px;
+  box-shadow: 10px 0 16px #1f110b;
+}
+.ticker div {
+  display: flex;
+  gap: 26px;
+  padding-left: 26px;
+  animation: crawl 110s linear infinite;
+}
+.ticker span b {
+  color: var(--y);
+}
+.ticker i {
+  color: var(--o);
+  font-style: normal;
+}
+@keyframes crawl {
+  to {
+    transform: translateX(-50%);
+  }
+}
+#wrap[data-page="title"] #edition {
+  bottom: 104px;
+}
+#wrap[data-page="title"] #hints {
+  bottom: 100px;
+}
+#wrap[data-page="title"] #nowPlaying {
+  bottom: 160px;
+}
+#wrap[data-page="title"] #nav {
+  top: 340px;
+}
+#nav.enter button {
+  animation: slide 0.5s cubic-bezier(0.2, 1.4, 0.5, 1) backwards;
+}
+#nav.enter button:nth-child(2) {
+  animation-delay: 0.06s;
+}
+#nav.enter button:nth-child(3) {
+  animation-delay: 0.12s;
+}
+#nav.enter button:nth-child(4) {
+  animation-delay: 0.18s;
+}
+#nav.enter button:nth-child(5) {
+  animation-delay: 0.24s;
+}
+#nav.enter button:nth-child(6) {
+  animation-delay: 0.3s;
+}
+#nav.enter button:nth-child(7) {
+  animation-delay: 0.36s;
+}
+@keyframes slide {
+  from {
+    transform: translateX(-720px) skewX(-12deg);
+  }
+}
+#wrap[data-page="title"] #nav button {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.16s ease-out,
+    background 0.16s;
+}
+#wrap[data-page="title"] #nav button.sel:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, #0000 35%, #fff8 50%, #0000 65%);
+  animation: shine 2.4s ease-in-out infinite;
+}
+@keyframes shine {
+  from {
+    transform: translateX(-100%);
+  }
+  45%,
+  to {
+    transform: translateX(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #title *,
+  #title.live *,
+  #nav.enter button,
+  #wrap[data-page="title"] #nav button.sel:after {
+    animation: none !important;
+  }
+}
+#wrap[data-page="title"] #nav {
+  top: 330px;
+  gap: 10px;
+}
+#wrap[data-page="title"] #nav button {
+  padding: 8px 24px;
+}

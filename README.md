@@ -225,6 +225,10 @@ Bygget skapar `dist/index.html` och `dist/music/`. Testerna kör fem avsnitt med
 
 För att byta repliker, ändra `src/show.json` och kör `python3 voices.py` före bygget. Det kräver FFmpeg med filtret Flite och rösterna rms, slt, awb och kal16. Skriptet skapar `src/voices.mp3` och tidskoderna i `src/voices.json`. Båda filerna finns redan i repot för vanliga byggen. Web Audio läser in röstbanken vid första användarinteraktionen.
 
+### Startmenyn
+
+Startmenyn pulserar i takt med `music/shop-tacular.mp3`. Basslagen ligger förberäknade i `src/beat.json`, 30 värden per sekund, så att ingen ljudanalys behövs i webbläsaren. Byter du menylåt, kör `python3 beat.py` före bygget. Det kräver FFmpeg och NumPy. Animationerna finns i `src/title.js` och stängs av när systemet ber om minskad rörelse.
+
 ### Nätverkstest för utvecklare
 
 Värdens webbläsare kör simuleringen i 30 steg per sekund. I `src/room.js` fördelas roller och spelarens kommandon. Gäster skickar styrning och tar emot uppdateringar via WebRTC i `src/online.js`. Värden skickar normalt omkring 15 uppdateringar per sekund under sändningen. `src/pair.js` hanterar manuell anslutning och `src/lobby.js` visar spelarna och rolltavlan.
