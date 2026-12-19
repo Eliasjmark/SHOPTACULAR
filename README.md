@@ -1,6 +1,6 @@
 # SHOPTACULAR!
 
-**[▶ Spela senaste versionen](https://eliasjmark.github.io/SHOPTACULAR/)** · [Alla versioner](https://eliasjmark.github.io/SHOPTACULAR/docs/) · [Ladda ner v0.6.0 som ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.6.0/SHOPTACULAR-v0.6.0.zip)
+**[▶ Spela senaste versionen](https://eliasjmark.github.io/SHOPTACULAR/)** · [Alla versioner](https://eliasjmark.github.io/SHOPTACULAR/docs/) · [Ladda ner v0.6.1 som ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.6.1/SHOPTACULAR-v0.6.1.zip)
 
 ## När kunden själv kliver in i studion
 
@@ -168,6 +168,7 @@ Alla versioner går att starta direkt i webbläsaren. För att spela offline pac
 
 | Version | Spela | Bilder | Ändringar |
 | --- | --- | --- | --- |
+| v0.6.1 | [Starta](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.6.1/) · [ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.6.1/SHOPTACULAR-v0.6.1.zip) | [Startmeny](docs/v0.6.1/title.jpg) | [Levande startmeny](CHANGELOG.md#v061) |
 | v0.6.0 | [Starta](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.6.0/) · [ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.6.0/SHOPTACULAR-v0.6.0.zip) | [Kund](docs/v0.6.0/customer.jpg) · [Skandal-TV](docs/v0.6.0/scandal.jpg) · [Utmärkelser](docs/v0.6.0/team-results.jpg) | [Studio Mayhem](CHANGELOG.md#v060) |
 | v0.5.0 | [Starta](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.5.0/) · [ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.5.0/SHOPTACULAR-v0.5.0.zip) | [Publik](docs/v0.5.0/gasp.jpg) · [Lager](docs/v0.5.0/stockout.jpg) · [Katalog](docs/v0.5.0/office.jpg) | [Produktkaos och röster](CHANGELOG.md#v050) |
 | v0.4.0 | [Starta](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.4.0/) · [ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.4.0/SHOPTACULAR-v0.4.0.zip) | [Kamera](docs/v0.4.0/camera.jpg) · [Publik](docs/v0.4.0/crowd.jpg) · [Disco](docs/v0.4.0/disco.jpg) | [Handkamera och musik](CHANGELOG.md#v040) |
