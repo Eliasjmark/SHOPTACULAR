@@ -1,18 +1,39 @@
 import bank from "./voices.mp3";
 import cuts from "./voices.json" with { type: "json" };
-import data from "./show.json" with { type: "json" };
+import lines from "./lines.json" with { type: "json" };
 
 // Klipp spelas lokalt från en gemensam ljudfil. Bara händelser och tidpunkter synkas.
-export function subtitle(event) {
-  if (!event) return "";
-  const key = event.key;
-  if (key.startsWith("oops")) return data.products[Number(key.slice(4))]?.reaction || "";
-  if (/^p\d+\.\d$/.test(key)) {
-    const [id, line] = key.slice(1).split(".");
-    if (line === "5") return "Tonight only, $" + data.products[id].price + "!";
-    return data.products[id]?.lines[line] || "";
+// Varje replik kan ha flera tagningar ("late~3") med olika röster. Valet styrs av
+// händelsens tidpunkt så att alla datorer visar samma text och spelar samma röst.
+const takes = (key) => {
+  const list = [];
+  for (let n = 0; Object.hasOwn(cuts, n ? key + "~" + n : key); n++) list.push(n ? key + "~" + n : key);
+  return list;
+};
+const pools = new Map();
+function pool(key, id) {
+  const name = key + "@" + id;
+  if (!pools.has(name)) {
+    const list = takes(key);
+    // Kunderna nämner ibland varan som just säljs.
+    const own = { missing: "ask", late: "ask", saved: "thanks" }[key];
+    if (own) for (const k of takes(own + id)) list.push(k, k);
+    pools.set(name, list);
   }
-  return Object.hasOwn(data.voices, key) ? data.voices[key] : "";
+  return pools.get(name);
+}
+export function voiceKey(event, id = 0) {
+  if (!event) return "";
+  const list = pool(event.key, id);
+  if (list.length < 2) return event.key;
+  let h = Math.round((event.at || 0) * 1000);
+  for (const c of event.key) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return list[h % list.length];
+}
+export function subtitle(event, id = 0) {
+  if (!event) return "";
+  const key = voiceKey(event, id);
+  return Object.hasOwn(lines, key) ? lines[key] : "";
 }
 export function mixer() {
   let ctx,
@@ -58,13 +79,16 @@ export function mixer() {
     plays++;
   }
   function crowd(shock) {
-    for (let j = 0; j < 10; j++)
+    for (let j = 0; j < 10; j++) {
+      const key = (shock ? ["oh", "hey", "gasp"] : ["yay", "wow", "cheer"])[j % 3],
+        all = takes(key);
       clip(
-        (shock ? ["oh", "hey", "gasp"] : ["yay", "wow", "cheer"])[j % 3],
+        all[(j * 3 + plays) % all.length],
         0.14,
         0.93 + j * 0.017,
         0.04 + ((j * 7) % 11) * 0.043,
       );
+    }
   }
   function boom(id) {
     const f = [
@@ -142,14 +166,14 @@ export function mixer() {
     const crash = s.burst != null && s.time - s.burst < 2.8;
     if (c && c.at !== customer && s.time - c.at < 4 && (!crash || c.key === "police")) {
       customer = c.at;
-      if (opts.voices) clip(c.key, 1, 1, 0, true);
+      if (opts.voices) clip(voiceKey(c, s.ids[s.index]), 1, 1, 0, true);
     }
     if (l && l.at !== stamp && s.time - l.at < 2.3) {
       const reaction = l.key.startsWith("oops");
       if (c?.key === "police" && s.time - c.at < 2.3) return;
       if (!reaction && (crash || (c && s.time - c.at < 2.6))) return;
       stamp = l.at;
-      if (opts.voices) clip(l.key, 1.05, 1, reaction ? 0.56 : 0, true);
+      if (opts.voices) clip(voiceKey(l, s.ids[s.index]), 1.05, 1, reaction ? 0.56 : 0, true);
     }
   }
   return {

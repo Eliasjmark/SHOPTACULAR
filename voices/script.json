@@ -1,0 +1,3878 @@
+[
+ {
+  "key": "p0.0",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Meet the king of smoothies!",
+  "text": "Meet the king of smoothies!"
+ },
+ {
+  "key": "p0.1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] From ice to snow in one second!",
+  "text": "From ice to snow in one second!"
+ },
+ {
+  "key": "p0.2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[mischievously] That's not foam, that's freshness!",
+  "text": "That's not foam, that's freshness!"
+ },
+ {
+  "key": "p0.3",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[warmly] Three speeds. Four if you're brave!",
+  "text": "Three speeds. Four if you're brave!"
+ },
+ {
+  "key": "p0.4",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Call for ice-cold deals!",
+  "text": "Call for ice-cold deals!"
+ },
+ {
+  "key": "p0.5",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Tonight only, $39.99!",
+  "text": "Tonight only, $39.99!"
+ },
+ {
+  "key": "p0.5~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] All of this... for just $39.99!",
+  "text": "All of this... for just $39.99!"
+ },
+ {
+  "key": "p0.5~2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Only $39.99! Operators are standing by!",
+  "text": "Only $39.99! Operators are standing by!"
+ },
+ {
+  "key": "p1.0",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Put breakfast on fast forward!",
+  "text": "Put breakfast on fast forward!"
+ },
+ {
+  "key": "p1.1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Four golden slices a second!",
+  "text": "Four golden slices a second!"
+ },
+ {
+  "key": "p1.2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[mischievously] Breakfast delivered by air!",
+  "text": "Breakfast delivered by air!"
+ },
+ {
+  "key": "p1.3",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[warmly] Even the crust comes out smiling!",
+  "text": "Even the crust comes out smiling!"
+ },
+ {
+  "key": "p1.4",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Dial now for hot toast!",
+  "text": "Dial now for hot toast!"
+ },
+ {
+  "key": "p1.5",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Tonight only, $24.99!",
+  "text": "Tonight only, $24.99!"
+ },
+ {
+  "key": "p1.5~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] All of this... for just $24.99!",
+  "text": "All of this... for just $24.99!"
+ },
+ {
+  "key": "p1.5~2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Only $24.99! Operators are standing by!",
+  "text": "Only $24.99! Operators are standing by!"
+ },
+ {
+  "key": "p2.0",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Your carpet just hired a butler!",
+  "text": "Your carpet just hired a butler!"
+ },
+ {
+  "key": "p2.1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] See that foam? Gone in one pass!",
+  "text": "See that foam? Gone in one pass!"
+ },
+ {
+  "key": "p2.2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[laughs] It's chasing dirt across the county!",
+  "text": "It's chasing dirt across the county!"
+ },
+ {
+  "key": "p2.3",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[warmly] It even cleans under the couch!",
+  "text": "It even cleans under the couch!"
+ },
+ {
+  "key": "p2.4",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Call for spotless floors!",
+  "text": "Call for spotless floors!"
+ },
+ {
+  "key": "p2.5",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Tonight only, $59.99!",
+  "text": "Tonight only, $59.99!"
+ },
+ {
+  "key": "p2.5~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] All of this... for just $59.99!",
+  "text": "All of this... for just $59.99!"
+ },
+ {
+  "key": "p2.5~2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Only $59.99! Operators are standing by!",
+  "text": "Only $59.99! Operators are standing by!"
+ },
+ {
+  "key": "p3.0",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Big hair starts here!",
+  "text": "Big hair starts here!"
+ },
+ {
+  "key": "p3.1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] One perm in ten seconds!",
+  "text": "One perm in ten seconds!"
+ },
+ {
+  "key": "p3.2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[mischievously] That tingle means volume!",
+  "text": "That tingle means volume!"
+ },
+ {
+  "key": "p3.3",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[warmly] Every day is a salon day!",
+  "text": "Every day is a salon day!"
+ },
+ {
+  "key": "p3.4",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Dial for a brand new look!",
+  "text": "Dial for a brand new look!"
+ },
+ {
+  "key": "p3.5",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Tonight only, $34.99!",
+  "text": "Tonight only, $34.99!"
+ },
+ {
+  "key": "p3.5~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] All of this... for just $34.99!",
+  "text": "All of this... for just $34.99!"
+ },
+ {
+  "key": "p3.5~2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Only $34.99! Operators are standing by!",
+  "text": "Only $34.99! Operators are standing by!"
+ },
+ {
+  "key": "p4.0",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Put spring in your step!",
+  "text": "Put spring in your step!"
+ },
+ {
+  "key": "p4.1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Leap the counter in one bound!",
+  "text": "Leap the counter in one bound!"
+ },
+ {
+  "key": "p4.2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[mischievously] That bounce is included!",
+  "text": "That bounce is included!"
+ },
+ {
+  "key": "p4.3",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[warmly] Reach the top shelf in style!",
+  "text": "Reach the top shelf in style!"
+ },
+ {
+  "key": "p4.4",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Call for a pair of boots!",
+  "text": "Call for a pair of boots!"
+ },
+ {
+  "key": "p4.5",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Tonight only, $44.99!",
+  "text": "Tonight only, $44.99!"
+ },
+ {
+  "key": "p4.5~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] All of this... for just $44.99!",
+  "text": "All of this... for just $44.99!"
+ },
+ {
+  "key": "p4.5~2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Only $44.99! Operators are standing by!",
+  "text": "Only $44.99! Operators are standing by!"
+ },
+ {
+  "key": "p5.0",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] A breeze in a box!",
+  "text": "A breeze in a box!"
+ },
+ {
+  "key": "p5.1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Feel that mountain air!",
+  "text": "Feel that mountain air!"
+ },
+ {
+  "key": "p5.2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[mischievously] Our scripts are taking flight!",
+  "text": "Our scripts are taking flight!"
+ },
+ {
+  "key": "p5.3",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[warmly] Stay cool all summer!",
+  "text": "Stay cool all summer!"
+ },
+ {
+  "key": "p5.4",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Call for a cooler home!",
+  "text": "Call for a cooler home!"
+ },
+ {
+  "key": "p5.5",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Tonight only, $29.99!",
+  "text": "Tonight only, $29.99!"
+ },
+ {
+  "key": "p5.5~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] All of this... for just $29.99!",
+  "text": "All of this... for just $29.99!"
+ },
+ {
+  "key": "p5.5~2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Only $29.99! Operators are standing by!",
+  "text": "Only $29.99! Operators are standing by!"
+ },
+ {
+  "key": "p6.0",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Dessert is served!",
+  "text": "Dessert is served!"
+ },
+ {
+  "key": "p6.1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Watch that chocolate cascade!",
+  "text": "Watch that chocolate cascade!"
+ },
+ {
+  "key": "p6.2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[mischievously] Free samples on the floor!",
+  "text": "Free samples on the floor!"
+ },
+ {
+  "key": "p6.3",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[warmly] Dip a whole dozen berries!",
+  "text": "Dip a whole dozen berries!"
+ },
+ {
+  "key": "p6.4",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Dial for a sweeter night!",
+  "text": "Dial for a sweeter night!"
+ },
+ {
+  "key": "p6.5",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Tonight only, $54.99!",
+  "text": "Tonight only, $54.99!"
+ },
+ {
+  "key": "p6.5~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] All of this... for just $54.99!",
+  "text": "All of this... for just $54.99!"
+ },
+ {
+  "key": "p6.5~2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Only $54.99! Operators are standing by!",
+  "text": "Only $54.99! Operators are standing by!"
+ },
+ {
+  "key": "p7.0",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] A party in every bottle!",
+  "text": "A party in every bottle!"
+ },
+ {
+  "key": "p7.1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] A bathtub full of bubbles!",
+  "text": "A bathtub full of bubbles!"
+ },
+ {
+  "key": "p7.2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[mischievously] The party just got bigger!",
+  "text": "The party just got bigger!"
+ },
+ {
+  "key": "p7.3",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[warmly] Turn bath time into showtime!",
+  "text": "Turn bath time into showtime!"
+ },
+ {
+  "key": "p7.4",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Call for a mountain of suds!",
+  "text": "Call for a mountain of suds!"
+ },
+ {
+  "key": "p7.5",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Tonight only, $49.99!",
+  "text": "Tonight only, $49.99!"
+ },
+ {
+  "key": "p7.5~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] All of this... for just $49.99!",
+  "text": "All of this... for just $49.99!"
+ },
+ {
+  "key": "p7.5~2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Only $49.99! Operators are standing by!",
+  "text": "Only $49.99! Operators are standing by!"
+ },
+ {
+  "key": "p8.0",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Dance away the dust!",
+  "text": "Dance away the dust!"
+ },
+ {
+  "key": "p8.1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] One spin and the floor shines!",
+  "text": "One spin and the floor shines!"
+ },
+ {
+  "key": "p8.2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[mischievously] Those records are free samples!",
+  "text": "Those records are free samples!"
+ },
+ {
+  "key": "p8.3",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[warmly] Turn the kitchen into a disco!",
+  "text": "Turn the kitchen into a disco!"
+ },
+ {
+  "key": "p8.4",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Call for a cleaner dance floor!",
+  "text": "Call for a cleaner dance floor!"
+ },
+ {
+  "key": "p8.5",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Tonight only, $32.99!",
+  "text": "Tonight only, $32.99!"
+ },
+ {
+  "key": "p8.5~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] All of this... for just $32.99!",
+  "text": "All of this... for just $32.99!"
+ },
+ {
+  "key": "p8.5~2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Only $32.99! Operators are standing by!",
+  "text": "Only $32.99! Operators are standing by!"
+ },
+ {
+  "key": "p9.0",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Dinner stirs itself!",
+  "text": "Dinner stirs itself!"
+ },
+ {
+  "key": "p9.1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Soup in ten seconds flat!",
+  "text": "Soup in ten seconds flat!"
+ },
+ {
+  "key": "p9.2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[mischievously] Just a little extra seasoning!",
+  "text": "Just a little extra seasoning!"
+ },
+ {
+  "key": "p9.3",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[warmly] Never stir a pot again!",
+  "text": "Never stir a pot again!"
+ },
+ {
+  "key": "p9.4",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Call for a hot dinner!",
+  "text": "Call for a hot dinner!"
+ },
+ {
+  "key": "p9.5",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Tonight only, $48.99!",
+  "text": "Tonight only, $48.99!"
+ },
+ {
+  "key": "p9.5~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] All of this... for just $48.99!",
+  "text": "All of this... for just $48.99!"
+ },
+ {
+  "key": "p9.5~2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Only $48.99! Operators are standing by!",
+  "text": "Only $48.99! Operators are standing by!"
+ },
+ {
+  "key": "p10.0",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Paint the night fantastic!",
+  "text": "Paint the night fantastic!"
+ },
+ {
+  "key": "p10.1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Daylight in a single coat!",
+  "text": "Daylight in a single coat!"
+ },
+ {
+  "key": "p10.2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[mischievously] The floor needed a new colour!",
+  "text": "The floor needed a new colour!"
+ },
+ {
+  "key": "p10.3",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[warmly] See your walls in the dark!",
+  "text": "See your walls in the dark!"
+ },
+ {
+  "key": "p10.4",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Dial for a brighter room!",
+  "text": "Dial for a brighter room!"
+ },
+ {
+  "key": "p10.5",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Tonight only, $28.99!",
+  "text": "Tonight only, $28.99!"
+ },
+ {
+  "key": "p10.5~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] All of this... for just $28.99!",
+  "text": "All of this... for just $28.99!"
+ },
+ {
+  "key": "p10.5~2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Only $28.99! Operators are standing by!",
+  "text": "Only $28.99! Operators are standing by!"
+ },
+ {
+  "key": "p11.0",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Meet your inner rock star!",
+  "text": "Meet your inner rock star!"
+ },
+ {
+  "key": "p11.1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Studio sound with one button!",
+  "text": "Studio sound with one button!"
+ },
+ {
+  "key": "p11.2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[mischievously] That squeal means it works!",
+  "text": "That squeal means it works!"
+ },
+ {
+  "key": "p11.3",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[warmly] A concert in your living room!",
+  "text": "A concert in your living room!"
+ },
+ {
+  "key": "p11.4",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Call to sing your heart out!",
+  "text": "Call to sing your heart out!"
+ },
+ {
+  "key": "p11.5",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Tonight only, $54.99!",
+  "text": "Tonight only, $54.99!"
+ },
+ {
+  "key": "p11.5~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] All of this... for just $54.99!",
+  "text": "All of this... for just $54.99!"
+ },
+ {
+  "key": "p11.5~2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Only $54.99! Operators are standing by!",
+  "text": "Only $54.99! Operators are standing by!"
+ },
+ {
+  "key": "p12.0",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Meet your new lawn butler!",
+  "text": "Meet your new lawn butler!"
+ },
+ {
+  "key": "p12.1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] A perfect lawn in one pass!",
+  "text": "A perfect lawn in one pass!"
+ },
+ {
+  "key": "p12.2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[panicked] Run! It thinks you are grass!",
+  "text": "Run! It thinks you are grass!"
+ },
+ {
+  "key": "p12.3",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[warmly] Stripes without the sweat!",
+  "text": "Stripes without the sweat!"
+ },
+ {
+  "key": "p12.4",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Call now, it delivers itself!",
+  "text": "Call now, it delivers itself!"
+ },
+ {
+  "key": "p12.5",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Tonight only, $69.99!",
+  "text": "Tonight only, $69.99!"
+ },
+ {
+  "key": "p12.5~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] All of this... for just $69.99!",
+  "text": "All of this... for just $69.99!"
+ },
+ {
+  "key": "p12.5~2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Only $69.99! Operators are standing by!",
+  "text": "Only $69.99! Operators are standing by!"
+ },
+ {
+  "key": "p13.0",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Finally, a pet that listens!",
+  "text": "Finally, a pet that listens!"
+ },
+ {
+  "key": "p13.1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[softly] Stay. Good boy!",
+  "text": "Stay. Good boy!"
+ },
+ {
+  "key": "p13.2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[mischievously] One at a time, rock lovers!",
+  "text": "One at a time, rock lovers!"
+ },
+ {
+  "key": "p13.3",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[warmly] No food. No walks. No mess!",
+  "text": "No food. No walks. No mess!"
+ },
+ {
+  "key": "p13.4",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Call and adopt a rock today!",
+  "text": "Call and adopt a rock today!"
+ },
+ {
+  "key": "p13.5",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Tonight only, $19.99!",
+  "text": "Tonight only, $19.99!"
+ },
+ {
+  "key": "p13.5~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] All of this... for just $19.99!",
+  "text": "All of this... for just $19.99!"
+ },
+ {
+  "key": "p13.5~2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Only $19.99! Operators are standing by!",
+  "text": "Only $19.99! Operators are standing by!"
+ },
+ {
+  "key": "p14.0",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Take your bedroom camping!",
+  "text": "Take your bedroom camping!"
+ },
+ {
+  "key": "p14.1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] One tug and you are home!",
+  "text": "One tug and you are home!"
+ },
+ {
+  "key": "p14.2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[mischievously] We just became an indoor campsite!",
+  "text": "We just became an indoor campsite!"
+ },
+ {
+  "key": "p14.3",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[warmly] Sleeps four, folds for one!",
+  "text": "Sleeps four, folds for one!"
+ },
+ {
+  "key": "p14.4",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Call before the rain does!",
+  "text": "Call before the rain does!"
+ },
+ {
+  "key": "p14.5",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Tonight only, $49.99!",
+  "text": "Tonight only, $49.99!"
+ },
+ {
+  "key": "p14.5~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] All of this... for just $49.99!",
+  "text": "All of this... for just $49.99!"
+ },
+ {
+  "key": "p14.5~2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Only $49.99! Operators are standing by!",
+  "text": "Only $49.99! Operators are standing by!"
+ },
+ {
+  "key": "p15.0",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Give your cat a new hobby!",
+  "text": "Give your cat a new hobby!"
+ },
+ {
+  "key": "p15.1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Watch that little acrobat!",
+  "text": "Watch that little acrobat!"
+ },
+ {
+  "key": "p15.2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[mischievously] Somebody hide the tuna!",
+  "text": "Somebody hide the tuna!"
+ },
+ {
+  "key": "p15.3",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[warmly] Tire out even a tiger!",
+  "text": "Tire out even a tiger!"
+ },
+ {
+  "key": "p15.4",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Call for nine lives of fun!",
+  "text": "Call for nine lives of fun!"
+ },
+ {
+  "key": "p15.5",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Tonight only, $26.99!",
+  "text": "Tonight only, $26.99!"
+ },
+ {
+  "key": "p15.5~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] All of this... for just $26.99!",
+  "text": "All of this... for just $26.99!"
+ },
+ {
+  "key": "p15.5~2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Only $26.99! Operators are standing by!",
+  "text": "Only $26.99! Operators are standing by!"
+ },
+ {
+  "key": "p16.0",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Sit down and float away!",
+  "text": "Sit down and float away!"
+ },
+ {
+  "key": "p16.1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Ten fingers of pure bliss!",
+  "text": "Ten fingers of pure bliss!"
+ },
+ {
+  "key": "p16.2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[trembling voice] My teeth are dancing!",
+  "text": "My teeth are dancing!"
+ },
+ {
+  "key": "p16.3",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[warmly] A holiday for your spine!",
+  "text": "A holiday for your spine!"
+ },
+ {
+  "key": "p16.4",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Call for a front row seat!",
+  "text": "Call for a front row seat!"
+ },
+ {
+  "key": "p16.5",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Tonight only, $79.99!",
+  "text": "Tonight only, $79.99!"
+ },
+ {
+  "key": "p16.5~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] All of this... for just $79.99!",
+  "text": "All of this... for just $79.99!"
+ },
+ {
+  "key": "p16.5~2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Only $79.99! Operators are standing by!",
+  "text": "Only $79.99! Operators are standing by!"
+ },
+ {
+  "key": "p17.0",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Breakfast has cleared for takeoff!",
+  "text": "Breakfast has cleared for takeoff!"
+ },
+ {
+  "key": "p17.1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] No hands, no spills!",
+  "text": "No hands, no spills!"
+ },
+ {
+  "key": "p17.2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[mischievously] Coffee is coming in hot!",
+  "text": "Coffee is coming in hot!"
+ },
+ {
+  "key": "p17.3",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[warmly] Table service at any altitude!",
+  "text": "Table service at any altitude!"
+ },
+ {
+  "key": "p17.4",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Dial now for a flying start!",
+  "text": "Dial now for a flying start!"
+ },
+ {
+  "key": "p17.5",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Tonight only, $42.99!",
+  "text": "Tonight only, $42.99!"
+ },
+ {
+  "key": "p17.5~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] All of this... for just $42.99!",
+  "text": "All of this... for just $42.99!"
+ },
+ {
+  "key": "p17.5~2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Only $42.99! Operators are standing by!",
+  "text": "Only $42.99! Operators are standing by!"
+ },
+ {
+  "key": "p18.0",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Meet the fridge that speaks!",
+  "text": "Meet the fridge that speaks!"
+ },
+ {
+  "key": "p18.1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Good evening, America!",
+  "text": "Good evening, America!"
+ },
+ {
+  "key": "p18.2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[sarcastic] Ignore it, it is just bitter!",
+  "text": "Ignore it, it is just bitter!"
+ },
+ {
+  "key": "p18.3",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[warmly] Fresh food and fresh gossip!",
+  "text": "Fresh food and fresh gossip!"
+ },
+ {
+  "key": "p18.4",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Call before it changes its mind!",
+  "text": "Call before it changes its mind!"
+ },
+ {
+  "key": "p18.5",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Tonight only, $89.99!",
+  "text": "Tonight only, $89.99!"
+ },
+ {
+  "key": "p18.5~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] All of this... for just $89.99!",
+  "text": "All of this... for just $89.99!"
+ },
+ {
+  "key": "p18.5~2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Only $89.99! Operators are standing by!",
+  "text": "Only $89.99! Operators are standing by!"
+ },
+ {
+  "key": "p19.0",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Your very own garden guard!",
+  "text": "Your very own garden guard!"
+ },
+ {
+  "key": "p19.1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Not a pigeon in sight!",
+  "text": "Not a pigeon in sight!"
+ },
+ {
+  "key": "p19.2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[mischievously] Who moved the little guy?",
+  "text": "Who moved the little guy?"
+ },
+ {
+  "key": "p19.3",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[warmly] He never takes a night off!",
+  "text": "He never takes a night off!"
+ },
+ {
+  "key": "p19.4",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Call for a tiny bodyguard!",
+  "text": "Call for a tiny bodyguard!"
+ },
+ {
+  "key": "p19.5",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Tonight only, $36.99!",
+  "text": "Tonight only, $36.99!"
+ },
+ {
+  "key": "p19.5~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] All of this... for just $36.99!",
+  "text": "All of this... for just $36.99!"
+ },
+ {
+  "key": "p19.5~2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Only $36.99! Operators are standing by!",
+  "text": "Only $36.99! Operators are standing by!"
+ },
+ {
+  "key": "p20.0",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Who brought the movies?",
+  "text": "Who brought the movies?"
+ },
+ {
+  "key": "p20.1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Hot popcorn, no stove!",
+  "text": "Hot popcorn, no stove!"
+ },
+ {
+  "key": "p20.2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[panicked] Okay, duck! It's still popping!",
+  "text": "Okay, duck! It's still popping!"
+ },
+ {
+  "key": "p20.3",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[warmly] Even the last kernel pops.",
+  "text": "Even the last kernel pops."
+ },
+ {
+  "key": "p20.4",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Call before we eat it all!",
+  "text": "Call before we eat it all!"
+ },
+ {
+  "key": "p20.5",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Tonight only, $28.99!",
+  "text": "Tonight only, $28.99!"
+ },
+ {
+  "key": "p20.5~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] All of this... for just $28.99!",
+  "text": "All of this... for just $28.99!"
+ },
+ {
+  "key": "p20.5~2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Only $28.99! Operators are standing by!",
+  "text": "Only $28.99! Operators are standing by!"
+ },
+ {
+  "key": "p21.0",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Breakfast just got brighter!",
+  "text": "Breakfast just got brighter!"
+ },
+ {
+  "key": "p21.1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Not a drop left in the peel.",
+  "text": "Not a drop left in the peel."
+ },
+ {
+  "key": "p21.2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[mischievously] That's a fast orange!",
+  "text": "That's a fast orange!"
+ },
+ {
+  "key": "p21.3",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[warmly] Look, no seeds!",
+  "text": "Look, no seeds!"
+ },
+ {
+  "key": "p21.4",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Give your mornings a squeeze!",
+  "text": "Give your mornings a squeeze!"
+ },
+ {
+  "key": "p21.5",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Tonight only, $43.99!",
+  "text": "Tonight only, $43.99!"
+ },
+ {
+  "key": "p21.5~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] All of this... for just $43.99!",
+  "text": "All of this... for just $43.99!"
+ },
+ {
+  "key": "p21.5~2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Only $43.99! Operators are standing by!",
+  "text": "Only $43.99! Operators are standing by!"
+ },
+ {
+  "key": "p22.0",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Smile, you're on television!",
+  "text": "Smile, you're on television!"
+ },
+ {
+  "key": "p22.1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Watch the picture appear.",
+  "text": "Watch the picture appear."
+ },
+ {
+  "key": "p22.2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[laughs] Somebody cover the lens!",
+  "text": "Somebody cover the lens!"
+ },
+ {
+  "key": "p22.3",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[warmly] A whole album in your pocket.",
+  "text": "A whole album in your pocket."
+ },
+ {
+  "key": "p22.4",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Order one for the holidays!",
+  "text": "Order one for the holidays!"
+ },
+ {
+  "key": "p22.5",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Tonight only, $59.99!",
+  "text": "Tonight only, $59.99!"
+ },
+ {
+  "key": "p22.5~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] All of this... for just $59.99!",
+  "text": "All of this... for just $59.99!"
+ },
+ {
+  "key": "p22.5~2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Only $59.99! Operators are standing by!",
+  "text": "Only $59.99! Operators are standing by!"
+ },
+ {
+  "key": "p23.0",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Meet your new alarm clock.",
+  "text": "Meet your new alarm clock."
+ },
+ {
+  "key": "p23.1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] You pick the time, it does the rest.",
+  "text": "You pick the time, it does the rest."
+ },
+ {
+  "key": "p23.2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] I'm awake! I'm awake!",
+  "text": "I'm awake! I'm awake!"
+ },
+ {
+  "key": "p23.3",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[warmly] Even Dad will hear this one.",
+  "text": "Even Dad will hear this one."
+ },
+ {
+  "key": "p23.4",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Call now, sleep in tomorrow!",
+  "text": "Call now, sleep in tomorrow!"
+ },
+ {
+  "key": "p23.5",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Tonight only, $32.99!",
+  "text": "Tonight only, $32.99!"
+ },
+ {
+  "key": "p23.5~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] All of this... for just $32.99!",
+  "text": "All of this... for just $32.99!"
+ },
+ {
+  "key": "p23.5~2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Only $32.99! Operators are standing by!",
+  "text": "Only $32.99! Operators are standing by!"
+ },
+ {
+  "key": "p24.0",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] How about a little snow in July?",
+  "text": "How about a little snow in July?"
+ },
+ {
+  "key": "p24.1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Shaved ice in seconds.",
+  "text": "Shaved ice in seconds."
+ },
+ {
+  "key": "p24.2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[mischievously] Careful, it's slippery!",
+  "text": "Careful, it's slippery!"
+ },
+ {
+  "key": "p24.3",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[warmly] Add your favorite syrup.",
+  "text": "Add your favorite syrup."
+ },
+ {
+  "key": "p24.4",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Go on, treat the kids!",
+  "text": "Go on, treat the kids!"
+ },
+ {
+  "key": "p24.5",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Tonight only, $47.99!",
+  "text": "Tonight only, $47.99!"
+ },
+ {
+  "key": "p24.5~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] All of this... for just $47.99!",
+  "text": "All of this... for just $47.99!"
+ },
+ {
+  "key": "p24.5~2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Only $47.99! Operators are standing by!",
+  "text": "Only $47.99! Operators are standing by!"
+ },
+ {
+  "key": "p25.0",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Let's count tonight's takings.",
+  "text": "Let's count tonight's takings."
+ },
+ {
+  "key": "p25.1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] It even spots a fake.",
+  "text": "It even spots a fake."
+ },
+ {
+  "key": "p25.2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[surprised] Wait, that's my paycheck!",
+  "text": "Wait, that's my paycheck!"
+ },
+ {
+  "key": "p25.3",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[warmly] Every last dollar accounted for.",
+  "text": "Every last dollar accounted for."
+ },
+ {
+  "key": "p25.4",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Call to save some time!",
+  "text": "Call to save some time!"
+ },
+ {
+  "key": "p25.5",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Tonight only, $64.99!",
+  "text": "Tonight only, $64.99!"
+ },
+ {
+  "key": "p25.5~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] All of this... for just $64.99!",
+  "text": "All of this... for just $64.99!"
+ },
+ {
+  "key": "p25.5~2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Only $64.99! Operators are standing by!",
+  "text": "Only $64.99! Operators are standing by!"
+ },
+ {
+  "key": "p26.0",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] A brand new look in seconds!",
+  "text": "A brand new look in seconds!"
+ },
+ {
+  "key": "p26.1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Just turn the dial.",
+  "text": "Just turn the dial."
+ },
+ {
+  "key": "p26.2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[panicked] Come back, that's my good hair!",
+  "text": "Come back, that's my good hair!"
+ },
+ {
+  "key": "p26.3",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[warmly] No more trips to the salon.",
+  "text": "No more trips to the salon."
+ },
+ {
+  "key": "p26.4",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Pick your color and call!",
+  "text": "Pick your color and call!"
+ },
+ {
+  "key": "p26.5",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Tonight only, $38.99!",
+  "text": "Tonight only, $38.99!"
+ },
+ {
+  "key": "p26.5~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] All of this... for just $38.99!",
+  "text": "All of this... for just $38.99!"
+ },
+ {
+  "key": "p26.5~2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Only $38.99! Operators are standing by!",
+  "text": "Only $38.99! Operators are standing by!"
+ },
+ {
+  "key": "p27.0",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Ready for the countdown?",
+  "text": "Ready for the countdown?"
+ },
+ {
+  "key": "p27.1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Three, two, one, lift off!",
+  "text": "Three, two, one, lift off!"
+ },
+ {
+  "key": "p27.2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[nervous] Houston, we've lost the ceiling.",
+  "text": "Houston, we've lost the ceiling."
+ },
+ {
+  "key": "p27.3",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[warmly] An entire space race in your backyard.",
+  "text": "An entire space race in your backyard."
+ },
+ {
+  "key": "p27.4",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Reserve a seat today!",
+  "text": "Reserve a seat today!"
+ },
+ {
+  "key": "p27.5",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Tonight only, $52.99!",
+  "text": "Tonight only, $52.99!"
+ },
+ {
+  "key": "p27.5~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] All of this... for just $52.99!",
+  "text": "All of this... for just $52.99!"
+ },
+ {
+  "key": "p27.5~2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Only $52.99! Operators are standing by!",
+  "text": "Only $52.99! Operators are standing by!"
+ },
+ {
+  "key": "p28.0",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Let's turn the lights down low.",
+  "text": "Let's turn the lights down low."
+ },
+ {
+  "key": "p28.1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Watch those colors drift.",
+  "text": "Watch those colors drift."
+ },
+ {
+  "key": "p28.2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[mischievously] That's not supposed to come out.",
+  "text": "That's not supposed to come out."
+ },
+ {
+  "key": "p28.3",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[warmly] A little mood lighting goes a long way.",
+  "text": "A little mood lighting goes a long way."
+ },
+ {
+  "key": "p28.4",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Call for that midnight glow!",
+  "text": "Call for that midnight glow!"
+ },
+ {
+  "key": "p28.5",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Tonight only, $39.99!",
+  "text": "Tonight only, $39.99!"
+ },
+ {
+  "key": "p28.5~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] All of this... for just $39.99!",
+  "text": "All of this... for just $39.99!"
+ },
+ {
+  "key": "p28.5~2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Only $39.99! Operators are standing by!",
+  "text": "Only $39.99! Operators are standing by!"
+ },
+ {
+  "key": "p29.0",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Straight from the hive!",
+  "text": "Straight from the hive!"
+ },
+ {
+  "key": "p29.1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Fresh honey at the push of a button.",
+  "text": "Fresh honey at the push of a button."
+ },
+ {
+  "key": "p29.2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[nervous] Oh, the bees came too!",
+  "text": "Oh, the bees came too!"
+ },
+ {
+  "key": "p29.3",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[warmly] Not a sticky finger in sight.",
+  "text": "Not a sticky finger in sight."
+ },
+ {
+  "key": "p29.4",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Give us a buzz tonight!",
+  "text": "Give us a buzz tonight!"
+ },
+ {
+  "key": "p29.5",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Tonight only, $49.99!",
+  "text": "Tonight only, $49.99!"
+ },
+ {
+  "key": "p29.5~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] All of this... for just $49.99!",
+  "text": "All of this... for just $49.99!"
+ },
+ {
+  "key": "p29.5~2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[shouting] Only $49.99! Operators are standing by!",
+  "text": "Only $49.99! Operators are standing by!"
+ },
+ {
+  "key": "intro0",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Good evening, Channel 34! Tonight, the Ultra Blender 3000!",
+  "text": "Good evening, Channel 34! Tonight, the Ultra Blender 3000!"
+ },
+ {
+  "key": "save0",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[laughs] And that's why we include a spare lid!",
+  "text": "And that's why we include a spare lid!"
+ },
+ {
+  "key": "intro0~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Who's thirsty? Say hello to the Ultra Blender 3000!",
+  "text": "Who's thirsty? Say hello to the Ultra Blender 3000!"
+ },
+ {
+  "key": "save0~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] A little foam never hurt anybody!",
+  "text": "A little foam never hurt anybody!"
+ },
+ {
+  "key": "intro1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Rise and shine, America! It's the Turbo Toast!",
+  "text": "Rise and shine, America! It's the Turbo Toast!"
+ },
+ {
+  "key": "save1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[laughs] See? Toast that comes to YOU!",
+  "text": "See? Toast that comes to YOU!"
+ },
+ {
+  "key": "intro1~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Breakfast lovers, this one's for you. The Turbo Toast!",
+  "text": "Breakfast lovers, this one's for you. The Turbo Toast!"
+ },
+ {
+  "key": "save1~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Breakfast is served... everywhere!",
+  "text": "Breakfast is served... everywhere!"
+ },
+ {
+  "key": "intro2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Put your feet up, folks. The Robo-Vac Deluxe is here!",
+  "text": "Put your feet up, folks. The Robo-Vac Deluxe is here!"
+ },
+ {
+  "key": "save2",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[laughs] It just wanted to show you the whole studio!",
+  "text": "It just wanted to show you the whole studio!"
+ },
+ {
+  "key": "intro2~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Tired of vacuuming? Meet the Robo-Vac Deluxe!",
+  "text": "Tired of vacuuming? Meet the Robo-Vac Deluxe!"
+ },
+ {
+  "key": "save2~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Back in its dock. What a good little robot!",
+  "text": "Back in its dock. What a good little robot!"
+ },
+ {
+  "key": "intro3",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Ladies and gentlemen... the Hair-O-Matic!",
+  "text": "Ladies and gentlemen... the Hair-O-Matic!"
+ },
+ {
+  "key": "save3",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[laughs] Now THAT is volume, folks!",
+  "text": "Now THAT is volume, folks!"
+ },
+ {
+  "key": "intro3~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Bad hair day? Not anymore! Here's the Hair-O-Matic!",
+  "text": "Bad hair day? Not anymore! Here's the Hair-O-Matic!"
+ },
+ {
+  "key": "save3~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Static is just extra personality!",
+  "text": "Static is just extra personality!"
+ },
+ {
+  "key": "intro4",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Hold on to your hats. It's Bouncy Boots!",
+  "text": "Hold on to your hats. It's Bouncy Boots!"
+ },
+ {
+  "key": "save4",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[laughs] Those springs have a lifetime warranty!",
+  "text": "Those springs have a lifetime warranty!"
+ },
+ {
+  "key": "intro4~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Feeling a little flat? Try Bouncy Boots!",
+  "text": "Feeling a little flat? Try Bouncy Boots!"
+ },
+ {
+  "key": "save4~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Ha! Everybody's bouncing tonight!",
+  "text": "Ha! Everybody's bouncing tonight!"
+ },
+ {
+  "key": "intro5",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Is it hot in here? It's time for the Chill-O-Fan!",
+  "text": "Is it hot in here? It's time for the Chill-O-Fan!"
+ },
+ {
+  "key": "save5",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[laughs] Who needs a script anyway?",
+  "text": "Who needs a script anyway?"
+ },
+ {
+  "key": "intro5~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Beat the heat with the Chill-O-Fan!",
+  "text": "Beat the heat with the Chill-O-Fan!"
+ },
+ {
+  "key": "save5~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Fresh air, fresh deals!",
+  "text": "Fresh air, fresh deals!"
+ },
+ {
+  "key": "intro6",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Chocolate lovers, gather round. The Fondue Fountain!",
+  "text": "Chocolate lovers, gather round. The Fondue Fountain!"
+ },
+ {
+  "key": "save6",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[laughs] Chocolate on the floor means it works!",
+  "text": "Chocolate on the floor means it works!"
+ },
+ {
+  "key": "intro6~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Get your strawberries ready. It's the Fondue Fountain!",
+  "text": "Get your strawberries ready. It's the Fondue Fountain!"
+ },
+ {
+  "key": "save6~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] We'll call that a free sample!",
+  "text": "We'll call that a free sample!"
+ },
+ {
+  "key": "intro7",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Is everybody ready to party? The Foam Party 9000!",
+  "text": "Is everybody ready to party? The Foam Party 9000!"
+ },
+ {
+  "key": "save7",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[laughs] Now that's what I call a bubble bath!",
+  "text": "Now that's what I call a bubble bath!"
+ },
+ {
+  "key": "intro7~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Bath time will never be the same. Foam Party 9000!",
+  "text": "Bath time will never be the same. Foam Party 9000!"
+ },
+ {
+  "key": "save7~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] The party never stops at Channel 34!",
+  "text": "The party never stops at Channel 34!"
+ },
+ {
+  "key": "intro8",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Get down and clean up! It's the Disco Mop!",
+  "text": "Get down and clean up! It's the Disco Mop!"
+ },
+ {
+  "key": "save8",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[laughs] Records cleaned, floor polished!",
+  "text": "Records cleaned, floor polished!"
+ },
+ {
+  "key": "intro8~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Housework just got groovy. Meet the Disco Mop!",
+  "text": "Housework just got groovy. Meet the Disco Mop!"
+ },
+ {
+  "key": "save8~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] That's what we call a dance floor!",
+  "text": "That's what we call a dance floor!"
+ },
+ {
+  "key": "intro9",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Something smells good. It's the Self-Stirring Pot!",
+  "text": "Something smells good. It's the Self-Stirring Pot!"
+ },
+ {
+  "key": "save9",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[laughs] Soup's on... and on, and on!",
+  "text": "Soup's on... and on, and on!"
+ },
+ {
+  "key": "intro9~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Put down that spoon, folks. The Self-Stirring Pot!",
+  "text": "Put down that spoon, folks. The Self-Stirring Pot!"
+ },
+ {
+  "key": "save9~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] A little extra seasoning for the crew!",
+  "text": "A little extra seasoning for the crew!"
+ },
+ {
+  "key": "intro10",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Lights off, folks. Here comes Glow Paint!",
+  "text": "Lights off, folks. Here comes Glow Paint!"
+ },
+ {
+  "key": "save10",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[laughs] Look at that floor shine!",
+  "text": "Look at that floor shine!"
+ },
+ {
+  "key": "intro10~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Make your walls shine with Glow Paint!",
+  "text": "Make your walls shine with Glow Paint!"
+ },
+ {
+  "key": "save10~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Glowing results, guaranteed!",
+  "text": "Glowing results, guaranteed!"
+ },
+ {
+  "key": "intro11",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Is this thing on? It's the Karaoke Mic!",
+  "text": "Is this thing on? It's the Karaoke Mic!"
+ },
+ {
+  "key": "save11",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[laughs] Back on the stand. What a voice!",
+  "text": "Back on the stand. What a voice!"
+ },
+ {
+  "key": "intro11~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Calling all superstars. The Karaoke Mic!",
+  "text": "Calling all superstars. The Karaoke Mic!"
+ },
+ {
+  "key": "save11~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Feedback means it loves you!",
+  "text": "Feedback means it loves you!"
+ },
+ {
+  "key": "intro12",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Stand back, everyone. The Walk-Behind-Me Mower!",
+  "text": "Stand back, everyone. The Walk-Behind-Me Mower!"
+ },
+ {
+  "key": "save12",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[laughs] He's just very enthusiastic about grass!",
+  "text": "He's just very enthusiastic about grass!"
+ },
+ {
+  "key": "intro12~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Lawn day just got easier. The Walk-Behind-Me Mower!",
+  "text": "Lawn day just got easier. The Walk-Behind-Me Mower!"
+ },
+ {
+  "key": "save12~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Mower back in the garage. Nobody panic!",
+  "text": "Mower back in the garage. Nobody panic!"
+ },
+ {
+  "key": "intro13",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Please welcome the most loyal pet in America. The Pet Rock Pro!",
+  "text": "Please welcome the most loyal pet in America. The Pet Rock Pro!"
+ },
+ {
+  "key": "save13",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[laughs] You see? They're THAT popular!",
+  "text": "You see? They're THAT popular!"
+ },
+ {
+  "key": "intro13~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Sit. Stay. Behold the Pet Rock Pro!",
+  "text": "Sit. Stay. Behold the Pet Rock Pro!"
+ },
+ {
+  "key": "save13~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Phone lines are on fire for this rock!",
+  "text": "Phone lines are on fire for this rock!"
+ },
+ {
+  "key": "intro14",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Pack your sleeping bags. It's the Instant Tent!",
+  "text": "Pack your sleeping bags. It's the Instant Tent!"
+ },
+ {
+  "key": "save14",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[laughs] Camping indoors is the new camping outdoors!",
+  "text": "Camping indoors is the new camping outdoors!"
+ },
+ {
+  "key": "intro14~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Camping in one second flat? The Instant Tent!",
+  "text": "Camping in one second flat? The Instant Tent!"
+ },
+ {
+  "key": "save14~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Folds back up in seconds!",
+  "text": "Folds back up in seconds!"
+ },
+ {
+  "key": "intro15",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Here kitty, kitty! It's the Laser Cat Toy!",
+  "text": "Here kitty, kitty! It's the Laser Cat Toy!"
+ },
+ {
+  "key": "save15",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[laughs] That cat has excellent taste!",
+  "text": "That cat has excellent taste!"
+ },
+ {
+  "key": "intro15~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Bored cat? Meet the Laser Cat Toy!",
+  "text": "Bored cat? Meet the Laser Cat Toy!"
+ },
+ {
+  "key": "save15~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Nine lives, zero regrets!",
+  "text": "Nine lives, zero regrets!"
+ },
+ {
+  "key": "intro16",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Relax, America. The Massage Chair 70 is here!",
+  "text": "Relax, America. The Massage Chair 70 is here!"
+ },
+ {
+  "key": "save16",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[laughs] My spine has never been happier!",
+  "text": "My spine has never been happier!"
+ },
+ {
+  "key": "intro16~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Take a load off with the Massage Chair 70!",
+  "text": "Take a load off with the Massage Chair 70!"
+ },
+ {
+  "key": "save16~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Okay... I can feel my teeth again!",
+  "text": "Okay... I can feel my teeth again!"
+ },
+ {
+  "key": "intro17",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Your breakfast has wings! It's the Hover Tray!",
+  "text": "Your breakfast has wings! It's the Hover Tray!"
+ },
+ {
+  "key": "save17",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[laughs] Every cup accounted for!",
+  "text": "Every cup accounted for!"
+ },
+ {
+  "key": "intro17~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Room service, anyone? The Hover Tray!",
+  "text": "Room service, anyone? The Hover Tray!"
+ },
+ {
+  "key": "save17~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Clear for landing, folks!",
+  "text": "Clear for landing, folks!"
+ },
+ {
+  "key": "intro18",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] The future is cold. The Smart Fridge 1977!",
+  "text": "The future is cold. The Smart Fridge 1977!"
+ },
+ {
+  "key": "save18",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[laughs] It's not rude, it's honest!",
+  "text": "It's not rude, it's honest!"
+ },
+ {
+  "key": "intro18~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] It talks. It chills. It's the Smart Fridge 1977!",
+  "text": "It talks. It chills. It's the Smart Fridge 1977!"
+ },
+ {
+  "key": "save18~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Please excuse my fridge. It's had a long day!",
+  "text": "Please excuse my fridge. It's had a long day!"
+ },
+ {
+  "key": "intro19",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Protect your petunias with the Garden Gnome Guard!",
+  "text": "Protect your petunias with the Garden Gnome Guard!"
+ },
+ {
+  "key": "save19",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[laughs] He's guarding a different garden now!",
+  "text": "He's guarding a different garden now!"
+ },
+ {
+  "key": "intro19~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Small guard, big heart. The Garden Gnome Guard!",
+  "text": "Small guard, big heart. The Garden Gnome Guard!"
+ },
+ {
+  "key": "save19~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] There he is! Back on duty!",
+  "text": "There he is! Back on duty!"
+ },
+ {
+  "key": "intro20",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Movie night starts now. The Pop Star Popper!",
+  "text": "Movie night starts now. The Pop Star Popper!"
+ },
+ {
+  "key": "save20",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[laughs] Free popcorn for the front row!",
+  "text": "Free popcorn for the front row!"
+ },
+ {
+  "key": "intro20~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Who wants popcorn? Pop Star Popper!",
+  "text": "Who wants popcorn? Pop Star Popper!"
+ },
+ {
+  "key": "save20~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Pop goes the profit!",
+  "text": "Pop goes the profit!"
+ },
+ {
+  "key": "intro21",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Good morning, sunshine! The Sunrise Juicer!",
+  "text": "Good morning, sunshine! The Sunrise Juicer!"
+ },
+ {
+  "key": "save21",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[laughs] Fresh juice for the whole studio!",
+  "text": "Fresh juice for the whole studio!"
+ },
+ {
+  "key": "intro21~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Squeeze the day with the Sunrise Juicer!",
+  "text": "Squeeze the day with the Sunrise Juicer!"
+ },
+ {
+  "key": "save21~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Vitamin C, delivered at high speed!",
+  "text": "Vitamin C, delivered at high speed!"
+ },
+ {
+  "key": "intro22",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Say cheese, America! The Instant Portrait!",
+  "text": "Say cheese, America! The Instant Portrait!"
+ },
+ {
+  "key": "save22",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[laughs] Now THAT is a photo opportunity!",
+  "text": "Now THAT is a photo opportunity!"
+ },
+ {
+  "key": "intro22~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Every moment, in your hand. The Instant Portrait!",
+  "text": "Every moment, in your hand. The Instant Portrait!"
+ },
+ {
+  "key": "save22~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Flash, flash, hooray!",
+  "text": "Flash, flash, hooray!"
+ },
+ {
+  "key": "intro23",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Wakey wakey, folks! It's Rise and Shine!",
+  "text": "Wakey wakey, folks! It's Rise and Shine!"
+ },
+ {
+  "key": "save23",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[laughs] I've never been more awake in my life!",
+  "text": "I've never been more awake in my life!"
+ },
+ {
+  "key": "intro23~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Sleepyheads, beware. Rise and Shine!",
+  "text": "Sleepyheads, beware. Rise and Shine!"
+ },
+ {
+  "key": "save23~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Silence! Beautiful, beautiful silence!",
+  "text": "Silence! Beautiful, beautiful silence!"
+ },
+ {
+  "key": "intro24",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Brr! Grab your scarves. The Snow Cone King!",
+  "text": "Brr! Grab your scarves. The Snow Cone King!"
+ },
+ {
+  "key": "save24",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[laughs] Ice to see you, folks!",
+  "text": "Ice to see you, folks!"
+ },
+ {
+  "key": "intro24~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Summer's coolest treat. The Snow Cone King!",
+  "text": "Summer's coolest treat. The Snow Cone King!"
+ },
+ {
+  "key": "save24~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Skating rink included at no extra charge!",
+  "text": "Skating rink included at no extra charge!"
+ },
+ {
+  "key": "intro25",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Money talks, and tonight it counts. The Cash Commander!",
+  "text": "Money talks, and tonight it counts. The Cash Commander!"
+ },
+ {
+  "key": "save25",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[laughs] Don't worry, it's all accounted for!",
+  "text": "Don't worry, it's all accounted for!"
+ },
+ {
+  "key": "intro25~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Small business owners, listen up! The Cash Commander!",
+  "text": "Small business owners, listen up! The Cash Commander!"
+ },
+ {
+  "key": "save25~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Money can't buy happiness, but this sure counts it!",
+  "text": "Money can't buy happiness, but this sure counts it!"
+ },
+ {
+  "key": "intro26",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] New hair, who dis? The Wig Whirler!",
+  "text": "New hair, who dis? The Wig Whirler!"
+ },
+ {
+  "key": "save26",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[laughs] Wig found, crisis averted!",
+  "text": "Wig found, crisis averted!"
+ },
+ {
+  "key": "intro26~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] A new hairdo at the flick of a switch. The Wig Whirler!",
+  "text": "A new hairdo at the flick of a switch. The Wig Whirler!"
+ },
+ {
+  "key": "save26~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Hair today, back tomorrow!",
+  "text": "Hair today, back tomorrow!"
+ },
+ {
+  "key": "intro27",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Mission control, we are go! The Orbit Junior!",
+  "text": "Mission control, we are go! The Orbit Junior!"
+ },
+ {
+  "key": "save27",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[laughs] We have lift off... and we have landed!",
+  "text": "We have lift off... and we have landed!"
+ },
+ {
+  "key": "intro27~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Little astronauts, this one's for you. Orbit Junior!",
+  "text": "Little astronauts, this one's for you. Orbit Junior!"
+ },
+ {
+  "key": "save27~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Houston, we've fixed the problem!",
+  "text": "Houston, we've fixed the problem!"
+ },
+ {
+  "key": "intro28",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Dim the lights, baby. The Lava Lounge!",
+  "text": "Dim the lights, baby. The Lava Lounge!"
+ },
+ {
+  "key": "save28",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[laughs] Hot wax, cool vibes!",
+  "text": "Hot wax, cool vibes!"
+ },
+ {
+  "key": "intro28~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Groovy vibes, coming right up. The Lava Lounge!",
+  "text": "Groovy vibes, coming right up. The Lava Lounge!"
+ },
+ {
+  "key": "save28~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Mood lighting restored!",
+  "text": "Mood lighting restored!"
+ },
+ {
+  "key": "intro29",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Sweet news, America! It's the Honey Express!",
+  "text": "Sweet news, America! It's the Honey Express!"
+ },
+ {
+  "key": "save29",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[laughs] The bees love it, and so will you!",
+  "text": "The bees love it, and so will you!"
+ },
+ {
+  "key": "intro29~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[dramatically] Buzz on over for the Honey Express!",
+  "text": "Buzz on over for the Honey Express!"
+ },
+ {
+  "key": "save29~1",
+  "voice": "dHd5gvgSOzSfduK4CvEg",
+  "prompt": "[excited] Sweet, sweet success!",
+  "text": "Sweet, sweet success!"
+ },
+ {
+  "key": "oops0",
+  "voice": "a5zfmqTslZJBP0jutmVY",
+  "prompt": "[shocked] Find that lid before it lands!",
+  "text": "Find that lid before it lands!"
+ },
+ {
+  "key": "oops0~1",
+  "voice": "QzgYVYSNBgksoEWDkpKt",
+  "prompt": "[surprised] My dress! It's covered in foam!",
+  "text": "My dress! It's covered in foam!"
+ },
+ {
+  "key": "oops0~2",
+  "voice": "KTPVrSVAEUSJRClDzBw7",
+  "prompt": "[shouting] Somebody grab a mop!",
+  "text": "Somebody grab a mop!"
+ },
+ {
+  "key": "oops1",
+  "voice": "wo6udizrrtpIxWGp2qJk",
+  "prompt": "[shocked] Is that toast in my hair?",
+  "text": "Is that toast in my hair?"
+ },
+ {
+  "key": "oops1~1",
+  "voice": "YLbQE9U7P1K6rBNJWNSv",
+  "prompt": "[surprised] Did it just fire a bagel at me?",
+  "text": "Did it just fire a bagel at me?"
+ },
+ {
+  "key": "oops1~2",
+  "voice": "n7Wi4g1bhpw4Bs8HK5ph",
+  "prompt": "[shouting] Duck! Incoming toast!",
+  "text": "Duck! Incoming toast!"
+ },
+ {
+  "key": "oops2",
+  "voice": "QzgYVYSNBgksoEWDkpKt",
+  "prompt": "[shocked] Stop that vacuum!",
+  "text": "Stop that vacuum!"
+ },
+ {
+  "key": "oops2~1",
+  "voice": "KTPVrSVAEUSJRClDzBw7",
+  "prompt": "[surprised] It's heading for the exit!",
+  "text": "It's heading for the exit!"
+ },
+ {
+  "key": "oops2~2",
+  "voice": "a5zfmqTslZJBP0jutmVY",
+  "prompt": "[shouting] Come back here, you little rascal!",
+  "text": "Come back here, you little rascal!"
+ },
+ {
+  "key": "oops3",
+  "voice": "YLbQE9U7P1K6rBNJWNSv",
+  "prompt": "[shocked] Is my hair supposed to do that?",
+  "text": "Is my hair supposed to do that?"
+ },
+ {
+  "key": "oops3~1",
+  "voice": "n7Wi4g1bhpw4Bs8HK5ph",
+  "prompt": "[surprised] My hair is standing straight up!",
+  "text": "My hair is standing straight up!"
+ },
+ {
+  "key": "oops3~2",
+  "voice": "wo6udizrrtpIxWGp2qJk",
+  "prompt": "[shouting] I just got a shock off my own chair!",
+  "text": "I just got a shock off my own chair!"
+ },
+ {
+  "key": "oops4",
+  "voice": "KTPVrSVAEUSJRClDzBw7",
+  "prompt": "[shocked] Catch those springs!",
+  "text": "Catch those springs!"
+ },
+ {
+  "key": "oops4~1",
+  "voice": "a5zfmqTslZJBP0jutmVY",
+  "prompt": "[surprised] I've been hit by a spring!",
+  "text": "I've been hit by a spring!"
+ },
+ {
+  "key": "oops4~2",
+  "voice": "QzgYVYSNBgksoEWDkpKt",
+  "prompt": "[shouting] Watch out, it's bouncing everywhere!",
+  "text": "Watch out, it's bouncing everywhere!"
+ },
+ {
+  "key": "oops5",
+  "voice": "n7Wi4g1bhpw4Bs8HK5ph",
+  "prompt": "[shocked] Who turned on the wind?",
+  "text": "Who turned on the wind?"
+ },
+ {
+  "key": "oops5~1",
+  "voice": "wo6udizrrtpIxWGp2qJk",
+  "prompt": "[surprised] Where are my notes going?",
+  "text": "Where are my notes going?"
+ },
+ {
+  "key": "oops5~2",
+  "voice": "YLbQE9U7P1K6rBNJWNSv",
+  "prompt": "[shouting] I can't hold on to my hat!",
+  "text": "I can't hold on to my hat!"
+ },
+ {
+  "key": "oops6",
+  "voice": "a5zfmqTslZJBP0jutmVY",
+  "prompt": "[shocked] That is a lot of chocolate!",
+  "text": "That is a lot of chocolate!"
+ },
+ {
+  "key": "oops6~1",
+  "voice": "QzgYVYSNBgksoEWDkpKt",
+  "prompt": "[surprised] There's chocolate on my shoes!",
+  "text": "There's chocolate on my shoes!"
+ },
+ {
+  "key": "oops6~2",
+  "voice": "KTPVrSVAEUSJRClDzBw7",
+  "prompt": "[shouting] Is it raining fondue?",
+  "text": "Is it raining fondue?"
+ },
+ {
+  "key": "oops7",
+  "voice": "wo6udizrrtpIxWGp2qJk",
+  "prompt": "[shocked] I cannot see through the bubbles!",
+  "text": "I cannot see through the bubbles!"
+ },
+ {
+  "key": "oops7~1",
+  "voice": "YLbQE9U7P1K6rBNJWNSv",
+  "prompt": "[surprised] I've lost my husband in the suds!",
+  "text": "I've lost my husband in the suds!"
+ },
+ {
+  "key": "oops7~2",
+  "voice": "n7Wi4g1bhpw4Bs8HK5ph",
+  "prompt": "[shouting] I've got bubbles up my nose!",
+  "text": "I've got bubbles up my nose!"
+ },
+ {
+  "key": "oops8",
+  "voice": "QzgYVYSNBgksoEWDkpKt",
+  "prompt": "[shocked] Those records are spinning loose!",
+  "text": "Those records are spinning loose!"
+ },
+ {
+  "key": "oops8~1",
+  "voice": "KTPVrSVAEUSJRClDzBw7",
+  "prompt": "[surprised] That record nearly took my head off!",
+  "text": "That record nearly took my head off!"
+ },
+ {
+  "key": "oops8~2",
+  "voice": "a5zfmqTslZJBP0jutmVY",
+  "prompt": "[shouting] Someone stop the music!",
+  "text": "Someone stop the music!"
+ },
+ {
+  "key": "oops9",
+  "voice": "YLbQE9U7P1K6rBNJWNSv",
+  "prompt": "[shocked] Look out for the soup!",
+  "text": "Look out for the soup!"
+ },
+ {
+  "key": "oops9~1",
+  "voice": "n7Wi4g1bhpw4Bs8HK5ph",
+  "prompt": "[surprised] Hot soup! Hot soup!",
+  "text": "Hot soup! Hot soup!"
+ },
+ {
+  "key": "oops9~2",
+  "voice": "wo6udizrrtpIxWGp2qJk",
+  "prompt": "[shouting] That's my good blouse!",
+  "text": "That's my good blouse!"
+ },
+ {
+  "key": "oops10",
+  "voice": "KTPVrSVAEUSJRClDzBw7",
+  "prompt": "[shocked] The floor is glowing!",
+  "text": "The floor is glowing!"
+ },
+ {
+  "key": "oops10~1",
+  "voice": "a5zfmqTslZJBP0jutmVY",
+  "prompt": "[surprised] Are my hands glowing?",
+  "text": "Are my hands glowing?"
+ },
+ {
+  "key": "oops10~2",
+  "voice": "QzgYVYSNBgksoEWDkpKt",
+  "prompt": "[shouting] Don't step in the puddle!",
+  "text": "Don't step in the puddle!"
+ },
+ {
+  "key": "oops11",
+  "voice": "n7Wi4g1bhpw4Bs8HK5ph",
+  "prompt": "[shocked] Turn that thing down!",
+  "text": "Turn that thing down!"
+ },
+ {
+  "key": "oops11~1",
+  "voice": "wo6udizrrtpIxWGp2qJk",
+  "prompt": "[surprised] My ears are ringing!",
+  "text": "My ears are ringing!"
+ },
+ {
+  "key": "oops11~2",
+  "voice": "YLbQE9U7P1K6rBNJWNSv",
+  "prompt": "[shouting] Somebody unplug it!",
+  "text": "Somebody unplug it!"
+ },
+ {
+  "key": "oops12",
+  "voice": "a5zfmqTslZJBP0jutmVY",
+  "prompt": "[shocked] It is coming right for us!",
+  "text": "It is coming right for us!"
+ },
+ {
+  "key": "oops12~1",
+  "voice": "QzgYVYSNBgksoEWDkpKt",
+  "prompt": "[surprised] Run for your lives!",
+  "text": "Run for your lives!"
+ },
+ {
+  "key": "oops12~2",
+  "voice": "KTPVrSVAEUSJRClDzBw7",
+  "prompt": "[shouting] It's eating the carpet!",
+  "text": "It's eating the carpet!"
+ },
+ {
+  "key": "oops13",
+  "voice": "wo6udizrrtpIxWGp2qJk",
+  "prompt": "[shocked] Everybody wants the rock!",
+  "text": "Everybody wants the rock!"
+ },
+ {
+  "key": "oops13~1",
+  "voice": "YLbQE9U7P1K6rBNJWNSv",
+  "prompt": "[surprised] Is that the phone ringing again?",
+  "text": "Is that the phone ringing again?"
+ },
+ {
+  "key": "oops13~2",
+  "voice": "n7Wi4g1bhpw4Bs8HK5ph",
+  "prompt": "[shouting] I want a rock too!",
+  "text": "I want a rock too!"
+ },
+ {
+  "key": "oops14",
+  "voice": "QzgYVYSNBgksoEWDkpKt",
+  "prompt": "[shocked] Where did the stage go?",
+  "text": "Where did the stage go?"
+ },
+ {
+  "key": "oops14~1",
+  "voice": "KTPVrSVAEUSJRClDzBw7",
+  "prompt": "[surprised] I can't see a thing!",
+  "text": "I can't see a thing!"
+ },
+ {
+  "key": "oops14~2",
+  "voice": "a5zfmqTslZJBP0jutmVY",
+  "prompt": "[shouting] Who put a tent on my head?",
+  "text": "Who put a tent on my head?"
+ },
+ {
+  "key": "oops15",
+  "voice": "YLbQE9U7P1K6rBNJWNSv",
+  "prompt": "[shocked] Catch that cat!",
+  "text": "Catch that cat!"
+ },
+ {
+  "key": "oops15~1",
+  "voice": "n7Wi4g1bhpw4Bs8HK5ph",
+  "prompt": "[surprised] That cat's got the merchandise!",
+  "text": "That cat's got the merchandise!"
+ },
+ {
+  "key": "oops15~2",
+  "voice": "wo6udizrrtpIxWGp2qJk",
+  "prompt": "[shouting] Here kitty, kitty, kitty!",
+  "text": "Here kitty, kitty, kitty!"
+ },
+ {
+  "key": "oops16",
+  "voice": "KTPVrSVAEUSJRClDzBw7",
+  "prompt": "[shocked] Switch it off, my teeth are rattling!",
+  "text": "Switch it off, my teeth are rattling!"
+ },
+ {
+  "key": "oops16~1",
+  "voice": "a5zfmqTslZJBP0jutmVY",
+  "prompt": "[surprised] He's vibrating right out of his chair!",
+  "text": "He's vibrating right out of his chair!"
+ },
+ {
+  "key": "oops16~2",
+  "voice": "QzgYVYSNBgksoEWDkpKt",
+  "prompt": "[shouting] Is it an earthquake?",
+  "text": "Is it an earthquake?"
+ },
+ {
+  "key": "oops17",
+  "voice": "n7Wi4g1bhpw4Bs8HK5ph",
+  "prompt": "[shocked] Mind the flying cups!",
+  "text": "Mind the flying cups!"
+ },
+ {
+  "key": "oops17~1",
+  "voice": "wo6udizrrtpIxWGp2qJk",
+  "prompt": "[surprised] Coffee coming in hot!",
+  "text": "Coffee coming in hot!"
+ },
+ {
+  "key": "oops17~2",
+  "voice": "YLbQE9U7P1K6rBNJWNSv",
+  "prompt": "[shouting] There goes my cup!",
+  "text": "There goes my cup!"
+ },
+ {
+  "key": "oops18",
+  "voice": "54Cze5LrTSyLgbO6Fhlc",
+  "prompt": "[sarcastic] Your leftovers are older than this show!",
+  "text": "Your leftovers are older than this show!"
+ },
+ {
+  "key": "oops18~1",
+  "voice": "54Cze5LrTSyLgbO6Fhlc",
+  "prompt": "[sarcastic] Is that a tie or a napkin?",
+  "text": "Is that a tie or a napkin?"
+ },
+ {
+  "key": "oops18~2",
+  "voice": "54Cze5LrTSyLgbO6Fhlc",
+  "prompt": "[sarcastic] I've seen better ratings in the vegetable drawer.",
+  "text": "I've seen better ratings in the vegetable drawer."
+ },
+ {
+  "key": "oops19",
+  "voice": "wo6udizrrtpIxWGp2qJk",
+  "prompt": "[shocked] He was over there a second ago!",
+  "text": "He was over there a second ago!"
+ },
+ {
+  "key": "oops19~1",
+  "voice": "YLbQE9U7P1K6rBNJWNSv",
+  "prompt": "[surprised] Where did the gnome go?",
+  "text": "Where did the gnome go?"
+ },
+ {
+  "key": "oops19~2",
+  "voice": "n7Wi4g1bhpw4Bs8HK5ph",
+  "prompt": "[shouting] That gnome is staring at me!",
+  "text": "That gnome is staring at me!"
+ },
+ {
+  "key": "oops20",
+  "voice": "QzgYVYSNBgksoEWDkpKt",
+  "prompt": "[shocked] I thought you said one scoop!",
+  "text": "I thought you said one scoop!"
+ },
+ {
+  "key": "oops20~1",
+  "voice": "KTPVrSVAEUSJRClDzBw7",
+  "prompt": "[surprised] Popcorn in my hair!",
+  "text": "Popcorn in my hair!"
+ },
+ {
+  "key": "oops20~2",
+  "voice": "a5zfmqTslZJBP0jutmVY",
+  "prompt": "[shouting] It's raining popcorn!",
+  "text": "It's raining popcorn!"
+ },
+ {
+  "key": "oops21",
+  "voice": "YLbQE9U7P1K6rBNJWNSv",
+  "prompt": "[shocked] Did that orange just bounce?",
+  "text": "Did that orange just bounce?"
+ },
+ {
+  "key": "oops21~1",
+  "voice": "n7Wi4g1bhpw4Bs8HK5ph",
+  "prompt": "[surprised] I just got hit by an orange!",
+  "text": "I just got hit by an orange!"
+ },
+ {
+  "key": "oops21~2",
+  "voice": "wo6udizrrtpIxWGp2qJk",
+  "prompt": "[shouting] Fresh juice, all over me!",
+  "text": "Fresh juice, all over me!"
+ },
+ {
+  "key": "oops22",
+  "voice": "KTPVrSVAEUSJRClDzBw7",
+  "prompt": "[shocked] I can still see that flash!",
+  "text": "I can still see that flash!"
+ },
+ {
+  "key": "oops22~1",
+  "voice": "a5zfmqTslZJBP0jutmVY",
+  "prompt": "[surprised] I'm seeing spots!",
+  "text": "I'm seeing spots!"
+ },
+ {
+  "key": "oops22~2",
+  "voice": "QzgYVYSNBgksoEWDkpKt",
+  "prompt": "[shouting] My eyes! My eyes!",
+  "text": "My eyes! My eyes!"
+ },
+ {
+  "key": "oops23",
+  "voice": "n7Wi4g1bhpw4Bs8HK5ph",
+  "prompt": "[shocked] Please, make it stop!",
+  "text": "Please, make it stop!"
+ },
+ {
+  "key": "oops23~1",
+  "voice": "wo6udizrrtpIxWGp2qJk",
+  "prompt": "[surprised] Make it stop ringing!",
+  "text": "Make it stop ringing!"
+ },
+ {
+  "key": "oops23~2",
+  "voice": "YLbQE9U7P1K6rBNJWNSv",
+  "prompt": "[shouting] I'm awake, I'm awake!",
+  "text": "I'm awake, I'm awake!"
+ },
+ {
+  "key": "oops24",
+  "voice": "a5zfmqTslZJBP0jutmVY",
+  "prompt": "[shocked] Nobody move. That's solid ice!",
+  "text": "Nobody move. That's solid ice!"
+ },
+ {
+  "key": "oops24~1",
+  "voice": "QzgYVYSNBgksoEWDkpKt",
+  "prompt": "[surprised] I can't feel my feet!",
+  "text": "I can't feel my feet!"
+ },
+ {
+  "key": "oops24~2",
+  "voice": "KTPVrSVAEUSJRClDzBw7",
+  "prompt": "[shouting] Whoa! Whoa! It's so slippery!",
+  "text": "Whoa! Whoa! It's so slippery!"
+ },
+ {
+  "key": "oops25",
+  "voice": "wo6udizrrtpIxWGp2qJk",
+  "prompt": "[shocked] Is that real money?",
+  "text": "Is that real money?"
+ },
+ {
+  "key": "oops25~1",
+  "voice": "YLbQE9U7P1K6rBNJWNSv",
+  "prompt": "[surprised] It's raining dollars!",
+  "text": "It's raining dollars!"
+ },
+ {
+  "key": "oops25~2",
+  "voice": "n7Wi4g1bhpw4Bs8HK5ph",
+  "prompt": "[shouting] Finders keepers!",
+  "text": "Finders keepers!"
+ },
+ {
+  "key": "oops26",
+  "voice": "QzgYVYSNBgksoEWDkpKt",
+  "prompt": "[shocked] Who's wearing it now?",
+  "text": "Who's wearing it now?"
+ },
+ {
+  "key": "oops26~1",
+  "voice": "KTPVrSVAEUSJRClDzBw7",
+  "prompt": "[surprised] That wig just landed on me!",
+  "text": "That wig just landed on me!"
+ },
+ {
+  "key": "oops26~2",
+  "voice": "a5zfmqTslZJBP0jutmVY",
+  "prompt": "[shouting] Is that a hairpiece or a squirrel?",
+  "text": "Is that a hairpiece or a squirrel?"
+ },
+ {
+  "key": "oops27",
+  "voice": "YLbQE9U7P1K6rBNJWNSv",
+  "prompt": "[shocked] It was supposed to be a model!",
+  "text": "It was supposed to be a model!"
+ },
+ {
+  "key": "oops27~1",
+  "voice": "n7Wi4g1bhpw4Bs8HK5ph",
+  "prompt": "[surprised] Houston, we have a problem!",
+  "text": "Houston, we have a problem!"
+ },
+ {
+  "key": "oops27~2",
+  "voice": "wo6udizrrtpIxWGp2qJk",
+  "prompt": "[shouting] It went right through the ceiling!",
+  "text": "It went right through the ceiling!"
+ },
+ {
+  "key": "oops28",
+  "voice": "KTPVrSVAEUSJRClDzBw7",
+  "prompt": "[shocked] Mind your shoes, that's hot!",
+  "text": "Mind your shoes, that's hot!"
+ },
+ {
+  "key": "oops28~1",
+  "voice": "a5zfmqTslZJBP0jutmVY",
+  "prompt": "[surprised] It's dripping everywhere!",
+  "text": "It's dripping everywhere!"
+ },
+ {
+  "key": "oops28~2",
+  "voice": "QzgYVYSNBgksoEWDkpKt",
+  "prompt": "[shouting] Ow! That's hot!",
+  "text": "Ow! That's hot!"
+ },
+ {
+  "key": "oops29",
+  "voice": "n7Wi4g1bhpw4Bs8HK5ph",
+  "prompt": "[shocked] Why can I hear buzzing?",
+  "text": "Why can I hear buzzing?"
+ },
+ {
+  "key": "oops29~1",
+  "voice": "wo6udizrrtpIxWGp2qJk",
+  "prompt": "[surprised] Bees! Bees!",
+  "text": "Bees! Bees!"
+ },
+ {
+  "key": "oops29~2",
+  "voice": "YLbQE9U7P1K6rBNJWNSv",
+  "prompt": "[shouting] Something just buzzed in my ear!",
+  "text": "Something just buzzed in my ear!"
+ },
+ {
+  "key": "missing",
+  "voice": "YEkUdc7PezGaXaRslSHB",
+  "prompt": "[angry] Where is my order? I paid for express delivery!",
+  "text": "Where is my order? I paid for express delivery!"
+ },
+ {
+  "key": "missing~1",
+  "voice": "7NsaqHdLuKNFvEfjpUno",
+  "prompt": "[annoyed] Hello? I ordered three weeks ago!",
+  "text": "Hello? I ordered three weeks ago!"
+ },
+ {
+  "key": "missing~2",
+  "voice": "tnVKC6NjwhdRxoQIfKue",
+  "prompt": "[frustrated] I've been on hold for an hour. Where's my package?",
+  "text": "I've been on hold for an hour. Where's my package?"
+ },
+ {
+  "key": "missing~3",
+  "voice": "QzTKubutNn9TjrB7Xb2Q",
+  "prompt": "[angry] My mailman says there's nothing for me. Again!",
+  "text": "My mailman says there's nothing for me. Again!"
+ },
+ {
+  "key": "missing~4",
+  "voice": "rHWSYoq8UlV0YIBKMryp",
+  "prompt": "[whining] I ordered it for my birthday. My birthday was Tuesday!",
+  "text": "I ordered it for my birthday. My birthday was Tuesday!"
+ },
+ {
+  "key": "missing~5",
+  "voice": "xNtG3W2oqJs0cJZuTyBc",
+  "prompt": "[annoyed] Excuse me, but my box never came.",
+  "text": "Excuse me, but my box never came."
+ },
+ {
+  "key": "late",
+  "voice": "YEkUdc7PezGaXaRslSHB",
+  "prompt": "[frustrated] My package still has not arrived!",
+  "text": "My package still has not arrived!"
+ },
+ {
+  "key": "late~1",
+  "voice": "7NsaqHdLuKNFvEfjpUno",
+  "prompt": "[angry] It's late. Very, very late!",
+  "text": "It's late. Very, very late!"
+ },
+ {
+  "key": "late~2",
+  "voice": "tnVKC6NjwhdRxoQIfKue",
+  "prompt": "[sighs] Still waiting. Still waiting. Still waiting.",
+  "text": "Still waiting. Still waiting. Still waiting."
+ },
+ {
+  "key": "late~3",
+  "voice": "QzTKubutNn9TjrB7Xb2Q",
+  "prompt": "[annoyed] Your delivery truck drove right past my house!",
+  "text": "Your delivery truck drove right past my house!"
+ },
+ {
+  "key": "late~4",
+  "voice": "rHWSYoq8UlV0YIBKMryp",
+  "prompt": "[frustrated] You said two days. It's been two weeks!",
+  "text": "You said two days. It's been two weeks!"
+ },
+ {
+  "key": "late~5",
+  "voice": "xNtG3W2oqJs0cJZuTyBc",
+  "prompt": "[angry] I want to speak to your manager!",
+  "text": "I want to speak to your manager!"
+ },
+ {
+  "key": "cancel",
+  "voice": "YEkUdc7PezGaXaRslSHB",
+  "prompt": "[angry] Forget it. Cancel my order!",
+  "text": "Forget it. Cancel my order!"
+ },
+ {
+  "key": "cancel~1",
+  "voice": "7NsaqHdLuKNFvEfjpUno",
+  "prompt": "[frustrated] That's it. I'm done. Cancel it!",
+  "text": "That's it. I'm done. Cancel it!"
+ },
+ {
+  "key": "cancel~2",
+  "voice": "tnVKC6NjwhdRxoQIfKue",
+  "prompt": "[angry] I'm switching channels. Cancel everything!",
+  "text": "I'm switching channels. Cancel everything!"
+ },
+ {
+  "key": "cancel~3",
+  "voice": "QzTKubutNn9TjrB7Xb2Q",
+  "prompt": "[sighs] You know what? Never mind. Cancel.",
+  "text": "You know what? Never mind. Cancel."
+ },
+ {
+  "key": "cancel~4",
+  "voice": "rHWSYoq8UlV0YIBKMryp",
+  "prompt": "[angry] I'll buy it at the mall. Cancel!",
+  "text": "I'll buy it at the mall. Cancel!"
+ },
+ {
+  "key": "cancel~5",
+  "voice": "xNtG3W2oqJs0cJZuTyBc",
+  "prompt": "[annoyed] Cancel the order and lose my number!",
+  "text": "Cancel the order and lose my number!"
+ },
+ {
+  "key": "saved",
+  "voice": "YEkUdc7PezGaXaRslSHB",
+  "prompt": "[happy] Oh, my parcel is here. Thank you!",
+  "text": "Oh, my parcel is here. Thank you!"
+ },
+ {
+  "key": "saved~1",
+  "voice": "7NsaqHdLuKNFvEfjpUno",
+  "prompt": "[excited] It's here! It's finally here!",
+  "text": "It's here! It's finally here!"
+ },
+ {
+  "key": "saved~2",
+  "voice": "tnVKC6NjwhdRxoQIfKue",
+  "prompt": "[relieved] Oh, thank goodness. The box just arrived!",
+  "text": "Oh, thank goodness. The box just arrived!"
+ },
+ {
+  "key": "saved~3",
+  "voice": "QzTKubutNn9TjrB7Xb2Q",
+  "prompt": "[happy] The delivery man is at my door. You're the best!",
+  "text": "The delivery man is at my door. You're the best!"
+ },
+ {
+  "key": "saved~4",
+  "voice": "rHWSYoq8UlV0YIBKMryp",
+  "prompt": "[excited] Got it! I'm telling all my friends!",
+  "text": "Got it! I'm telling all my friends!"
+ },
+ {
+  "key": "saved~5",
+  "voice": "xNtG3W2oqJs0cJZuTyBc",
+  "prompt": "[warmly] Everything arrived. You've got a customer for life!",
+  "text": "Everything arrived. You've got a customer for life!"
+ },
+ {
+  "key": "calm",
+  "voice": "YEkUdc7PezGaXaRslSHB",
+  "prompt": "[sighs] I can wait a little longer.",
+  "text": "I can wait a little longer."
+ },
+ {
+  "key": "calm~1",
+  "voice": "7NsaqHdLuKNFvEfjpUno",
+  "prompt": "[calmly] Okay, okay. I'll hold.",
+  "text": "Okay, okay. I'll hold."
+ },
+ {
+  "key": "calm~2",
+  "voice": "tnVKC6NjwhdRxoQIfKue",
+  "prompt": "[relieved] Well, since you asked so nicely...",
+  "text": "Well, since you asked so nicely..."
+ },
+ {
+  "key": "calm~3",
+  "voice": "QzTKubutNn9TjrB7Xb2Q",
+  "prompt": "[sighs] Fine. But only because I like the show.",
+  "text": "Fine. But only because I like the show."
+ },
+ {
+  "key": "calm~4",
+  "voice": "rHWSYoq8UlV0YIBKMryp",
+  "prompt": "[calmly] Take your time. I'm not going anywhere.",
+  "text": "Take your time. I'm not going anywhere."
+ },
+ {
+  "key": "calm~5",
+  "voice": "xNtG3W2oqJs0cJZuTyBc",
+  "prompt": "[softly] Alright, dear. I'll be patient.",
+  "text": "Alright, dear. I'll be patient."
+ },
+ {
+  "key": "protest",
+  "voice": "YEkUdc7PezGaXaRslSHB",
+  "prompt": "[angry] Hey! Keep your hands off me!",
+  "text": "Hey! Keep your hands off me!"
+ },
+ {
+  "key": "protest~1",
+  "voice": "7NsaqHdLuKNFvEfjpUno",
+  "prompt": "[shouting] Don't you push me!",
+  "text": "Don't you push me!"
+ },
+ {
+  "key": "protest~2",
+  "voice": "tnVKC6NjwhdRxoQIfKue",
+  "prompt": "[angry] I'm calling my lawyer!",
+  "text": "I'm calling my lawyer!"
+ },
+ {
+  "key": "protest~3",
+  "voice": "QzTKubutNn9TjrB7Xb2Q",
+  "prompt": "[shouting] I'm a paying customer!",
+  "text": "I'm a paying customer!"
+ },
+ {
+  "key": "protest~4",
+  "voice": "rHWSYoq8UlV0YIBKMryp",
+  "prompt": "[angry] Watch it, buddy!",
+  "text": "Watch it, buddy!"
+ },
+ {
+  "key": "protest~5",
+  "voice": "xNtG3W2oqJs0cJZuTyBc",
+  "prompt": "[shouting] Get your hands off my coat!",
+  "text": "Get your hands off my coat!"
+ },
+ {
+  "key": "ask0",
+  "voice": "YEkUdc7PezGaXaRslSHB",
+  "prompt": "[frustrated] Where is my Ultra Blender? My smoothies are getting warm!",
+  "text": "Where is my Ultra Blender? My smoothies are getting warm!"
+ },
+ {
+  "key": "thanks0",
+  "voice": "QzTKubutNn9TjrB7Xb2Q",
+  "prompt": "[happy] My blender's here! Smoothies for everyone!",
+  "text": "My blender's here! Smoothies for everyone!"
+ },
+ {
+  "key": "ask1",
+  "voice": "7NsaqHdLuKNFvEfjpUno",
+  "prompt": "[frustrated] I've been waiting all week for my Turbo Toast!",
+  "text": "I've been waiting all week for my Turbo Toast!"
+ },
+ {
+  "key": "thanks1",
+  "voice": "rHWSYoq8UlV0YIBKMryp",
+  "prompt": "[happy] The toaster came! Breakfast is saved!",
+  "text": "The toaster came! Breakfast is saved!"
+ },
+ {
+  "key": "ask2",
+  "voice": "tnVKC6NjwhdRxoQIfKue",
+  "prompt": "[frustrated] My Robo-Vac never showed up. Did it run away too?",
+  "text": "My Robo-Vac never showed up. Did it run away too?"
+ },
+ {
+  "key": "thanks2",
+  "voice": "xNtG3W2oqJs0cJZuTyBc",
+  "prompt": "[happy] My Robo-Vac is here, and it's already cleaning!",
+  "text": "My Robo-Vac is here, and it's already cleaning!"
+ },
+ {
+  "key": "ask3",
+  "voice": "QzTKubutNn9TjrB7Xb2Q",
+  "prompt": "[frustrated] Where's my Hair-O-Matic? I have a date tonight!",
+  "text": "Where's my Hair-O-Matic? I have a date tonight!"
+ },
+ {
+  "key": "thanks3",
+  "voice": "YEkUdc7PezGaXaRslSHB",
+  "prompt": "[happy] My Hair-O-Matic arrived just in time!",
+  "text": "My Hair-O-Matic arrived just in time!"
+ },
+ {
+  "key": "ask4",
+  "voice": "rHWSYoq8UlV0YIBKMryp",
+  "prompt": "[frustrated] I ordered Bouncy Boots, not a bouncing delivery date!",
+  "text": "I ordered Bouncy Boots, not a bouncing delivery date!"
+ },
+ {
+  "key": "thanks4",
+  "voice": "7NsaqHdLuKNFvEfjpUno",
+  "prompt": "[happy] My boots arrived! Boing, boing!",
+  "text": "My boots arrived! Boing, boing!"
+ },
+ {
+  "key": "ask5",
+  "voice": "xNtG3W2oqJs0cJZuTyBc",
+  "prompt": "[frustrated] My house is roasting. Where's my Chill-O-Fan?",
+  "text": "My house is roasting. Where's my Chill-O-Fan?"
+ },
+ {
+  "key": "thanks5",
+  "voice": "tnVKC6NjwhdRxoQIfKue",
+  "prompt": "[happy] Ah, the fan is here. Sweet, cool air!",
+  "text": "Ah, the fan is here. Sweet, cool air!"
+ },
+ {
+  "key": "ask6",
+  "voice": "YEkUdc7PezGaXaRslSHB",
+  "prompt": "[frustrated] My guests are here, and my Fondue Fountain isn't!",
+  "text": "My guests are here, and my Fondue Fountain isn't!"
+ },
+ {
+  "key": "thanks6",
+  "voice": "QzTKubutNn9TjrB7Xb2Q",
+  "prompt": "[happy] The fountain arrived! Dessert is saved!",
+  "text": "The fountain arrived! Dessert is saved!"
+ },
+ {
+  "key": "ask7",
+  "voice": "7NsaqHdLuKNFvEfjpUno",
+  "prompt": "[frustrated] Where's my Foam Party? The party's tonight!",
+  "text": "Where's my Foam Party? The party's tonight!"
+ },
+ {
+  "key": "thanks7",
+  "voice": "rHWSYoq8UlV0YIBKMryp",
+  "prompt": "[happy] The Foam Party is here! Let's get bubbly!",
+  "text": "The Foam Party is here! Let's get bubbly!"
+ },
+ {
+  "key": "ask8",
+  "voice": "tnVKC6NjwhdRxoQIfKue",
+  "prompt": "[frustrated] No Disco Mop yet, and my floors are filthy!",
+  "text": "No Disco Mop yet, and my floors are filthy!"
+ },
+ {
+  "key": "thanks8",
+  "voice": "xNtG3W2oqJs0cJZuTyBc",
+  "prompt": "[happy] My Disco Mop is here! Let's boogie!",
+  "text": "My Disco Mop is here! Let's boogie!"
+ },
+ {
+  "key": "ask9",
+  "voice": "QzTKubutNn9TjrB7Xb2Q",
+  "prompt": "[frustrated] I'm hungry, and my Self-Stirring Pot is still missing!",
+  "text": "I'm hungry, and my Self-Stirring Pot is still missing!"
+ },
+ {
+  "key": "thanks9",
+  "voice": "YEkUdc7PezGaXaRslSHB",
+  "prompt": "[happy] The pot came! Soup's on!",
+  "text": "The pot came! Soup's on!"
+ },
+ {
+  "key": "ask10",
+  "voice": "rHWSYoq8UlV0YIBKMryp",
+  "prompt": "[frustrated] Where's my Glow Paint? It's getting dark in here!",
+  "text": "Where's my Glow Paint? It's getting dark in here!"
+ },
+ {
+  "key": "thanks10",
+  "voice": "7NsaqHdLuKNFvEfjpUno",
+  "prompt": "[happy] My Glow Paint's here. The bedroom will glow!",
+  "text": "My Glow Paint's here. The bedroom will glow!"
+ },
+ {
+  "key": "ask11",
+  "voice": "xNtG3W2oqJs0cJZuTyBc",
+  "prompt": "[frustrated] My karaoke night is ruined. Where's my mic?",
+  "text": "My karaoke night is ruined. Where's my mic?"
+ },
+ {
+  "key": "thanks11",
+  "voice": "tnVKC6NjwhdRxoQIfKue",
+  "prompt": "[happy] My mic is here! Mic check, one, two!",
+  "text": "My mic is here! Mic check, one, two!"
+ },
+ {
+  "key": "ask12",
+  "voice": "YEkUdc7PezGaXaRslSHB",
+  "prompt": "[frustrated] My lawn is a jungle. Where is my mower?",
+  "text": "My lawn is a jungle. Where is my mower?"
+ },
+ {
+  "key": "thanks12",
+  "voice": "QzTKubutNn9TjrB7Xb2Q",
+  "prompt": "[happy] The mower's here, and it's already following me!",
+  "text": "The mower's here, and it's already following me!"
+ },
+ {
+  "key": "ask13",
+  "voice": "7NsaqHdLuKNFvEfjpUno",
+  "prompt": "[frustrated] I've been waiting for my rock for days!",
+  "text": "I've been waiting for my rock for days!"
+ },
+ {
+  "key": "thanks13",
+  "voice": "rHWSYoq8UlV0YIBKMryp",
+  "prompt": "[happy] My rock arrived. I'm naming him Rocky!",
+  "text": "My rock arrived. I'm naming him Rocky!"
+ },
+ {
+  "key": "ask14",
+  "voice": "tnVKC6NjwhdRxoQIfKue",
+  "prompt": "[frustrated] We leave for camping tomorrow. Where's my tent?",
+  "text": "We leave for camping tomorrow. Where's my tent?"
+ },
+ {
+  "key": "thanks14",
+  "voice": "xNtG3W2oqJs0cJZuTyBc",
+  "prompt": "[happy] The tent came! It popped up in the hallway!",
+  "text": "The tent came! It popped up in the hallway!"
+ },
+ {
+  "key": "ask15",
+  "voice": "QzTKubutNn9TjrB7Xb2Q",
+  "prompt": "[frustrated] My cat is bored, and so am I!",
+  "text": "My cat is bored, and so am I!"
+ },
+ {
+  "key": "thanks15",
+  "voice": "YEkUdc7PezGaXaRslSHB",
+  "prompt": "[happy] The laser came! The cat is going crazy!",
+  "text": "The laser came! The cat is going crazy!"
+ },
+ {
+  "key": "ask16",
+  "voice": "rHWSYoq8UlV0YIBKMryp",
+  "prompt": "[frustrated] My back hurts. Where's my Massage Chair?",
+  "text": "My back hurts. Where's my Massage Chair?"
+ },
+ {
+  "key": "thanks16",
+  "voice": "7NsaqHdLuKNFvEfjpUno",
+  "prompt": "[happy] My chair came! Ahhh, that's the spot!",
+  "text": "My chair came! Ahhh, that's the spot!"
+ },
+ {
+  "key": "ask17",
+  "voice": "xNtG3W2oqJs0cJZuTyBc",
+  "prompt": "[frustrated] Breakfast in bed is waiting on my Hover Tray!",
+  "text": "Breakfast in bed is waiting on my Hover Tray!"
+ },
+ {
+  "key": "thanks17",
+  "voice": "tnVKC6NjwhdRxoQIfKue",
+  "prompt": "[happy] The Hover Tray came! It's floating!",
+  "text": "The Hover Tray came! It's floating!"
+ },
+ {
+  "key": "ask18",
+  "voice": "YEkUdc7PezGaXaRslSHB",
+  "prompt": "[frustrated] My new fridge hasn't shown up. My milk is getting warm!",
+  "text": "My new fridge hasn't shown up. My milk is getting warm!"
+ },
+ {
+  "key": "thanks18",
+  "voice": "QzTKubutNn9TjrB7Xb2Q",
+  "prompt": "[happy] My fridge is here. It already insulted me!",
+  "text": "My fridge is here. It already insulted me!"
+ },
+ {
+  "key": "ask19",
+  "voice": "7NsaqHdLuKNFvEfjpUno",
+  "prompt": "[frustrated] My garden is unguarded! Where's my gnome?",
+  "text": "My garden is unguarded! Where's my gnome?"
+ },
+ {
+  "key": "thanks19",
+  "voice": "rHWSYoq8UlV0YIBKMryp",
+  "prompt": "[happy] My gnome is here. He's watching the roses!",
+  "text": "My gnome is here. He's watching the roses!"
+ },
+ {
+  "key": "ask20",
+  "voice": "tnVKC6NjwhdRxoQIfKue",
+  "prompt": "[frustrated] Movie starts in ten minutes. Where's my popper?",
+  "text": "Movie starts in ten minutes. Where's my popper?"
+ },
+ {
+  "key": "thanks20",
+  "voice": "xNtG3W2oqJs0cJZuTyBc",
+  "prompt": "[happy] Popper's here! Pass the butter!",
+  "text": "Popper's here! Pass the butter!"
+ },
+ {
+  "key": "ask21",
+  "voice": "QzTKubutNn9TjrB7Xb2Q",
+  "prompt": "[frustrated] My oranges are waiting for that juicer!",
+  "text": "My oranges are waiting for that juicer!"
+ },
+ {
+  "key": "thanks21",
+  "voice": "YEkUdc7PezGaXaRslSHB",
+  "prompt": "[happy] The juicer came! Fresh juice every morning!",
+  "text": "The juicer came! Fresh juice every morning!"
+ },
+ {
+  "key": "ask22",
+  "voice": "rHWSYoq8UlV0YIBKMryp",
+  "prompt": "[frustrated] Grandma's birthday is tomorrow. Where's my camera?",
+  "text": "Grandma's birthday is tomorrow. Where's my camera?"
+ },
+ {
+  "key": "thanks22",
+  "voice": "7NsaqHdLuKNFvEfjpUno",
+  "prompt": "[happy] The camera came! Say cheese, Grandma!",
+  "text": "The camera came! Say cheese, Grandma!"
+ },
+ {
+  "key": "ask23",
+  "voice": "xNtG3W2oqJs0cJZuTyBc",
+  "prompt": "[frustrated] I overslept, because my alarm clock never came!",
+  "text": "I overslept, because my alarm clock never came!"
+ },
+ {
+  "key": "thanks23",
+  "voice": "tnVKC6NjwhdRxoQIfKue",
+  "prompt": "[happy] My alarm clock came! I'll never be late again!",
+  "text": "My alarm clock came! I'll never be late again!"
+ },
+ {
+  "key": "ask24",
+  "voice": "YEkUdc7PezGaXaRslSHB",
+  "prompt": "[frustrated] It's ninety degrees. Where's my Snow Cone King?",
+  "text": "It's ninety degrees. Where's my Snow Cone King?"
+ },
+ {
+  "key": "thanks24",
+  "voice": "QzTKubutNn9TjrB7Xb2Q",
+  "prompt": "[happy] Snow cones for the whole block!",
+  "text": "Snow cones for the whole block!"
+ },
+ {
+  "key": "ask25",
+  "voice": "7NsaqHdLuKNFvEfjpUno",
+  "prompt": "[frustrated] My cash register is waiting for that Cash Commander!",
+  "text": "My cash register is waiting for that Cash Commander!"
+ },
+ {
+  "key": "thanks25",
+  "voice": "rHWSYoq8UlV0YIBKMryp",
+  "prompt": "[happy] The Cash Commander is here! Let's count!",
+  "text": "The Cash Commander is here! Let's count!"
+ },
+ {
+  "key": "ask26",
+  "voice": "tnVKC6NjwhdRxoQIfKue",
+  "prompt": "[frustrated] My wig whirler is missing, and so is my hair!",
+  "text": "My wig whirler is missing, and so is my hair!"
+ },
+ {
+  "key": "thanks26",
+  "voice": "xNtG3W2oqJs0cJZuTyBc",
+  "prompt": "[happy] The Wig Whirler came! New hair, new me!",
+  "text": "The Wig Whirler came! New hair, new me!"
+ },
+ {
+  "key": "ask27",
+  "voice": "QzTKubutNn9TjrB7Xb2Q",
+  "prompt": "[frustrated] My son wants his rocket. He's counting down!",
+  "text": "My son wants his rocket. He's counting down!"
+ },
+ {
+  "key": "thanks27",
+  "voice": "YEkUdc7PezGaXaRslSHB",
+  "prompt": "[happy] The rocket came! Three, two, one!",
+  "text": "The rocket came! Three, two, one!"
+ },
+ {
+  "key": "ask28",
+  "voice": "rHWSYoq8UlV0YIBKMryp",
+  "prompt": "[frustrated] My living room needs that Lava Lounge!",
+  "text": "My living room needs that Lava Lounge!"
+ },
+ {
+  "key": "thanks28",
+  "voice": "7NsaqHdLuKNFvEfjpUno",
+  "prompt": "[happy] The lava lamp is here. Very groovy!",
+  "text": "The lava lamp is here. Very groovy!"
+ },
+ {
+  "key": "ask29",
+  "voice": "xNtG3W2oqJs0cJZuTyBc",
+  "prompt": "[frustrated] Where's my honey? My tea is getting cold!",
+  "text": "Where's my honey? My tea is getting cold!"
+ },
+ {
+  "key": "thanks29",
+  "voice": "tnVKC6NjwhdRxoQIfKue",
+  "prompt": "[happy] The honey came! Sweet!",
+  "text": "The honey came! Sweet!"
+ },
+ {
+  "key": "ask0~1",
+  "voice": "tnVKC6NjwhdRxoQIfKue",
+  "prompt": "[annoyed] I paid for a blender, not a waiting list!",
+  "text": "I paid for a blender, not a waiting list!"
+ },
+ {
+  "key": "ask1~1",
+  "voice": "QzTKubutNn9TjrB7Xb2Q",
+  "prompt": "[annoyed] Still no toaster. I'm eating cold bread!",
+  "text": "Still no toaster. I'm eating cold bread!"
+ },
+ {
+  "key": "ask2~1",
+  "voice": "rHWSYoq8UlV0YIBKMryp",
+  "prompt": "[annoyed] My floors are a mess. Where's that Robo-Vac?",
+  "text": "My floors are a mess. Where's that Robo-Vac?"
+ },
+ {
+  "key": "ask3~1",
+  "voice": "xNtG3W2oqJs0cJZuTyBc",
+  "prompt": "[annoyed] My hair is a disaster. Send the Hair-O-Matic!",
+  "text": "My hair is a disaster. Send the Hair-O-Matic!"
+ },
+ {
+  "key": "ask4~1",
+  "voice": "YEkUdc7PezGaXaRslSHB",
+  "prompt": "[annoyed] My kids want to bounce. Where are the boots?",
+  "text": "My kids want to bounce. Where are the boots?"
+ },
+ {
+  "key": "ask5~1",
+  "voice": "7NsaqHdLuKNFvEfjpUno",
+  "prompt": "[annoyed] I'm melting over here! Where's the fan?",
+  "text": "I'm melting over here! Where's the fan?"
+ },
+ {
+  "key": "ask6~1",
+  "voice": "tnVKC6NjwhdRxoQIfKue",
+  "prompt": "[annoyed] I've got melted cheese and no fountain!",
+  "text": "I've got melted cheese and no fountain!"
+ },
+ {
+  "key": "ask7~1",
+  "voice": "QzTKubutNn9TjrB7Xb2Q",
+  "prompt": "[annoyed] The neighbours are waiting. Where's the foam?",
+  "text": "The neighbours are waiting. Where's the foam?"
+ },
+ {
+  "key": "ask8~1",
+  "voice": "rHWSYoq8UlV0YIBKMryp",
+  "prompt": "[annoyed] I want to dance and clean. Where's my mop?",
+  "text": "I want to dance and clean. Where's my mop?"
+ },
+ {
+  "key": "ask9~1",
+  "voice": "xNtG3W2oqJs0cJZuTyBc",
+  "prompt": "[annoyed] I've been stirring this soup for an hour!",
+  "text": "I've been stirring this soup for an hour!"
+ },
+ {
+  "key": "ask10~1",
+  "voice": "YEkUdc7PezGaXaRslSHB",
+  "prompt": "[annoyed] I can't find my bed in the dark. Where's the paint?",
+  "text": "I can't find my bed in the dark. Where's the paint?"
+ },
+ {
+  "key": "ask11~1",
+  "voice": "7NsaqHdLuKNFvEfjpUno",
+  "prompt": "[annoyed] I've been practising all week. Where's my mic?",
+  "text": "I've been practising all week. Where's my mic?"
+ },
+ {
+  "key": "ask12~1",
+  "voice": "tnVKC6NjwhdRxoQIfKue",
+  "prompt": "[annoyed] The grass is taller than my dog!",
+  "text": "The grass is taller than my dog!"
+ },
+ {
+  "key": "ask13~1",
+  "voice": "QzTKubutNn9TjrB7Xb2Q",
+  "prompt": "[annoyed] Where's my Pet Rock? He's late for his walk!",
+  "text": "Where's my Pet Rock? He's late for his walk!"
+ },
+ {
+  "key": "ask14~1",
+  "voice": "rHWSYoq8UlV0YIBKMryp",
+  "prompt": "[annoyed] We'll sleep in the car unless that tent shows up!",
+  "text": "We'll sleep in the car unless that tent shows up!"
+ },
+ {
+  "key": "ask15~1",
+  "voice": "xNtG3W2oqJs0cJZuTyBc",
+  "prompt": "[annoyed] My cat keeps staring at me. Where's the laser?",
+  "text": "My cat keeps staring at me. Where's the laser?"
+ },
+ {
+  "key": "ask16~1",
+  "voice": "YEkUdc7PezGaXaRslSHB",
+  "prompt": "[annoyed] My shoulders are in knots. Where's my chair?",
+  "text": "My shoulders are in knots. Where's my chair?"
+ },
+ {
+  "key": "ask17~1",
+  "voice": "7NsaqHdLuKNFvEfjpUno",
+  "prompt": "[annoyed] My toast is cold, and my tray is missing!",
+  "text": "My toast is cold, and my tray is missing!"
+ },
+ {
+  "key": "ask18~1",
+  "voice": "tnVKC6NjwhdRxoQIfKue",
+  "prompt": "[annoyed] My old fridge just died. Where's the new one?",
+  "text": "My old fridge just died. Where's the new one?"
+ },
+ {
+  "key": "ask19~1",
+  "voice": "QzTKubutNn9TjrB7Xb2Q",
+  "prompt": "[annoyed] My roses are nervous. Where's the gnome?",
+  "text": "My roses are nervous. Where's the gnome?"
+ },
+ {
+  "key": "ask20~1",
+  "voice": "rHWSYoq8UlV0YIBKMryp",
+  "prompt": "[annoyed] Movie night is ruined. Where's the popcorn?",
+  "text": "Movie night is ruined. Where's the popcorn?"
+ },
+ {
+  "key": "ask21~1",
+  "voice": "xNtG3W2oqJs0cJZuTyBc",
+  "prompt": "[annoyed] I'm squeezing oranges by hand like an animal!",
+  "text": "I'm squeezing oranges by hand like an animal!"
+ },
+ {
+  "key": "ask22~1",
+  "voice": "YEkUdc7PezGaXaRslSHB",
+  "prompt": "[annoyed] Family photo's tomorrow. Where's that camera?",
+  "text": "Family photo's tomorrow. Where's that camera?"
+ },
+ {
+  "key": "ask23~1",
+  "voice": "7NsaqHdLuKNFvEfjpUno",
+  "prompt": "[annoyed] I missed work again! Where's my alarm clock?",
+  "text": "I missed work again! Where's my alarm clock?"
+ },
+ {
+  "key": "ask24~1",
+  "voice": "tnVKC6NjwhdRxoQIfKue",
+  "prompt": "[annoyed] The kids are melting. Where's the Snow Cone King?",
+  "text": "The kids are melting. Where's the Snow Cone King?"
+ },
+ {
+  "key": "ask25~1",
+  "voice": "QzTKubutNn9TjrB7Xb2Q",
+  "prompt": "[annoyed] My till is a shoebox. Where's the Cash Commander?",
+  "text": "My till is a shoebox. Where's the Cash Commander?"
+ },
+ {
+  "key": "ask26~1",
+  "voice": "rHWSYoq8UlV0YIBKMryp",
+  "prompt": "[annoyed] Wedding's tomorrow, and no Wig Whirler!",
+  "text": "Wedding's tomorrow, and no Wig Whirler!"
+ },
+ {
+  "key": "ask27~1",
+  "voice": "xNtG3W2oqJs0cJZuTyBc",
+  "prompt": "[annoyed] My son built a launch pad. Where's the rocket?",
+  "text": "My son built a launch pad. Where's the rocket?"
+ },
+ {
+  "key": "ask28~1",
+  "voice": "YEkUdc7PezGaXaRslSHB",
+  "prompt": "[annoyed] My living room is so boring. Where's the lamp?",
+  "text": "My living room is so boring. Where's the lamp?"
+ },
+ {
+  "key": "ask29~1",
+  "voice": "7NsaqHdLuKNFvEfjpUno",
+  "prompt": "[annoyed] My toast is naked! Where's my honey?",
+  "text": "My toast is naked! Where's my honey?"
+ },
+ {
+  "key": "packed",
+  "voice": "y3UNfL9XC5Bb5htg8B0q",
+  "prompt": "[confident] Orders out. Keep them coming!",
+  "text": "Orders out. Keep them coming!"
+ },
+ {
+  "key": "packed~1",
+  "voice": "y3UNfL9XC5Bb5htg8B0q",
+  "prompt": "[excited] Truck's loaded. Ship it!",
+  "text": "Truck's loaded. Ship it!"
+ },
+ {
+  "key": "packed~2",
+  "voice": "y3UNfL9XC5Bb5htg8B0q",
+  "prompt": "[confident] Another batch on the road!",
+  "text": "Another batch on the road!"
+ },
+ {
+  "key": "packed~3",
+  "voice": "y3UNfL9XC5Bb5htg8B0q",
+  "prompt": "[laughs] That's a full truck. Sell me some more!",
+  "text": "That's a full truck. Sell me some more!"
+ },
+ {
+  "key": "police",
+  "voice": "TxWZERZ5Hc6h9dGxVmXa",
+  "prompt": "[shouting] Police! Step away from the customer!",
+  "text": "Police! Step away from the customer!"
+ },
+ {
+  "key": "police~1",
+  "voice": "TxWZERZ5Hc6h9dGxVmXa",
+  "prompt": "[shouting] Freeze! Nobody touches the merchandise!",
+  "text": "Freeze! Nobody touches the merchandise!"
+ },
+ {
+  "key": "police~2",
+  "voice": "TxWZERZ5Hc6h9dGxVmXa",
+  "prompt": "[shouting] This is the police. Hands where I can see them!",
+  "text": "This is the police. Hands where I can see them!"
+ },
+ {
+  "key": "police~3",
+  "voice": "TxWZERZ5Hc6h9dGxVmXa",
+  "prompt": "[stern] Alright, show's over. Everybody calm down!",
+  "text": "Alright, show's over. Everybody calm down!"
+ },
+ {
+  "key": "warning",
+  "voice": "si0svtk05vPEuvwAW93c",
+  "prompt": "[panicked] We're still on the air! Cut away!",
+  "text": "We're still on the air! Cut away!"
+ },
+ {
+  "key": "warning~1",
+  "voice": "si0svtk05vPEuvwAW93c",
+  "prompt": "[shouting] Camera two, get off that! Now!",
+  "text": "Camera two, get off that! Now!"
+ },
+ {
+  "key": "warning~2",
+  "voice": "si0svtk05vPEuvwAW93c",
+  "prompt": "[panicked] Not on live television! Cut! Cut!",
+  "text": "Not on live television! Cut! Cut!"
+ },
+ {
+  "key": "warning~3",
+  "voice": "si0svtk05vPEuvwAW93c",
+  "prompt": "[angry] Somebody get that off my screen!",
+  "text": "Somebody get that off my screen!"
+ },
+ {
+  "key": "rival",
+  "voice": "zYcjlYFOd3taleS0gkk3",
+  "prompt": "[smugly] Still watching Channel Thirty Four? Try Mega Mart!",
+  "text": "Still watching Channel Thirty Four? Try Mega Mart!"
+ },
+ {
+  "key": "rival~1",
+  "voice": "zYcjlYFOd3taleS0gkk3",
+  "prompt": "[smugly] Why wait for delivery? Mega Mart has it in stock!",
+  "text": "Why wait for delivery? Mega Mart has it in stock!"
+ },
+ {
+  "key": "rival~2",
+  "voice": "zYcjlYFOd3taleS0gkk3",
+  "prompt": "[laughs] Mega Mart. Cheaper, faster, and nothing ever explodes.",
+  "text": "Mega Mart. Cheaper, faster, and nothing ever explodes."
+ },
+ {
+  "key": "rival~3",
+  "voice": "zYcjlYFOd3taleS0gkk3",
+  "prompt": "[smugly] Tired of dead air? Switch to Mega Mart!",
+  "text": "Tired of dead air? Switch to Mega Mart!"
+ },
+ {
+  "key": "rival~4",
+  "voice": "zYcjlYFOd3taleS0gkk3",
+  "prompt": "[mischievously] Mega Mart prices are so low, it's almost criminal.",
+  "text": "Mega Mart prices are so low, it's almost criminal."
+ },
+ {
+  "key": "rival~5",
+  "voice": "zYcjlYFOd3taleS0gkk3",
+  "prompt": "[smugly] Channel Thirty Four? Never heard of them.",
+  "text": "Channel Thirty Four? Never heard of them."
+ },
+ {
+  "key": "signed",
+  "voice": "7cOBG34AiHrAzs842Rdi",
+  "prompt": "[warmly] We'll take a hundred. Can you deliver?",
+  "text": "We'll take a hundred. Can you deliver?"
+ },
+ {
+  "key": "signed~1",
+  "voice": "7cOBG34AiHrAzs842Rdi",
+  "prompt": "[warmly] The Royal Hotel would like to place a rather large order.",
+  "text": "The Royal Hotel would like to place a rather large order."
+ },
+ {
+  "key": "signed~2",
+  "voice": "7cOBG34AiHrAzs842Rdi",
+  "prompt": "[pleased] Splendid. Send two hundred to the Royal Hotel.",
+  "text": "Splendid. Send two hundred to the Royal Hotel."
+ },
+ {
+  "key": "signed~3",
+  "voice": "7cOBG34AiHrAzs842Rdi",
+  "prompt": "[warmly] Our guests simply adore it. We'll take the lot!",
+  "text": "Our guests simply adore it. We'll take the lot!"
+ },
+ {
+  "key": "oh",
+  "voice": "a5zfmqTslZJBP0jutmVY",
+  "prompt": "[surprised] Oh!",
+  "text": "Oh!"
+ },
+ {
+  "key": "oh~1",
+  "voice": "wo6udizrrtpIxWGp2qJk",
+  "prompt": "[surprised] Oh!",
+  "text": "Oh!"
+ },
+ {
+  "key": "oh~2",
+  "voice": "QzgYVYSNBgksoEWDkpKt",
+  "prompt": "[surprised] Oh!",
+  "text": "Oh!"
+ },
+ {
+  "key": "oh~3",
+  "voice": "YLbQE9U7P1K6rBNJWNSv",
+  "prompt": "[surprised] Oh!",
+  "text": "Oh!"
+ },
+ {
+  "key": "oh~4",
+  "voice": "KTPVrSVAEUSJRClDzBw7",
+  "prompt": "[surprised] Oh!",
+  "text": "Oh!"
+ },
+ {
+  "key": "oh~5",
+  "voice": "n7Wi4g1bhpw4Bs8HK5ph",
+  "prompt": "[surprised] Oh!",
+  "text": "Oh!"
+ },
+ {
+  "key": "oh~6",
+  "voice": "7NsaqHdLuKNFvEfjpUno",
+  "prompt": "[surprised] Oh!",
+  "text": "Oh!"
+ },
+ {
+  "key": "oh~7",
+  "voice": "tnVKC6NjwhdRxoQIfKue",
+  "prompt": "[surprised] Oh!",
+  "text": "Oh!"
+ },
+ {
+  "key": "wow",
+  "voice": "a5zfmqTslZJBP0jutmVY",
+  "prompt": "[amazed] Wow!",
+  "text": "Wow!"
+ },
+ {
+  "key": "wow~1",
+  "voice": "wo6udizrrtpIxWGp2qJk",
+  "prompt": "[amazed] Wow!",
+  "text": "Wow!"
+ },
+ {
+  "key": "wow~2",
+  "voice": "QzgYVYSNBgksoEWDkpKt",
+  "prompt": "[amazed] Wow!",
+  "text": "Wow!"
+ },
+ {
+  "key": "wow~3",
+  "voice": "YLbQE9U7P1K6rBNJWNSv",
+  "prompt": "[amazed] Wow!",
+  "text": "Wow!"
+ },
+ {
+  "key": "wow~4",
+  "voice": "KTPVrSVAEUSJRClDzBw7",
+  "prompt": "[amazed] Wow!",
+  "text": "Wow!"
+ },
+ {
+  "key": "wow~5",
+  "voice": "n7Wi4g1bhpw4Bs8HK5ph",
+  "prompt": "[amazed] Wow!",
+  "text": "Wow!"
+ },
+ {
+  "key": "wow~6",
+  "voice": "7NsaqHdLuKNFvEfjpUno",
+  "prompt": "[amazed] Wow!",
+  "text": "Wow!"
+ },
+ {
+  "key": "wow~7",
+  "voice": "tnVKC6NjwhdRxoQIfKue",
+  "prompt": "[amazed] Wow!",
+  "text": "Wow!"
+ },
+ {
+  "key": "hey",
+  "voice": "a5zfmqTslZJBP0jutmVY",
+  "prompt": "[shouting] Hey!",
+  "text": "Hey!"
+ },
+ {
+  "key": "hey~1",
+  "voice": "wo6udizrrtpIxWGp2qJk",
+  "prompt": "[shouting] Hey!",
+  "text": "Hey!"
+ },
+ {
+  "key": "hey~2",
+  "voice": "QzgYVYSNBgksoEWDkpKt",
+  "prompt": "[shouting] Hey!",
+  "text": "Hey!"
+ },
+ {
+  "key": "hey~3",
+  "voice": "YLbQE9U7P1K6rBNJWNSv",
+  "prompt": "[shouting] Hey!",
+  "text": "Hey!"
+ },
+ {
+  "key": "hey~4",
+  "voice": "KTPVrSVAEUSJRClDzBw7",
+  "prompt": "[shouting] Hey!",
+  "text": "Hey!"
+ },
+ {
+  "key": "hey~5",
+  "voice": "n7Wi4g1bhpw4Bs8HK5ph",
+  "prompt": "[shouting] Hey!",
+  "text": "Hey!"
+ },
+ {
+  "key": "hey~6",
+  "voice": "7NsaqHdLuKNFvEfjpUno",
+  "prompt": "[shouting] Hey!",
+  "text": "Hey!"
+ },
+ {
+  "key": "hey~7",
+  "voice": "tnVKC6NjwhdRxoQIfKue",
+  "prompt": "[shouting] Hey!",
+  "text": "Hey!"
+ },
+ {
+  "key": "yay",
+  "voice": "a5zfmqTslZJBP0jutmVY",
+  "prompt": "[excited] Yeah!",
+  "text": "Yeah!"
+ },
+ {
+  "key": "yay~1",
+  "voice": "wo6udizrrtpIxWGp2qJk",
+  "prompt": "[excited] Yeah!",
+  "text": "Yeah!"
+ },
+ {
+  "key": "yay~2",
+  "voice": "QzgYVYSNBgksoEWDkpKt",
+  "prompt": "[excited] Yeah!",
+  "text": "Yeah!"
+ },
+ {
+  "key": "yay~3",
+  "voice": "YLbQE9U7P1K6rBNJWNSv",
+  "prompt": "[excited] Yeah!",
+  "text": "Yeah!"
+ },
+ {
+  "key": "yay~4",
+  "voice": "KTPVrSVAEUSJRClDzBw7",
+  "prompt": "[excited] Yeah!",
+  "text": "Yeah!"
+ },
+ {
+  "key": "yay~5",
+  "voice": "n7Wi4g1bhpw4Bs8HK5ph",
+  "prompt": "[excited] Yeah!",
+  "text": "Yeah!"
+ },
+ {
+  "key": "yay~6",
+  "voice": "7NsaqHdLuKNFvEfjpUno",
+  "prompt": "[excited] Yeah!",
+  "text": "Yeah!"
+ },
+ {
+  "key": "yay~7",
+  "voice": "tnVKC6NjwhdRxoQIfKue",
+  "prompt": "[excited] Yeah!",
+  "text": "Yeah!"
+ },
+ {
+  "key": "cheer",
+  "voice": "a5zfmqTslZJBP0jutmVY",
+  "prompt": "[cheering] Woo hoo!",
+  "text": "Woo hoo!"
+ },
+ {
+  "key": "cheer~1",
+  "voice": "wo6udizrrtpIxWGp2qJk",
+  "prompt": "[cheering] Woo hoo!",
+  "text": "Woo hoo!"
+ },
+ {
+  "key": "cheer~2",
+  "voice": "QzgYVYSNBgksoEWDkpKt",
+  "prompt": "[cheering] Woo hoo!",
+  "text": "Woo hoo!"
+ },
+ {
+  "key": "cheer~3",
+  "voice": "YLbQE9U7P1K6rBNJWNSv",
+  "prompt": "[cheering] Woo hoo!",
+  "text": "Woo hoo!"
+ },
+ {
+  "key": "cheer~4",
+  "voice": "KTPVrSVAEUSJRClDzBw7",
+  "prompt": "[cheering] Woo hoo!",
+  "text": "Woo hoo!"
+ },
+ {
+  "key": "cheer~5",
+  "voice": "n7Wi4g1bhpw4Bs8HK5ph",
+  "prompt": "[cheering] Woo hoo!",
+  "text": "Woo hoo!"
+ },
+ {
+  "key": "cheer~6",
+  "voice": "7NsaqHdLuKNFvEfjpUno",
+  "prompt": "[cheering] Woo hoo!",
+  "text": "Woo hoo!"
+ },
+ {
+  "key": "cheer~7",
+  "voice": "tnVKC6NjwhdRxoQIfKue",
+  "prompt": "[cheering] Woo hoo!",
+  "text": "Woo hoo!"
+ },
+ {
+  "key": "gasp",
+  "voice": "a5zfmqTslZJBP0jutmVY",
+  "prompt": "[gasps] Oh, no!",
+  "text": "Oh, no!"
+ },
+ {
+  "key": "gasp~1",
+  "voice": "wo6udizrrtpIxWGp2qJk",
+  "prompt": "[gasps] Oh, no!",
+  "text": "Oh, no!"
+ },
+ {
+  "key": "gasp~2",
+  "voice": "QzgYVYSNBgksoEWDkpKt",
+  "prompt": "[gasps] Oh, no!",
+  "text": "Oh, no!"
+ },
+ {
+  "key": "gasp~3",
+  "voice": "YLbQE9U7P1K6rBNJWNSv",
+  "prompt": "[gasps] Oh, no!",
+  "text": "Oh, no!"
+ },
+ {
+  "key": "gasp~4",
+  "voice": "KTPVrSVAEUSJRClDzBw7",
+  "prompt": "[gasps] Oh, no!",
+  "text": "Oh, no!"
+ },
+ {
+  "key": "gasp~5",
+  "voice": "n7Wi4g1bhpw4Bs8HK5ph",
+  "prompt": "[gasps] Oh, no!",
+  "text": "Oh, no!"
+ },
+ {
+  "key": "gasp~6",
+  "voice": "7NsaqHdLuKNFvEfjpUno",
+  "prompt": "[gasps] Oh, no!",
+  "text": "Oh, no!"
+ },
+ {
+  "key": "gasp~7",
+  "voice": "tnVKC6NjwhdRxoQIfKue",
+  "prompt": "[gasps] Oh, no!",
+  "text": "Oh, no!"
+ }
+]

@@ -1,5 +1,15 @@
 # Ändringslogg
 
+## Kommande
+
+**ElevenLabs-röster**
+
+- Alla Kokoro-klipp är ersatta med 646 nya engelska klipp från ElevenLabs Eleven v4. Varje karaktär har en egen röst, totalt 19: programledaren, lagerchefen, regissören, kylskåpet, polisen, MegaMart, Royal Hotel, sex personer på första raden och sex kunder i telefon.
+- Programledaren presenterar varje produkt med ett eget intro och kommer tillbaka med en egen räddningsreplik när ett haveri är löst. Priset läses i tre varianter.
+- Varje produkt har två klagande kunder och en tackande kund i olika röster. Reaktionerna på första raden finns i tre tagningar, och publikens utrop i åtta röster.
+- Vilken tagning som spelas styrs av händelsens tidpunkt, så alla datorer hör samma röst och ser samma textremsa.
+- Röstbanken är 8 MB (32 kbit/s mono). Manuset finns i `voices/script.json`.
+
 ## v0.7.0
 
 **19 december 2026 · M3 · Kampen om tittarna**

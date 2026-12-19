@@ -1060,15 +1060,18 @@ function hud() {
   const caller = s.callout && s.time - s.callout.at < 4 && !(s.raid && s.callout.key !== "police");
   const speech = s.lastLine && s.time - s.lastLine.at < 3.1;
   const reaction = crash && s.time - s.burst < 2.8;
+  const onAir = s.ids[s.index];
   const quote =
     caller && s.callout.key === "police"
-      ? subtitle(s.callout)
+      ? subtitle(s.callout, onAir)
       : reaction
-        ? p.reaction
+        ? s.lastLine?.key.startsWith("oops")
+          ? subtitle(s.lastLine, onAir)
+          : p.reaction
         : caller
-          ? subtitle(s.callout)
+          ? subtitle(s.callout, onAir)
           : speech
-            ? subtitle(s.lastLine)
+            ? subtitle(s.lastLine, onAir)
             : "";
   const who =
     !caller && !reaction && s.lastLine?.key === "rival"
