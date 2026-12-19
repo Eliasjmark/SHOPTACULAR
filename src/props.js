@@ -177,9 +177,111 @@ export function makeProducts(scene, M, mat, C) {
   M(new T.CapsuleGeometry(0.245, 0.39, 6, 16), mat(silver), 0, 0, 0, capsule);
   for (let j = -3; j <= 3; j++) box(capsule, plum, 0, j * 0.079, 0.217, 0.34 - 0.012 * j * j, 0.042, 0.063);
   box(capsule, red, 0, 0, 0.256, 0.052, 0.57, 0.047);
+  // De åtta sista varorna återanvänds även som vild rekvisita på golvet.
+  const mower = base(),
+    rock = base(),
+    tent = base(),
+    cat = base(),
+    chair = base(),
+    tray = base(),
+    fridge = base(),
+    gnome = base();
+  function sphere(g, color, x, y, z, r) {
+    return M(new T.SphereGeometry(r, 14, 10), mat(color), x, y, z, g);
+  }
+  function eyes(g, y, z) {
+    for (const i of [-1, 1]) {
+      sphere(g, cream, i * 0.14, y, z, 0.11);
+      sphere(g, plum, i * 0.14, y, z + 0.082, 0.055);
+    }
+  }
+  box(mower, teal, 0, 0.24, 0, 0.89, 0.26, 0.88);
+  box(mower, red, 0, 0.46, 0, 0.58, 0.34, 0.52);
+  drum(mower, plum, 0.68, 0.21, 0.08);
+  for (const i of [-1, 1]) {
+    for (const j of [-1, 1]) {
+      const w = M(new T.CylinderGeometry(0.21, 0.21, 0.14, 18), mat(plum), i * 0.47, 0.2, j * 0.32, mower);
+      w.rotation.z = Math.PI / 2;
+      sphere(mower, mustard, i * 0.53, 0.2, j * 0.32, 0.094);
+    }
+    box(mower, silver, i * 0.35, 0.87, -0.57, 0.055, 1.22, 0.06).rotation.x = -0.48;
+  }
+  box(mower, red, 0, 1.4, -0.83, 0.8, 0.11, 0.13);
+  drum(rock, mustard, 0.09, 0.46, 0.17);
+  M(new T.DodecahedronGeometry(0.56, 0), mat(0x837785), 0, 0.57, 0, rock).scale.set(1, 0.83, 0.8);
+  eyes(rock, 0.65, 0.39);
+  for (let j = 0; j < 4; j++)
+    box(rock, teal, -0.24 + j * 0.16, 1.07, 0, 0.14, j % 3 === 0 ? 0.34 : 0.24, 0.16);
+  const roof = M(new T.ConeGeometry(0.92, 1.21, 4), mat(teal), 0, 0.63, 0, tent);
+  roof.rotation.y = Math.PI / 4;
+  M(new T.ConeGeometry(0.48, 0.91, 4), mat(plum), 0, 0.48, 0.43, tent).rotation.y = Math.PI / 4;
+  for (const j of [-1, 1])
+    box(tent, mustard, j * 0.34, 0.64, 0.34, 0.055, 1.56, 0.055).rotation.set(-0.49, 0, j * 0.48);
+  box(tent, orange, 0, 0.06, 0, 1.46, 0.11, 1.44);
+  box(tent, red, 0.17, 1.36, 0, 0.36, 0.19, 0.055);
+  sphere(cat, orange, 0, 0.34, 0, 0.35).scale.y = 1.13;
+  sphere(cat, orange, 0, 0.84, 0, 0.405);
+  for (const i of [-1, 1]) {
+    M(new T.ConeGeometry(0.16, 0.33, 4), mat(orange), i * 0.237, 1.18, 0, cat).rotation.z = i * -0.17;
+    sphere(cat, cream, i * 0.194, 0.12, 0.19, 0.14);
+    for (const d of [-1, 1])
+      box(cat, brown, i * 0.3, 0.749 + d * 0.04, 0.35, 0.37, 0.017, 0.022).rotation.z = d * 0.18;
+  }
+  eyes(cat, 0.88, 0.355);
+  sphere(cat, pink, 0, 0.75, 0.41, 0.062);
+  const tail = M(new T.TorusGeometry(0.23, 0.059, 8, 16, 3.8), mat(orange), 0.4, 0.4, -0.09, cat);
+  box(cat, red, 0, 0.55, 0.09, 0.6, 0.095, 0.47);
+  drum(chair, brown, 0.08, 0.42, 0.12);
+  drum(chair, silver, 0.24, 0.13, 0.26);
+  box(chair, teal, 0, 0.46, 0, 0.91, 0.26, 0.7);
+  box(chair, teal, 0, 0.88, -0.27, 0.91, 0.93, 0.29).rotation.x = -0.16;
+  box(chair, mustard, 0, 1.18, -0.086, 0.66, 0.23, 0.12);
+  for (let i of [-1, 1]) box(chair, orange, i * 0.48, 0.66, 0, 0.19, 0.35, 0.84);
+  drum(tray, plum, 0.46, 0.52, 0.11);
+  drum(tray, mustard, 0.53, 0.58, 0.08);
+  for (let i of [-1, 1]) {
+    M(new T.CylinderGeometry(0.142, 0.095, 0.32, 16), mat(cream), i * 0.235, 0.73, 0, tray);
+    M(new T.TorusGeometry(0.081, 0.022, 6, 12), mat(orange), i * 0.36, 0.76, 0, tray);
+    M(new T.CylinderGeometry(0.125, 0.125, 0.02, 16), mat(brown), i * 0.235, 0.899, 0, tray);
+  }
+  drum(tray, mint, 0.36, 0.39, 0.06);
+  box(fridge, mint, 0, 0.73, 0, 0.91, 1.4, 0.67);
+  box(fridge, teal, 0, 0.91, 0.34, 0.9, 0.047, 0.044);
+  box(fridge, plum, -0.33, 0.65, 0.38, 0.064, 0.34, 0.089);
+  for (let i = 0; i < 4; i++) box(fridge, plum, 0.07, 0.45 + 0.074 * i, 0.344, 0.43, 0.032, 0.03);
+  eyes(fridge, 1.17, 0.339);
+  sphere(gnome, teal, 0, 0.36, 0, 0.35);
+  sphere(gnome, 0xe19162, 0, 0.82, 0, 0.33);
+  M(new T.ConeGeometry(0.34, 0.75, 16), mat(red), 0, 1.36, 0, gnome);
+  M(new T.ConeGeometry(0.29, 0.54, 16), mat(cream), 0, 0.48, 0.23, gnome).rotation.x = Math.PI;
+  eyes(gnome, 0.86, 0.27);
+  sphere(gnome, orange, 0, 0.76, 0.38, 0.117);
+  for (const j of [-1, 1]) sphere(gnome, brown, j * 0.19, 0.095, 0.1, 0.143);
   return {
-    models: [dryer, boots, fan, pot, soap, mop, stew, paint, mic],
+    models: [
+      dryer,
+      boots,
+      fan,
+      pot,
+      soap,
+      mop,
+      stew,
+      paint,
+      mic,
+      mower,
+      rock,
+      tent,
+      cat,
+      chair,
+      tray,
+      fridge,
+      gnome,
+    ],
     animate(t) {
+      tail.rotation.z = t * 2.7;
+      mower.rotation.z = Math.sin(t * 21) * 0.032;
+      chair.rotation.z = Math.sin(t * 37) * 0.047;
+      fridge.rotation.z = Math.sin(t * 5) * 0.045;
       globe.rotation.y = t * 4;
       discs.forEach((v, i) => (v.rotation.y = (i ? 1 : -1) * t * 5));
       stir.rotation.y = t * 3;

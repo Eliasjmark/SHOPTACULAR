@@ -5,7 +5,7 @@ export const cleanName = (v) =>
     .trim()
     .slice(0, 12);
 const validAxis = (n) => (Number.isFinite(n) && Math.abs(n) <= 2 ? n : 0);
-const guestAction = /^(?:say[0-2]|sale|shove|boost|break|drop|use)$/;
+const guestAction = /^(?:say[0-6]|sale|shove|boost|break|drop|use)$/;
 
 // Endast värden äger Room. Gäster identifieras av sin anslutning, aldrig av ett fält i kommandot.
 export class Room {

@@ -1282,6 +1282,32 @@ export function studio() {
     bulb.rotation.x = -Math.PI / 2;
     return bulb;
   });
+  // Rörliga kopior hålls utanför grupperingen av statisk geometri.
+  const wild = new Map();
+  const wildIndex = { MOWER: 12, ROCK: 13, TENT: 14, CAT: 15, CHAIR: 16, TRAY: 17, FRIDGE: 18, GNOME: 19 };
+  const gasps = people.map((p, i) => {
+    const g = new THREE.Group();
+    p.add(g);
+    M(new THREE.BoxGeometry(0.115, 0.39, 0.11), mat(0xffdf53, { basic: true }), 0, 0.28, 0, g);
+    M(new THREE.SphereGeometry(0.086, 8, 6), mat(0xffdf53, { basic: true }), 0, -0.045, 0, g);
+    g.rotation.z = i % 2 ? 0.2 : -0.2;
+    return g;
+  });
+  const shockWave = M(
+    new THREE.RingGeometry(0.87, 1, 36),
+    mat(0xffd249, { basic: true, opacity: 0.8 }),
+    0.9,
+    0.46,
+    0.55,
+    scene,
+    { cast: false },
+  );
+  shockWave.rotation.x = -Math.PI / 2;
+  const parcels = Array.from({ length: 6 }, (_, i) => {
+    const box = packages[i % 4].clone();
+    scene.add(box);
+    return box;
+  });
   const pointer = new THREE.Raycaster(),
     plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
   function floorPoint(x, y) {
@@ -1340,12 +1366,30 @@ export function studio() {
     });
     halo.visible = t - s.hair < 3;
     crate.visible = s.boxes > 0;
+    const shock = s.shockAt == null ? 99 : t - s.shockAt;
+    shockWave.visible = shock < 1.6;
+    shockWave.scale.setScalar(0.3 + shock * 2.7);
+    shockWave.material.opacity = Math.max(0, 1 - shock * 0.65);
+    parcels.forEach((p, i) => {
+      p.visible = i < Math.ceil(s.supply / 30);
+      p.position.set(-10.2 - (i % 3) * 0.96, 0.05 + Math.floor(i / 3) * 0.755, -5.4);
+    });
     people.forEach((a, i) => {
       const u = a.userData;
+      const delay = (i % 5) * 0.084,
+        surprised = shock > delay && shock < 3.6 + delay;
+      const bounce = surprised
+        ? Math.abs(Math.sin((shock - delay) * 5)) * (1 - Math.max(0, shock - 0.8) / 4)
+        : 0;
+      gasps[i].visible = surprised;
+      gasps[i].position.y = 2.83 + bounce * 0.88;
+      u.head.scale.setScalar(1 + 0.22 * bounce);
+      u.head.rotation.x = surprised ? -0.58 + bounce * 0.35 : -0.3;
+      u.body.rotation.z = surprised ? -0.27 * bounce : 0;
       const lift = s.cheers > 0 ? 2.45 + 0.4 * Math.sin(t * 13 + i) : 0.24 + 0.15 * Math.sin(t * 3 + i);
-      u.armL.rotation.z = -lift;
-      u.armR.rotation.z = lift;
-      u.body.position.y = 0.62 + (s.cheers > 0 ? 0.15 * Math.abs(Math.sin(t * 7 + i)) : 0);
+      u.armL.rotation.z = surprised ? -2.65 - 0.38 * bounce : -lift;
+      u.armR.rotation.z = surprised ? 2.65 + 0.38 * bounce : lift;
+      u.body.position.y = 0.62 + 0.61 * bounce + (s.cheers > 0 ? 0.15 * Math.abs(Math.sin(t * 7 + i)) : 0);
     });
     applause.scale.setScalar(s.cheers > 0 ? 1.18 : 1);
     s.crew.forEach((a, i) => {
@@ -1385,7 +1429,10 @@ export function studio() {
       u.body.position.y = 0.62 + Math.abs(walk) * 0.08 + 0.02 * Math.sin(t * 4 + i);
       u.head.rotation.z = Math.sin(t * 3 + i) * 0.075;
       if (i === 0) {
-        u.body.rotation.z = Math.sin(t * 3) * 0.07;
+        u.body.rotation.z = s.rattle > t ? 0.26 * Math.sin(t * 36) : Math.sin(t * 3) * 0.07;
+        if (s.lastLine?.key.startsWith("p") && t - s.lastLine.at < 1.9)
+          u.head.scale.y = 1 + 0.075 * Math.sin(t * 28);
+        else u.head.scale.y = 1;
         u.armR.rotation.z = s.flash > 0 ? 2.45 + 0.32 * Math.sin(t * 18) : 0.65 + 0.42 * Math.cos(t * 3);
         u.armL.rotation.x = -1 + 0.24 * Math.cos(t * 5);
         u.head.rotation.x = -0.09 + 0.1 * Math.sin(t * 5);
@@ -1399,6 +1446,11 @@ export function studio() {
         broom.rotation.z = (a.wait > 0 ? 0.95 : 0.2) * Math.sin(t * 14);
         u.body.rotation.x = a.wait > 0 ? 0.48 : 0.12;
       }
+      if (i === 0 && shock < 1.55) {
+        u.armL.rotation.z = -2.72;
+        u.armR.rotation.z = 2.72;
+        u.head.rotation.z = 0.24 * Math.sin(shock * 14);
+      } else if (i === 0) u.armL.rotation.z = 0.9;
       if (a.grip != null || a.reach > 0) {
         u.armL.rotation.set(-1.42, 0, -0.18);
         u.armR.rotation.set(-1.42, 0, 0.18);
@@ -1423,8 +1475,14 @@ export function studio() {
     const age = s.burst == null ? 20 : t - s.burst;
     models.forEach((p, i) => {
       p.visible = s.ids[s.index] === i && s.ready && !(i === 2 && s.mess.some((m) => m.kind === "ROBOT"));
-      p.rotation.y = 0.23 * Math.sin(t * 3);
-      p.position.y = 1.48 + (s.flash > 0 ? 0.1 * Math.abs(Math.sin(t * 10)) : 0);
+      if ([12, 14, 15, 17, 19].includes(i) && s.mess.some((m) => wildIndex[m.kind] === i)) p.visible = false;
+      p.rotation.y = 0.23 * Math.sin(t * 3) + (age < 1.3 ? Math.sin(age * 20) * 0.77 : 0);
+      p.rotation.x = age < 1.5 ? 0.24 * Math.sin(age * 23) : 0;
+      p.position.y =
+        1.48 +
+        (i === 17 ? 0.17 * Math.sin(t * 3) : 0) +
+        (age < 1.1 ? 0.45 * Math.abs(Math.sin(age * 8)) : 0) +
+        (s.flash > 0 ? 0.1 * Math.abs(Math.sin(t * 10)) : 0);
     });
     lid.position.y = 1.08 + Math.max(0, 1.8 - 1.8 * (age - 1) ** 2);
     lid.rotation.set(0, 0, age < 2 ? age * Math.PI : 0);
@@ -1440,8 +1498,35 @@ export function studio() {
           age,
           j,
         );
+    for (const [id, p] of wild)
+      if (!s.mess.some((m) => m.id === id && m.kind === p.userData.kind)) {
+        p.removeFromParent();
+        wild.delete(id);
+      }
     for (const m of s.mess) {
       const y = ground(m.x, m.z) + m.y;
+      if (wildIndex[m.kind] != null || m.kind === "CUP") {
+        let p = wild.get(m.id);
+        if (!p) {
+          p =
+            m.kind === "CUP"
+              ? new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.14, 0.33, 12), mat(C2.cream))
+              : models[wildIndex[m.kind]].clone();
+          p.userData.kind = m.kind;
+          p.visible = true;
+          scene.add(p);
+          wild.set(m.id, p);
+        }
+        p.position.set(m.x, y + (m.kind === "CUP" ? 0.17 : 0), m.z);
+        p.rotation.set(
+          0,
+          m.angle ?? 0.42 * Math.sin(t * 4),
+          m.kind === "CHAIR" ? 0.27 * Math.sin(t * 32) : m.kind === "CAT" ? m.y * 3.86 : 0,
+        );
+        p.scale.setScalar(
+          m.kind === "TENT" ? m.r * 1.41 : m.kind === "GNOME" ? 1.24 : m.kind === "ROCK" ? 0.62 : 1,
+        );
+      }
       if (m.kind === "DISCO") {
         instance(vinyl, m.x, y + 0.21, m.z, 1, 0.35 * Math.sin(t * 7), t * 6);
         instance(sticker, m.x, y + 0.21, m.z, 1, 0.35 * Math.sin(t * 7), t * 6);

@@ -22,7 +22,7 @@ function wire(pc, dc) {
 }
 const unpack = (type, value) => {
   const token = value.replace(/\s/g, "");
-  if (token.length > 26000 || !token.startsWith("TV3-")) throw Error();
+  if (token.length > 26000 || !token.startsWith("TV5-")) throw Error();
   const sdp = atob(token.slice(4));
   if (!sdp.includes("m=application") || /m=(audio|video)/.test(sdp)) throw Error("Wrong connection type");
   return { type, sdp };
@@ -61,7 +61,7 @@ export async function makePair(net, invite) {
     };
   });
   if (!pc.localDescription?.sdp.includes("a=candidate:")) throw Error("No ICE candidates");
-  return "TV3-" + btoa(pc.localDescription.sdp);
+  return "TV5-" + btoa(pc.localDescription.sdp);
 }
 export async function finishPair(net, value) {
   const pc = net.pending;

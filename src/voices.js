@@ -1,0 +1,135 @@
+import bank from "./voices.mp3";
+import cuts from "./voices.json" with { type: "json" };
+import data from "./show.json" with { type: "json" };
+
+// Klipp spelas lokalt från en gemensam ljudfil. Bara händelser och tidpunkter synkas.
+export function subtitle(event) {
+  if (!event) return "";
+  const key = event.key;
+  if (key.startsWith("oops")) return data.products[Number(key.slice(4))]?.reaction || "";
+  if (/^p\d+\.\d$/.test(key)) {
+    const [id, line] = key.slice(1).split(".");
+    if (line === "5") return "Tonight only, $" + data.products[id].price + "!";
+    return data.products[id]?.lines[line] || "";
+  }
+  return Object.hasOwn(data.voices, key) ? data.voices[key] : "";
+}
+export function mixer() {
+  let ctx,
+    decoded,
+    bus,
+    loading,
+    current,
+    stamp = "",
+    alert = "",
+    customer = "",
+    cheer = false;
+  const playing = new Set();
+  let plays = 0;
+  function init(context) {
+    if (!context || loading) return;
+    ctx = context;
+    bus = ctx.createDynamicsCompressor();
+    bus.connect(ctx.destination);
+    loading = ctx
+      .decodeAudioData(bank.slice().buffer)
+      .then((v) => (decoded = v))
+      .catch(() => {});
+  }
+  function clip(key, vol, rate = 1, delay = 0, solo = false) {
+    if (!decoded || !Object.hasOwn(cuts, key)) return;
+    if (solo && current) current.stop();
+    const [offset, length] = cuts[key],
+      node = ctx.createBufferSource(),
+      gain = ctx.createGain();
+    node.buffer = decoded;
+    node.playbackRate.value = rate;
+    gain.gain.value = vol;
+    node.connect(gain);
+    gain.connect(bus);
+    if (solo) current = node;
+    playing.add(node);
+    node.onended = () => {
+      playing.delete(node);
+      if (current === node) current = null;
+    };
+    node.start(ctx.currentTime + delay, offset, length);
+    plays++;
+  }
+  function crowd(shock) {
+    for (let j = 0; j < 10; j++)
+      clip(
+        shock ? (j % 4 ? "oh" : "hey") : j % 3 ? "yay" : "wow",
+        0.14,
+        0.73 + j * 0.069,
+        0.04 + ((j * 7) % 11) * 0.043,
+      );
+  }
+  function boom(id) {
+    const f = [
+      190, 730, 102, 1070, 365, 286, 172, 590, 440, 267, 815, 1490, 84, 510, 165, 923, 109, 410, 154, 290,
+    ][id];
+    for (let j = 0; j < 5; j++) {
+      const tone = ctx.createOscillator(),
+        gain = ctx.createGain(),
+        t = ctx.currentTime + j * 0.083;
+      tone.type = ["triangle", "square", "sawtooth", "sine"][id % 4];
+      tone.frequency.setValueAtTime(f * (1 + j * 0.21), t);
+      tone.frequency.exponentialRampToValueAtTime(j % 2 ? f * 1.8 : 55, t + 0.32);
+      gain.gain.setValueAtTime(0.001, t);
+      gain.gain.exponentialRampToValueAtTime(0.103, t + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+      tone.connect(gain);
+      gain.connect(bus);
+      tone.start(t);
+      tone.stop(t + 0.36);
+    }
+    const noise = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.41), ctx.sampleRate);
+    const d = noise.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() - 0.5) * 0.64 * (1 - i / d.length) ** 4;
+    const pop = ctx.createBufferSource();
+    pop.buffer = noise;
+    pop.connect(bus);
+    pop.start();
+  }
+  function tick(s, opts) {
+    if (!ctx || ctx.state !== "running" || !decoded) return;
+    if (s.burst != null && s.burst !== alert && s.time - s.burst < 2) {
+      alert = s.burst;
+      if (opts.sound) {
+        boom(s.ids[s.index]);
+        crowd(true);
+      }
+    }
+    if (!cheer && s.cheers > 0 && (s.burst == null || s.time - s.burst > 3) && opts.sound) crowd(false);
+    cheer = s.cheers > 0;
+    const c = s.callout,
+      l = s.lastLine;
+    const crash = s.burst != null && s.time - s.burst < 2.8;
+    if (c && c.at !== customer && s.time - c.at < 4 && !crash) {
+      customer = c.at;
+      if (opts.voices) clip(c.key, 1, 1, 0, true);
+    }
+    if (l && l.at !== stamp && s.time - l.at < 2.3) {
+      const reaction = l.key.startsWith("oops");
+      if (!reaction && (crash || (c && s.time - c.at < 2.6))) return;
+      stamp = l.at;
+      if (opts.voices) clip(l.key, 1.05, 1, reaction ? 0.56 : 0, true);
+    }
+  }
+  return {
+    init,
+    tick,
+    get plays() {
+      return plays;
+    },
+    get ready() {
+      return !!decoded;
+    },
+    reset() {
+      for (const n of playing) n.stop();
+      stamp = alert = customer = "";
+      cheer = false;
+    },
+  };
+}

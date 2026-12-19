@@ -223,7 +223,7 @@ export class Online {
       if (
         typeof m.action === "string" &&
         m.round === this.board.round &&
-        /^(ready|role[0-7]|use|drop|sale|boost|break|shove|say[0-2])$/.test(m.action)
+        /^(ready|role[0-7]|use|drop|sale|boost|break|shove|say[0-6])$/.test(m.action)
       ) {
         this.room.command(id, m.action);
         this.publish();

@@ -143,6 +143,8 @@ try {
   console.log("Återansluten under sändning");
   await host.evaluate(() => pilot.act("role6"));
   await wait(host, () => pilot.game.s.ready);
+  await rejoin.evaluate(() => pilot.act("say4"));
+  await wait(host, () => pilot.game.s.ids[0] === 15);
   await host.keyboard.press("Enter");
   await wait(rejoin, () => pilot.game.s.phase === "live");
   await rejoin.evaluate(() => pilot.act("say" + pilot.game.s.answer));
@@ -164,6 +166,26 @@ try {
   console.log("Gästens rörliga tv-kamera syns hos övriga spelare");
   await rejoin.evaluate(() => pilot.advance(0));
   await shot(rejoin, "online");
+  await host.evaluate(() => {
+    const r = pilot.online.room;
+    r.game.s.supply = 0;
+    r.game.s.calls = 1;
+    r.game.call(true);
+    r.tick();
+    pilot.online.publish();
+  });
+  await wait(guests[2], () => pilot.game.s.claim && pilot.game.s.pending.length > 0);
+  await guests[2].evaluate(() => pilot.act("say" + pilot.game.s.apology));
+  await wait(rejoin, () => pilot.game.s.postponed);
+  await host.evaluate(() => {
+    pilot.online.room.game.accident();
+    pilot.online.publish();
+  });
+  await wait(
+    rejoin,
+    () => pilot.game.s.lastLine?.key === "oops15" && pilot.game.s.mess.some((m) => m.kind === "CAT"),
+  );
+  console.log("Gemensamt lager, klagomål, telefonist och rymmande katt OK");
   await host.evaluate(() => {
     const r = pilot.online.room;
     for (let i = 0; i < 18000 && r.game.s.index === 0; i++) r.tick();

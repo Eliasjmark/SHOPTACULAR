@@ -1,8 +1,49 @@
 # SHOPTACULAR!
 
-**[▶ Spela senaste versionen](https://eliasjmark.github.io/SHOPTACULAR/)** · [Alla versioner](https://eliasjmark.github.io/SHOPTACULAR/docs/) · [Ladda ner v0.4.0 som ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.4.0/SHOPTACULAR-v0.4.0.zip)
+**[▶ Spela senaste versionen](https://eliasjmark.github.io/SHOPTACULAR/)** · [Alla versioner](https://eliasjmark.github.io/SHOPTACULAR/docs/) · [Ladda ner v0.5.0 som ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.5.0/SHOPTACULAR-v0.5.0.zip)
 
-## Prova den fria kameran i v0.4.0
+## När gräsklipparen jagar programledaren
+
+**Prova v0.5.0** genom att välja **Quick Show** och trycka **4** under förberedelserna. Välj **5** för kattkaos, **6** för det pratande kylskåpet eller **7** för en slumpad uppställning. När varan står på disken kan du starta sändningen med Enter. Med **V** växlar du mellan studion och tv-bilden.
+
+![Publiken ryggar tillbaka när studions katt hoppar upp mitt i sändningen](docs/v0.5.0/gasp.jpg)
+
+Ett haveri hörs med en smäll, en publikreaktion och en egen replik. Larmet ligger kvar i både tv-bilden och översikten. Under **Comeback** har ni 16 sekunder på er att göra tre saker.
+
+1. **Props** går till disken och reparerar med E innan reparationsfönstret på 13 sekunder stängs.
+2. **Cleanup** tar hand om allt som kom ut på golvet vid haveriet.
+3. **Sound** eller **Co-host** träffar rätt publiksignal med 1–3. Sound kan också återställa en trasig mikrofon med E.
+
+Lyckas ni får ni en gruppbeställning på **12 varor**. Bra insatser kan dessutom höja ordertakten med 13 procent per aktiv rollbonus. Sex olika extrauppdrag kan dyka upp, bland annat en expressleverans eller ett samtal från en storkund. Varje uppdrag ger åtta extra order om ni klarar det på 15 sekunder.
+
+### Från beställning till betalning
+
+Ni börjar med 90 varor och har plats för 180. Betalningen bokförs när paketet skickas. Var tionde direktleverans i följd ger en bonus på ungefär en varas pris. Siffrorna under **Dispatch** visar hur många paket som har gått iväg, hur mycket som finns i lager och när kunderna börjar ge upp.
+
+- **Loader** går till lastbilen uppe till höger och trycker E. Matcha etiketten med 1–3 och bär lådan till lagret uppe till vänster. Tryck E för att leverera 90 varor vid rätt svar eller 60 vid fel svar. En anställd lagerbot levererar 60.
+- **Phones** får ett särskilt samtal när lagret är tomt. Kunden väntar 22 sekunder. Ett löfte om leverans ger de väntande beställningarna 12 sekunder till. Fel svar kostar fyra sekunder.
+- När lagret fylls får de äldsta beställningarna gå först. De behåller rätt pris och segment även under reklam. Alla kvarvarande beställningar stryks vid sändningens slut. Resultatet visar skickade, räddade och avbokade paket samt leveransbonus.
+
+**Karriärtips** · Doris är ledig vid spelstart. Anställ henne i The Office för 600 dollar eller byt själv till Loader när lagret börjar sina. Quick Show har full bemanning.
+
+### Åtta nya produkter
+
+| Produkt | Vad kan gå snett? |
+| --- | --- |
+| Walk-Behind-Me Mower | Gräsklipparen jagar personal på scenen och får folk att snubbla. |
+| Pet Rock Pro | Fansen överbelastar telefonerna och stjärnan hamnar på golvet. |
+| Instant Tent | Tältet vecklas ut framför kameran. När det syns i bild halveras ordertakten. |
+| Laser Cat Toy | Katten tar fyra varor ur lagret och hoppar runt på scenen. |
+| Massage Chair 70 | Stolen skakar så kraftigt att programledaren får svårt att sälja. |
+| Hover Tray | Brickan flyger iväg och tappar tre koppar. |
+| Smart Fridge 1977 | Kylskåpet avbryter värden och slår ut mikrofonen. |
+| Garden Gnome Guard | Tomten smyger när den är utanför bild och kan stjäla sju varor. |
+
+**Röster** · Slå av eller på tal under Settings → Voices. Textremsorna syns också utan ljud. Spelet har 150 lokalt genererade engelska ljudklipp, inklusive prisrepliker, produktreaktioner, kundsamtal och publikljud. De ingår i HTML-filen och behöver ingen extern rösttjänst.
+
+[Se larmet](docs/v0.5.0/alarm.jpg) · [Kundklagomål](docs/v0.5.0/stockout.jpg) · [Leverans](docs/v0.5.0/dispatch.jpg) · [Katalog](docs/v0.5.0/office.jpg)
+
+## Prova den fria kameran
 
 Starta **QUICK SHOW**, tryck **2** under förberedelserna för **Disco Night** och välj **CAMERA** på rolltavlan. En bot tar över som programledare om du spelar själv. Tryck **V** för att gå in i tv-bilden.
 
@@ -12,13 +53,13 @@ Starta **QUICK SHOW**, tryck **2** under förberedelserna för **Disco Night** o
 - **1** eller **E** följer scenen, **2** tar en närbild och **3** riktar kameran mot publiken. Sikta själv igen för att lämna följeläget. Du kan gå bakom kulisserna och filma personalen, golvet eller vad du vill. Alla i rummet ser samma sändning.
 - Håll programledaren och produkten i bild för att behålla tittare och sälja. När programledaren trycker **N** har du tolv sekunder på dig att filma publiken för extra hype. Programledaren kan också välja **B** för dubbelt ordertempo och fler samtal. Ni får ett av de två valen per segment.
 - Håll **F** nära en låda, ett löst föremål eller en rörlig kollega. Dra med dig det du håller i. Släpp **F** för att släppa taget eller tryck **R** för att kasta. Utan grepp knuffar **R** den närmaste. Om någon håller fast dig kan du ta dig loss med **R**. Phones och Sound stannar vid sina stationer.
-- I Quick Show väljer programledaren mellan **1 Classics**, **2 Disco Night** och **3 Kitchen Chaos** före sändningen. I karriären finns de fyra nya produkterna på **THE OFFICE**.
+- I Quick Show finns även **1 Classics**, **2 Disco Night** och **3 Kitchen Chaos**. I karriären kan du boka varorna i **The Office**.
 
 **Musik** · *Shop-tacular!* spelas i menyerna och lobbyn. *Sändningen från 1974* tar över när du kliver in i studion. Klicka i spelet om webbläsaren spärrar automatisk uppspelning. **M** växlar tyst läge. Volymen under **SETTINGS → MUSIC** sparas separat från ljudeffekterna.
 
-[Se kameravyn](docs/v0.4.0/camera.jpg) · [Discomoppen i tv](docs/v0.4.0/disco.jpg) · [Grepp om en låda](docs/v0.4.0/grab.jpg) · [Hela katalogen](docs/v0.4.0/office.jpg)
+[Se kameravyn](docs/v0.4.0/camera.jpg) · [Discomoppen i tv](docs/v0.4.0/disco.jpg) · [Grepp om en låda](docs/v0.4.0/grab.jpg) · [Hela katalogen](docs/v0.5.0/office.jpg)
 
-## Spela tillsammans i v0.4.0
+## Spela tillsammans i v0.5.0
 
 Vem räddar sändningen när mixern exploderar? Samla ett gäng på 1–6 spelare i samma tv-studio. Alla behöver en datorwebbläsare med WebGL 2 och WebRTC. För en första omgång rekommenderas **Quick Show** med full bemanning.
 
@@ -55,10 +96,10 @@ Dela bara inbjudningar och svar med personer ni litar på. Spelarna ser varandra
 
 ## Spela själv
 
-1. Öppna spelet på dator med WebGL 2. Välj **CAREER → GO LIVE**. **QUICK SHOW** ger en fristående omgång med full bemanning. **WATCH THE CREW** låter dig titta på bottarna och hoppa in när du vill.
+1. Öppna spelet på dator med WebGL 2. Välj **THE OFFICE** och anställ Doris om du vill ha hjälp på lagret. Välj sedan **GO LIVE**. **QUICK SHOW** ger en fristående omgång med full bemanning. **WATCH THE CREW** låter dig titta på bottarna och hoppa in när du vill.
 2. Börja som Host och låt Maja hämta mixern. Tryck Enter när **GO LIVE** visas för att korta ned förberedelserna. Välj repliken som passar produkten med 1, 2 eller 3. Tryck E när **NOW!** visas i närbild.
 3. När locket flyger av, jämför studion med tv-rutan. Skum och personal kostar hype när de hamnar i bild. Välj **CLEANUP**, gå fram till skummet och tryck E. Vince tar över försäljningen så länge.
-4. Sälj för minst 10 500 dollar för att låsa upp nästa sändning. Gå till **THE OFFICE** och prova att anställa Doris för att hålla lagret fyllt. Två produkter är bokade i varje avsnitt. Den tredje väljer du själv.
+4. Sälj för minst 10 500 dollar för att låsa upp nästa sändning. Prova att utbilda personalen i **THE OFFICE**. Två produkter är bokade i varje avsnitt. Den tredje väljer du själv.
 
 **Sparning** sker lokalt i samma webbläsarprofil efter avslutade karriärsändningar och ändringar på kontoret. Avbryter du mitt i ett avsnitt förloras den omgångens försäljning. Om **SESSION ONLY** visas fungerar sparningen bara tills du stänger eller laddar om sidan. Använd helst Pages-länken för en sammanhängande karriär. En uppackad HTML-fil kan ha en egen sparning som beror på webbläsare och filsökväg.
 
@@ -66,7 +107,7 @@ Dela bara inbjudningar och svar med personer ni litar på. Spelarna ser varandra
 
 - **TV GUIDE** har fem avsnitt och 15 stjärnor. Varje avsnitt har tre försäljningsmål, ett bonusmål och en egen kombination av händelser. Pausa med Esc för att följa målen. Vid noll hype avbryts sändningen i tio sekunder och du tappar tittare.
 - **THE OFFICE** har åtta tjänster. Fem är tillsatta från start. Du har 1 400 dollar att använda. En anställning kostar 600 och utbildning kostar 450 respektive 850. Du får 12 % av försäljningen och 500 i eventuell bonus. Lönerna dras efter sändningen och saldot kan aldrig bli negativt.
-- **Katalogen** har tolv produkter. Senast tillkom Disco Mop, Self-Stirring Pot, Glow Paint och Karaoke Mic. Köp en ny finalprodukt för 400 dollar eller lås upp den genom att sälja den i ett avsnitt. Varje sändning med försäljning av produkten höjer dess försäljningstakt med 3,5 % upp till tre steg.
+- **Katalogen** har tjugo produkter. Köp en ny finalprodukt för 400 dollar eller lås upp den genom att sälja den i ett avsnitt. Varje sändning med försäljning av produkten höjer dess försäljningstakt med 3,5 % upp till tre steg.
 - **Studion** kan drabbas av telefonrusning, strömfel, brand och flygande manus. Städar du upp exempelvis bröd eller en trasig robot kan du sälja fynden för 145 dollar styck under de sista elva sekunderna. Tryck O när **OOPS SALE** visas.
 
 ![Sändning med alla åtta rollerna och tv-bilden i hörnet](docs/v0.4.0/studio.jpg)
@@ -82,8 +123,8 @@ Klicka på ett rollnamn eller använd Tab. Ett byte tar en sekund. En anställd 
 | Cleanup | Ta bort röra och släck bränder med E. Börja med det som syns i rutan. |
 | Phones | Läs frågan och svara med 1–3 innan kön växer. |
 | Camera | Filma fritt eller låt 1–3 följa scenen, ta en närbild eller rikta kameran mot publiken. |
-| Loader | Hämta gods vid lastbilen och leverera till lagret med E. En leverans ger 140 enheter. |
-| Sound | Tajma ljudet med 1–3. Återställ strömmen med E vid fel. |
+| Loader | Hämta gods vid lastbilen och leverera till lagret med E. Matcha lastetiketten med 1–3 för 30 extra varor. |
+| Sound | Tajma ljudet med 1–3. Återställ strömmen eller mikrofonen med E vid fel. |
 | Co-host | Få publiken att vinka, klappa eller jubla med 1–3 när det står NOW! |
 
 ## Versionsarkiv
@@ -92,6 +133,7 @@ Alla versioner går att starta direkt i webbläsaren. För att spela offline pac
 
 | Version | Spela | Bilder | Ändringar |
 | --- | --- | --- | --- |
+| v0.5.0 | [Starta](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.5.0/) · [ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.5.0/SHOPTACULAR-v0.5.0.zip) | [Publik](docs/v0.5.0/gasp.jpg) · [Lager](docs/v0.5.0/stockout.jpg) · [Katalog](docs/v0.5.0/office.jpg) | [Produktkaos och röster](CHANGELOG.md#v050) |
 | v0.4.0 | [Starta](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.4.0/) · [ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.4.0/SHOPTACULAR-v0.4.0.zip) | [Kamera](docs/v0.4.0/camera.jpg) · [Publik](docs/v0.4.0/crowd.jpg) · [Disco](docs/v0.4.0/disco.jpg) | [Handkamera och musik](CHANGELOG.md#v040) |
 | M2 · v0.3.0 | [Starta](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.3.0/) · [ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.3.0/SHOPTACULAR-v0.3.0.zip) | [Inbjudan](docs/v0.3.0/invite.jpg) · [Lobby](docs/v0.3.0/lobby.jpg) · [Studio](docs/v0.3.0/online.jpg) | [Multiplayer](CHANGELOG.md#v030) |
 | M1 · v0.2.0 | [Starta](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.2.0/) · [ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.2.0/SHOPTACULAR-v0.2.0.zip) | [Tablå](docs/v0.2.0/guide.jpg) · [Kontor](docs/v0.2.0/office.jpg) · [Resultat](docs/v0.2.0/results.jpg) | [Fem sändningar](CHANGELOG.md#v020) |
@@ -138,6 +180,12 @@ npm test
 
 Bygget skapar `dist/index.html` och `dist/music/`. Testerna kör fem avsnitt med styrda knapptryckningar och kontrollerar även upplåsning, bonusförsäljning och lokalt sparande. Webbläsartestet använder Playwright med ett styrt spelur, spelar en hel botsändning, kontrollerar rollbyten, synlig röra, försäljning, omstart och sparar bilder i `.test/`. Miljövariabeln `CHROMIUM` kan ange en befintlig Chromium-fil. Det går också att välja **WATCH THE CREW** för att se en sändning i normal hastighet.
 
+### Produkter, lager och röster
+
+`src/dispatch.js` hanterar beställningar, restorder och laguppdrag. `src/mishaps.js` hanterar de nya haverierna. `test-dispatch.js` kontrollerar varje produkt, en comeback per haveri och att inga avbokade paket räknas som försäljning. `test-show.js` provar röstbanken och lagerflödet i Chromium.
+
+För att byta repliker, ändra `src/show.json` och kör `python3 voices.py` före bygget. Det kräver FFmpeg med filtret Flite och rösterna rms, slt, awb och kal16. Skriptet skapar `src/voices.mp3` och tidskoderna i `src/voices.json`. Båda filerna finns redan i repot för vanliga byggen. Web Audio läser in röstbanken vid första användarinteraktionen.
+
 ### Nätverkstest för utvecklare
 
 Värdens webbläsare kör simuleringen i 30 steg per sekund. I `src/room.js` fördelas roller och spelarens kommandon. Gäster skickar styrning och tar emot uppdateringar via WebRTC i `src/online.js`. Värden skickar normalt omkring 15 uppdateringar per sekund under sändningen. `src/pair.js` hanterar manuell anslutning och `src/lobby.js` visar spelarna och rolltavlan.
@@ -158,11 +206,12 @@ Versionsmenyn i `docs/index.html` fungerar även efter nedladdning av hela repot
 ## Vad återstår?
 
 - **M2** behöver provspelning från olika nät med verklig fördröjning. Det finns ingen automatisk flytt av värdskapet. Den nuvarande studion har en plats per roll. Handkontroll är testad med simulerade menytryck, inte med fysisk utrustning.
-- **M3–M5** omfattar fler studior, rival, leverantörer, sponsorer, personalens egenskaper och stress, större katalog, extralägen, garderob, röster och mobilstöd.
+- **M3–M5** omfattar fler studior, rival, leverantörer, sponsorer, personalens egenskaper och stress, större katalog, extralägen, garderob, mer röstarbete och mobilstöd.
 
 ## Material och licenser
 
 - Spelidé, referensmaterial, figurbilder och ursprunglig studioskiss kommer från Elias SHOPTACULAR-paket. Nya spelmodeller, animationer, gränssnitt, effekter och korta ljudsignaler skapas i projektet med kod. Ingen fri licens för själva spelet eller dess grafik har angivits. Rättigheterna förbehålls respektive rättighetshavare.
+- Dialogen är skriven för spelet och syntetiserad lokalt med Flite via FFmpeg.
 - Musiken kommer från de bifogade originalfilerna från Hearth of the Hollow med Treblo. *Shop-tacular!* och *Sändningen från 1974* ligger i spelet i full längd som MP3 i 160 kbit/s stereo.
 - Three.js, MIT. Se [licenstext](lib/THREE-LICENSE).
 - Barlow Semi Condensed 500 och 700, SIL Open Font License 1.1. Se [licenstext](fonts/barlow-semi-condensed-LICENSE.txt). Båda licenstexterna är även inbäddade i spelbygget.

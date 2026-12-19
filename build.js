@@ -4,6 +4,7 @@ const v = JSON.parse(read("package.json")).version;
 const result = await build({
   entryPoints: ["src/main.js"],
   bundle: true,
+  loader: { ".mp3": "binary" },
   write: false,
   minify: true,
   legalComments: "inline",

@@ -49,10 +49,11 @@ const take = (i) => {
 take(5);
 for (let i = 0; i < 2; i++) {
   advance(175, { to: g.freight, run: true });
+  if (s.manifest >= 0) g.command("say" + s.manifest);
   g.command("use");
 }
 assert.equal(s.loaded, 1);
-assert.equal(s.supply, 420);
+assert.equal(s.supply, 180);
 take(3);
 g.command("skip");
 g.trigger("CALL RUSH");
@@ -79,6 +80,7 @@ g.trigger("PAPER STORM");
 assert.equal(s.mess.filter((m) => m.kind === "PAPER").length, 4);
 assert.ok(s.mess.some((m) => m.kind === "FIRE"));
 
+assert.ok(season.train(5));
 // Klara hela tablån som programledare utan att skriva direkt till poängen.
 for (const [i, l] of levels.entries()) {
   assert.equal(season.data.selected, i);
@@ -122,7 +124,7 @@ legacy.mastery[6] = 7;
 legacy.finale[0] = 6;
 legacy.best[0] = 15300;
 const migrated = new Career({ getItem: () => JSON.stringify(legacy) }).data;
-assert.equal(migrated.owned.length, 12);
+assert.equal(migrated.owned.length, 20);
 assert.equal(migrated.owned[6], true);
 assert.equal(migrated.owned[11], false);
 assert.equal(migrated.mastery[6], 7);

@@ -12,8 +12,37 @@ const palette = [
   "#ac432b",
   "#357247",
   "#6c3e88",
+  "#23674f",
+  "#69546c",
+  "#b85f1d",
+  "#a23733",
+  "#51647b",
+  "#297377",
+  "#61742d",
+  "#c0472c",
 ];
-const codes = ["UB", "TT", "RV", "HM", "BB", "CF", "FF", "FP", "DM", "SP", "GP", "KM"];
+const codes = [
+  "UB",
+  "TT",
+  "RV",
+  "HM",
+  "BB",
+  "CF",
+  "FF",
+  "FP",
+  "DM",
+  "SP",
+  "GP",
+  "KM",
+  "WM",
+  "PR",
+  "IT",
+  "LC",
+  "MC",
+  "HT",
+  "SF",
+  "GG",
+];
 export function office(screen, c, feedback) {
   const d = c.data,
     level = levels[d.selected],
@@ -172,7 +201,7 @@ export function office(screen, c, feedback) {
       button("guide", "TV GUIDE") +
       button("careerStart", "GO LIVE ▶", "primary") +
       '</div><div class="feedback">' +
-      (feedback || "Hire or train a crew member. Buy a product once to use it in any finale.") +
+      (feedback || "Hire Doris to keep orders moving, or take the Loader role yourself.") +
       "</div>",
   };
 }

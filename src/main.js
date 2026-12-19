@@ -1,3 +1,7 @@
+import { mixer, subtitle } from "./voices.js";
+import { themes } from "./mishaps.js";
+import { jobs } from "./dispatch.js";
+const voice = mixer();
 import { soundtrack } from "./music.js";
 import { mobile } from "./motion.js";
 const music = soundtrack();
@@ -29,7 +33,10 @@ const html = (id, str) => {
 const dollars = (n) => "$" + Math.round(n).toLocaleString("en-US");
 const time = (n) =>
   [Math.floor(Math.ceil(n) / 60), Math.ceil(n) % 60].map((i) => ("0" + i).slice(-2)).join(":");
-const opts = { quality: 1, retro: true, field: true, sound: true, full: false };
+const opts = { quality: 1, retro: true, field: true, sound: true, voices: true, full: false };
+try {
+  opts.voices = localStorage.getItem("channel34.voices") !== "off";
+} catch {}
 let game,
   stage,
   screen = "title",
@@ -147,7 +154,7 @@ async function pairing(a) {
       return;
     }
     dialog.innerHTML =
-      '<h2>DIRECT PAIRING</h2><p>Use this if room codes are unavailable. Exchange private connection details with one friend at a time. Only share these with someone you trust.</p><button class="ok" data-act="mp-make">HOST A ROOM</button><p>Joining instead? Paste the host’s invite below.</p><textarea id="offerText" aria-label="Private invite" placeholder="TV3-…" maxlength="26000"></textarea><button data-act="mp-answer">MAKE REPLY</button><button data-act="mp-cancel">CANCEL</button><p id="pairInfo"></p>';
+      '<h2>DIRECT PAIRING</h2><p>Use this if room codes are unavailable. Exchange private connection details with one friend at a time. Only share these with someone you trust.</p><button class="ok" data-act="mp-make">HOST A ROOM</button><p>Joining instead? Paste the host’s invite below.</p><textarea id="offerText" aria-label="Private invite" placeholder="TV5-…" maxlength="26000"></textarea><button data-act="mp-answer">MAKE REPLY</button><button data-act="mp-cancel">CANCEL</button><p id="pairInfo"></p>';
     dialog.showModal();
     return;
   }
@@ -331,6 +338,7 @@ function button(a, t, k = "", cls = "") {
 function menu(next, sel = 0) {
   $("wrap").dataset.net = net ? "yes" : "no";
   $("panel").classList.toggle("online", screens.includes(next));
+  if (next !== "play") voice.reset();
   screen = next;
   pointer = null;
   music.scene(next === "play" || (next === "lobby" && phase === "show"));
@@ -421,7 +429,7 @@ function menu(next, sel = 0) {
     info =
       "<h2>THE CAMERA DECIDES</h2><p><b>HOST</b> • Pick the line that fits the product. Hit " +
       (pad ? "A" : "E") +
-      " during a close-up for a big demo. Stay in shot.</p><p><b>PROPS</b> • Follow the gold marker. Collect a box, prep it and bring it to the counter.</p><p><b>CLEANUP</b> • Sweep foam, grab toast and catch the vacuum. Mess and crew on TV cost hype every second.</p><p><b>CREW</b> • Bots cover hired roles. Hold F to grab, R to push or throw.</p><p><b>CAMERA</b> • Walk with WASD, aim with arrows or right drag. Z/X zoom. V fills the screen. E follows the stage.</p>";
+      " during a close-up for a big demo. Stay in shot.</p><p><b>PROPS</b> • Follow the gold marker. Collect a box, prep it and bring it to the counter.</p><p><b>CLEANUP</b> • Sweep foam, grab toast and catch the vacuum. Mess and crew on TV cost hype every second.</p><p><b>CREW</b> • Match truck labels as Loader. Carry stock to storage or orders get cancelled. Phones buys time. Sound fixes mics. Co-host cheers up fans.</p><p><b>CAMERA</b> • Walk with WASD, aim with arrows or right drag. Z/X zoom. V fills the screen. E follows the stage.</p>";
     items = [
       [pad ? "LEFT STICK" : "WASD / CLICK", "back", "Move  •  " + (pad ? "RT" : "Shift") + " to run"],
       [pad ? "X   Y   B" : "1   2   3", "back", "Choose a line"],
@@ -434,14 +442,14 @@ function menu(next, sel = 0) {
     items = [
       ["QUALITY   ·   " + ["LOW", "MEDIUM", "HIGH"][opts.quality], "quality"],
       ["MUSIC　·　" + music.label(), "music"],
-      ...["retro", "field", "sound"].map((k, i) => [
-        ["RETRO TV", "CAMERA FIELD", "SOUND"][i] + "   ·   " + (opts[k] ? "ON" : "OFF"),
+      ...["retro", "field", "sound", "voices"].map((k, i) => [
+        ["RETRO TV", "CAMERA FIELD", "SOUND", "VOICES"][i] + "   ·   " + (opts[k] ? "ON" : "OFF"),
         k,
       ]),
       ["BACK", "back"],
     ];
     info =
-      "<h2>STUDIO MONITOR</h2><p>Low turns off shadows. High renders the studio at full resolution.</p><p>Camera field marks the floor visible to the audience.</p><p>Retro TV adds a vignette and scan lines. Sound controls effects. M mutes music.</p><h2>SOUNDTRACK</h2><p>Menus · Shop-tacular!<br>Shows · Sändningen från 1974</p>";
+      "<h2>STUDIO MONITOR</h2><p>Low turns off shadows. High renders the studio at full resolution.</p><p>Camera field marks the floor visible to the audience.</p><p>Retro TV adds a vignette and scan lines. Sound controls effects. Voices controls dialogue. M mutes music.</p><h2>SOUNDTRACK</h2><p>Menus · Shop-tacular!<br>Shows · Sändningen från 1974</p>";
   } else if (next === "results") {
     title = "THAT’S A WRAP!";
     description = "CHANNEL 34  /  LATE NIGHT DEALS";
@@ -473,6 +481,18 @@ function menu(next, sel = 0) {
       s.failures +
       "</b> outages<p></p>" +
       (stars === 3 ? "★ Prime-time material!" : "Next star at " + dollars(goals[stars]));
+    info +=
+      "<p><b>" +
+      s.sent +
+      "</b> shipped　·　" +
+      s.rescued +
+      " saved　·　" +
+      s.cancelled +
+      " cancelled<br>Dispatch bonus　" +
+      dollars(s.shippingBonus) +
+      "　·　" +
+      s.comebacks +
+      " comebacks</p>";
     if (s.sale) info += "<p>OOPS SALE included　" + money(s.sale) + "</p>";
     if (s.career && (!net || net.host) && career.receipt) {
       const bill = career.receipt;
@@ -563,7 +583,10 @@ function highlight() {
 }
 function act(a) {
   if (!stage) return;
-  if (!audio && !test && window.AudioContext) audio = new AudioContext();
+  if (!audio && (!test || location.search.includes("audio=1")) && window.AudioContext) {
+    audio = new AudioContext();
+    voice.init(audio);
+  }
   if (audio?.state === "suspended") audio.resume();
   sound(295, 0.1, "sine", 0.065);
   if (a === "listen") {
@@ -678,8 +701,12 @@ function act(a) {
     menu("settings", 1);
     return;
   }
-  if (["quality", "retro", "sound", "field"].includes(a)) {
+  if (["quality", "retro", "sound", "field", "voices"].includes(a)) {
     opts[a] = a === "quality" ? (opts[a] + 1) % 3 : !opts[a];
+    if (a === "voices")
+      try {
+        localStorage.setItem("channel34.voices", opts.voices ? "on" : "off");
+      } catch {}
     $("wrap").classList.toggle("retro", opts.retro);
     menu(
       "settings",
@@ -756,7 +783,7 @@ function key(k) {
     return;
   }
   if (k === "Tab" || k === "[") return act("role" + ((s.role + (k === "[" ? 7 : 1)) % 8));
-  if ("123".includes(k)) return act("say" + (Number(k) - 1));
+  if ("1234567".includes(k)) return act("say" + (Number(k) - 1));
   if (["e", " ", "Enter"].includes(k))
     return act(s.phase === "prep" && s.ready && k === "Enter" ? "skip" : "use");
   if (k === "q") act("drop");
@@ -956,14 +983,98 @@ function hud() {
       )
       .join(""),
   );
+  // Larmet ligger kvar även när någon annan utför en handling på samma bildruta.
+  voice.tick(s, opts);
+  const crash = on && s.burst != null && s.time - s.burst < 4.6;
+  const lines = s.pending.length,
+    oldest = lines ? Math.max(0, Math.ceil(s.pending[0].due - s.time)) : 0;
+  const activeJob = s.rush && jobs[s.rush.id];
+  const fast = s.boosts.map((end, i) => (end > s.time ? roles[i] : "")).filter(Boolean);
+  const caller = s.callout && s.time - s.callout.at < 4;
+  const speech = s.lastLine && s.time - s.lastLine.at < 3.1;
+  const reaction = crash && s.time - s.burst < 2.8;
+  const quote = reaction ? p.reaction : caller ? subtitle(s.callout) : speech ? subtitle(s.lastLine) : "";
+  const who = reaction
+    ? p.hazard === "FRIDGE"
+      ? "FRIDGE"
+      : "FRONT ROW"
+    : caller
+      ? s.callout.key === "packed"
+        ? "LOADER"
+        : "CUSTOMER"
+      : "HOST";
+  html("caption", quote ? "<b>" + who + "</b> “" + quote + "”" : "");
+  html(
+    "alarm",
+    crash
+      ? "<strong>!　" +
+          p.alert +
+          "</strong><span>PROPS · Repair　 /　 CLEANUP · " +
+          names[p.hazard] +
+          "</span>"
+      : "",
+  );
+  $("ui").classList.toggle("crash", crash);
+  html(
+    "delivery",
+    !on && !lines
+      ? ""
+      : "<label>DISPATCH　/　" +
+          s.sent +
+          ' SENT</label><div class="stockbar"><i style="width:' +
+          Math.min(100, s.supply / 1.8) +
+          '%"></i></div>' +
+          (lines
+            ? "<strong>" + lines + " waiting · " + oldest + "s to cancel</strong>"
+            : "Stock " + s.supply + "　·　Bonus " + dollars(s.shippingBonus)) +
+          (s.supply < 32 ? "<small>LOADER　•　Truck → Storage</small>" : "") +
+          (s.claim ? "<small>PHONES　•　Save the orders</small>" : ""),
+  );
+  $("delivery").classList.toggle("empty", s.supply < 32);
+  const rescue = s.recovery;
+  const comeback =
+    rescue && s.time < rescue.end && on
+      ? rescue.done
+        ? "<b>COMEBACK　+12 ORDERS</b><div>All three jobs complete!</div>"
+        : "<b>COMEBACK　·　" +
+          Math.ceil(rescue.end - s.time) +
+          "s</b><div>" +
+          (rescue.fixed ? "✓" : "□") +
+          " Props　" +
+          (rescue.clean ? "✓" : "□") +
+          " Cleanup</div><div>" +
+          (rescue.crowd ? "✓" : "□") +
+          " Sound or Co-host　·　+12</div>"
+      : "";
+  html(
+    "opportunity",
+    comeback ||
+      (activeJob
+        ? "<b>" +
+          activeJob.title +
+          "　·　" +
+          Math.ceil(s.rush.end - s.time) +
+          "s</b><div>" +
+          roles[activeJob.role] +
+          " · " +
+          activeJob.tip +
+          "</div><small>Reward　+8 orders</small>"
+        : fast.length
+          ? "<b>SALES　+" + 13 * fast.length + "%</b><div>" + fast.join(" · ") + "</div>"
+          : ""),
+  );
   const goal = game.goals.find((v) => v > Math.round(s.money));
   html(
     "event",
-    s.outage > 0
-      ? "POWER SURGE　•　SOUND: RESET THE BREAKER"
-      : s.time < s.eventUntil
-        ? s.event + "　•　" + Math.ceil(s.eventUntil - s.time) + "s"
-        : "",
+    crash
+      ? ""
+      : s.muteUntil > s.time
+        ? "SOUND　•　E TO FIX THE MIC"
+        : s.outage > 0
+          ? "POWER SURGE　•　SOUND: RESET THE BREAKER"
+          : s.time < s.eventUntil
+            ? s.event + "　•　" + Math.ceil(s.eventUntil - s.time) + "s"
+            : "",
   );
   html("sale", game.saleReady ? button("sale", "OOPS SALE　+$" + s.boxes * 145, pad ? "↓" : "O") : "");
   if (s.audioCue !== audioMark) {
@@ -980,6 +1091,7 @@ function hud() {
         ? s.mess
             .map((m) => m.kind)
             .filter((t, i, l) => l.indexOf(t) === i)
+            .slice(0, 3)
             .map(
               (t) =>
                 "<div>" +
@@ -991,8 +1103,8 @@ function hud() {
         : "✓ Floor clear<br>") +
       (game.prep ? "□ " + game.prep.title : "✓ Line-up ready") +
       "<br>" +
-      (s.supply ? "Stock " + s.supply : "<em>Restock!</em>") +
-      " · OOPS " +
+      (game.staffed(5) ? "" : "<em>Loader needed!</em> · ") +
+      "OOPS " +
       s.boxes +
       " · Crowd " +
       Math.round(s.audience) +
@@ -1025,6 +1137,14 @@ function hud() {
         " m</p>" +
         button("use", t.title || names[t.kind], k, dist(t, s.crew[r]) < 1.65 ? "yes" : "")
       : "<p>All clear. Switch to Host or stay ready.</p>";
+    if (r === 5 && s.manifest >= 0) {
+      const bays = ["RED", "GOLD", "TEAL"];
+      body =
+        "<p>Label　·　" +
+        bays[s.manifest] +
+        "　/　Match for +30 units</p>" +
+        bays.map((bay, i) => button("say" + i, bay + " bay", pad ? ["X", "Y", "B"][i] : i + 1)).join("");
+    }
   } else if ([3, 4, 6, 7].includes(r)) {
     const controls = (list) =>
       list.map((line, i) => button("say" + i, line, pad ? ["X", "Y", "B"][i] : i + 1)).join("");
@@ -1039,13 +1159,20 @@ function hud() {
         controls(cuts.map((t, i) => t + (rig?.mode === i ? "　• LIVE" : "")));
     } else if (!on) body = "<p>Stand by. Your station goes live with the show.</p>";
     else if (r === 3)
-      body = s.calls
-        ? "<p>“" + callers[s.caller] + "”　•　" + s.calls + " waiting</p>" + controls(replies)
-        : "<p>Lines clear　•　" +
-          s.picked +
-          " calls handled</p><small>Next caller in " +
-          Math.ceil(s.nextCall - s.stage) +
-          "s</small>";
+      body = s.claim
+        ? "<p>“Where is my order?”　·　Buy time</p>" +
+          controls(
+            [0, 1, 2].map(
+              (i) => ["Blame the truck", "Hang up", "Promise +12 seconds"][(i + 2 - s.apology + 3) % 3],
+            ),
+          )
+        : s.calls
+          ? "<p>“" + callers[s.caller] + "”　•　" + s.calls + " waiting</p>" + controls(replies)
+          : "<p>Lines clear　•　" +
+            s.picked +
+            " calls handled</p><small>Next caller in " +
+            Math.ceil(s.nextCall - s.stage) +
+            "s</small>";
     else {
       const isSound = r === 6,
         choices = isSound ? sounds : crowd,
@@ -1056,9 +1183,10 @@ function hud() {
         : "<p>" +
           choices[isSound ? game.soundIndex : game.crowdIndex] +
           "　•　" +
-          (beat < 2 ? "Get ready" : beat < 8 ? "NOW!" : "Late") +
+          (s.shockUntil > s.time ? "RESCUE NOW!" : beat < 2 ? "Get ready" : beat < 8 ? "NOW!" : "Late") +
           "</p>" +
           controls(choices);
+      if (isSound && s.muteUntil > s.time) body = button("use", "Fix the microphone", k, "yes") + body;
       if (isSound && s.outage > 0) body = button("use", "Reset the breaker", k, "yes") + body;
     }
   } else
@@ -1104,8 +1232,10 @@ function hud() {
   if (pre && r === 0 && !s.career)
     director =
       "<label>TONIGHT’S LINE-UP</label>" +
-      ["Classics", "Disco Night", "Kitchen Chaos"]
-        .map((n, i) => button("say" + i, n, pad ? ["X", "Y", "B"][i] : i + 1, s.theme === i ? "yes" : ""))
+      themes
+        .map((n, i) =>
+          button("say" + i, n, pad && i < 3 ? ["X", "Y", "B"][i] : i + 1, s.theme === i ? "yes" : ""),
+        )
         .join("");
   if (on && s.special && showLeft > 0)
     director =
@@ -1130,6 +1260,7 @@ function hud() {
       (s.special === "break" && showLeft > 0
         ? "<small>Audience shot • " + showLeft + "s</small>"
         : "<small>V　Full screen · E　Reframe</small>");
+  if (on && s.muteUntil > s.time && r === 6) director = "<label>MIC CUT OUT</label>E　Restore the sound";
   html("director", director);
   html(
     "finder",
@@ -1292,6 +1423,7 @@ async function start() {
   if (test)
     window.pilot = {
       career,
+      voice,
       music,
       get online() {
         return net;

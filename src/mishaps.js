@@ -1,0 +1,106 @@
+import { dist } from "./path.js";
+import { talk } from "./dispatch.js";
+export const freshHazards = {
+  MOWER: "Stop the mower",
+  ROCK: "Collect fan mail",
+  TENT: "Fold the tent",
+  CAT: "Catch the cat",
+  CHAIR: "Unplug the chair",
+  TRAY: "Catch the tray",
+  FRIDGE: "Silence the fridge",
+  GNOME: "Catch the gnome",
+  CUP: "Collect cups",
+};
+export const themes = [
+  "Classics",
+  "Disco Night",
+  "Kitchen Chaos",
+  "Backyard Panic",
+  "Pet Parade",
+  "Future Living",
+  "Lucky Dip",
+];
+export const listings = [
+  [0, 1, 2, 4],
+  [8, 11, 10, 7],
+  [9, 6, 5, 3],
+  [12, 14, 19, 4],
+  [15, 13, 2, 8],
+  [18, 16, 17, 11],
+];
+export function incident(g) {
+  const s = g.s,
+    h = g.product.hazard;
+  s.incident++;
+  s.recovery = { fixed: false, clean: false, crowd: false, end: s.time + 16, done: false };
+  s.shockUntil = s.time + 4.4;
+  s.shockAt = s.time;
+  s.cueCrowd = false;
+  s.cueSound = false;
+  s.soundRescue = Math.floor(g.random() * 3);
+  s.crowdRescue = Math.floor(g.random() * 3);
+  s.fixUntil = s.time + 13;
+  s.audience = Math.max(0, s.audience - 13);
+  s.hype = Math.max(0, s.hype - 4);
+  s.cheers = 0;
+  talk(s, "oops" + s.ids[s.index]);
+  if (["STATIC", "MIC", "FRIDGE"].includes(h)) s.muteUntil = s.time + 10;
+  if (h === "ROCK") {
+    s.calls += 5;
+    s.storm = 8;
+    s.audience = 100;
+  }
+  if (h === "CHAIR") s.rattle = s.time + 9;
+  if (h === "TRAY") for (let i = 0; i < 3; i++) g.add("CUP", i * 1.6 - 2, 2.4);
+  if (freshHazards[h]) {
+    g.add(h, h === "GNOME" ? 4.65 : 1.55, 2.22);
+    const b = s.mess.at(-1);
+    if (h === "TENT") {
+      b.r = 1.2;
+      b.height = 2.1;
+    }
+    if (h === "CAT") {
+      b.y = 0.9;
+      s.supply = Math.max(0, s.supply - 4);
+    }
+  }
+}
+export function animateHazard(g, m, dt) {
+  const s = g.s,
+    t = m.age;
+  if (m.kind === "MOWER") {
+    const nearest = [0, 1, 2, 4, 5, 7]
+      .filter((i) => g.staffed(i))
+      .map((i) => s.crew[i])
+      .sort((a, b) => dist(a, m) - dist(b, m))[0];
+    const angle = Math.atan2(nearest.x - m.x, nearest.z - m.z);
+    m.angle = angle;
+    m.x = Math.min(5, Math.max(-5, m.x + Math.sin(angle) * dt * 2.7));
+    m.z = Math.min(3, Math.max(1.7, m.z + Math.cos(angle) * dt * 2.7));
+    if (dist(m, nearest) < 0.85 && t >= (m.hit || 0)) {
+      nearest.stagger = 0.46;
+      m.hit = t + 1.6;
+      s.hype = Math.max(0, s.hype - 2);
+    }
+  }
+  if (m.kind === "CAT") {
+    m.x = 3.65 * Math.sin(t * 1.49);
+    m.z = 2.1 + 0.36 * Math.cos(t * 2.3);
+    m.y = 1.62 * Math.max(0, Math.cos(t * 3));
+  }
+  if (m.kind === "GNOME" && !m.visible) {
+    m.x = Math.max(-4.6, m.x - dt * 1.65);
+    if (m.x < -1.65 && !m.stolen) {
+      m.stolen = true;
+      s.supply = Math.max(0, s.supply - 7);
+      g.note("GNOME STOLE 7 BOXES!", -3);
+    }
+  }
+  if (m.kind === "TRAY") {
+    m.x = 3.8 * Math.sin(t * 1.83);
+    m.y = 1 + 0.8 * Math.cos(t * 3);
+  }
+  if (m.kind === "CUP") m.y = Math.max(0, 1.85 - t * 2) * Math.abs(Math.cos(t * 6));
+  if (m.kind === "TENT") m.r = Math.min(1.4, 0.34 + t * 2.8);
+  if (m.kind === "ROCK") m.y = 0.65 * Math.max(0, Math.sin(t * 4));
+}

@@ -25,7 +25,8 @@
         "Three speeds. Four if you're brave!",
         "Call for ice-cold deals!"
       ],
-      "quirk": "Blows its lid at speed four"
+      "quirk": "Blows its lid at speed four",
+      "reaction": "Find that lid before it lands!"
     },
     {
       "name": "TURBO TOAST",
@@ -42,7 +43,8 @@
         "Even the crust comes out smiling!",
         "Dial now for hot toast!"
       ],
-      "quirk": "Launches breakfast into orbit"
+      "quirk": "Launches breakfast into orbit",
+      "reaction": "Is that toast in my hair?"
     },
     {
       "name": "ROBO-VAC DELUXE",
@@ -59,7 +61,8 @@
         "It even cleans under the couch!",
         "Call for spotless floors!"
       ],
-      "quirk": "Runs away during the demo"
+      "quirk": "Runs away during the demo",
+      "reaction": "Stop that vacuum!"
     },
     {
       "name": "HAIR-O-MATIC",
@@ -76,7 +79,8 @@
         "That tingle means volume!",
         "Every day is a salon day!",
         "Dial for a brand new look!"
-      ]
+      ],
+      "reaction": "Is my hair supposed to do that?"
     },
     {
       "name": "BOUNCY BOOTS",
@@ -93,7 +97,8 @@
         "That bounce is included!",
         "Reach the top shelf in style!",
         "Call for a pair of boots!"
-      ]
+      ],
+      "reaction": "Catch those springs!"
     },
     {
       "name": "CHILL-O-FAN",
@@ -110,7 +115,8 @@
         "Our scripts are taking flight!",
         "Stay cool all summer!",
         "Call for a cooler home!"
-      ]
+      ],
+      "reaction": "Who turned on the wind?"
     },
     {
       "name": "FONDUE FOUNTAIN",
@@ -127,7 +133,8 @@
         "Free samples on the floor!",
         "Dip a whole dozen berries!",
         "Dial for a sweeter night!"
-      ]
+      ],
+      "reaction": "That is a lot of chocolate!"
     },
     {
       "name": "FOAM PARTY 9000",
@@ -144,7 +151,8 @@
         "The party just got bigger!",
         "Turn bath time into showtime!",
         "Call for a mountain of suds!"
-      ]
+      ],
+      "reaction": "I cannot see through the bubbles!"
     },
     {
       "name": "DISCO MOP",
@@ -161,7 +169,8 @@
         "Those records are free samples!",
         "Turn the kitchen into a disco!",
         "Call for a cleaner dance floor!"
-      ]
+      ],
+      "reaction": "Those records are spinning loose!"
     },
     {
       "name": "SELF-STIRRING POT",
@@ -178,7 +187,8 @@
         "Just a little extra seasoning!",
         "Never stir a pot again!",
         "Call for a hot dinner!"
-      ]
+      ],
+      "reaction": "Look out for the soup!"
     },
     {
       "name": "GLOW PAINT",
@@ -195,7 +205,8 @@
         "The floor needed a new colour!",
         "See your walls in the dark!",
         "Dial for a brighter room!"
-      ]
+      ],
+      "reaction": "The floor is glowing!"
     },
     {
       "name": "KARAOKE MIC",
@@ -205,14 +216,159 @@
       "wow": "Start a singalong",
       "hazard": "MIC",
       "alert": "FEEDBACK! CATCH THE MIC!",
-      "quirk": "Bounces into the crowd",
+      "quirk": "Sends a live mic bouncing",
       "lines": [
         "Meet your inner rock star!",
         "Studio sound with one button!",
         "That squeal means it works!",
         "A concert in your living room!",
         "Call to sing your heart out!"
-      ]
+      ],
+      "reaction": "Turn that thing down!"
+    },
+    {
+      "name": "WALK-BEHIND-ME MOWER",
+      "price": 69.99,
+      "rate": 0.84,
+      "task": "Wind the starter",
+      "wow": "Trim a zigzag",
+      "hazard": "MOWER",
+      "alert": "THE MOWER IS CHASING US!",
+      "quirk": "Chases the crew",
+      "lines": [
+        "Meet your new lawn butler!",
+        "A perfect lawn in one pass!",
+        "Run! It thinks you are grass!",
+        "Stripes without the sweat!",
+        "Call now, it delivers itself!"
+      ],
+      "reaction": "It is coming right for us!"
+    },
+    {
+      "name": "PET ROCK PRO",
+      "price": 19.99,
+      "rate": 2.4,
+      "task": "Polish the rock",
+      "wow": "Make it stay",
+      "hazard": "ROCK",
+      "alert": "THE ROCK HAS A FAN CLUB!",
+      "quirk": "Fans flood the phone lines",
+      "lines": [
+        "Finally, a pet that listens!",
+        "Stay. Good boy!",
+        "One at a time, rock lovers!",
+        "No food. No walks. No mess!",
+        "Call and adopt a rock today!"
+      ],
+      "reaction": "Everybody wants the rock!"
+    },
+    {
+      "name": "INSTANT TENT",
+      "price": 49.99,
+      "rate": 1.14,
+      "task": "Fold the poles",
+      "wow": "Pop the roof",
+      "hazard": "TENT",
+      "alert": "TENT BLOCKS THE STAGE!",
+      "quirk": "Pops up in the shot",
+      "lines": [
+        "Take your bedroom camping!",
+        "One tug and you are home!",
+        "We just became an indoor campsite!",
+        "Sleeps four, folds for one!",
+        "Call before the rain does!"
+      ],
+      "reaction": "Where did the stage go?"
+    },
+    {
+      "name": "LASER CAT TOY",
+      "price": 26.99,
+      "rate": 1.89,
+      "task": "Fit the battery",
+      "wow": "Cue the cat flip",
+      "hazard": "CAT",
+      "alert": "CAT ON THE COUNTER!",
+      "quirk": "Cat steals stock",
+      "lines": [
+        "Give your cat a new hobby!",
+        "Watch that little acrobat!",
+        "Somebody hide the tuna!",
+        "Tire out even a tiger!",
+        "Call for nine lives of fun!"
+      ],
+      "reaction": "Catch that cat!"
+    },
+    {
+      "name": "MASSAGE CHAIR 70",
+      "price": 79.99,
+      "rate": 0.78,
+      "task": "Connect the motor",
+      "wow": "Start a back rub",
+      "hazard": "CHAIR",
+      "alert": "VIBRATION OVERLOAD!",
+      "quirk": "Shakes the host",
+      "lines": [
+        "Sit down and float away!",
+        "Ten fingers of pure bliss!",
+        "My teeth are dancing!",
+        "A holiday for your spine!",
+        "Call for a front row seat!"
+      ],
+      "reaction": "Switch it off, my teeth are rattling!"
+    },
+    {
+      "name": "HOVER TRAY",
+      "price": 42.99,
+      "rate": 1.3,
+      "task": "Balance the cups",
+      "wow": "Serve mid-air",
+      "hazard": "TRAY",
+      "alert": "DUCK! FLYING BREAKFAST!",
+      "quirk": "Spills cups in flight",
+      "lines": [
+        "Breakfast has cleared for takeoff!",
+        "No hands, no spills!",
+        "Coffee is coming in hot!",
+        "Table service at any altitude!",
+        "Dial now for a flying start!"
+      ],
+      "reaction": "Mind the flying cups!"
+    },
+    {
+      "name": "SMART FRIDGE 1977",
+      "price": 89.99,
+      "rate": 0.72,
+      "task": "Tune the speaker",
+      "wow": "Greet America",
+      "hazard": "FRIDGE",
+      "alert": "THE FRIDGE IS HECKLING US!",
+      "quirk": "Heckles the host",
+      "lines": [
+        "Meet the fridge that speaks!",
+        "Good evening, America!",
+        "Ignore it, it is just bitter!",
+        "Fresh food and fresh gossip!",
+        "Call before it changes its mind!"
+      ],
+      "reaction": "Your leftovers are older than this show!"
+    },
+    {
+      "name": "GARDEN GNOME GUARD",
+      "price": 36.99,
+      "rate": 1.52,
+      "task": "Paint the hat",
+      "wow": "Scare the birds",
+      "hazard": "GNOME",
+      "alert": "THE GNOME HAS MOVED!",
+      "quirk": "Moves off camera",
+      "lines": [
+        "Your very own garden guard!",
+        "Not a pigeon in sight!",
+        "Who moved the little guy?",
+        "He never takes a night off!",
+        "Call for a tiny bodyguard!"
+      ],
+      "reaction": "He was over there a second ago!"
     }
   ],
   "staff": [
@@ -359,5 +515,17 @@
       "bonus": "Make 25 great pitches",
       "goal": 25
     }
-  ]
+  ],
+  "voices": {
+    "missing": "Where is my order? I paid for express delivery!",
+    "late": "My package still has not arrived!",
+    "cancel": "Forget it. Cancel my order!",
+    "saved": "Oh, my parcel is here. Thank you!",
+    "calm": "I can wait a little longer.",
+    "packed": "Orders out. Keep them coming!",
+    "oh": "Oh!",
+    "wow": "Wow!",
+    "hey": "Hey!",
+    "yay": "Yeah!"
+  }
 }

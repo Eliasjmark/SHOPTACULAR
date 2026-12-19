@@ -1,5 +1,19 @@
 # Ändringslogg
 
+## v0.5.0
+
+**19 december 2026 · Publiken, produkterna och paketen**
+
+[Spela v0.5.0](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.5.0/) · [Larm i studion](docs/v0.5.0/alarm.jpg) · [Tomt lager](docs/v0.5.0/stockout.jpg) · [Resultat](docs/v0.5.0/results.jpg)
+
+- Katalogen har 20 produkter. Åtta nya modeller har egna haverier. Quick Show får Backyard Panic, Pet Parade, Future Living och Lucky Dip. Både åtta och tolv produkter i äldre sparningar stöds.
+- 150 syntetiska engelska röstklipp med textning, volymeffekter, utrop och en separat inställning för tal. Nya effekter, publikanimationer och larm i båda vyerna gör olyckorna tydligare.
+- 16 sekunders Comeback ger tolv beställningar när tre roller hjälper varandra. Nya tidsbegränsade uppdrag, reparationer, samtal och rollbonusar påverkar ordertakten.
+- Lagerhanteringen kopplar försäljning till leverans. Restorder kan räddas av telefonisten och lagerpersonalen. Avbokningar, bonus och skickade paket visas vid slutet av varje sändning.
+- Testat med alla tjugo produktolyckor, sju Quick Show-val, fem karriäravsnitt, båda äldre sparformaten, röstuppspelning i Chromium och sex webbläsare anslutna via lokal PeerServer och TURN. Använd samma version för hela gruppen. Nät mellan olika hushåll har inte testats.
+
+HTML-filens SHA-256 är `6d44f13bfafdea264efecdb8c540d88a39a9723af4f80c0392571237f3546720`.
+
 ## v0.4.0
 
 **18 december 2026 · Handkamera och studiomusik**
