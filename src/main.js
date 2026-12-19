@@ -1,3 +1,4 @@
+import { studios, wonShow, meters } from "./network.js";
 import { updates, honours } from "./bulletin.js";
 import { mixer, subtitle } from "./voices.js";
 import { themes } from "./mishaps.js";
@@ -393,7 +394,7 @@ function menu(next, sel = 0) {
   if (next === "title") {
     if (fresh) fx.enter();
     items = [
-      ["CAREER", "guide", "Channel 34　•　" + career.total + " / 15 stars　•　" + money(career.data.cash)],
+      ["CAREER", "guide", "Channel 34　•　" + career.total + " / 72 stars　•　" + money(career.data.cash)],
       ["PLAY WITH FRIENDS", "mp-door", "Online　•　1–6 players"],
       ["QUICK SHOW", "start", "Pilot episode  •  No career progress"],
       ["THE OFFICE", "staff"],
@@ -458,8 +459,8 @@ function menu(next, sel = 0) {
   } else if (next === "results") {
     title = "THAT’S A WRAP!";
     description = "CHANNEL 34  /  LATE NIGHT DEALS";
-    const stars = goals.filter((v) => Math.round(s.money) >= v).length;
-    if (s.career) description = game.level.name.toUpperCase() + "　/　CHANNEL 34";
+    const stars = wonShow(s) ? goals.filter((v) => Math.round(s.money) >= v).length : 0;
+    if (s.career) description = game.level.name.toUpperCase() + "　/　" + studios[s.studio].toUpperCase();
     info =
       "<h2>SALES BY SEGMENT</h2>" +
       game.lineup
@@ -485,7 +486,11 @@ function menu(next, sel = 0) {
       "</b> calls taken  ·  <b>" +
       s.failures +
       "</b> outages<p></p>" +
-      (stars === 3 ? "★ Prime-time material!" : "Next star at " + dollars(goals[stars]));
+      (!wonShow(s)
+        ? "MegaMart wins · Need 50% viewers"
+        : stars === 3
+          ? "★ Prime-time material!"
+          : "Next star at " + dollars(goals[stars]));
     info +=
       "<p><b>" +
       s.sent +
@@ -509,6 +514,13 @@ function menu(next, sel = 0) {
         (bill.award ? "　•　Crew +$150" : "") +
         "　•　Payroll −" +
         money(bill.salary) +
+        "<br>Supplier " +
+        money(-bill.supply) +
+        "　•　Sponsor +" +
+        money(bill.sponsor) +
+        (s.damage ? "　•　Fine −" + money(s.damage) : "") +
+        (bill.resigned.length ? "<br>Resigned · " + bill.resigned.join(", ") : "") +
+        (bill.promoted.length ? "<br>Promoted · " + bill.promoted.join(", ") : "") +
         "<br><b>Net " +
         money(bill.profit) +
         "　 /　 Balance " +
@@ -518,8 +530,8 @@ function menu(next, sel = 0) {
         '<div style="position:absolute;left:110px;top:370px;font-size:29px">' +
         (bill.unlocked
           ? "★ UNLOCKED　" + levels[s.level + 1].name
-          : stars && s.level === 4
-            ? "★ CHANNEL 34 COMPLETE!"
+          : stars && s.level === levels.length - 1
+            ? "★ MEGAMART DEFEATED!"
             : bill.record
               ? "NEW PERSONAL BEST"
               : "SHOW COMPLETE") +
@@ -637,7 +649,26 @@ function act(a) {
   }
   if (a === "guide" || a === "staff") {
     feedback = "";
+    career.more = false;
     menu(a, a === "guide" ? -1 : 0);
+    return;
+  }
+  if (a === "contracts" || a === "catalog") {
+    career.more = a === "contracts";
+    menu("staff", 0);
+    return;
+  }
+  if (/^(coffee|sponsor[0-3]|supplier[0-2])$/.test(a)) {
+    const ok = career.deal(a.replace(/\d/g, ""), Number(a.slice(-1)));
+    feedback = ok
+      ? a === "coffee"
+        ? "Coffee break · Stress down 35"
+        : "Contract updated"
+      : "Check cash, crew stress and stars";
+    menu(
+      "staff",
+      items.findIndex((v) => v[1] === a),
+    );
     return;
   }
   if (a.startsWith("list")) {
@@ -805,6 +836,8 @@ function key(k) {
     return act(s.phase === "prep" && s.ready && k === "Enter" ? "skip" : "use");
   if (k === "q") act("drop");
   if (k === "r") act("shove");
+  if (k === "j") act("strike");
+  if (k === "c") act("leap");
   if (k === "b") act("boost");
   if (k === "n") act("break");
   if (k === "o") act("sale");
@@ -903,7 +936,24 @@ function gamepad() {
   if (axis.some(Boolean)) to = null;
   const bindings =
     screen === "play"
-      ? ["e", "3", "1", "2", "[", "Tab", null, null, "v", "Escape", "q", "r", "g", "o", "b", "n"]
+      ? [
+          "e",
+          "3",
+          "1",
+          "2",
+          "[",
+          "Tab",
+          null,
+          null,
+          "v",
+          "Escape",
+          game.s.role === 1 && game.s.step ? "q" : "c",
+          "r",
+          game.s.visitor ? "j" : "g",
+          "o",
+          "b",
+          "n",
+        ]
       : [
           "Enter",
           "Escape",
@@ -1007,19 +1057,35 @@ function hud() {
     oldest = lines ? Math.max(0, Math.ceil(s.pending[0].due - s.time)) : 0;
   const activeJob = s.rush && jobs[s.rush.id];
   const fast = s.boosts.map((end, i) => (end > s.time ? roles[i] : "")).filter(Boolean);
-  const caller = s.callout && s.time - s.callout.at < 4;
+  const caller = s.callout && s.time - s.callout.at < 4 && !(s.raid && s.callout.key !== "police");
   const speech = s.lastLine && s.time - s.lastLine.at < 3.1;
   const reaction = crash && s.time - s.burst < 2.8;
-  const quote = reaction ? p.reaction : caller ? subtitle(s.callout) : speech ? subtitle(s.lastLine) : "";
-  const who = reaction
-    ? p.hazard === "FRIDGE"
-      ? "FRIDGE"
-      : "FRONT ROW"
-    : caller
-      ? s.callout.key === "packed"
-        ? "LOADER"
-        : "CUSTOMER"
-      : "HOST";
+  const quote =
+    caller && s.callout.key === "police"
+      ? subtitle(s.callout)
+      : reaction
+        ? p.reaction
+        : caller
+          ? subtitle(s.callout)
+          : speech
+            ? subtitle(s.lastLine)
+            : "";
+  const who =
+    !caller && !reaction && s.lastLine?.key === "rival"
+      ? "MEGAMART"
+      : (caller &&
+          { police: "POLICE", warning: "DIRECTOR", rival: "MEGAMART", signed: "ROYAL HOTEL" }[
+            s.callout.key
+          ]) ||
+        (reaction
+          ? p.hazard === "FRIDGE"
+            ? "FRIDGE"
+            : "FRONT ROW"
+          : caller
+            ? s.callout.key === "packed"
+              ? "LOADER"
+              : "CUSTOMER"
+            : "HOST");
   html("caption", quote ? "<b>" + who + "</b> “" + quote + "”" : "");
   html(
     "alarm",
@@ -1044,7 +1110,9 @@ function hud() {
           (lines
             ? "<strong>" + lines + " waiting · " + oldest + "s to cancel</strong>"
             : "Stock " + s.supply + "　·　Bonus " + dollars(s.shippingBonus)) +
-          (s.supply < 32 ? "<small>LOADER　•　Truck → Storage</small>" : "") +
+          (s.supply < 32
+            ? "<small>LOADER　•　" + (s.studio === 0 ? "Garage" : "Truck") + " → Storage</small>"
+            : "") +
           (s.claim ? "<small>PHONES　•　Save the orders</small>" : ""),
   );
   $("delivery").classList.toggle("empty", s.supply < 32);
@@ -1155,7 +1223,9 @@ function hud() {
         button("use", t.title || names[t.kind], k, dist(t, s.crew[r]) < 1.65 ? "yes" : "")
       : "<p>All clear. Switch to Host or stay ready.</p>";
     if (r === 5 && s.crateEvent?.phase === "choice")
-      body = "<p>Repack for a bonus pitch, or return it for normal stock in five seconds.</p>";
+      body = s.crateEvent.fake
+        ? "<p>Fake shipment! Y to reject before the timer ends.</p>"
+        : "<p>Repack for a bonus pitch, or return it for normal stock in five seconds.</p>";
     if (r === 5 && s.crateEvent?.phase === "return") body = "<p>Wait for the replacement truck.</p>";
     if (r === 5 && s.manifest >= 0) {
       const bays = ["RED", "GOLD", "TEAL"];
@@ -1244,7 +1314,7 @@ function hud() {
               ? "Release " + (pad ? "LT" : "F") + " to drop　 " + (pad ? "R3" : "R") + " to throw"
               : pad
                 ? "Hold LT to grab　 R3 Push"
-                : "Hold F to grab　 R Push")
+                : "F Grab　 R Push　 C Jump　 J Punch")
         : ""),
   );
   const showLeft = Math.ceil(s.specialEnd - s.time);
@@ -1283,6 +1353,7 @@ function hud() {
         : "<small>V　Full screen · E　Reframe</small>");
   if (on && s.muteUntil > s.time && r === 6) director = "<label>MIC CUT OUT</label>E　Restore the sound";
   const reports = updates(game, opts.full);
+  html("station", on ? meters(s) : "");
   html("reports", reports);
   html("director", reports && !opts.full && s.role !== 0 ? "" : director);
   $("ui").classList.toggle("news", !!reports);

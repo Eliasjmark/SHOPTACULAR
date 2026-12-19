@@ -5,6 +5,16 @@ import data from "./show.json" with { type: "json" };
 
 // Först stoppas den utlösande produkten. Därefter krävs en ny åtgärd vid följdfelet.
 export const chains = {
+  POP: ["Kernels hit the hot lights", "fire", "FIRE"],
+  CITRUS: ["Juice floods a socket", "power", "STATIC"],
+  PHOTO: ["Flash blinds the front row", "fans", "PAPER"],
+  BELL: ["Alarm drowns out the host", "mic", "STATIC"],
+  ICE: ["Ice cracks the countertop", "bench", "CUP"],
+  CASH: ["Bills jam the switchboard", "lines", "PAPER"],
+  WIG: ["Hair winds around the mic", "mic", "BALL"],
+  ORBIT: ["Rocket lights a curtain", "fire", "FIRE"],
+  WAX: ["Wax melts the display", "bench", "PAINT"],
+  BEE: ["Bees chase the audience", "fans", "SUDS"],
   FOAM: ["Foam floods the power strip", "power", "FIRE"],
   TOAST: ["Toast ignites the curtains", "fire", "FIRE"],
   ROBOT: ["Vacuum eats the mic cable", "mic", "STATIC"],
@@ -71,7 +81,7 @@ export function startSegment(g) {
   s.tv = null;
   s.vip = null;
   s.crateEvent = null;
-  s.truckAt = s.theme === 7 ? 0 : 6 + Math.floor(g.random() * 7);
+  s.truckAt = s.boss || s.supplier === 2 ? 999 : s.theme === 7 ? 0 : 6 + Math.floor(g.random() * 7);
   s.feature = s.theme === 7 ? 1 : 1 + Math.floor(g.random() * 2);
   s.crashes = 0;
   s.nextVisit = 0;
@@ -153,7 +163,13 @@ function visitorTick(g, dt) {
   const s = g.s;
   if (!s.pending.length) s.waitingSince = null;
   else s.waitingSince ??= s.time;
-  if (!s.visitor && s.waitingSince != null && s.time - s.waitingSince >= 6 && s.time >= s.nextVisit) {
+  if (
+    !s.raid &&
+    !s.visitor &&
+    s.waitingSince != null &&
+    s.time - s.waitingSince >= 6 &&
+    s.time >= s.nextVisit
+  ) {
     s.visits++;
     s.visitor = {
       x: 7.85,
@@ -169,11 +185,29 @@ function visitorTick(g, dt) {
   const v = s.visitor;
   if (!v) return;
   if (v.leaving) {
-    v.x += dt * 3.1;
-    if (v.x > 8.5) s.visitor = null;
+    v.y = 0;
+    v.x += (v.x < -5.8 ? -1 : 1) * dt * 3.1;
+    if (Math.abs(v.x) > 8.5) s.visitor = null;
     return;
   }
-  v.x = Math.max(-0.5, v.x - 2.05 * dt);
+  if (v.stun > s.time) {
+    v.x += v.dx * dt;
+    v.z = Math.min(3.12, Math.max(1.7, v.z + v.dz * dt));
+    v.dx *= Math.exp(-dt * 3);
+    v.dz *= Math.exp(-dt * 3);
+    const f = (v.stun - s.time) / 1.1;
+    v.y = 2.7 * f * (1 - f);
+    if (Math.abs(v.x) > 5.8) {
+      v.leaving = true;
+      v.seen = false;
+      s.nextVisit = s.time + 8;
+      return;
+    }
+  } else {
+    v.y = 0;
+    v.x += Math.sign(-0.5 - v.x) * Math.min(Math.abs(-0.5 - v.x), 2.05 * dt);
+    v.z += (2.52 - v.z) * Math.min(1, dt * 4);
+  }
   v.seen = g.shot.visible({ ...v, height: 2.58 });
   if (s.cancelled > v.cancelled) leave(g, false);
   else if (!s.pending.length && s.rescued > v.savedAt) leave(g, true);
@@ -218,6 +252,19 @@ export function mysteryChoice(g, accept) {
   const s = g.s,
     m = s.crateEvent;
   if (m?.phase !== "choice") return;
+  if (m.fake) {
+    s.crateEvent = null;
+    if (accept) {
+      s.share = Math.max(5, s.share - 12);
+      s.supply = Math.max(0, s.supply - 30);
+      g.note("FAKE STOCK • LOST 30 UNITS", -6);
+    } else {
+      s.share = Math.min(95, s.share + 7);
+      credit(g, 5, 4);
+      g.note("SABOTAGE STOPPED!", 4);
+    }
+    return;
+  }
   m.phase = accept ? "reroute" : "return";
   m.end = s.time + (accept ? 21 : 5);
   if (!accept) s.returns++;
@@ -285,7 +332,7 @@ function truckTick(g) {
   const m = s.crateEvent;
   if (!m) return;
   if (m.phase === "choice" && (s.time >= m.end || (!g.human(5) && g.staffed(5) && s.time > m.end - 6))) {
-    mysteryChoice(g, s.supply >= 45);
+    mysteryChoice(g, m.fake ? g.human(5) || !g.staffed(5) : s.supply >= 45);
   } else if (m.phase === "pitch" && !g.human(0) && s.hostIn && s.time >= m.end - 8) pitchSpecial(g);
   else if (s.time >= m.end) {
     if (m.phase === "return") {
@@ -383,6 +430,7 @@ function vipTick(g, dt) {
     v.won = true;
     v.end = s.time + 4;
     s.vipSales++;
+    talk(s, "signed", true);
     order(g, 100);
     s.cheers = 4;
     g.note("VIP CONTRACT • 100 ORDERS!", 6);

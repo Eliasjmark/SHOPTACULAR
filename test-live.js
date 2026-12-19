@@ -16,7 +16,7 @@ function after(g, time) {
   g.s.time = time + 0.01;
   tickLive(g, 1 / 30);
 }
-assert.equal(products.length, 20);
+assert.equal(products.length, 30);
 for (const [id, p] of products.entries()) {
   const h = p.hazard,
     [, effect, final] = chains[h];
@@ -119,7 +119,7 @@ assert.deepEqual(
     [4, 1],
   ],
 );
-console.log("20 kedjor förebyggda, reparerade och eskalerade • kund, retur, tv-bild och personliga poäng OK");
+console.log("30 kedjor förebyggda, reparerade och eskalerade • kund, retur, tv-bild och personliga poäng OK");
 
 // En ny gäst får inte föregående spelares poäng när platsen återanvänds.
 const storage = { getItem() {}, setItem() {} };

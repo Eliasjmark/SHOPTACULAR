@@ -1948,6 +1948,154 @@ h3 {
   font-size: 21px;
   margin-top: 10px;
 }
+.newspaper .mast {
+  gap: 8px;
+  align-items: stretch;
+}
+.mast button.pick,
+.swapPage.pick {
+  background: #713e27;
+  color: var(--c);
+  font: 700 26px Barlow;
+  padding: 10px 15px;
+  border-radius: 4px;
+  text-align: center;
+  flex: 1;
+}
+.mast .pick:disabled {
+  background: #d7bf9c;
+  color: #725532;
+}
+.mast .pick.on {
+  background: #216e6d;
+  color: #fff4c2;
+}
+.newspaper .listing {
+  height: 64px;
+  font-size: 30px;
+}
+.newspaper .listing.boss:not(:disabled) {
+  color: #9e291c;
+}
+.guideNote {
+  margin: 18px 5px 0;
+  font-size: 23px;
+}
+.officeGrid h2 {
+  height: 36px;
+  margin-bottom: 12px;
+}
+.pick.swapPage {
+  float: right;
+  padding: 6px 13px;
+  background: #a54127;
+  font-size: 21px;
+  color: #ffeebf;
+}
+.stress {
+  display: flex;
+  align-items: center;
+  font: 700 17px Barlow;
+  gap: 12px;
+  margin-top: 3px;
+}
+.stress i {
+  width: 135px;
+  height: 7px;
+  background: #b39278;
+}
+.stress b {
+  display: block;
+  height: 100%;
+}
+.employee strong {
+  font-size: 29px;
+}
+.employee small {
+  font-size: 17px;
+}
+.employee span {
+  top: 42px;
+}
+.dealTitle {
+  font-size: 21px;
+  color: var(--y);
+  margin: 18px 0 7px;
+  letter-spacing: 2px;
+}
+.dealRow {
+  display: flex;
+  gap: 8px;
+}
+.deal.pick {
+  flex: 1;
+  background: #ffe5bd;
+  color: #382111;
+  font: 700 21px Barlow;
+  padding: 12px 9px;
+  border-radius: 4px;
+}
+.deal small {
+  font: 500 17px Barlow;
+  margin-top: 5px;
+}
+.deal.chosen {
+  box-shadow: inset 0 0 0 4px var(--y);
+  background: #236e66;
+  color: white;
+}
+.deal:disabled {
+  opacity: 0.62;
+}
+#station {
+  position: absolute;
+  bottom: 245px;
+  left: 705px;
+  width: 510px;
+  text-align: center;
+  pointer-events: none;
+}
+#station:empty {
+  display: none;
+}
+.duel,
+.sjob {
+  background: #2b1b16ed;
+  padding: 8px 12px;
+  border-radius: 5px;
+  font: 700 21px Barlow;
+}
+.duel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+.duel b:first-child {
+  color: #69e0c3;
+}
+.duel b + b {
+  color: #ffa593;
+}
+.duel div {
+  grid-column: span 2;
+  background: #d74139;
+  height: 11px;
+}
+.duel i {
+  background: #32b599;
+  display: block;
+  height: 100%;
+  border-right: 4px solid white;
+}
+.sjob {
+  color: var(--y);
+  margin-top: 5px;
+}
+#reports .raid {
+  border-color: #73cdff;
+  background: #152853ed;
+  box-shadow: inset 0 0 0 4px #d94f52;
+}
 
 /* Levande startmeny. Strålarna snurrar, ljusen pulserar i takt med låten och studion rör sig med musen. */
 #title {
@@ -2309,4 +2457,28 @@ h3 {
 }
 #wrap[data-page="title"] #nav button {
   padding: 8px 24px;
+}
+
+.employee small {
+  font-size: 16px;
+  white-space: nowrap;
+}
+.employee.open span {
+  top: 36px;
+}
+.employee.open small {
+  margin-top: 4px;
+}
+#wrap[data-page="results"] .sheet {
+  font-size: 23px;
+}
+#station {
+  z-index: 3;
+}
+#ui.tvonly #station:not(:empty) {
+  display: block;
+  bottom: 250px;
+  left: auto;
+  right: 60px;
+  width: 391px;
 }

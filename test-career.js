@@ -106,6 +106,7 @@ for (const [i, l] of levels.entries()) {
   assert.deepEqual([...events], l.events);
   assert.ok(state.by.every((v) => v > 0));
   assert.ok(stars(i, state.money) >= 1);
+  if (l.boss) assert.ok(state.share >= 50);
   if (i === 0) assert.ok(state.sale > 0);
   season.finish(state);
   season.finish(state);
@@ -124,7 +125,7 @@ legacy.mastery[6] = 7;
 legacy.finale[0] = 6;
 legacy.best[0] = 15300;
 const migrated = new Career({ getItem: () => JSON.stringify(legacy) }).data;
-assert.equal(migrated.owned.length, 20);
+assert.equal(migrated.owned.length, 30);
 assert.equal(migrated.owned[6], true);
 assert.equal(migrated.owned[11], false);
 assert.equal(migrated.mastery[6], 7);

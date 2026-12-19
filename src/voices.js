@@ -25,7 +25,8 @@ export function mixer() {
     customer = "",
     cheer = false;
   const playing = new Set();
-  let plays = 0;
+  let plays = 0,
+    impact = -1;
   function init(context) {
     if (!context || loading) return;
     ctx = context;
@@ -59,16 +60,16 @@ export function mixer() {
   function crowd(shock) {
     for (let j = 0; j < 10; j++)
       clip(
-        shock ? (j % 4 ? "oh" : "hey") : j % 3 ? "yay" : "wow",
+        (shock ? ["oh", "hey", "gasp"] : ["yay", "wow", "cheer"])[j % 3],
         0.14,
-        0.73 + j * 0.069,
+        0.93 + j * 0.017,
         0.04 + ((j * 7) % 11) * 0.043,
       );
   }
   function boom(id) {
     const f = [
       190, 730, 102, 1070, 365, 286, 172, 590, 440, 267, 815, 1490, 84, 510, 165, 923, 109, 410, 154, 290,
-    ][id];
+    ][id % 20];
     for (let j = 0; j < 5; j++) {
       const tone = ctx.createOscillator(),
         gain = ctx.createGain(),
@@ -94,6 +95,39 @@ export function mixer() {
   }
   function tick(s, opts) {
     if (!ctx || ctx.state !== "running" || !decoded) return;
+    if (s.impact && s.time - s.impact.at < 0.5 && s.impact.at !== impact) {
+      impact = s.impact.at;
+      if (opts.sound) {
+        crowd(true);
+        const n = ctx.createOscillator(),
+          v = ctx.createGain(),
+          t = ctx.currentTime;
+        n.connect(v);
+        v.connect(bus);
+        n.frequency.setValueAtTime(165, t);
+        n.frequency.exponentialRampToValueAtTime(43, t + 0.18);
+        v.gain.setValueAtTime(0.32, t);
+        v.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+        n.start(t);
+        n.stop(t + 0.21);
+        if (s.raid)
+          for (let i = 0; i < 6; i++) {
+            const p = ctx.createOscillator(),
+              gain = ctx.createGain(),
+              at = t + i * 0.45;
+            p.connect(gain);
+            gain.connect(bus);
+            p.frequency.setValueAtTime(410, at);
+            p.frequency.linearRampToValueAtTime(775, at + 0.41);
+            gain.gain.setValueAtTime(0.035, at);
+            gain.gain.linearRampToValueAtTime(0.001, at + 0.44);
+            p.start(at);
+            p.stop(at + 0.45);
+            playing.add(p);
+            p.onended = () => playing.delete(p);
+          }
+      }
+    }
     if (s.burst != null && s.burst !== alert && s.time - s.burst < 2) {
       alert = s.burst;
       if (opts.sound) {
@@ -106,12 +140,13 @@ export function mixer() {
     const c = s.callout,
       l = s.lastLine;
     const crash = s.burst != null && s.time - s.burst < 2.8;
-    if (c && c.at !== customer && s.time - c.at < 4 && !crash) {
+    if (c && c.at !== customer && s.time - c.at < 4 && (!crash || c.key === "police")) {
       customer = c.at;
       if (opts.voices) clip(c.key, 1, 1, 0, true);
     }
     if (l && l.at !== stamp && s.time - l.at < 2.3) {
       const reaction = l.key.startsWith("oops");
+      if (c?.key === "police" && s.time - c.at < 2.3) return;
       if (!reaction && (crash || (c && s.time - c.at < 2.6))) return;
       stamp = l.at;
       if (opts.voices) clip(l.key, 1.05, 1, reaction ? 0.56 : 0, true);

@@ -51,7 +51,7 @@ prev.owned[11] = true;
 prev.finale[0] = 11;
 prev.mastery[11] = 2;
 const c = new Career({ getItem: () => JSON.stringify(prev) });
-assert.equal(c.data.owned.length, 20);
+assert.equal(c.data.owned.length, 30);
 assert.equal(c.data.finale[0], 11);
 assert.equal(c.data.mastery[11], 2);
 

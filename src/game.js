@@ -1,3 +1,4 @@
+import { channel, channelTick, suppliers } from "./network.js";
 import {
   chains,
   liveState,
@@ -25,7 +26,7 @@ import {
 import { freshHazards, themes, listings, incident, animateHazard } from "./mishaps.js";
 import data from "./show.json" with { type: "json" };
 import { createShot } from "./shot.js";
-import { boxes, drive, film, shove, tussle } from "./motion.js";
+import { boxes, drive, film, shove, tussle, leap } from "./motion.js";
 import { dist, approach } from "./path.js";
 export const { products, roles, levels } = data;
 export const cuts = ["Follow stage", "Close-up", "Audience"];
@@ -79,6 +80,7 @@ export class Show {
       caller: 0,
       ...warehouse(),
       ...liveState(),
+      ...channel(config),
       loaded: 0,
       carrying: false,
       storm: 0,
@@ -163,6 +165,10 @@ export class Show {
   get freight() {
     const m = this.s.crateEvent;
     if (m?.phase === "reroute" && m.picked) return { x: -4.3, z: -3, title: "Repack at workbench" };
+    if (this.s.studio === 0)
+      return this.s.carrying
+        ? { x: -8.5, z: -5, title: "Stock the shelves" }
+        : { x: -7.9, z: 1.9, title: "Collect from garage" };
     return this.s.carrying
       ? { x: -8.5, z: -5, title: "Stock the shelves" }
       : { x: 7.7, z: -5.75, title: "Unload the truck" };
@@ -267,7 +273,7 @@ export class Show {
       }
     }
     if (bot) {
-      if (hit) s.hype = clamp(s.hype + 0.35 * s.ranks[r]);
+      if (hit) s.hype = clamp(s.hype + (s.career ? 0.62 : 0.35) * s.ranks[r]);
       return;
     }
     this.note(
@@ -391,7 +397,8 @@ export class Show {
     const s = this.s;
     if (s.phase === "done") return;
     if (a === "extra" || a === "sendback") return extraCommand(this, a);
-    if (a === "shove") shove(this, s.role);
+    if (a === "shove" || a === "strike") shove(this, s.role, a === "strike");
+    if (a === "leap") leap(this, s.role);
     if (a === "use" && s.role === 4) {
       this.station(0);
       return;
@@ -476,7 +483,7 @@ export class Show {
     if (s.beat === 8) s.deal = good;
     this.note(
       good ? ["GREAT PITCH!", "SOLD!", "THEY LOVE IT!", "ENCORE!"][s.index] : "WRONG PITCH!",
-      good ? (bot ? 5 : 8) : -8,
+      good ? (bot ? (s.career ? 6 : 5) : 8) : -8,
     );
   }
   action(role = this.s.role, bot = false) {
@@ -538,7 +545,7 @@ export class Show {
           this.note("MATCH THE BAY WITH 1 / 2 / 3");
           return;
         }
-        const amount = s.express ? 90 : 60;
+        const amount = suppliers[s.supplier].units + (s.express ? 30 : 0) + (bot && s.career ? 5 : 0);
         const saved = restock(s, amount);
         credit(this, 5, saved ? 5 : 3);
         if (s.crateEvent?.phase === "correct") s.crateEvent = null;
@@ -633,6 +640,7 @@ export class Show {
     s.shockUntil = 0;
     s.jobAt = 11 + this.random() * 7;
     s.crashAt = 27 + this.random() * 5;
+    if (s.supplier === 1) s.crashAt -= 7;
     s.crashTwo = 61 + this.random() * 10;
     s.lastLine = null;
     startSegment(this);
@@ -653,7 +661,10 @@ export class Show {
     s.cueSound = false;
     s.cueCrowd = false;
     s.answer = Math.floor(this.random() * 3);
-    s.botAnswer = this.random() > 0.15 - 0.045 * (s.ranks[0] - 1) ? s.answer : (s.answer + 1) % 3;
+    s.botAnswer =
+      this.random() > 0.15 + Math.max(0, s.stress[0] - 55) * 0.006 - 0.045 * (s.ranks[0] - 1)
+        ? s.answer
+        : (s.answer + 1) % 3;
   }
   accident() {
     const s = this.s,
@@ -707,13 +718,22 @@ export class Show {
       a.wait = Math.max(0, a.wait - dt);
       a.walk = false;
       if ((s.humans ? (a.until || 0) > s.time : s.swap > 0) || a.wait > 0) return;
+      if (
+        !this.human(i) &&
+        s.career &&
+        s.stress[i] > 55 &&
+        (s.time + 3 * i) % 12 < (s.stress[i] - 55) * 0.055
+      )
+        return;
       if (this.human(i)) {
         const controls = s.humans ? input[i] || {} : input;
         const slip = s.mess.some(
           (m) =>
-            ["FOAM", "SUDS", "CHOCO", "STATIC", "SOUP", "PAINT"].includes(m.kind) && dist(m, a) < m.r + 0.26,
+            ["FOAM", "SUDS", "CHOCO", "STATIC", "SOUP", "PAINT", "ICE", "WAX"].includes(m.kind) &&
+            dist(m, a) < m.r + 0.26,
         );
-        const v = (controls.run ? 7 : 4.7) * (slip ? 0.55 : 1) * (a.grip == null ? 1 : 0.74);
+        a.skid = slip;
+        const v = (controls.run ? 7.9 : 4.7) * (slip ? 0.7 : 1) * (a.grip == null ? 1 : 0.74);
         if (!controls.x && !controls.z && controls.to) {
           a.dx = a.dz = 0;
           approach(a, controls.to, dt, v, 0.23);
@@ -734,7 +754,8 @@ export class Show {
       } else if (i === 1) {
         const t = this.prep;
         if (t && (t.repair || !s.ready || s.stage > 67 || s.phase === "break")) {
-          if (approach(a, t, dt, 2.5 + 0.55 * (s.ranks[1] - 1), 1.1)) this.action(1, true);
+          if (approach(a, t, dt, (s.career ? 2.95 : 2.5) + 0.55 * (s.ranks[1] - 1), 1.1))
+            this.action(1, true);
         } else if (approach(a, pos(-5.5, -2.5), dt, 3)) a.rot = 0.5;
       } else if (i === 5) {
         if (
@@ -748,7 +769,7 @@ export class Show {
         } else approach(a, pos(7.6, -5.7), dt, 3);
       } else {
         const t = this.target;
-        if (t && t.age > 2.7 - 0.35 * (s.ranks[2] - 1)) {
+        if (t && t.age > (s.career ? 2.28 : 2.7) - 0.35 * (s.ranks[2] - 1)) {
           if (approach(a, t, dt, 2.6, 1.15)) this.action(2, true);
         } else if (approach(a, wing, dt, 3)) a.rot = -1.25;
       }
@@ -762,9 +783,14 @@ export class Show {
     if (this.live) {
       if (this.human(4)) cut = s.manualCut ?? 0;
       else if (this.staffed(4)) {
-        if ((this.desired === 1 && beatTime >= 3 - 0.4 * (s.ranks[4] - 1) && beatTime < 8) || s.beat === 8)
+        if (
+          (this.desired === 1 &&
+            beatTime >= (s.career ? 2.52 : 3) + s.stress[4] * 0.016 - 0.4 * (s.ranks[4] - 1) &&
+            beatTime < 8) ||
+          s.beat === 8
+        )
           cut = 1;
-        else if (this.desired === 2 && beatTime > 4) cut = 2;
+        else if (this.desired === 2 && beatTime > 4 && s.studio !== 0) cut = 2;
       }
     }
     this.frame(cut);
@@ -799,7 +825,7 @@ export class Show {
     challenges(this);
     if (s.stage >= s.crashAt && s.ready) {
       this.accident();
-      s.crashAt = s.stage < 55 ? s.crashTwo : 1000;
+      s.crashAt = s.stage < 55 ? s.crashTwo : s.supplier === 1 && s.stage < 84 ? 91 : 1000;
     }
     if (
       s.muteUntil > s.time &&
@@ -813,8 +839,8 @@ export class Show {
       s.nextCall += (s.storm > 0 ? 1.25 : s.beat === 9 ? 1.65 : 4.7) / (1 + 0.14 * ((s.count || 1) - 1));
     }
     if (s.calls && !this.human(3) && this.staffed(3) && s.stage >= s.nextPick) {
-      s.nextPick = s.stage + 2.55 - 0.42 * (s.ranks[3] - 1);
-      this.call(true, true);
+      s.nextPick = s.stage + (s.career ? 2.18 : 2.55) + s.stress[3] * 0.018 - 0.42 * (s.ranks[3] - 1);
+      this.call(s.stress[3] < 65 || this.random() > 0.25, true);
     }
     if (s.calls > 6) {
       s.calls--;
@@ -836,8 +862,11 @@ export class Show {
       s.eventUntil = 0;
     }
     tickLive(this, dt);
-    if (beatTime >= 4.5 && !this.human(6) && this.staffed(6)) this.cueTeam(6, this.soundIndex, true);
-    if (beatTime >= 5.5 && !this.human(7) && this.staffed(7)) this.cueTeam(7, this.crowdIndex, true);
+    channelTick(this, dt);
+    if (beatTime >= 4.5 && !this.human(6) && this.staffed(6))
+      this.cueTeam(6, (this.soundIndex + (s.stress[6] >= 65 && s.beat % 3 === 0 ? 1 : 0)) % 3, true);
+    if (beatTime >= 5.5 && !this.human(7) && this.staffed(7))
+      this.cueTeam(7, (this.crowdIndex + (s.stress[7] >= 65 && s.beat % 3 === 0 ? 1 : 0)) % 3, true);
     s.audience = clamp(s.audience - dt * 0.24);
     s.hype = clamp(
       s.hype -
@@ -859,6 +888,9 @@ export class Show {
     s.delay +=
       dt *
       p.rate *
+      (s.raid?.end > s.time ? 0.18 : 1) *
+      (s.walkby && this.shot.visible(s.walkby) ? 0.72 : 1) *
+      (s.boss ? 0.65 + s.share * 0.007 : 1) *
       (s.tv?.won ? 1.55 : 1) *
       (s.visitor?.seen ? 0.68 : 1) *
       (interval ? 0.48 : s.special === "boost" && s.specialEnd > s.time ? 2 : 1) *
@@ -885,6 +917,11 @@ export class Show {
     const s = this.s;
     if (s.phase === "done") return;
     s.time += dt;
+    if (s.raid && s.time >= s.raid.end) {
+      s.raid = null;
+      this.note("ALL CLEAR");
+    }
+
     trackOrders(this);
     for (const k of ["cheers", "storm", "outage"]) s[k] = Math.max(0, s[k] - dt);
     s.swap = Math.max(0, s.swap - dt);
@@ -914,7 +951,7 @@ export class Show {
           s.phase = "done";
           return;
         } else {
-          s.chain = s.tv = s.vip = s.visitor = s.crateEvent = null;
+          s.chain = s.tv = s.vip = s.visitor = s.crateEvent = s.walkby = null;
           s.phase = "break";
           s.left = 15;
           s.index++;

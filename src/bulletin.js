@@ -30,6 +30,9 @@ export function updates(g, full) {
     v = s.visitor,
     m = s.crateEvent,
     b = s.vip;
+  if (s.raid) card("raid", "POLICE RAID", s.raid.end, "Orders −82%" + (s.career ? " · $600 fine" : ""));
+  else if (s.impact?.on && s.time - s.impact.at < 4)
+    card("danger", "CAUGHT ON AIR", s.impact.at + 4, "Strike " + (s.strikes % 3) + " / 3 · Viewers lost");
   if (tv && (r === 4 || !full || !g.human(4))) {
     const can = r === 4 || (r === 0 && !g.human(4));
     const meter = '<div class="tape"><i style="width:' + Math.min(100, tv.progress * 50) + '%"></i></div>';
@@ -73,25 +76,30 @@ export function updates(g, full) {
       "danger",
       "ANGRY CUSTOMER",
       v.end,
-      "“Where is my order?”<small>Refill stock or send Co-host to the customer</small>" +
+      "Ship orders or send Co-host<small>R Push · J Punch · " +
+        (v.seen ? "ON TV!" : "Off camera") +
+        " · " +
+        (s.strikes % 3) +
+        "/3</small>" +
         (r === 7 ? key("extra", "T", "Calm down nearby") : ""),
     );
   if (m) {
-    const name = products[m.id].name;
+    const name = m.fake ? "MEGAMART FAKE • Y to reject" : products[m.id].name;
+    const depot = s.studio === 0 ? "garage" : "truck";
     const detail = {
       choice:
         r === 5
           ? key("extra", "T", "Repack & sell") + key("sendback", "Y", "Return to sender")
           : "Loader · Repack or return",
-      reroute: m.picked ? "Loader · E at the workbench" : "Loader · E at the truck",
-      return: "Replacement truck on its way",
+      reroute: m.picked ? "Loader · E at the workbench" : "Loader · E at the " + depot,
+      return: "Replacement on its way",
       correct: "Loader · Take correct stock to storage",
       pitch: r === 0 ? key("extra", "T", "Pitch the special") : "Host · T to sell 10 units",
       sold: "10 sold · $" + (products[m.id].price * 10).toFixed(2),
     };
     card(
       "parcel",
-      m.phase === "sold" ? "SPECIAL SOLD" : "MYSTERY DELIVERY",
+      m.fake ? "SABOTAGE!" : m.phase === "sold" ? "SPECIAL SOLD" : "MYSTERY DELIVERY",
       m.end,
       (["correct", "return"].includes(m.phase) ? "" : "<div>" + name + "</div>") + detail[m.phase],
     );

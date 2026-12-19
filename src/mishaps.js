@@ -1,6 +1,16 @@
 import { dist } from "./path.js";
 import { talk } from "./dispatch.js";
 export const freshHazards = {
+  POP: "Catch the popper",
+  CITRUS: "Stop the juicer",
+  PHOTO: "Cover the flash",
+  BELL: "Stop the alarm",
+  ICE: "Unplug the freezer",
+  CASH: "Stop the counter",
+  WIG: "Catch the wig",
+  ORBIT: "Ground the rocket",
+  WAX: "Seal the lamp",
+  BEE: "Collect the hive",
   MOWER: "Stop the mower",
   ROCK: "Collect fan mail",
   TENT: "Fold the tent",
@@ -55,6 +65,10 @@ export function incident(g) {
   }
   if (h === "CHAIR") s.rattle = s.time + 9;
   if (h === "TRAY") for (let i = 0; i < 3; i++) g.add("CUP", i * 1.6 - 2, 2.4);
+  if (h === "CASH") for (let j = 0; j < 4; j++) g.add("PAPER", -2 + j * 1.35, 2.38);
+  if (h === "POP" || h === "CITRUS") for (let j = 0; j < 3; j++) g.add("BALL", j - 1, 2.24);
+  if (h === "BELL") s.muteUntil = s.time + 6;
+  if (h === "BEE") s.audience = Math.max(0, s.audience - 15);
   if (freshHazards[h]) {
     g.add(h, h === "GNOME" ? 4.65 : 1.55, 2.22);
     const b = s.mess.at(-1);

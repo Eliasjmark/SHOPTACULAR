@@ -1,3 +1,4 @@
+import { studios, gates, suppliers, sponsors, traits } from "./network.js";
 import { levels, staff, roles, products, money, starText, stars, payroll, wage } from "./career.js";
 const palette = [
   "#d55a24",
@@ -20,6 +21,16 @@ const palette = [
   "#297377",
   "#61742d",
   "#c0472c",
+  "#a12a36",
+  "#e06426",
+  "#28487a",
+  "#368277",
+  "#8d4a9b",
+  "#1d654d",
+  "#933246",
+  "#356581",
+  "#c33166",
+  "#ac581b",
 ];
 const codes = [
   "UB",
@@ -42,6 +53,16 @@ const codes = [
   "HT",
   "SF",
   "GG",
+  "PS",
+  "SJ",
+  "IP",
+  "RS",
+  "SK",
+  "CC",
+  "WW",
+  "OJ",
+  "LL",
+  "HE",
 ];
 export function office(screen, c, feedback) {
   const d = c.data,
@@ -67,7 +88,7 @@ export function office(screen, c, feedback) {
     (d.nights + 1) +
     "　 /　 " +
     c.total +
-    ' OF 15 ★</h3></div><div class="balance">' +
+    ' OF 72 ★</h3></div><div class="balance">' +
     money(d.cash) +
     "<small>" +
     c.status +
@@ -83,26 +104,41 @@ export function office(screen, c, feedback) {
     list.map((i) => products[i].name).join("　·　") +
     "</span></div>";
   if (screen === "guide") {
-    const rows = levels
-      .map((l, i) =>
+    const st = level.studio;
+    const tabs = studios
+      .map((n, j) =>
         button(
-          "list" + i,
-          "<span>" +
-            l.time +
-            "</span><b>" +
-            l.name +
-            "</b><i>" +
-            (c.open(i) ? starText(stars(i, d.best[i])) : "LOCKED") +
-            "</i>",
-          "listing " + (i === d.selected ? "scheduled" : ""),
-          !c.open(i),
+          "list" + (j === st ? d.selected : j * 8),
+          n + (!c.open(j * 8) ? " · " + gates[j] + "★" : ""),
+          j === st ? "on" : "",
+          !c.open(j * 8),
         ),
       )
       .join("");
+    const rows = levels
+      .map((l, i) =>
+        l.studio !== st
+          ? ""
+          : button(
+              "list" + i,
+              "<span>" +
+                l.time +
+                "</span><b>" +
+                l.name +
+                "</b><i>" +
+                (c.open(i) ? starText(stars(i, d.best[i])) : "LOCKED") +
+                "</i>",
+              "listing " + (l.boss ? "boss " : "") + (i === d.selected ? "scheduled" : ""),
+              !c.open(i),
+            ),
+      )
+      .join("");
     const left =
-      '<div class="newspaper"><div class="mast">LATE NIGHT LISTINGS <small>CHANNEL 34　 /　 THIS WEEK</small></div>' +
+      '<div class="newspaper"><div class="mast">' +
+      tabs +
+      "</div>" +
       rows +
-      '<div class="guideNote"><b>★ NEXT SHOW</b> Earn a star to unlock the following time slot.<br><b>★ OFFICE</b> Hire a crew and pick your closing product.</div></div>';
+      '<div class="guideNote"><b>★ NEXT SHOW</b> Earn one star. Beat MegaMart with 50% of viewers.<br><b>★ NEXT STUDIO</b> Clear the boss and reach the star requirement.</div></div>';
     const right =
       '<div class="guideDetails"><h2>TONIGHT　 /　 ' +
       level.time +
@@ -117,7 +153,7 @@ export function office(screen, c, feedback) {
       "</div></div><p><b>BONUS　</b>" +
       level.bonus +
       "　+$500</p><p><b>EVENTS　</b>" +
-      level.events.join(" · ") +
+      (level.boss ? "MEGAMART · WIN 50% OF VIEWERS" : level.events.join(" · ")) +
       "</p></div>";
     return {
       actions,
@@ -147,10 +183,18 @@ export function office(screen, c, feedback) {
           "</h4><strong>" +
           name +
           "</strong><small>" +
-          skill +
+          traits[i] +
+          (rank ? " · " : "") +
+          (rank ? "XP " + (d.xp[i] % 5) + "/5" : "") +
           "　•　" +
           money(wage(i, rank || 1)) +
-          " / show</small></div><span>" +
+          ' / show</small><div class="stress">STRESS ' +
+          d.stress[i] +
+          '% <i><b style="width:' +
+          d.stress[i] +
+          "%;background:" +
+          (d.stress[i] > 55 ? "#bf3020" : "#398578") +
+          '"></b></i></div></div><span>' +
           (rank === 3 ? "MAX" : (rank ? "TRAIN " : "HIRE ") + money(cost)) +
           "</span>",
         "employee " + (!rank ? "open" : "") + (cost > d.cash ? " expensive" : ""),
@@ -160,6 +204,7 @@ export function office(screen, c, feedback) {
     .join("");
   const catalog = products
     .map((p, i) => {
+      if (c.more ? i < 20 : i >= 20) return "";
       const locked = list.slice(0, 2).includes(i),
         chosen = i === list[2];
       return button(
@@ -184,14 +229,53 @@ export function office(screen, c, feedback) {
       );
     })
     .join("");
+  const deals =
+    '<div class="dealTitle">SUPPLIER　/　PER SHOW</div><div class="dealRow">' +
+    suppliers
+      .map((v, i) =>
+        button(
+          "supplier" + i,
+          v.name +
+            "　" +
+            (v.stars > c.total ? v.stars + "★" : v.fee === 0 ? "Free" : v.fee < 0 ? "+$180" : "−$260") +
+            "<small>" +
+            v.desc +
+            "</small>",
+          "deal " + (i === d.supplier ? "chosen" : ""),
+          c.total < v.stars,
+        ),
+      )
+      .join("") +
+    '</div><div class="dealTitle">SPONSOR　/　REWARD</div><div class="dealRow">' +
+    sponsors
+      .map((v, i) =>
+        button(
+          "sponsor" + i,
+          v.name + (i ? "　+$" + v.fee : "") + "<small>" + v.desc + "</small>",
+          "deal " + (i === d.sponsor ? "chosen" : ""),
+        ),
+      )
+      .join("") +
+    "</div>";
   const cards =
     '<div class="officeGrid"><div><h2>STAFF　 /　 ' +
     d.staff.filter(Boolean).length +
-    ' OF 8</h2><div class="team">' +
+    " OF 8" +
+    button("coffee", "COFFEE −35% · $120", "swapPage") +
+    '</h2><div class="team">' +
     crew +
-    '</div></div><div><h2>PRODUCTS　 /　 CHOOSE A FINALE</h2><div class="catalog">' +
+    "</div></div><div><h2>" +
+    (c.more ? "PRODUCTS　21–30" : "PRODUCTS　01–20") +
+    button(
+      c.more ? "catalog" : "contracts",
+      c.more ? "◀ BACK TO CATALOG" : "MORE + CONTRACTS ▶",
+      "swapPage",
+    ) +
+    '</h2><div class="catalog">' +
     catalog +
-    "</div></div></div>";
+    "</div>" +
+    (c.more ? deals : "") +
+    "</div></div>";
   return {
     actions,
     body:
@@ -201,7 +285,8 @@ export function office(screen, c, feedback) {
       button("guide", "TV GUIDE") +
       button("careerStart", "GO LIVE ▶", "primary") +
       '</div><div class="feedback">' +
-      (feedback || "Hire Doris to keep orders moving, or take the Loader role yourself.") +
+      (feedback ||
+        "Hire Doris to ship orders. Staff slow down above 55% stress. Support staff can resign at 100%.") +
       "</div>",
   };
 }

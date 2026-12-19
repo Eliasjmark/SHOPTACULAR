@@ -189,7 +189,9 @@ try {
   await wait(guests[3], () => pilot.game.s.tv?.id > 0);
   await guests[3].evaluate(() => pilot.act("extra"));
   await wait(rejoin, () => pilot.game.s.tv?.rolling && pilot.game.s.rig?.mode === 3);
-  console.log("Skandal-tv styrs av kameragästen");
+  await guests[1].evaluate(() => pilot.act("leap"));
+  await wait(rejoin, () => pilot.game.s.crew[2].leap > 0);
+  console.log("Skandal-tv styrs av kameragästen och hopp syns för andra gäster");
   console.log("Gemensamt lager, klagomål, telefonist och rymmande katt OK");
   await host.evaluate(() => {
     const r = pilot.online.room;

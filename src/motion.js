@@ -1,3 +1,4 @@
+import { talk } from "./dispatch.js";
 import { subject } from "./live.js";
 import { dist, free } from "./path.js";
 import { ground } from "./shot.js";
@@ -59,10 +60,64 @@ function kick(b, angle, speed) {
   b.walk = false;
   b.path = [];
 }
-export function shove(g, i) {
+export function leap(g, i) {
   const s = g.s,
     a = s.crew[i];
-  if (!mobile.includes(i) || a.nextPush > s.time || s.swap > 0) return;
+  if (!mobile.includes(i) || s.swap || a.heldBy != null || a.stagger > 0 || a.vy != null || a.land > s.time)
+    return;
+  a.vy = 5.75;
+  a.y = 0;
+  a.kx = (a.dx || 0) * 0.32;
+  a.kz = (a.dz || 0) * 0.32;
+  a.land = s.time + 0.87;
+  a.leap = s.time;
+}
+function protest(g, a, v, punch) {
+  const s = g.s;
+  if (v.stun > s.time) return;
+  const dir = Math.atan2(v.x - a.x, v.z - a.z);
+  if (a !== s.crew[4]) a.rot = dir;
+  a.reach = 0.32;
+  if (punch) a.swing = s.time;
+  const strength = punch ? 9 : 13;
+  const inFrame =
+    g.live &&
+    g.shot.visible({ ...v, height: 2.55 }) &&
+    (g.shot.visible({ ...a, height: 2.6 }) || g.shot.sees((a.x + v.x) / 2, 1.58, (a.z + v.z) / 2));
+  Object.assign(v, {
+    stun: s.time + 1.1,
+    dx: Math.sin(dir) * strength,
+    dz: Math.cos(dir) * strength,
+    seen: inFrame,
+  });
+  s.impact = { x: v.x, z: v.z, at: s.time, on: inFrame, punch };
+  if (!inFrame) {
+    talk(s, "protest", true);
+    g.note("OUT OF SHOT");
+    return;
+  }
+  s.strikes++;
+  s.viewers = Math.max(0.35, s.viewers * (punch ? 0.83 : 0.91));
+  s.audience = Math.max(0, s.audience - 18);
+  if (s.strikes % 3 === 0) {
+    s.raid = { at: s.time, end: s.time + 11 };
+    s.raids++;
+    s.damage += 600;
+    v.leaving = true;
+    v.seen = false;
+    s.nextVisit = s.time + 32;
+    s.walkouts++;
+    g.note("POLICE RAID • SALES −82%", -15);
+    talk(s, "police", true);
+  } else {
+    g.note("CAUGHT LIVE • " + (s.strikes % 3) + "/3", punch ? -15 : -9);
+    talk(s, "warning", true);
+  }
+}
+export function shove(g, i, punch = false) {
+  const s = g.s,
+    a = s.crew[i];
+  if (!mobile.includes(i) || a.stagger > 0 || a.nextPush > s.time || s.swap > 0) return;
   a.nextPush = s.time + 0.65;
   if (a.heldBy != null) {
     const other = s.crew[a.heldBy];
@@ -72,6 +127,15 @@ export function shove(g, i) {
     return;
   }
   const held = a.grip != null;
+  const v = s.visitor;
+  if (!held && v && !v.leaving && dist(a, v) < (punch ? 1.8 : 2.05) && clearLine(a, v)) {
+    protest(g, a, v, punch);
+    return;
+  }
+  if (punch) {
+    g.note("NO PROTESTER IN REACH");
+    return;
+  }
   const id = held ? a.grip : nearest(g, i);
   a.reach = 0.3;
   if (id == null) {
@@ -92,7 +156,7 @@ export function shove(g, i) {
 export function drive(a, c, dt, v) {
   const mag = Math.hypot(c.x || 0, c.z || 0),
     f = v / Math.max(1, mag);
-  const k = 1 - Math.exp(-dt * (mag ? 12 : 16));
+  const k = 1 - Math.exp(-dt * (a.skid ? 2.45 : a.vy != null ? 5 : mag ? 10 : 13));
   a.dx = (a.dx || 0) * (1 - k) + (c.x || 0) * f * k;
   a.dz = (a.dz || 0) * (1 - k) + (c.z || 0) * f * k;
   if (free(a.x + a.dx * dt, a.z)) a.x += a.dx * dt;
@@ -100,7 +164,11 @@ export function drive(a, c, dt, v) {
   if (free(a.x, a.z + a.dz * dt)) a.z += a.dz * dt;
   else a.dz = 0;
   a.walk = Math.hypot(a.dx, a.dz) > 0.24;
-  if (mag > 0.04) a.rot = Math.atan2(c.x, c.z);
+  if (mag > 0.04) {
+    const diff = Math.atan2(c.x, c.z) - a.rot;
+    a.rot += Math.atan2(Math.sin(diff), Math.cos(diff)) * (1 - Math.exp(-dt * 20));
+  }
+  a.stride = (a.stride || 0) + Math.hypot(a.dx, a.dz) * dt * 2.52;
 }
 export function tussle(g, input, dt) {
   const s = g.s;

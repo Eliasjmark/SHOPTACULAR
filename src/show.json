@@ -369,6 +369,186 @@
         "Call for a tiny bodyguard!"
       ],
       "reaction": "He was over there a second ago!"
+    },
+    {
+      "name": "POP STAR POPPER",
+      "price": 28.99,
+      "rate": 1.48,
+      "task": "Load the kernels",
+      "wow": "Fill a bucket",
+      "hazard": "POP",
+      "alert": "POPCORN ERUPTION!",
+      "quirk": "Pops off the lid",
+      "lines": [
+        "Who brought the movies?",
+        "Hot popcorn, no stove!",
+        "Okay, duck! It's still popping!",
+        "Even the last kernel pops.",
+        "Call before we eat it all!"
+      ],
+      "reaction": "I thought you said one scoop!"
+    },
+    {
+      "name": "SUNRISE JUICER",
+      "price": 43.99,
+      "rate": 1.48,
+      "task": "Halve the fruit",
+      "wow": "Juice an orange",
+      "hazard": "CITRUS",
+      "alert": "ORANGES ON THE LOOSE!",
+      "quirk": "Spits out oranges",
+      "lines": [
+        "Breakfast just got brighter!",
+        "Not a drop left in the peel.",
+        "That's a fast orange!",
+        "Look, no seeds!",
+        "Give your mornings a squeeze!"
+      ],
+      "reaction": "Did that orange just bounce?"
+    },
+    {
+      "name": "INSTANT PORTRAIT",
+      "price": 59.99,
+      "rate": 1.48,
+      "task": "Fit the film",
+      "wow": "Snap a photo",
+      "hazard": "PHOTO",
+      "alert": "THE FLASH IS STUCK!",
+      "quirk": "Flashes nonstop",
+      "lines": [
+        "Smile, you're on television!",
+        "Watch the picture appear.",
+        "Somebody cover the lens!",
+        "A whole album in your pocket.",
+        "Order one for the holidays!"
+      ],
+      "reaction": "I can still see that flash!"
+    },
+    {
+      "name": "RISE AND SHINE",
+      "price": 32.99,
+      "rate": 1.48,
+      "task": "Wind the clock",
+      "wow": "Ring both bells",
+      "hazard": "BELL",
+      "alert": "WAKE UP, CHANNEL 34!",
+      "quirk": "Rings forever",
+      "lines": [
+        "Meet your new alarm clock.",
+        "You pick the time, it does the rest.",
+        "I'm awake! I'm awake!",
+        "Even Dad will hear this one.",
+        "Call now, sleep in tomorrow!"
+      ],
+      "reaction": "Please, make it stop!"
+    },
+    {
+      "name": "SNOW CONE KING",
+      "price": 47.99,
+      "rate": 1.48,
+      "task": "Pack the ice",
+      "wow": "Make a blizzard",
+      "hazard": "ICE",
+      "alert": "ICE ON THE FLOOR!",
+      "quirk": "Freezes the tiles",
+      "lines": [
+        "How about a little snow in July?",
+        "Shaved ice in seconds.",
+        "Careful, it's slippery!",
+        "Add your favorite syrup.",
+        "Go on, treat the kids!"
+      ],
+      "reaction": "Nobody move. That's solid ice!"
+    },
+    {
+      "name": "CASH COMMANDER",
+      "price": 64.99,
+      "rate": 1.48,
+      "task": "Stack the bills",
+      "wow": "Count the cash",
+      "hazard": "CASH",
+      "alert": "BILLS EVERYWHERE!",
+      "quirk": "Shoots out cash",
+      "lines": [
+        "Let's count tonight's takings.",
+        "It even spots a fake.",
+        "Wait, that's my paycheck!",
+        "Every last dollar accounted for.",
+        "Call to save some time!"
+      ],
+      "reaction": "Is that real money?"
+    },
+    {
+      "name": "WIG WHIRLER",
+      "price": 38.99,
+      "rate": 1.48,
+      "task": "Pin the curls",
+      "wow": "Spin the wig",
+      "hazard": "WIG",
+      "alert": "THE WIG IS LOOSE!",
+      "quirk": "Flings the hairpiece",
+      "lines": [
+        "A brand new look in seconds!",
+        "Just turn the dial.",
+        "Come back, that's my good hair!",
+        "No more trips to the salon.",
+        "Pick your color and call!"
+      ],
+      "reaction": "Who's wearing it now?"
+    },
+    {
+      "name": "ORBIT JUNIOR",
+      "price": 52.99,
+      "rate": 1.48,
+      "task": "Fit the fins",
+      "wow": "Launch a rocket",
+      "hazard": "ORBIT",
+      "alert": "WE HAVE LIFTOFF!",
+      "quirk": "Launches indoors",
+      "lines": [
+        "Ready for the countdown?",
+        "Three, two, one, lift off!",
+        "Houston, we've lost the ceiling.",
+        "An entire space race in your backyard.",
+        "Reserve a seat today!"
+      ],
+      "reaction": "It was supposed to be a model!"
+    },
+    {
+      "name": "LAVA LOUNGE",
+      "price": 39.99,
+      "rate": 1.48,
+      "task": "Warm the wax",
+      "wow": "Swirl the colors",
+      "hazard": "WAX",
+      "alert": "HOT WAX LEAK!",
+      "quirk": "Leaks molten wax",
+      "lines": [
+        "Let's turn the lights down low.",
+        "Watch those colors drift.",
+        "That's not supposed to come out.",
+        "A little mood lighting goes a long way.",
+        "Call for that midnight glow!"
+      ],
+      "reaction": "Mind your shoes, that's hot!"
+    },
+    {
+      "name": "HONEY EXPRESS",
+      "price": 49.99,
+      "rate": 1.48,
+      "task": "Load the comb",
+      "wow": "Pour the honey",
+      "hazard": "BEE",
+      "alert": "BEES IN THE STUDIO!",
+      "quirk": "Attracts a swarm",
+      "lines": [
+        "Straight from the hive!",
+        "Fresh honey at the push of a button.",
+        "Oh, the bees came too!",
+        "Not a sticky finger in sight.",
+        "Give us a buzz tonight!"
+      ],
+      "reaction": "Why can I hear buzzing?"
     }
   ],
   "staff": [
@@ -431,7 +611,9 @@
         "CALL RUSH"
       ],
       "bonus": "Land 4 demos",
-      "goal": 4
+      "goal": 4,
+      "studio": 0,
+      "boss": false
     },
     {
       "name": "Hair Today, Gone Tomorrow",
@@ -451,7 +633,9 @@
         "CALL RUSH"
       ],
       "bonus": "Make 20 great pitches",
-      "goal": 20
+      "goal": 20,
+      "studio": 0,
+      "boss": false
     },
     {
       "name": "Spring Cleaning Special",
@@ -471,7 +655,9 @@
         "CALL RUSH"
       ],
       "bonus": "Finish without an outage",
-      "goal": 0
+      "goal": 0,
+      "studio": 0,
+      "boss": false
     },
     {
       "name": "Kitchen Catastrophe",
@@ -492,7 +678,9 @@
         "CALL RUSH"
       ],
       "bonus": "Clean up 12 hazards",
-      "goal": 12
+      "goal": 12,
+      "studio": 0,
+      "boss": false
     },
     {
       "name": "The Midnight Bounce",
@@ -513,7 +701,462 @@
         "POWER SURGE"
       ],
       "bonus": "Make 25 great pitches",
-      "goal": 25
+      "goal": 25,
+      "studio": 0,
+      "boss": false
+    },
+    {
+      "name": "Backyard Bargains",
+      "time": "03:30",
+      "ids": [
+        12,
+        14,
+        19
+      ],
+      "goals": [
+        17000,
+        23500,
+        29000
+      ],
+      "events": [
+        "POWER SURGE",
+        "PAPER STORM"
+      ],
+      "bonus": "Handle 24 calls",
+      "goal": 24,
+      "metric": "picked",
+      "studio": 0,
+      "boss": false
+    },
+    {
+      "name": "Popcorn Premiere",
+      "time": "04:00",
+      "ids": [
+        20,
+        8,
+        11
+      ],
+      "goals": [
+        17800,
+        24300,
+        29800
+      ],
+      "events": [
+        "PAPER STORM",
+        "STAGE FIRE"
+      ],
+      "bonus": "Make 21 great pitches",
+      "goal": 21,
+      "metric": "good",
+      "studio": 0,
+      "boss": false
+    },
+    {
+      "name": "The Garage Takeover",
+      "time": "04:30",
+      "ids": [
+        22,
+        13,
+        23
+      ],
+      "goals": [
+        18600,
+        25100,
+        30600
+      ],
+      "events": [
+        "STAGE FIRE",
+        "CALL RUSH"
+      ],
+      "bonus": "Clean 10 hazards",
+      "goal": 10,
+      "metric": "cleaned",
+      "studio": 0,
+      "boss": true
+    },
+    {
+      "name": "Good Morning 34",
+      "time": "06:00",
+      "ids": [
+        21,
+        9,
+        10
+      ],
+      "goals": [
+        18000,
+        24500,
+        30000
+      ],
+      "events": [
+        "CALL RUSH",
+        "POWER SURGE",
+        "PAPER STORM"
+      ],
+      "bonus": "Land 5 demos",
+      "goal": 5,
+      "metric": "wows",
+      "studio": 1,
+      "boss": false
+    },
+    {
+      "name": "Pet Hotline",
+      "time": "06:30",
+      "ids": [
+        15,
+        13,
+        29
+      ],
+      "goals": [
+        18800,
+        25300,
+        30800
+      ],
+      "events": [
+        "POWER SURGE",
+        "PAPER STORM",
+        "STAGE FIRE"
+      ],
+      "bonus": "Handle 24 calls",
+      "goal": 24,
+      "metric": "picked",
+      "studio": 1,
+      "boss": false
+    },
+    {
+      "name": "Dial for Dollars",
+      "time": "07:00",
+      "ids": [
+        25,
+        17,
+        2
+      ],
+      "goals": [
+        19600,
+        26100,
+        31600
+      ],
+      "events": [
+        "PAPER STORM",
+        "STAGE FIRE",
+        "CALL RUSH"
+      ],
+      "bonus": "Make 21 great pitches",
+      "goal": 21,
+      "metric": "good",
+      "studio": 1,
+      "boss": false
+    },
+    {
+      "name": "Makeover Matinee",
+      "time": "07:30",
+      "ids": [
+        26,
+        3,
+        16
+      ],
+      "goals": [
+        20400,
+        26900,
+        32400
+      ],
+      "events": [
+        "STAGE FIRE",
+        "CALL RUSH",
+        "POWER SURGE"
+      ],
+      "bonus": "Clean 10 hazards",
+      "goal": 10,
+      "metric": "cleaned",
+      "studio": 1,
+      "boss": false
+    },
+    {
+      "name": "Heat Wave",
+      "time": "08:00",
+      "ids": [
+        24,
+        5,
+        7
+      ],
+      "goals": [
+        21200,
+        27700,
+        33200
+      ],
+      "events": [
+        "CALL RUSH",
+        "POWER SURGE",
+        "PAPER STORM"
+      ],
+      "bonus": "Land 5 demos",
+      "goal": 5,
+      "metric": "wows",
+      "studio": 1,
+      "boss": false
+    },
+    {
+      "name": "Rocket Hour",
+      "time": "08:30",
+      "ids": [
+        27,
+        4,
+        14
+      ],
+      "goals": [
+        22000,
+        28500,
+        34000
+      ],
+      "events": [
+        "POWER SURGE",
+        "PAPER STORM",
+        "STAGE FIRE"
+      ],
+      "bonus": "Handle 24 calls",
+      "goal": 24,
+      "metric": "picked",
+      "studio": 1,
+      "boss": false
+    },
+    {
+      "name": "Glow After Dark",
+      "time": "09:00",
+      "ids": [
+        28,
+        10,
+        8
+      ],
+      "goals": [
+        22800,
+        29300,
+        34800
+      ],
+      "events": [
+        "PAPER STORM",
+        "STAGE FIRE",
+        "CALL RUSH"
+      ],
+      "bonus": "Make 21 great pitches",
+      "goal": 21,
+      "metric": "good",
+      "studio": 1,
+      "boss": false
+    },
+    {
+      "name": "MegaMart Strikes Back",
+      "time": "09:30",
+      "ids": [
+        25,
+        18,
+        11
+      ],
+      "goals": [
+        23600,
+        30100,
+        35600
+      ],
+      "events": [
+        "STAGE FIRE",
+        "CALL RUSH",
+        "POWER SURGE"
+      ],
+      "bonus": "Clean 10 hazards",
+      "goal": 10,
+      "metric": "cleaned",
+      "studio": 1,
+      "boss": true
+    },
+    {
+      "name": "Grand Atrium Opening",
+      "time": "11:00",
+      "ids": [
+        24,
+        20,
+        21
+      ],
+      "goals": [
+        23000,
+        29500,
+        35000
+      ],
+      "events": [
+        "CALL RUSH",
+        "POWER SURGE",
+        "PAPER STORM"
+      ],
+      "bonus": "Land 5 demos",
+      "goal": 5,
+      "metric": "wows",
+      "studio": 2,
+      "boss": false
+    },
+    {
+      "name": "The Beauty Counter",
+      "time": "11:30",
+      "ids": [
+        26,
+        28,
+        3
+      ],
+      "goals": [
+        23800,
+        30300,
+        35800
+      ],
+      "events": [
+        "POWER SURGE",
+        "PAPER STORM",
+        "STAGE FIRE"
+      ],
+      "bonus": "Handle 24 calls",
+      "goal": 24,
+      "metric": "picked",
+      "studio": 2,
+      "boss": false
+    },
+    {
+      "name": "Toy Store Live",
+      "time": "12:00",
+      "ids": [
+        27,
+        19,
+        15
+      ],
+      "goals": [
+        24600,
+        31100,
+        36600
+      ],
+      "events": [
+        "PAPER STORM",
+        "STAGE FIRE",
+        "CALL RUSH"
+      ],
+      "bonus": "Make 21 great pitches",
+      "goal": 21,
+      "metric": "good",
+      "studio": 2,
+      "boss": false
+    },
+    {
+      "name": "Mall Food Court",
+      "time": "12:30",
+      "ids": [
+        29,
+        6,
+        9
+      ],
+      "goals": [
+        25400,
+        31900,
+        37400
+      ],
+      "events": [
+        "STAGE FIRE",
+        "CALL RUSH",
+        "POWER SURGE"
+      ],
+      "bonus": "Clean 10 hazards",
+      "goal": 10,
+      "metric": "cleaned",
+      "studio": 2,
+      "boss": false
+    },
+    {
+      "name": "Aisle Nine",
+      "time": "13:00",
+      "ids": [
+        12,
+        22,
+        17
+      ],
+      "goals": [
+        26200,
+        32700,
+        38200
+      ],
+      "events": [
+        "CALL RUSH",
+        "POWER SURGE",
+        "PAPER STORM"
+      ],
+      "bonus": "Land 5 demos",
+      "goal": 5,
+      "metric": "wows",
+      "studio": 2,
+      "boss": false
+    },
+    {
+      "name": "The Midnight Rush",
+      "time": "13:30",
+      "ids": [
+        23,
+        4,
+        25
+      ],
+      "goals": [
+        27000,
+        33500,
+        39000
+      ],
+      "events": [
+        "POWER SURGE",
+        "PAPER STORM",
+        "STAGE FIRE"
+      ],
+      "bonus": "Handle 24 calls",
+      "goal": 24,
+      "metric": "picked",
+      "studio": 2,
+      "boss": false
+    },
+    {
+      "name": "Last Call at the Mall",
+      "time": "14:00",
+      "ids": [
+        18,
+        16,
+        24
+      ],
+      "goals": [
+        27800,
+        34300,
+        39800
+      ],
+      "events": [
+        "PAPER STORM",
+        "STAGE FIRE",
+        "CALL RUSH"
+      ],
+      "bonus": "Make 21 great pitches",
+      "goal": 21,
+      "metric": "good",
+      "studio": 2,
+      "boss": false
+    },
+    {
+      "name": "MegaMart Showdown",
+      "time": "14:30",
+      "ids": [
+        27,
+        25,
+        29
+      ],
+      "goals": [
+        28600,
+        35100,
+        40600
+      ],
+      "events": [
+        "STAGE FIRE",
+        "CALL RUSH",
+        "POWER SURGE"
+      ],
+      "bonus": "Clean 10 hazards",
+      "goal": 10,
+      "metric": "cleaned",
+      "studio": 2,
+      "boss": true
     }
   ],
   "voices": {
@@ -526,6 +1169,13 @@
     "oh": "Oh!",
     "wow": "Wow!",
     "hey": "Hey!",
-    "yay": "Yeah!"
+    "yay": "Yeah!",
+    "police": "Police! Step away from the customer!",
+    "warning": "We're still on the air! Cut away!",
+    "protest": "Hey! Keep your hands off me!",
+    "rival": "Still watching Channel Thirty Four? Try Mega Mart!",
+    "signed": "We'll take a hundred. Can you deliver?",
+    "cheer": "Woo hoo!",
+    "gasp": "Oh, no!"
   }
 }

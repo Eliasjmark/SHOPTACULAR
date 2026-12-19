@@ -1,5 +1,20 @@
 # Ändringslogg
 
+## v0.7.0
+
+**19 december 2026 · M3 · Kampen om tittarna**
+
+[Spela v0.7.0](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.7.0/) · [Röstprov](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.7.0/voices-sample.mp3) · [Garaget](docs/v0.7.0/garage.jpg) · [Gallerian](docs/v0.7.0/atrium.jpg) · [Rivalen](docs/v0.7.0/duel.jpg) · [Polisinsatsen](docs/v0.7.0/raid.jpg)
+
+- Tre studior med åtta avsnitt var och totalt 72 stjärnor. MegaMart utmanar laget i tre bossändningar med en gemensam tittarmätare och leveranssabotage.
+- Tio nya modeller med egna demonstrationer, repliker och följdfel tar katalogen till 30 produkter. Den animerade menyn från v0.6.1 visar hela sortimentet.
+- Tre leverantörer, tre valbara sponsorer och ett alternativ utan sponsor. Egenskaper, erfarenhet, automatisk befordran, stress, kaffepaus och uppsägningar påverkar karriären. Äldre sparningar stöds.
+- Alla gamla röstklipp ersatta. 227 nya syntetiska klipp genererade lokalt med Kokoro. Uppspelningen fungerar utan rösttjänst och textningen finns kvar.
+- Hopp, snabbare löpning, trögare rörelser på halt golv och nya kroppsanimationer. Knuffar och slag mot demonstranter räknas när de syns i sändningen. Tre filmade ingripanden utlöser en polisinsats.
+- Testat alla 24 avsnitt och 30 produktkedjor, både filmade och ofilmade ingripanden, sparning, kontrakt, startmeny och sex webbläsarsessioner via lokal PeerServer och TURN. Spel mellan olika hushåll återstår att prova.
+
+HTML-filens SHA-256 är `54d536a63de47bc8543eef8a74d1218f26a48137a43f5c5cb139dd80228b8a3a`.
+
 ## v0.6.1
 
 **19 december 2026 · Levande startmeny**

@@ -1,3 +1,4 @@
+import { sets } from "./sets.js";
 import { makeProducts } from "./props.js";
 import * as THREE from "../lib/three.module.js";
 export function studio() {
@@ -224,6 +225,14 @@ export function studio() {
     const eyeW = mat(0xffffff, { basic: STYLE !== "B" }),
       pupil = mat(0x1a1a22, { basic: true });
     for (const s of [-1, 1]) {
+      M(
+        new THREE.SphereGeometry(0.021, 7, 5),
+        mat(0xfffcdd, { basic: true }),
+        s * 0.16 - 0.017,
+        0.105,
+        0.524,
+        head,
+      );
       const e = M(
         new THREE.SphereGeometry(o.bigEyes ? 0.13 : 0.1, 16, 12),
         eyeW,
@@ -1284,7 +1293,26 @@ export function studio() {
   });
   // Rörliga kopior hålls utanför grupperingen av statisk geometri.
   const wild = new Map();
-  const wildIndex = { MOWER: 12, ROCK: 13, TENT: 14, CAT: 15, CHAIR: 16, TRAY: 17, FRIDGE: 18, GNOME: 19 };
+  const wildIndex = {
+    POP: 20,
+    CITRUS: 21,
+    PHOTO: 22,
+    BELL: 23,
+    ICE: 24,
+    CASH: 25,
+    WIG: 26,
+    ORBIT: 27,
+    WAX: 28,
+    BEE: 29,
+    MOWER: 12,
+    ROCK: 13,
+    TENT: 14,
+    CAT: 15,
+    CHAIR: 16,
+    TRAY: 17,
+    FRIDGE: 18,
+    GNOME: 19,
+  };
   const gasps = people.map((p, i) => {
     const g = new THREE.Group();
     p.add(g);
@@ -1372,6 +1400,7 @@ export function studio() {
     const v = new THREE.Vector3(a.x, ground(a.x, a.z) + height, a.z).project(camera);
     return [(v.x + 1) * 960, (1 - v.y) * 540];
   }
+  const drawSet = sets(scene, M, mat, person, PAL, signTex);
   function draw(game, opts) {
     const { s, shot } = game,
       t = s.time;
@@ -1392,6 +1421,7 @@ export function studio() {
     }
     dots.visible = opts.field && game.live;
     onair.visible = game.live;
+    drawSet(s);
     extras.animate(t);
     footlights.forEach((bulb, j) => {
       bulb.visible = s.demoLight > t || (s.ids[s.index] === 8 && game.live && s.ready);
@@ -1422,7 +1452,8 @@ export function studio() {
     shopper.visible = !!v;
     if (v) {
       const walking = v.leaving || v.x > -0.5;
-      shopper.position.set(v.x, ground(v.x, v.z) + 0.065 * Math.abs(Math.sin(t * 9)), v.z);
+      shopper.rotation.z = v.stun > t ? Math.sin((v.stun - t) * 2.85) * (v.dx > 0 ? -1 : 1) * 0.86 : 0;
+      shopper.position.set(v.x, ground(v.x, v.z) + (v.y || 0) + 0.065 * Math.abs(Math.sin(t * 9)), v.z);
       const u = shopper.userData;
       shopper.rotation.y = v.leaving ? 1.38 : walking ? -0.87 : -0.17 + 0.28 * Math.sin(t * 4);
       u.legL.rotation.x = walking ? 0.72 * Math.sin(t * 12) : 0;
@@ -1440,9 +1471,9 @@ export function studio() {
       const man = s.crew[5];
       mystery.scale.setScalar(inTransit ? 1 : 1.55);
       mystery.position.set(
-        inTransit ? man.x + Math.sin(man.rot) * 0.74 : 7,
+        inTransit ? man.x + Math.sin(man.rot) * 0.74 : s.studio === 0 ? -8.28 : 7,
         inTransit ? 1.05 : 1.72 + 0.12 * Math.sin(t * 5),
-        inTransit ? man.z + Math.cos(man.rot) * 0.74 : -6.62,
+        inTransit ? man.z + Math.cos(man.rot) * 0.74 : s.studio === 0 ? 1.86 : -6.62,
       );
       mystery.rotation.y = inTransit ? man.rot : 0.25 * Math.sin(t * 2);
     }
@@ -1470,6 +1501,7 @@ export function studio() {
       p.position.set(-10.2 - (i % 3) * 0.96, 0.05 + Math.floor(i / 3) * 0.755, -5.4);
     });
     people.forEach((a, i) => {
+      a.visible = s.studio !== 0 || i % 4 === 0;
       const u = a.userData;
       const delay = (i % 5) * 0.084,
         surprised = shock > delay && shock < 3.6 + delay;
@@ -1491,11 +1523,14 @@ export function studio() {
       const p = model[i],
         u = p.userData,
         c = Math.sin(t * 13 + i),
-        walk = a.walk ? c : 0;
+        walk = a.walk ? (a.stride && game.human(i) ? Math.sin(a.stride) : c) : 0;
       p.visible = game.staffed(i);
       shadows[i].visible = p.visible;
       shadows[i].position.set(a.x, ground(a.x, a.z) + 0.012, a.z);
-      p.rotation.x = a.stagger > 0 ? -0.3 : walk * 0.05;
+      const pace = a.walk ? Math.min(1, Math.hypot(a.dx || 0, a.dz || 0) / 8) : 0;
+      p.rotation.x = a.stagger > 0 ? -0.3 : walk * 0.05 + pace * 0.18;
+      p.scale.y = 1.25 * (1 + pace * 0.038 * Math.sin(t * 20));
+
       p.rotation.z = a.heldBy != null ? 0.23 * Math.sin(t * 13) : a.stagger > 0 ? 0.36 * c : 0.052 * walk;
       u.armL.rotation.copy(rest[i][0]);
       u.armR.rotation.copy(rest[i][1]);
@@ -1546,7 +1581,18 @@ export function studio() {
         u.armR.rotation.z = 2.72;
         u.head.rotation.z = 0.24 * Math.sin(shock * 14);
       } else if (i === 0) u.armL.rotation.z = 0.9;
-      if (a.grip != null || a.reach > 0) {
+      if (a.leap > t - 0.72 && a.y > 0.05) {
+        u.legR.rotation.x = -1.24;
+        u.legL.rotation.x = 0.82;
+        u.armR.rotation.z = 2.48;
+        u.armL.rotation.z = -2.51;
+        p.rotation.x += 0.22;
+      }
+      if (a.swing > t - 0.36) {
+        u.armR.rotation.set(-1.6, 0, -0.17);
+        u.armL.rotation.set(-0.7, 0.3, -0.24);
+        p.rotation.x += 0.35 * Math.sin((t - a.swing) * 8.72);
+      } else if (a.grip != null || a.reach > 0) {
         u.armL.rotation.set(-1.42, 0, -0.18);
         u.armR.rotation.set(-1.42, 0, 0.18);
       } else if (a.heldBy != null || a.stagger > 0) {
@@ -1579,7 +1625,8 @@ export function studio() {
     const age = s.burst == null ? 20 : t - s.burst;
     models.forEach((p, i) => {
       p.visible = s.ids[s.index] === i && s.ready && !(i === 2 && s.mess.some((m) => m.kind === "ROBOT"));
-      if ([12, 14, 15, 17, 19].includes(i) && s.mess.some((m) => wildIndex[m.kind] === i)) p.visible = false;
+      if ((i >= 20 || [12, 14, 15, 17, 19].includes(i)) && s.mess.some((m) => wildIndex[m.kind] === i))
+        p.visible = false;
       p.rotation.y = 0.23 * Math.sin(t * 3) + (age < 1.3 ? Math.sin(age * 20) * 0.77 : 0);
       p.rotation.x = age < 1.5 ? 0.24 * Math.sin(age * 23) : 0;
       p.position.y =

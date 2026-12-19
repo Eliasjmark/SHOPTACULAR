@@ -257,6 +257,98 @@ export function makeProducts(scene, M, mat, C) {
   eyes(gnome, 0.86, 0.27);
   sphere(gnome, orange, 0, 0.76, 0.38, 0.117);
   for (const j of [-1, 1]) sphere(gnome, brown, j * 0.19, 0.095, 0.1, 0.143);
+  // Kollektionen i de tre första studiorna
+  const newcomers = Array.from({ length: 10 }, base);
+  const [pop, juicer, photo, clock, ice, till, wig, rocket, lava, hive] = newcomers;
+  const cone = (g, c, y, r, h) => M(new T.ConeGeometry(r, h, 24), mat(c), 0, y, 0, g);
+  const dark = 0x291e34,
+    cyan = 0x66e6d9,
+    gold = 0xffbd30;
+  for (const g of newcomers) {
+    drum(g, dark, 0.048, 0.42, 0.09);
+    drum(g, g === rocket ? cyan : gold, 0.112, 0.44, 0.05);
+  }
+  M(new T.CylinderGeometry(0.49, 0.345, 0.8, 20), mat(red), 0, 0.53, 0, pop);
+  for (let i = 0; i < 10; i++) {
+    const a = (2 * Math.PI * i) / 10;
+    const stripe = box(pop, cream, Math.sin(a) * 0.413, 0.54, Math.cos(a) * 0.413, 0.13, 0.8, 0.025);
+    stripe.rotation.order = "YXZ";
+    stripe.rotation.set(0.17, a, 0);
+    sphere(
+      pop,
+      i % 3 ? cream : gold,
+      0.355 * Math.sin(a),
+      0.97 + 0.1 * Math.sin(i * 3),
+      0.355 * Math.cos(a),
+      0.145,
+    );
+  }
+  for (let i = 0; i < 6; i++)
+    sphere(pop, cream, 0.19 * Math.sin(i), 1.11 + 0.045 * i, 0.19 * Math.cos(i), 0.18);
+  drum(juicer, orange, 0.35, 0.41, 0.42);
+  face(juicer, teal, 0, 0.37, 0.407, 0.115, 0.07);
+  drum(juicer, cream, 0.61, 0.51, 0.14);
+  cone(juicer, orange, 0.8, 0.32, 0.35);
+  sphere(juicer, gold, 0, 1.08, 0, 0.32);
+  box(juicer, 0x33785e, 0.09, 1.38, 0, 0.34, 0.077, 0.14).rotation.z = 0.53;
+  box(photo, dark, 0, 0.58, 0, 1.21, 0.78, 0.62);
+  box(photo, cream, 0, 0.83, 0, 1.23, 0.32, 0.64);
+  box(photo, dark, 0, 1.07, 0, 0.49, 0.28, 0.44);
+  box(photo, cyan, 0, 1.09, 0.23, 0.39, 0.2, 0.04);
+  face(photo, teal, 0.03, 0.55, 0.39, 0.34, 0.29);
+  face(photo, dark, 0.03, 0.55, 0.55, 0.264, 0.05);
+  sphere(photo, cyan, 0.116, 0.64, 0.59, 0.071);
+  sphere(photo, red, -0.425, 0.84, 0.334, 0.084);
+  face(clock, red, 0, 0.68, 0, 0.56, 0.27);
+  face(clock, cream, 0, 0.68, 0.16, 0.47, 0.06);
+  for (let i of [-1, 1]) {
+    sphere(clock, teal, i * 0.38, 1.17, 0, 0.179);
+    box(clock, brown, i * 0.12, 0.81, 0.21, 0.048, 0.34, 0.04).rotation.z = -i * 0.74;
+  }
+  sphere(clock, red, 0, 0.68, 0.237, 0.068);
+  for (let i = 0; i < 12; i++)
+    sphere(clock, brown, 0.407 * Math.cos(i * 0.524), 0.68 + 0.407 * Math.sin(i * 0.524), 0.2, 0.027);
+  cone(ice, gold, 0.57, 0.372, 0.88).rotation.x = Math.PI;
+  for (let i of [-1, 0, 1]) sphere(ice, [pink, cream, cyan][i + 1], i * 0.221, 0.94, 0, 0.226);
+  sphere(ice, cyan, 0, 1.14, 0, 0.244);
+  sphere(ice, red, 0, 1.4, 0, 0.092);
+  box(till, teal, 0, 0.456, 0, 1.1, 0.604, 0.79);
+  box(till, 0x244235, 0, 0.84, 0, 0.86, 0.27, 0.54);
+  for (let i of [-1, 0, 1])
+    box(till, 0x94d972, i * 0.236, 0.89, 0.02, 0.205, 0.48, 0.034).rotation.z = -i * 0.28;
+  for (let i = -2; i < 3; i++) sphere(till, i === 2 ? red : cream, i * 0.195, 0.61, 0.395, 0.073);
+  box(till, dark, 0, 0.303, 0.405, 0.93, 0.1, 0.047);
+  drum(wig, teal, 0.36, 0.25, 0.48);
+  sphere(wig, cream, 0, 0.79, 0, 0.388);
+  eyes(wig, 0.805, 0.318);
+  for (let j = 0; j < 12; j++)
+    sphere(
+      wig,
+      j % 3 ? pink : 0xb8326e,
+      0.36 * Math.sin(j),
+      1.055 + 0.1 * Math.cos(j * 2),
+      0.34 * Math.cos(j),
+      0.193,
+    );
+  sphere(wig, pink, 0, 1.3, 0, 0.31);
+  drum(rocket, cream, 0.785, 0.265, 1.018);
+  cone(rocket, red, 1.49, 0.288, 0.52);
+  face(rocket, teal, 0, 0.92, 0.257, 0.16, 0.075);
+  for (let i of [-1, 1]) box(rocket, red, i * 0.33, 0.365, 0, 0.22, 0.46, 0.21).rotation.z = i * 0.42;
+  drum(lava, plum, 0.22, 0.38, 0.21);
+  M(new T.CylinderGeometry(0.22, 0.38, 1, 24), mat(0x5e46c4, { opacity: 0.43 }), 0, 0.81, 0, lava);
+  drum(lava, gold, 1.36, 0.231, 0.14);
+  const blobs = [0, 1, 2, 3].map((i) =>
+    sphere(lava, i % 2 ? pink : orange, 0.085 * Math.sin(i), 0.5, 0, 0.165),
+  );
+  for (let j = 0; j < 5; j++)
+    drum(hive, j % 2 ? orange : gold, 0.27 + j * 0.211, 0.52 - 0.026 * (j - 1) ** 2, 0.208);
+  face(hive, dark, 0, 0.49, 0.518, 0.134, 0.05);
+  const bee = new T.Group();
+  hive.add(bee);
+  sphere(bee, gold, 0, 0, 0, 0.133);
+  drum(bee, dark, 0, 0.14, 0.059);
+  for (const i of [-1, 1]) sphere(bee, cream, i * 0.12, 0.12, 0, 0.092);
   return {
     models: [
       dryer,
@@ -276,8 +368,12 @@ export function makeProducts(scene, M, mat, C) {
       tray,
       fridge,
       gnome,
+      ...newcomers,
     ],
     animate(t) {
+      bee.position.set(0.56 * Math.cos(t * 3), 1.25 + 0.14 * Math.sin(t * 7), 0.58 * Math.sin(t * 3));
+      blobs.forEach((v, i) => (v.position.y = 0.81 + 0.334 * Math.sin(t * 1.52 + i * 1.55)));
+      wig.rotation.y = t * 1.8;
       tail.rotation.z = t * 2.7;
       mower.rotation.z = Math.sin(t * 21) * 0.032;
       chair.rotation.z = Math.sin(t * 37) * 0.047;

@@ -1,6 +1,63 @@
 # SHOPTACULAR!
 
-**[▶ Spela senaste versionen](https://eliasjmark.github.io/SHOPTACULAR/)** · [Alla versioner](https://eliasjmark.github.io/SHOPTACULAR/docs/) · [Ladda ner v0.6.1 som ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.6.1/SHOPTACULAR-v0.6.1.zip)
+**[▶ Spela senaste versionen](https://eliasjmark.github.io/SHOPTACULAR/)** · [Alla versioner](https://eliasjmark.github.io/SHOPTACULAR/docs/) · [Ladda ner v0.7.0 som ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.7.0/SHOPTACULAR-v0.7.0.zip)
+
+## Vad är nytt i M3?
+
+[Spela v0.7.0](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.7.0/) · [Lyssna på rösterna](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.7.0/voices-sample.mp3) · [Se kontoret](docs/v0.7.0/contracts.jpg)
+
+**Career** har nu 24 sändningar och 72 stjärnor. För att spela med andra väljer rumsvärden först avsnitt i **Career**, går tillbaka till menyn och väljer **Play with Friends → Create Room → Career**. Det är värdens sparning som används. Alla behöver samma version.
+
+![Orbit Junior i gallerian med en förbipasserande kund](docs/v0.7.0/atrium.jpg)
+
+| Studio | Öppnas | Vad händer i sändningen? |
+| --- | --- | --- |
+| Mom’s Garage | Från start | Tvättmaskinen snurrar bakom disken. Loader hämtar på vänster sida vid Pickup och bär upp varorna till lagret. |
+| Channel 34 | 15 ★ och garagebossen | Lastkajen till höger ger en längre väg till lagret. Publiken fyller läktaren. |
+| The Mall | 40 ★ och andra bossen | Shoppare korsar scenen. Välj kameravinkel så att de inte skymmer försäljningen. |
+
+Varje studio har åtta sändningar. Få en stjärna för att nå nästa avsnitt. I **bossändningarna** måste ni också sluta på minst hälften av tittarna. Följ mätaren mellan Channel 34 och MegaMart. Bra försäljning, ordning på scenen och programledaren i bild hjälper er. Får ni en låda märkt **MegaMart Fake** ska Loader trycka **Y** inom tolv sekunder. En avvisad bluff flyttar sju procentenheter till er. Att ta emot den kostar tolv procentenheter och upp till 30 lagervaror.
+
+### Prova med vänner
+
+Välj **Quick Show → 8**. Låt en kompis ta över Loader och vänta med leveransen. När kunden kommer med skylten kan en annan spelare testa **C** för hopp, **R** för knuff och **J** för slag på nära håll. Håll **Shift** för att springa. Grepp och kast med **F** och **R** finns kvar.
+
+Sändningskameran avgör om ett ingripande syns. Publiken tappar förtroende och tittare lämnar kanalen vid filmade knuffar och slag. Efter **tre filmade ingripanden** under en sändning stormar fyra poliser in. Ordertakten sjunker med 82 procent i elva sekunder. I karriären kostar insatsen dessutom 600 dollar. Ni kan alltid välja att lugna kunden med Co-host och **T**, eller få iväg paketen med Loader.
+
+![Polisen avbryter försäljningen i direktsändning](docs/v0.7.0/raid.jpg)
+
+### Välj avtal och håll koll på personalen
+
+I **The Office → More + Contracts** finns de tio nya produkterna, leverantörerna och sponsorerna. Avtalen gäller tills du byter. Specialleveransen och den falska leveransen är två olika händelser.
+
+| Leverantör | Normal leverans | Villkor |
+| --- | --- | --- |
+| Dockside | 60 | Ingen avgift. Felmärkta leveranser kan komma. |
+| Bargain Bob | 45 | Ni får 180 dollar per program. Produkterna havererar tidigare och oftare. |
+| Goldline | 90 | Kostar 260 dollar. Kräver åtta stjärnor. Inga vanliga felmärkta leveranser. |
+
+Rätt etikett ger 30 extra varor, upp till lagertaket på 180. Doris får med fem extra varor per leverans när hon arbetar själv i karriären.
+
+- **Flash Film** ger 390 dollar för fem demonstrationer.
+- **Ring Ring** ger 490 dollar för 36 korrekt besvarade samtal.
+- **Blue Ribbon** ger 750 dollar för 650 skickade paket utan något filmat ingripande.
+
+Personalen har olika styrkor. Maja förbereder varor snabbare och Igor tål mer stress. Efter fem arbetade sändningar går en bot upp en nivå, högst till nivå tre. Haverier, missnöjda kunder, varningar och sändningsavbrott ökar stressen. En spelare kan ta över ett pass så att en bot får vila. En kaffepaus kostar 120 dollar och sänker stressen med 35 poäng. Vid hög stress gör personalen fler misstag. Stödpersonalen kan säga upp sig vid 100 procent. Host, Props och Cleanup stannar alltid kvar.
+
+### Tio nya produkter och deras följdfel
+
+| Produkt | När olyckan sprider sig |
+| --- | --- |
+| Pop Star Popper | Popcornen träffar heta lampor. Cleanup släcker branden. |
+| Sunrise Juicer | Juicen slår ut strömmen. Sound återställer säkringen. |
+| Instant Portrait | Blixten bländar publiken. Co-host får tillbaka den med rätt signal. |
+| Rise and Shine | Väckarklockan överröstar värden. Sound återställer mikrofonen. |
+| Snow Cone King | Isen spräcker disken. Props reparerar den. |
+| Cash Commander | Sedlar fastnar i växeln. Phones hanterar samtalen. |
+| Wig Whirler | Peruken trasslar in sig i mikrofonen. Sound återställer ljudet. |
+| Orbit Junior | Raketen antänder gardinen. Cleanup släcker. |
+| Lava Lounge | Vaxet skadar disken. Props reparerar den. |
+| Honey Express | Bina skrämmer publiken. Co-host väljer rätt signal. |
 
 ## När kunden själv kliver in i studion
 
@@ -16,7 +73,7 @@
 
 ### Så bryter ni en kedjereaktion
 
-Alla 20 varor kan starta en kedja. Vid **Chain Risk** använder Cleanup **E** intill det som orsakar olyckan. Finns flera delar måste alla av samma typ från olyckan bort. Ni har 5,5 sekunder, eller 3,5 i Studio Mayhem. Vid **Chain Reaction** visar rutan vem som har åtta sekunder på sig att stoppa nästa problem.
+Alla 30 varor kan starta en kedja. Vid **Chain Risk** använder Cleanup **E** intill det som orsakar olyckan. Finns flera delar måste alla av samma typ från olyckan bort. Ni har 5,5 sekunder, eller 3,5 i Studio Mayhem. Vid **Chain Reaction** visar rutan vem som har åtta sekunder på sig att stoppa nästa problem.
 
 | Vad hände? | Vem kan lösa det? |
 | --- | --- |
@@ -74,7 +131,7 @@ Utanför Studio Mayhem börjar ni med 90 varor och har plats för 180. Betalning
 | Smart Fridge 1977 | Kylskåpet avbryter värden och slår ut mikrofonen. |
 | Garden Gnome Guard | Tomten smyger när den är utanför bild och kan stjäla sju varor. |
 
-**Röster** · Slå av eller på tal under Settings → Voices. Textremsorna syns också utan ljud. Spelet har 150 lokalt genererade engelska ljudklipp, inklusive prisrepliker, produktreaktioner, kundsamtal och publikljud. De ingår i HTML-filen och behöver ingen extern rösttjänst.
+**Röster** · Slå av eller på tal under Settings → Voices. Textremsorna syns också utan ljud. Spelet har 227 lokalt genererade engelska ljudklipp, inklusive prisrepliker, produktreaktioner, kundsamtal och publikljud. De ingår i HTML-filen och behöver ingen extern rösttjänst.
 
 [Se larmet](docs/v0.5.0/alarm.jpg) · [Kundklagomål](docs/v0.5.0/stockout.jpg) · [Leverans](docs/v0.5.0/dispatch.jpg) · [Katalog](docs/v0.5.0/office.jpg)
 
@@ -94,7 +151,7 @@ Starta **QUICK SHOW**, tryck **2** under förberedelserna för **Disco Night** o
 
 [Se kameravyn](docs/v0.4.0/camera.jpg) · [Discomoppen i tv](docs/v0.4.0/disco.jpg) · [Grepp om en låda](docs/v0.4.0/grab.jpg) · [Hela katalogen](docs/v0.5.0/office.jpg)
 
-## Spela tillsammans i v0.6.0
+## Spela tillsammans i v0.7.0
 
 Vem räddar sändningen när mixern exploderar? Samla ett gäng på 1–6 spelare i samma tv-studio. Alla behöver en datorwebbläsare med WebGL 2 och WebRTC. För en första omgång rekommenderas **Quick Show** med full bemanning.
 
@@ -140,9 +197,9 @@ Dela bara inbjudningar och svar med personer ni litar på. Spelarna ser varandra
 
 ## Karriär och kontor
 
-- **TV GUIDE** har fem avsnitt och 15 stjärnor. Varje avsnitt har tre försäljningsmål, ett bonusmål och en egen kombination av händelser. Pausa med Esc för att följa målen. Vid noll hype avbryts sändningen i tio sekunder och du tappar tittare.
+- **TV GUIDE** har 24 avsnitt och 72 stjärnor. Varje avsnitt har tre försäljningsmål, ett bonusmål och en egen kombination av händelser. Pausa med Esc för att följa målen. Vid noll hype avbryts sändningen i tio sekunder och du tappar tittare.
 - **THE OFFICE** har åtta tjänster. Fem är tillsatta från start. Du har 1 400 dollar att använda. En anställning kostar 600 och utbildning kostar 450 respektive 850. Du får 12 % av försäljningen och 500 i eventuell bonus. Lönerna dras efter sändningen och saldot kan aldrig bli negativt.
-- **Katalogen** har tjugo produkter. Köp en ny finalprodukt för 400 dollar eller lås upp den genom att sälja den i ett avsnitt. Varje sändning med försäljning av produkten höjer dess försäljningstakt med 3,5 % upp till tre steg.
+- **Katalogen** har 30 produkter. Köp en ny finalprodukt för 400 dollar eller lås upp den genom att sälja den i ett avsnitt. Varje sändning med försäljning av produkten höjer dess försäljningstakt med 3,5 % upp till tre steg.
 - **Studion** kan drabbas av telefonrusning, strömfel, brand och flygande manus. Städar du upp exempelvis bröd eller en trasig robot kan du sälja fynden för 145 dollar styck under de sista elva sekunderna. Tryck O när **OOPS SALE** visas.
 
 ![Sändning med alla åtta rollerna och tv-bilden i hörnet](docs/v0.4.0/studio.jpg)
@@ -168,6 +225,7 @@ Alla versioner går att starta direkt i webbläsaren. För att spela offline pac
 
 | Version | Spela | Bilder | Ändringar |
 | --- | --- | --- | --- |
+| M3 · v0.7.0 | [Starta](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.7.0/) · [ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.7.0/SHOPTACULAR-v0.7.0.zip) | [Garage](docs/v0.7.0/garage.jpg) · [Galleria](docs/v0.7.0/atrium.jpg) · [Polis](docs/v0.7.0/raid.jpg) | [Kampen om tittarna](CHANGELOG.md#v070) |
 | v0.6.1 | [Starta](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.6.1/) · [ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.6.1/SHOPTACULAR-v0.6.1.zip) | [Startmeny](docs/v0.6.1/title.jpg) | [Levande startmeny](CHANGELOG.md#v061) |
 | v0.6.0 | [Starta](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.6.0/) · [ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.6.0/SHOPTACULAR-v0.6.0.zip) | [Kund](docs/v0.6.0/customer.jpg) · [Skandal-TV](docs/v0.6.0/scandal.jpg) · [Utmärkelser](docs/v0.6.0/team-results.jpg) | [Studio Mayhem](CHANGELOG.md#v060) |
 | v0.5.0 | [Starta](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.5.0/) · [ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.5.0/SHOPTACULAR-v0.5.0.zip) | [Publik](docs/v0.5.0/gasp.jpg) · [Lager](docs/v0.5.0/stockout.jpg) · [Katalog](docs/v0.5.0/office.jpg) | [Produktkaos och röster](CHANGELOG.md#v050) |
@@ -192,6 +250,8 @@ Alla versioner går att starta direkt i webbläsaren. För att spela offline pac
 | Lämna tillbaka leveransen som Props | Q | Tryck vänster spak |
 | Sikta som Camera | Piltangenter eller dra med höger musknapp | Höger spak |
 | Zooma | Z / X eller mushjul | Styrkors vänster / höger |
+| Hoppa | C | Vänster spak in, om du inte bär rekvisita |
+| Slå en demonstrant i närheten | J | Styrkors upp vid protest |
 | Grip och håll fast | Håll F | Håll LT |
 | Knuffa, kasta eller bryt dig loss | R | Tryck höger spak |
 | Dubbelt ordertempo eller publikpaus som Host | B / N | Styrkors vänster / höger |
@@ -218,13 +278,24 @@ npx playwright install chromium
 npm test
 ```
 
-Bygget skapar `dist/index.html` och `dist/music/`. Testerna kör fem avsnitt med styrda knapptryckningar och kontrollerar även upplåsning, bonusförsäljning och lokalt sparande. Webbläsartestet använder Playwright med ett styrt spelur, spelar en hel botsändning, kontrollerar rollbyten, synlig röra, försäljning, omstart och sparar bilder i `.test/`. Miljövariabeln `CHROMIUM` kan ange en befintlig Chromium-fil. Det går också att välja **WATCH THE CREW** för att se en sändning i normal hastighet.
+Bygget skapar `dist/index.html` och `dist/music/`. Testerna kör 24 avsnitt med styrda knapptryckningar och kontrollerar även upplåsning, bonusförsäljning och lokalt sparande. Webbläsartestet använder Playwright med ett styrt spelur, spelar en hel botsändning, kontrollerar rollbyten, synlig röra, försäljning, omstart och sparar bilder i `.test/`. Miljövariabeln `CHROMIUM` kan ange en befintlig Chromium-fil. Det går också att välja **WATCH THE CREW** för att se en sändning i normal hastighet.
 
 ### Produkter, lager och röster
 
 `src/dispatch.js` hanterar beställningar, restorder och laguppdrag. `src/mishaps.js` hanterar de nya haverierna. `test-dispatch.js` kontrollerar varje produkt, en comeback per haveri och att inga avbokade paket räknas som försäljning. `test-show.js` provar röstbanken och lagerflödet i Chromium.
 
-För att byta repliker, ändra `src/show.json` och kör `python3 voices.py` före bygget. Det kräver FFmpeg med filtret Flite och rösterna rms, slt, awb och kal16. Skriptet skapar `src/voices.mp3` och tidskoderna i `src/voices.json`. Båda filerna finns redan i repot för vanliga byggen. Web Audio läser in röstbanken vid första användarinteraktionen.
+Röstbanken och klipptiderna finns redan i repot. Web Audio läser in dem lokalt. För att ändra repliker, redigera `src/show.json`. För en ny röstbank behövs FFmpeg, Python med `kokoro-onnx==0.4.9`, NumPy och ONNX Runtime. Använd Kokoro-82M v1.0 i formatet Q8 och engelska röstfiler från kokoro-js. Kör från projektroten i en separat Pythonmiljö.
+
+```bash
+python3 -m pip install kokoro-onnx==0.4.9
+mkdir -p .test/speech/model .test/speech/voices
+(cd .test/speech && npm pack --ignore-scripts kokoro-q8-shards@1.0.0 kokoro-js@1.2.1)
+tar -xf .test/speech/kokoro-q8-shards-1.0.0.tgz -C .test/speech/model
+tar -xf .test/speech/kokoro-js-1.2.1.tgz -C .test/speech/voices
+cat .test/speech/model/package/kokoro-q8.part*.bin > .test/speech/model.onnx
+python3 voices.py .test/speech/model.onnx .test/speech/voices/package/voices
+npm run build
+```
 
 ### Startmenyn
 
@@ -236,7 +307,7 @@ Värdens webbläsare kör simuleringen i 30 steg per sekund. I `src/room.js` fö
 
 Efter bygget kan du köra `npm run studio` och öppna [den lokala studion](http://127.0.0.1:8090/?local=1) i flera flikar. Spelet använder port 8090 och lokal PeerServer använder 8091. Båda lyssnar på 127.0.0.1. GitHub Pages använder HTML-bygget med tillhörande musik och publik signalering för rumskoder.
 
-`test-live.js` provar alla tjugo kedjorna, kundernas reaktioner och poäng vid rollbyten. `test-mayhem.js` spelar en hel sändning i Chromium.
+`test-live.js` provar alla 30 kedjorna, kundernas reaktioner och poäng vid rollbyten. `test-mayhem.js` spelar en hel sändning i Chromium.
 
 `test-room.js` kontrollerar 1–6 platser, rollås, samtidiga kommandon och övertagande. `test-server.js` öppnar isolerade Chromium-sessioner, testar rumskod, inbjudningslänk, full lobby, återinträde, gemensamt resultat, ny omgång och manuell parkoppling. Testet använder en tillfällig lokal PeerServer och TURN-server. Det mäter inte hur den publika förbindelsen fungerar mellan skilda nätverk.
 
@@ -252,12 +323,13 @@ Versionsmenyn i `docs/index.html` fungerar även efter nedladdning av hela repot
 ## Vad återstår?
 
 - **M2** behöver provspelning från olika nät med verklig fördröjning. Det finns ingen automatisk flytt av värdskapet. Den nuvarande studion har en plats per roll. Handkontroll är testad med simulerade menytryck, inte med fysisk utrustning.
-- **M3–M5** omfattar fler studior, rival, leverantörer, sponsorer, personalens egenskaper och stress, större katalog, extralägen, garderob, mer röstarbete och mobilstöd.
+- **M3** behöver fler balansprov av tittarkampen, stress och leverantörer. Garaget har tre kärnroller och behåller möjligheten att spela stödroller med kompisar. Studiorna delar fortfarande flera arbetsstationer.
+- **M4–M5** omfattar studiorna fyra och fem, större katalog, extralägen, garderob, mer röstarbete och mobilstöd.
 
 ## Material och licenser
 
 - Spelidé, referensmaterial, figurbilder och ursprunglig studioskiss kommer från Elias SHOPTACULAR-paket. Nya spelmodeller, animationer, gränssnitt, effekter och korta ljudsignaler skapas i projektet med kod. Ingen fri licens för själva spelet eller dess grafik har angivits. Rättigheterna förbehålls respektive rättighetshavare.
-- Dialogen är skriven för spelet och syntetiserad lokalt med Flite via FFmpeg.
+- Dialogen är skriven för spelet och syntetiserad lokalt med Kokoro-82M v1.0 och exporterad via FFmpeg.
 - Musiken kommer från de bifogade originalfilerna från Hearth of the Hollow med Treblo. *Shop-tacular!* och *Sändningen från 1974* ligger i spelet i full längd som MP3 i 160 kbit/s stereo.
 - Three.js, MIT. Se [licenstext](lib/THREE-LICENSE).
 - Barlow Semi Condensed 500 och 700, SIL Open Font License 1.1. Se [licenstext](fonts/barlow-semi-condensed-LICENSE.txt). Båda licenstexterna är även inbäddade i spelbygget.
