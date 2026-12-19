@@ -1,3 +1,4 @@
+import { subject } from "./live.js";
 import { dist, free } from "./path.js";
 import { ground } from "./shot.js";
 
@@ -187,16 +188,24 @@ export function film(g, input, dt) {
   r.z = a.z;
   r.y = ground(a.x, a.z) + 2.05 + bob + (a.y || 0);
   if (r.mode >= 0) {
+    const story = r.mode === 3 && subject(s);
+    if (r.mode === 3 && !story) r.mode = 0;
     const target = s.crew[0],
       tight = r.mode === 1,
       crowd = r.mode === 2;
-    const tx = crowd ? 10.3 : target.x * 0.5 + 0.45,
-      tz = crowd ? 1.5 : target.z * 0.5 + 0.275;
-    const h = crowd ? 1.9 : tight ? 2.16 : 1.75;
+    const tx = story ? story.x : crowd ? 10.3 : target.x * 0.5 + 0.45,
+      tz = story ? story.z : crowd ? 1.5 : target.z * 0.5 + 0.275;
+    const h = story
+      ? ground(tx, tz) + (story.y || 0) + (story.height || 0.5) * 0.6
+      : crowd
+        ? 1.9
+        : tight
+          ? 2.16
+          : 1.75;
     const d = Math.hypot(tx - r.x, tz - r.z);
     r.yaw = Math.atan2(tx - r.x, tz - r.z);
     r.pitch = Math.atan2(h - r.y, Math.max(d, 0.2));
-    r.fov = crowd ? 34 : tight ? 26 : 47;
+    r.fov = story ? 39 : crowd ? 34 : tight ? 26 : 47;
   } else {
     r.yaw -= pan * dt * 2.15;
     r.pitch = clamp(r.pitch + tilt * dt * 1.35, 1.15);

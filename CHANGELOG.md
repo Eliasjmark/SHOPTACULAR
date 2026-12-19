@@ -1,5 +1,20 @@
 # Ändringslogg
 
+## v0.6.0
+
+**19 december 2026 · Studio Mayhem**
+
+[Spela v0.6.0](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.6.0/) · [Kund på scen](docs/v0.6.0/customer.jpg) · [Kedjereaktion](docs/v0.6.0/chain.jpg) · [Dagens anställd](docs/v0.6.0/team-results.jpg)
+
+- Välj **8** i Quick Show för Studio Mayhem. Sändningen börjar med en felmärkt låda, tomt lager och åtta väntande beställningar. Händelserna finns också i vanliga sändningar.
+- Alla 20 produkter kan starta en kedjereaktion. Studion visar vad Cleanup behöver få bort, hur lång tid som återstår och vem som kan reparera följdfelet. Sex typer av följdfel påverkar olika roller.
+- Mystery Delivery låter Loader returnera en felmärkt låda eller packa om den till ett specialerbjudande för Host. Missnöjda kunder kan avbryta sändningen med en skylt. Loader och Co-host kan rädda situationen.
+- Skandal-TV ger bonus för två sekunders bilder av en olycka. När Royal Hotel ringer kan Host, Camera och Phones tillsammans vinna 100 beställningar.
+- Dagens anställd räknar personliga insatser över flera roller. Vid 18 poäng får laget en extra karriärbonus på 150 dollar.
+- Testat med alla 20 kedjor i tre förlopp, en hel Studio Mayhem-sändning, fem karriäravsnitt och sex lokalt anslutna Chromium-sessioner. Kontrollerat inbjudningslänkar på en lokal kopia av Pages, röstuppspelning i uppackad ZIP och versionsmenyn. Spel mellan olika hushåll återstår att prova.
+
+HTML-filens SHA-256 är `dabb81272e3ba991ac4caf77d3440b65105339d8a2b9d812e462d8efea0279de`.
+
 ## v0.5.0
 
 **19 december 2026 · Publiken, produkterna och paketen**

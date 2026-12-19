@@ -174,7 +174,7 @@ export class Online {
       clearTimeout(pending);
       if (this.closed || this.peers.get(id) !== c) return;
       this.peers.delete(id);
-      this.room.leave(id);
+      this.room.leave(id, c.token);
       this.publish();
     };
     c.on("close", remove);
@@ -200,7 +200,7 @@ export class Online {
           id = previous[0];
           this.peers.delete(id);
           previous[1].close();
-        } else id = this.room.join(m.hello, m.prefer);
+        } else id = this.room.join(m.hello, m.prefer, m.token);
         clearTimeout(pending);
         if (id < 0) {
           packet(c, { denied: this.board.phase === "results" ? "results" : "full" });
@@ -223,7 +223,7 @@ export class Online {
       if (
         typeof m.action === "string" &&
         m.round === this.board.round &&
-        /^(ready|role[0-7]|use|drop|sale|boost|break|shove|say[0-6])$/.test(m.action)
+        /^(ready|role[0-7]|use|drop|sale|boost|break|shove|extra|sendback|say[0-7])$/.test(m.action)
       ) {
         this.room.command(id, m.action);
         this.publish();
@@ -317,7 +317,7 @@ export class Online {
       for (const [id, c] of this.peers)
         if (now - c.last > 8500) {
           this.peers.delete(id);
-          this.room.leave(id);
+          this.room.leave(id, c.token);
           c.close();
         }
       this.publish();

@@ -1308,6 +1308,60 @@ export function studio() {
     scene.add(box);
     return box;
   });
+  // Kunder går in från publikgången med en skylt som även syns i själva sändningen.
+  const shopper = person({
+    skin: PAL.skin[1],
+    shirt: 0xc03726,
+    hair: 0x341e24,
+    hairStyle: "bun",
+    mouth: "O",
+    bigEyes: true,
+    pants: 0x17434e,
+  });
+  scene.add(shopper);
+  const face = shopper.userData.head;
+  for (const i of [-1, 1]) {
+    M(new THREE.BoxGeometry(0.215, 0.054, 0.04), mat(0x371824), i * 0.155, 0.24, 0.423, face).rotation.z =
+      i * 0.37;
+    M(new THREE.TorusGeometry(0.144, 0.021, 7, 17), mat(C2.mustard), i * 0.161, 0.08, 0.473, face);
+  }
+  const sign = new THREE.Group();
+  shopper.add(sign);
+  const board = M(new THREE.BoxGeometry(1.59, 0.66, 0.085), mat(C2.cream), 0, 1.08, 0.72, sign);
+  const slogan = M(
+    new THREE.PlaneGeometry(1.53, 0.61),
+    new THREE.MeshBasicMaterial({ map: signTex("MY ORDER?!", "#af251c", "#fff2cc") }),
+    0,
+    1.08,
+    0.768,
+    sign,
+  );
+  const angry = slogan.material.map,
+    thanks = signTex("THANK YOU!", "#156356", "#ffe597");
+  for (const i of [-1, 1])
+    M(new THREE.SphereGeometry(0.115, 10, 8), mat(PAL.skin[1]), i * 0.69, 1.015, 0.76, sign);
+  const mystery = packages[0].clone();
+  scene.add(mystery);
+  mystery.children[0].material = mat(0xb22d44);
+  const tagMaterial = new THREE.MeshBasicMaterial({ map: signTex("? ? ?", "#602343", "#ffe294") });
+  M(new THREE.PlaneGeometry(0.72, 0.37), tagMaterial, 0, 0.4, 0.41, mystery);
+  M(new THREE.PlaneGeometry(0.73, 0.58), tagMaterial, 0, 0.393 + 0.001 + 0.39, 0, mystery).rotation.x =
+    -Math.PI / 2;
+  const specialStand = new THREE.Group();
+  scene.add(specialStand);
+  specialStand.position.set(2.94, 0.4, 0.54);
+  M(new THREE.CylinderGeometry(0.56, 0.64, 1.09, 16), mat(0xa32d45), 0, 0.54, 0, specialStand);
+  M(new THREE.CylinderGeometry(0.72, 0.72, 0.1, 20), mat(C2.mustard), 0, 1.11, 0, specialStand);
+  M(
+    new THREE.PlaneGeometry(1.05, 0.46),
+    new THREE.MeshBasicMaterial({ map: signTex("SPECIAL", "#722140", "#fff0bc") }),
+    0,
+    0.63,
+    0.63,
+    specialStand,
+  );
+  let specialProduct = null,
+    specialId = -1;
   const pointer = new THREE.Raycaster(),
     plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
   function floorPoint(x, y) {
@@ -1364,6 +1418,47 @@ export function studio() {
         0,
       );
     });
+    const v = s.visitor;
+    shopper.visible = !!v;
+    if (v) {
+      const walking = v.leaving || v.x > -0.5;
+      shopper.position.set(v.x, ground(v.x, v.z) + 0.065 * Math.abs(Math.sin(t * 9)), v.z);
+      const u = shopper.userData;
+      shopper.rotation.y = v.leaving ? 1.38 : walking ? -0.87 : -0.17 + 0.28 * Math.sin(t * 4);
+      u.legL.rotation.x = walking ? 0.72 * Math.sin(t * 12) : 0;
+      u.legR.rotation.x = -u.legL.rotation.x;
+      u.body.rotation.z = 0.105 * Math.sin(t * 9);
+      u.armL.rotation.x = u.armR.rotation.x = -1.24;
+      sign.position.y = 0.12 * Math.sin(t * 9);
+      sign.rotation.z = 0.08 * Math.sin(t * 7);
+      slogan.material.map = v.happy ? thanks : angry;
+    }
+    const delivery = s.crateEvent;
+    const inTransit = delivery?.phase === "reroute" && delivery.picked;
+    mystery.visible = delivery?.phase === "choice" || delivery?.phase === "reroute";
+    if (mystery.visible) {
+      const man = s.crew[5];
+      mystery.scale.setScalar(inTransit ? 1 : 1.55);
+      mystery.position.set(
+        inTransit ? man.x + Math.sin(man.rot) * 0.74 : 7,
+        inTransit ? 1.05 : 1.72 + 0.12 * Math.sin(t * 5),
+        inTransit ? man.z + Math.cos(man.rot) * 0.74 : -6.62,
+      );
+      mystery.rotation.y = inTransit ? man.rot : 0.25 * Math.sin(t * 2);
+    }
+    specialStand.visible = ["pitch", "sold"].includes(delivery?.phase);
+    if (specialStand.visible) {
+      if (specialId !== delivery.id) {
+        if (specialProduct) specialProduct.removeFromParent();
+        specialId = delivery.id;
+        specialProduct = models[specialId].clone();
+        specialStand.add(specialProduct);
+        specialProduct.visible = true;
+        specialProduct.position.set(0, 1.18, 0);
+        specialProduct.scale.setScalar(0.91);
+      }
+      specialProduct.rotation.set(0, 0.66 * Math.sin(t * 3), 0);
+    }
     halo.visible = t - s.hair < 3;
     crate.visible = s.boxes > 0;
     const shock = s.shockAt == null ? 99 : t - s.shockAt;
@@ -1414,8 +1509,8 @@ export function studio() {
       if (i === 3) return;
       if (i === 5) {
         shipment.visible = s.carrying;
-        u.armL.rotation.x = s.carrying ? -1.42 : 0.45 * walk;
-        u.armR.rotation.x = s.carrying ? -1.42 : -0.45 * walk;
+        u.armL.rotation.x = s.carrying || inTransit ? -1.42 : 0.45 * walk;
+        u.armR.rotation.x = s.carrying || inTransit ? -1.42 : -0.45 * walk;
       }
       if (i === 6 || i === 7) {
         const up = i === 7 ? s.cheers > 0 : s.cueSound && s.stage % 11 < 6;
@@ -1466,7 +1561,16 @@ export function studio() {
       const a = s.crew[s.role];
       ring.position.set(a.x, ground(a.x, a.z) + 0.037, a.z);
     }
-    const dest = s.role === 1 ? game.prep : s.role === 2 ? game.target : s.role === 5 ? game.freight : null;
+    const dest =
+      s.role === 1
+        ? game.prep
+        : s.role === 2
+          ? game.target
+          : s.role === 5
+            ? game.freight
+            : s.role === 7 && v && !v.leaving
+              ? v
+              : null;
     targetRing.visible = !!dest;
     if (dest) {
       targetRing.position.set(dest.x, ground(dest.x, dest.z) + 0.045, dest.z);

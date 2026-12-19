@@ -1,4 +1,16 @@
 import {
+  chains,
+  liveState,
+  startSegment,
+  beginChain,
+  solve,
+  mysteryAction,
+  extraCommand,
+  delivered,
+  tickLive,
+  credit,
+} from "./live.js";
+import {
   recover,
   warehouse,
   trackOrders,
@@ -66,6 +78,7 @@ export class Show {
       audience: 60,
       caller: 0,
       ...warehouse(),
+      ...liveState(),
       loaded: 0,
       carrying: false,
       storm: 0,
@@ -148,6 +161,8 @@ export class Show {
     return this.human(i) || this.s.ranks[i] > 0;
   }
   get freight() {
+    const m = this.s.crateEvent;
+    if (m?.phase === "reroute" && m.picked) return { x: -4.3, z: -3, title: "Repack at workbench" };
     return this.s.carrying
       ? { x: -8.5, z: -5, title: "Stock the shelves" }
       : { x: 7.7, z: -5.75, title: "Unload the truck" };
@@ -185,6 +200,7 @@ export class Show {
       return;
     }
     if (r === 3 && s.claim) {
+      if (i === s.apology) credit(this, 3, 3);
       handleComplaint(this, i === s.apology);
       return;
     }
@@ -202,6 +218,7 @@ export class Show {
       this.frame(i);
       if (i === this.desired && !s.cameraPoint) {
         s.cameraPoint = true;
+        credit(this, 4, 3);
         this.note("PERFECT CUT!", 4);
       } else this.note(cuts[i].toUpperCase());
     }
@@ -229,7 +246,9 @@ export class Show {
     if (s[flag]) return;
     s[flag] = true;
     const correct = i === (isSound ? this.soundIndex : this.crowdIndex);
-    const hit = correct && (s.shockUntil > s.time || (s.stage % 11 >= 2 && s.stage % 11 < 8));
+    const crowdEmergency = r === 7 && s.chain?.phase === "spread" && chains[s.chain.h][1] === "fans";
+    const hit =
+      correct && (crowdEmergency || s.shockUntil > s.time || (s.stage % 11 >= 2 && s.stage % 11 < 8));
     if (isSound) {
       s.audioCue++;
       s.effect = i;
@@ -238,6 +257,8 @@ export class Show {
       s.audience = clamp(s.audience + (hit ? 12 : correct ? 3 : -10));
     }
     if (hit) {
+      credit(this, r, 3);
+      if (r === 7) solve(this, r);
       perk(s, r, bot ? 4 : 8);
       recover(this, r);
       if (r === 7) {
@@ -259,6 +280,9 @@ export class Show {
     if (!s.calls) return;
     s.calls--;
     if (ok) {
+      credit(this, 3);
+      solve(this, 3);
+      if (s.vip && !s.vip.won) s.vip.call = true;
       s.picked++;
       const n = bot ? 1 : 3;
       order(this, n);
@@ -366,12 +390,13 @@ export class Show {
   command(a) {
     const s = this.s;
     if (s.phase === "done") return;
+    if (a === "extra" || a === "sendback") return extraCommand(this, a);
     if (a === "shove") shove(this, s.role);
     if (a === "use" && s.role === 4) {
       this.station(0);
       return;
     }
-    if (/^say[0-6]$/.test(a) && s.phase === "prep" && !s.career && s.role === 0) {
+    if (/^say[0-7]$/.test(a) && s.phase === "prep" && !s.career && s.role === 0) {
       const choice = +a[3];
       s.theme = choice;
       const lineup =
@@ -443,7 +468,11 @@ export class Show {
     const cue = [0, 1, 1, 2, 3, 1, 2, 3, 5, 4][s.beat];
     if (s.muteUntil <= s.time) talk(s, "p" + s.ids[idx] + "." + cue);
 
-    if (good) s.good++;
+    if (good) {
+      s.good++;
+      credit(this, 0, 2);
+      if (s.vip && !s.vip.won) s.vip.pitch = true;
+    }
     if (s.beat === 8) s.deal = good;
     this.note(
       good ? ["GREAT PITCH!", "SOLD!", "THEY LOVE IT!", "ENCORE!"][s.index] : "WRONG PITCH!",
@@ -466,6 +495,7 @@ export class Show {
       s.used = true;
       s.flash = 1.5;
       s.wows++;
+      credit(this, 0, 2);
       const hit = s.close && s.stage % 11 >= 3 && s.stage % 11 < 8;
       this.note(hit ? "PERFECT CLOSE-UP!" : "NICE DEMO", hit ? 7 : 2);
       if (this.product.hazard === "ROBOT")
@@ -477,11 +507,13 @@ export class Show {
         s.audience = clamp(s.audience + 8);
       }
       if (this.product.hazard === "SOUP") restock(s, 10);
-      if (this.product.hazard === "PAINT") s.outage = 0;
+      if (this.product.hazard === "PAINT" && s.chain?.phase !== "spread") s.outage = 0;
       if (s.ids[s.index] >= 8) s.demoLight = s.time + 3;
     }
     if (role === 6 && s.muteUntil > s.time) {
       s.muteUntil = 0;
+      credit(this, 6, 2);
+      solve(this, 6);
       perk(s, 6, 9);
       recover(this, 6);
       complete(this, 6);
@@ -489,10 +521,13 @@ export class Show {
     }
     if (role === 6 && s.outage > 0) {
       s.outage = 0;
+      credit(this, 6, 2);
+      solve(this, 6);
       s.eventUntil = 0;
       this.note("POWER RESTORED", 2);
     }
     if (role === 5) {
+      if (mysteryAction(this, role, bot)) return;
       const f = this.freight;
       if (dist(f, a) > 1.65) {
         if (!bot) this.note("FOLLOW THE GOLD RING");
@@ -505,6 +540,9 @@ export class Show {
         }
         const amount = s.express ? 90 : 60;
         const saved = restock(s, amount);
+        credit(this, 5, saved ? 5 : 3);
+        if (s.crateEvent?.phase === "correct") s.crateEvent = null;
+        delivered(this, saved);
         s.loaded++;
         s.manifest = -1;
         s.express = false;
@@ -530,6 +568,8 @@ export class Show {
       a.wait = 0.6;
       if (t.repair) {
         s.fixUntil = 0;
+        credit(this, 1, 4);
+        solve(this, 1);
         perk(s, 1, 12);
         complete(this, 1);
         recover(this, 1);
@@ -537,6 +577,7 @@ export class Show {
         return;
       }
       if (++s.step === 3) {
+        credit(this, 1, 5);
         s.step = 0;
         s.stock++;
         s.ready = s.stock > s.index;
@@ -553,6 +594,8 @@ export class Show {
       }
       s.mess.splice(s.mess.indexOf(t), 1);
       s.cleaned++;
+      credit(this, 2, 2);
+      solve(this, 2, t);
       if (t.kind === "CHAIR") s.rattle = 0;
       if (t.kind === "FRIDGE") s.muteUntil = 0;
       if (t.urgent) complete(this, 2);
@@ -592,6 +635,7 @@ export class Show {
     s.crashAt = 27 + this.random() * 5;
     s.crashTwo = 61 + this.random() * 10;
     s.lastLine = null;
+    startSegment(this);
     s.nextPick = 7;
     this.beat(0);
     this.score(0);
@@ -618,6 +662,7 @@ export class Show {
     const first = s.mess.length;
     s.burst = s.time;
     incident(this);
+    beginChain(this);
     const h = p.hazard;
     const add = (...args) => this.add(...args);
     if (h === "FOAM" || h === "SUDS") {
@@ -692,7 +737,13 @@ export class Show {
           if (approach(a, t, dt, 2.5 + 0.55 * (s.ranks[1] - 1), 1.1)) this.action(1, true);
         } else if (approach(a, pos(-5.5, -2.5), dt, 3)) a.rot = 0.5;
       } else if (i === 5) {
-        if (s.supply < 42 || s.carrying || s.rush?.id === 0) {
+        if (
+          s.supply < 42 ||
+          s.carrying ||
+          s.rush?.id === 0 ||
+          s.crateEvent?.phase === "reroute" ||
+          s.crateEvent?.phase === "correct"
+        ) {
           if (approach(a, this.freight, dt, 3.8 + 0.65 * (s.ranks[5] - 1), 1.2)) this.action(5, true);
         } else approach(a, pos(7.6, -5.7), dt, 3);
       } else {
@@ -739,7 +790,10 @@ export class Show {
           0.84;
     }
     for (const box of s.loose) if (box.touched && this.shot.visible(box)) mess += 1.2;
-    s.camLoss = this.live ? mess + (interval ? 0 : staff * 1.1) : 0;
+    const scandal = s.tv?.rolling && s.tv.end > s.time;
+    s.camLoss = this.live
+      ? (scandal ? mess * 0.25 : mess) + (interval ? 0 : staff * (s.rig ? 0.62 : 1.1))
+      : 0;
     s.dirt = mess;
     if (!this.live) return;
     challenges(this);
@@ -777,9 +831,11 @@ export class Show {
       this.trigger(s.count >= 5 ? "STAGE FIRE" : "PAPER STORM");
     }
     if (s.outage > 0 && this.staffed(6) && !this.human(6) && s.outage < 5) {
+      solve(this, 6);
       s.outage = 0;
       s.eventUntil = 0;
     }
+    tickLive(this, dt);
     if (beatTime >= 4.5 && !this.human(6) && this.staffed(6)) this.cueTeam(6, this.soundIndex, true);
     if (beatTime >= 5.5 && !this.human(7) && this.staffed(7)) this.cueTeam(7, this.crowdIndex, true);
     s.audience = clamp(s.audience - dt * 0.24);
@@ -787,7 +843,7 @@ export class Show {
       s.hype -
         dt *
           (s.camLoss +
-            (interval ? 0 : (s.hostIn ? 0.14 : 2) + (s.rig && !s.productIn ? 0.75 : 0)) +
+            (interval || scandal ? 0 : (s.hostIn ? 0.14 : 2) + (s.rig && !s.productIn ? 0.75 : 0)) +
             (s.ready ? 0 : 1.6) +
             Math.max(0, s.calls - 2) * 0.48 +
             (s.outage > 0 ? 1.6 : 0)),
@@ -803,6 +859,8 @@ export class Show {
     s.delay +=
       dt *
       p.rate *
+      (s.tv?.won ? 1.55 : 1) *
+      (s.visitor?.seen ? 0.68 : 1) *
       (interval ? 0.48 : s.special === "boost" && s.specialEnd > s.time ? 2 : 1) *
       (s.rig && !s.productIn && !interval ? 0.64 : 1) *
       (0.2 + 0.018 * s.hype) *
@@ -856,6 +914,7 @@ export class Show {
           s.phase = "done";
           return;
         } else {
+          s.chain = s.tv = s.vip = s.visitor = s.crateEvent = null;
           s.phase = "break";
           s.left = 15;
           s.index++;

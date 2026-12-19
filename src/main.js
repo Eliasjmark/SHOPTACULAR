@@ -1,3 +1,4 @@
+import { updates, honours } from "./bulletin.js";
 import { mixer, subtitle } from "./voices.js";
 import { themes } from "./mishaps.js";
 import { jobs } from "./dispatch.js";
@@ -501,6 +502,7 @@ function menu(next, sel = 0) {
         money(bill.share) +
         "　•　Bonus " +
         money(bill.bonus) +
+        (bill.award ? "　•　Crew +$150" : "") +
         "　•　Payroll −" +
         money(bill.salary) +
         "<br><b>Net " +
@@ -538,8 +540,9 @@ function menu(next, sel = 0) {
       ["MAIN MENU", "title"],
     ];
   }
+  if (next === "results") panel += honours(s, net?.board);
   if (net && next === "results") {
-    panel += awards(net.board);
+    info += awards(net.board);
     items = net.host
       ? [
           ["BACK TO LOBBY", "mp-again"],
@@ -725,7 +728,7 @@ function act(a) {
     opts.full = !opts.full;
     return;
   }
-  if (s.role === 4 && /^(say[0-2]|use)$/.test(a)) pointer = null;
+  if (s.role === 4 && /^(say[0-2]|use|extra)$/.test(a)) pointer = null;
   if (a.startsWith("role")) {
     pointer = null;
     if (net?.board.locks.includes(+a.slice(-1))) return;
@@ -783,7 +786,9 @@ function key(k) {
     return;
   }
   if (k === "Tab" || k === "[") return act("role" + ((s.role + (k === "[" ? 7 : 1)) % 8));
-  if ("1234567".includes(k)) return act("say" + (Number(k) - 1));
+  if (k === "t") return act("extra");
+  if (k === "y") return act("sendback");
+  if ("12345678".includes(k)) return act("say" + (Number(k) - 1));
   if (["e", " ", "Enter"].includes(k))
     return act(s.phase === "prep" && s.ready && k === "Enter" ? "skip" : "use");
   if (k === "q") act("drop");
@@ -1137,6 +1142,9 @@ function hud() {
         " m</p>" +
         button("use", t.title || names[t.kind], k, dist(t, s.crew[r]) < 1.65 ? "yes" : "")
       : "<p>All clear. Switch to Host or stay ready.</p>";
+    if (r === 5 && s.crateEvent?.phase === "choice")
+      body = "<p>Repack for a bonus pitch, or return it for normal stock in five seconds.</p>";
+    if (r === 5 && s.crateEvent?.phase === "return") body = "<p>Wait for the replacement truck.</p>";
     if (r === 5 && s.manifest >= 0) {
       const bays = ["RED", "GOLD", "TEAL"];
       body =
@@ -1237,6 +1245,7 @@ function hud() {
           button("say" + i, n, pad && i < 3 ? ["X", "Y", "B"][i] : i + 1, s.theme === i ? "yes" : ""),
         )
         .join("");
+  if (pre && r === 0 && s.theme === 7) director += "<small>Empty shelves · Big trouble</small>";
   if (on && s.special && showLeft > 0)
     director =
       "<label>" +
@@ -1261,12 +1270,17 @@ function hud() {
         ? "<small>Audience shot • " + showLeft + "s</small>"
         : "<small>V　Full screen · E　Reframe</small>");
   if (on && s.muteUntil > s.time && r === 6) director = "<label>MIC CUT OUT</label>E　Restore the sound";
-  html("director", director);
+  const reports = updates(game, opts.full);
+  html("reports", reports);
+  html("director", reports && !opts.full && s.role !== 0 ? "" : director);
+  $("ui").classList.toggle("news", !!reports);
+  $("ui").classList.toggle("editor", s.role === 0 && !!director);
+
   html(
     "finder",
     r === 4 && s.rig
       ? "<i></i><b>" +
-          (s.rig.mode < 0 ? "FREE" : cuts[s.rig.mode].toUpperCase()) +
+          (s.rig.mode < 0 ? "FREE" : s.rig.mode === 3 ? "SCANDAL" : cuts[s.rig.mode].toUpperCase()) +
           "　" +
           Math.round(s.rig.fov) +
           "°</b>"
@@ -1317,6 +1331,9 @@ function hud() {
 
   const dest = r === 1 ? game.prep : r === 2 ? game.target : r === 5 ? game.freight : null;
   if (dest && dist(dest, s.crew[r]) > 1.65) tags += tag(dest, 1.3, "▼ " + (dest.kind || "HERE"), "target");
+  if (s.visitor && !s.visitor.leaving) tags += tag(s.visitor, 3.8, "!　CUSTOMER", "complaint");
+  if (s.crateEvent?.phase === "choice" || (s.crateEvent?.phase === "reroute" && !s.crateEvent.picked))
+    tags += tag({ x: 7, z: -6.62 }, 3.34, "?　MYSTERY", "target");
   html("tags", tags);
   if (s.calls > phoneCount) {
     sound(533, 0.16, "triangle", 0.04);

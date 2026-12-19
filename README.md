@@ -1,10 +1,45 @@
 # SHOPTACULAR!
 
-**[▶ Spela senaste versionen](https://eliasjmark.github.io/SHOPTACULAR/)** · [Alla versioner](https://eliasjmark.github.io/SHOPTACULAR/docs/) · [Ladda ner v0.5.0 som ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.5.0/SHOPTACULAR-v0.5.0.zip)
+**[▶ Spela senaste versionen](https://eliasjmark.github.io/SHOPTACULAR/)** · [Alla versioner](https://eliasjmark.github.io/SHOPTACULAR/docs/) · [Ladda ner v0.6.0 som ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.6.0/SHOPTACULAR-v0.6.0.zip)
+
+## När kunden själv kliver in i studion
+
+[Spela v0.6.0](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.6.0/). Välj **Quick Show** och tryck **8** som Host under förberedelserna för **Studio Mayhem**. När produkten står på disken kan du starta med Enter. Du börjar med tomt lager, åtta väntande beställningar och en felmärkt leverans. Byt roll med Tab eller klicka på ett rollnamn.
+
+![En missnöjd kund skymmer programledaren i direktsändning](docs/v0.6.0/customer.jpg)
+
+### Vilken låda ska vi ta?
+
+- **Mystery Delivery** ger Loader tolv sekunder att välja. Tryck **Y** för att skicka tillbaka lådan. Rätt lastbil kommer efter fem sekunder. Hämta med **E**, matcha etiketten med **1–3** och leverera med **E** i lagret för att skicka väntande paket.
+- Tryck **T** för att göra en extra affär. Hämta lådan med **E** vid lastbilen och lämna den med **E** vid arbetsbänken. Följ guldringen. Host får tolv sekunder att trycka **T** i bild och sälja de tio exemplaren i lådan. De ordinarie kunderna behöver fortfarande sina paket.
+- Efter sex sekunders kö kan en **missnöjd kund** kliva in i bild. Då sjunker tittarnas intresse och ordertakten. Loader kan få iväg alla väntande paket. Co-host kan också gå nära kunden och trycka **T** för att lugna personen och köpa åtta sekunder extra för leveranserna. Går arton sekunder utan hjälp förlorar ni åtta hype och får tre extra samtal.
+
+### Så bryter ni en kedjereaktion
+
+Alla 20 varor kan starta en kedja. Vid **Chain Risk** använder Cleanup **E** intill det som orsakar olyckan. Finns flera delar måste alla av samma typ från olyckan bort. Ni har 5,5 sekunder, eller 3,5 i Studio Mayhem. Vid **Chain Reaction** visar rutan vem som har åtta sekunder på sig att stoppa nästa problem.
+
+| Vad hände? | Vem kan lösa det? |
+| --- | --- |
+| Dammsugaren, katten eller skivan slog ut ljudet | **Sound** kopplar in mikrofonen med **E**. |
+| Skum, statisk elektricitet eller gräsklipparen slog ut strömmen | **Sound** återställer säkringen med **E**. |
+| Bröd, choklad, soppa eller stolen började brinna | **Cleanup** släcker den nya branden med **E**. |
+| Fjädrar, färg, tält eller kaffekoppar skadade disken | **Props** går till disken och reparerar med **E**. |
+| Manus, beundrarbrev eller kylskåpet överbelastade växeln | **Phones** besvarar ett samtal rätt med **1–3**. |
+| Bubblor, rundgång eller trädgårdstomten skrämde publiken | **Co-host** väljer rätt publiksignal med **1–3**. |
+
+Om ni missar båda chanserna tappar ni sex hype och får en ny olycka på golvet. **Cleanup** får städa med **E** igen. Försök samtidigt klara Comeback för att få en extra gruppbeställning.
+
+### Vågar ni filma det?
+
+- **Skandal-TV** ger Camera ett val. Tryck **T** när erbjudandet dyker upp och håll olyckan i bild i två sekunder innan tiden tar slut. Tryck **T** igen för att avbryta. Host kan sköta inspelningen när kameran är obemannad av spelare. Ett lyckat klipp ger 16 beställningar, fler tittare och 55 procent högre ordertakt i tio sekunder. Hinner Cleanup före kan ni gå miste om klippet.
+- **VIP** ger er 18 sekunder att vinna Royal Hotels beställning under första segmentet. Sätt en perfekt säljpitch, besvara ett samtal rätt och visa programledaren och varan tillsammans i närbild i en sekund. Hotellets 100 beställningar betalas när de skickas.
+- **Dagens anställd** visar spelarnas poäng, antal lyckade insatser och rollen som gett mest poäng. Poängen följer spelaren vid rollbyten. Botar tävlar inte. I karriären får laget 150 dollar extra om vinnaren når 18 poäng.
+
+[Leveransen](docs/v0.6.0/mystery.jpg) · [Skandal-TV](docs/v0.6.0/scandal.jpg) · [Följdfelet](docs/v0.6.0/chain.jpg) · [VIP](docs/v0.6.0/vip.jpg) · [Laget](docs/v0.6.0/team-results.jpg)
 
 ## När gräsklipparen jagar programledaren
 
-**Prova v0.5.0** genom att välja **Quick Show** och trycka **4** under förberedelserna. Välj **5** för kattkaos, **6** för det pratande kylskåpet eller **7** för en slumpad uppställning. När varan står på disken kan du starta sändningen med Enter. Med **V** växlar du mellan studion och tv-bilden.
+**Prova temana från v0.5.0** genom att välja **Quick Show** och trycka **4** under förberedelserna. Välj **5** för kattkaos, **6** för det pratande kylskåpet eller **7** för en slumpad uppställning. När varan står på disken kan du starta sändningen med Enter. Med **V** växlar du mellan studion och tv-bilden.
 
 ![Publiken ryggar tillbaka när studions katt hoppar upp mitt i sändningen](docs/v0.5.0/gasp.jpg)
 
@@ -18,7 +53,7 @@ Lyckas ni får ni en gruppbeställning på **12 varor**. Bra insatser kan dessut
 
 ### Från beställning till betalning
 
-Ni börjar med 90 varor och har plats för 180. Betalningen bokförs när paketet skickas. Var tionde direktleverans i följd ger en bonus på ungefär en varas pris. Siffrorna under **Dispatch** visar hur många paket som har gått iväg, hur mycket som finns i lager och när kunderna börjar ge upp.
+Utanför Studio Mayhem börjar ni med 90 varor och har plats för 180. Betalningen bokförs när paketet skickas. Var tionde direktleverans i följd ger en bonus på ungefär en varas pris. Siffrorna under **Dispatch** visar hur många paket som har gått iväg, hur mycket som finns i lager och när kunderna börjar ge upp.
 
 - **Loader** går till lastbilen uppe till höger och trycker E. Matcha etiketten med 1–3 och bär lådan till lagret uppe till vänster. Tryck E för att leverera 90 varor vid rätt svar eller 60 vid fel svar. En anställd lagerbot levererar 60.
 - **Phones** får ett särskilt samtal när lagret är tomt. Kunden väntar 22 sekunder. Ett löfte om leverans ger de väntande beställningarna 12 sekunder till. Fel svar kostar fyra sekunder.
@@ -59,7 +94,7 @@ Starta **QUICK SHOW**, tryck **2** under förberedelserna för **Disco Night** o
 
 [Se kameravyn](docs/v0.4.0/camera.jpg) · [Discomoppen i tv](docs/v0.4.0/disco.jpg) · [Grepp om en låda](docs/v0.4.0/grab.jpg) · [Hela katalogen](docs/v0.5.0/office.jpg)
 
-## Spela tillsammans i v0.5.0
+## Spela tillsammans i v0.6.0
 
 Vem räddar sändningen när mixern exploderar? Samla ett gäng på 1–6 spelare i samma tv-studio. Alla behöver en datorwebbläsare med WebGL 2 och WebRTC. För en första omgång rekommenderas **Quick Show** med full bemanning.
 
@@ -133,6 +168,7 @@ Alla versioner går att starta direkt i webbläsaren. För att spela offline pac
 
 | Version | Spela | Bilder | Ändringar |
 | --- | --- | --- | --- |
+| v0.6.0 | [Starta](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.6.0/) · [ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.6.0/SHOPTACULAR-v0.6.0.zip) | [Kund](docs/v0.6.0/customer.jpg) · [Skandal-TV](docs/v0.6.0/scandal.jpg) · [Utmärkelser](docs/v0.6.0/team-results.jpg) | [Studio Mayhem](CHANGELOG.md#v060) |
 | v0.5.0 | [Starta](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.5.0/) · [ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.5.0/SHOPTACULAR-v0.5.0.zip) | [Publik](docs/v0.5.0/gasp.jpg) · [Lager](docs/v0.5.0/stockout.jpg) · [Katalog](docs/v0.5.0/office.jpg) | [Produktkaos och röster](CHANGELOG.md#v050) |
 | v0.4.0 | [Starta](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.4.0/) · [ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.4.0/SHOPTACULAR-v0.4.0.zip) | [Kamera](docs/v0.4.0/camera.jpg) · [Publik](docs/v0.4.0/crowd.jpg) · [Disco](docs/v0.4.0/disco.jpg) | [Handkamera och musik](CHANGELOG.md#v040) |
 | M2 · v0.3.0 | [Starta](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.3.0/) · [ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.3.0/SHOPTACULAR-v0.3.0.zip) | [Inbjudan](docs/v0.3.0/invite.jpg) · [Lobby](docs/v0.3.0/lobby.jpg) · [Studio](docs/v0.3.0/online.jpg) | [Multiplayer](CHANGELOG.md#v030) |
@@ -147,6 +183,9 @@ Alla versioner går att starta direkt i webbläsaren. För att spela offline pac
 | Gå eller spring | WASD eller klick på golvet, Shift | Vänster spak, RT |
 | Välj replik eller stationsknapp | 1, 2, 3 eller klick | X, Y, B |
 | Visa produkt, hämta, förbered, leverera eller städa | E eller klick på åtgärden | A |
+| Välj tema som Host före Quick Show | 1–8 eller klick | Använd tangentbord eller mus |
+| Packa om, sälja specialvara, lugna kund eller filma olycka | T eller klick | Använd tangentbord eller mus |
+| Returnera felmärkt låda som Loader | Y eller klick | Använd tangentbord eller mus |
 | Byt roll | Tab, eller klick på rollnamnet | LB / RB |
 | Sälj insamlat skrot | O | Styrkors ned |
 | Lämna tillbaka leveransen som Props | Q | Tryck vänster spak |
@@ -191,6 +230,8 @@ För att byta repliker, ändra `src/show.json` och kör `python3 voices.py` för
 Värdens webbläsare kör simuleringen i 30 steg per sekund. I `src/room.js` fördelas roller och spelarens kommandon. Gäster skickar styrning och tar emot uppdateringar via WebRTC i `src/online.js`. Värden skickar normalt omkring 15 uppdateringar per sekund under sändningen. `src/pair.js` hanterar manuell anslutning och `src/lobby.js` visar spelarna och rolltavlan.
 
 Efter bygget kan du köra `npm run studio` och öppna [den lokala studion](http://127.0.0.1:8090/?local=1) i flera flikar. Spelet använder port 8090 och lokal PeerServer använder 8091. Båda lyssnar på 127.0.0.1. GitHub Pages använder HTML-bygget med tillhörande musik och publik signalering för rumskoder.
+
+`test-live.js` provar alla tjugo kedjorna, kundernas reaktioner och poäng vid rollbyten. `test-mayhem.js` spelar en hel sändning i Chromium.
 
 `test-room.js` kontrollerar 1–6 platser, rollås, samtidiga kommandon och övertagande. `test-server.js` öppnar isolerade Chromium-sessioner, testar rumskod, inbjudningslänk, full lobby, återinträde, gemensamt resultat, ny omgång och manuell parkoppling. Testet använder en tillfällig lokal PeerServer och TURN-server. Det mäter inte hur den publika förbindelsen fungerar mellan skilda nätverk.
 

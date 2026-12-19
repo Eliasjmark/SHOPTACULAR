@@ -178,6 +178,7 @@ try {
   await guests[2].evaluate(() => pilot.act("say" + pilot.game.s.apology));
   await wait(rejoin, () => pilot.game.s.postponed);
   await host.evaluate(() => {
+    pilot.online.room.game.s.feature = 1;
     pilot.online.room.game.accident();
     pilot.online.publish();
   });
@@ -185,6 +186,10 @@ try {
     rejoin,
     () => pilot.game.s.lastLine?.key === "oops15" && pilot.game.s.mess.some((m) => m.kind === "CAT"),
   );
+  await wait(guests[3], () => pilot.game.s.tv?.id > 0);
+  await guests[3].evaluate(() => pilot.act("extra"));
+  await wait(rejoin, () => pilot.game.s.tv?.rolling && pilot.game.s.rig?.mode === 3);
+  console.log("Skandal-tv styrs av kameragästen");
   console.log("Gemensamt lager, klagomål, telefonist och rymmande katt OK");
   await host.evaluate(() => {
     const r = pilot.online.room;
@@ -204,6 +209,7 @@ try {
   });
   await wait(rejoin, () => pilot.screen === "results");
   await wait(host, () => !pilot.music.tracks[0].paused && pilot.music.tracks[1].paused);
+  assert.equal(await host.locator("#honours .worker").count(), 6);
   await shot(host, "team-results");
   assert.ok(
     Math.abs(

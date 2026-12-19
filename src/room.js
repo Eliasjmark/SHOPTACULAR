@@ -5,13 +5,14 @@ export const cleanName = (v) =>
     .trim()
     .slice(0, 12);
 const validAxis = (n) => (Number.isFinite(n) && Math.abs(n) <= 2 ? n : 0);
-const guestAction = /^(?:say[0-6]|sale|shove|boost|break|drop|use)$/;
+const guestAction = /^(?:say[0-7]|extra|sendback|sale|shove|boost|break|drop|use)$/;
 
 // Endast värden äger Room. Gäster identifieras av sin anslutning, aldrig av ett fält i kommandot.
 export class Room {
   constructor(career, name) {
     this.career = career;
     this.controls = {};
+    this.departed = new Map();
     this.board = {
       phase: "lobby",
       players: [],
@@ -30,7 +31,7 @@ export class Room {
   at(role) {
     return this.players.find((p) => p.role === role);
   }
-  join(name, prefer) {
+  join(name, prefer, token) {
     const b = this.board;
     if (this.players.length >= 6 || b.phase === "results") return -1;
     const id = [0, 1, 2, 3, 4, 5].find((i) => !this.players.some((p) => p.id === i));
@@ -49,11 +50,15 @@ export class Room {
       ask: -1,
     };
     this.players.push(p);
+    if (this.game && token && this.departed.has(token)) {
+      this.game.s.merit[id] = this.departed.get(token);
+      this.departed.delete(token);
+    }
     this.sync();
     if (this.game) this.game.note(p.name.toUpperCase() + " JOINED · " + roles[role]);
     return id;
   }
-  leave(id) {
+  leave(id, token) {
     const p = this.players.find((q) => q.id === id);
     if (!p || id === 0) return;
     this.board.players = this.players.filter((q) => q !== p);
@@ -62,6 +67,8 @@ export class Room {
     this.sync();
     if (this.game) {
       const s = this.game.s;
+      if (token && s.merit[id]) this.departed.set(token, s.merit[id]);
+      delete s.merit[id];
       s.crew[p.role].until = 0;
       this.game.note(roles[p.role] + (this.board.staff[p.role] ? " · BOT TOOK OVER" : " · OPEN"));
     }
@@ -115,6 +122,7 @@ export class Room {
     this.game = new Show(false, undefined, b.mode === "CAREER" ? this.career.start() : null);
     const s = this.game.s;
     b.phase = "show";
+    this.departed.clear();
     b.round++;
     for (const p of this.players) {
       p.clean = 0;

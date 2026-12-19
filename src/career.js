@@ -1,3 +1,4 @@
+import { leaderboard } from "./live.js";
 import data from "./show.json" with { type: "json" };
 export const { products, roles, levels, staff } = data;
 export const money = (n) => "$" + Math.round(n).toLocaleString("en-US");
@@ -133,7 +134,8 @@ export class Career {
       salary = payroll(s.ranks),
       share = Math.round(s.money * 0.12),
       bonus = bonusMet(s) ? 500 : 0;
-    const profit = Math.max(-c.cash, share + bonus - salary);
+    const award = leaderboard(s)[0]?.points >= 18 ? 150 : 0;
+    const profit = Math.max(-c.cash, share + bonus + award - salary);
     c.cash += profit;
     c.nights++;
     c.best[n] = Math.max(prev, Math.round(s.money));
@@ -144,7 +146,7 @@ export class Career {
       }
     const unlocked = !stars(n, prev) && stars(n, c.best[n]) > 0 && n < levels.length - 1;
     if (unlocked) c.selected = n + 1;
-    this.receipt = { profit, bonus, share, salary, unlocked, record: s.money > prev };
+    this.receipt = { profit, bonus, award, share, salary, unlocked, record: s.money > prev };
     this.save();
   }
 }

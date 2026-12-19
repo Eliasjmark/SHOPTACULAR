@@ -19,6 +19,7 @@ export const themes = [
   "Pet Parade",
   "Future Living",
   "Lucky Dip",
+  "Studio Mayhem",
 ];
 export const listings = [
   [0, 1, 2, 4],
@@ -27,6 +28,8 @@ export const listings = [
   [12, 14, 19, 4],
   [15, 13, 2, 8],
   [18, 16, 17, 11],
+  null,
+  [2, 0, 12, 15],
 ];
 export function incident(g) {
   const s = g.s,
