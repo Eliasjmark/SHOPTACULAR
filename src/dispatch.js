@@ -181,6 +181,7 @@ export function recover(g, role) {
     r.done = true;
     s.comebacks++;
     s.cheers = 4;
+    talk(s, "save" + s.ids[s.index]);
     order(g, 12);
     g.note("COMEBACK • 12 NEW ORDERS!", 6);
   }

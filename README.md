@@ -131,7 +131,7 @@ Utanför Studio Mayhem börjar ni med 90 varor och har plats för 180. Betalning
 | Smart Fridge 1977 | Kylskåpet avbryter värden och slår ut mikrofonen. |
 | Garden Gnome Guard | Tomten smyger när den är utanför bild och kan stjäla sju varor. |
 
-**Röster** · Slå av eller på tal under Settings → Voices. Textremsorna syns också utan ljud. Spelet har 227 lokalt genererade engelska ljudklipp, inklusive prisrepliker, produktreaktioner, kundsamtal och publikljud. De ingår i HTML-filen och behöver ingen extern rösttjänst.
+**Röster** · Slå av eller på tal under Settings → Voices. Textremsorna syns också utan ljud. Spelet har 646 engelska röstklipp från ElevenLabs (Eleven v4) med 19 olika röster. Programledaren, studiopersonalen, sex personer på första raden, sex kunder i telefon, polisen, MegaMart och Royal Hotel har var sin röst. Varje produkt har egna intro-, pris-, räddnings-, reaktions- och kundrepliker, ofta i flera tagningar. Klippen ingår i HTML-filen, så spelet behöver ingen rösttjänst när det körs.
 
 [Se larmet](docs/v0.5.0/alarm.jpg) · [Kundklagomål](docs/v0.5.0/stockout.jpg) · [Leverans](docs/v0.5.0/dispatch.jpg) · [Katalog](docs/v0.5.0/office.jpg)
 
@@ -284,16 +284,13 @@ Bygget skapar `dist/index.html` och `dist/music/`. Testerna kör 24 avsnitt med 
 
 `src/dispatch.js` hanterar beställningar, restorder och laguppdrag. `src/mishaps.js` hanterar de nya haverierna. `test-dispatch.js` kontrollerar varje produkt, en comeback per haveri och att inga avbokade paket räknas som försäljning. `test-show.js` provar röstbanken och lagerflödet i Chromium.
 
-Röstbanken och klipptiderna finns redan i repot. Web Audio läser in dem lokalt. För att ändra repliker, redigera `src/show.json`. För en ny röstbank behövs FFmpeg, Python med `kokoro-onnx==0.4.9`, NumPy och ONNX Runtime. Använd Kokoro-82M v1.0 i formatet Q8 och engelska röstfiler från kokoro-js. Kör från projektroten i en separat Pythonmiljö.
+Röstbanken, klipptiderna och textremsorna (`src/voices.mp3`, `src/voices.json`, `src/lines.json`) finns redan i repot. Web Audio läser in dem lokalt. Manuset med röst, ljudtaggar och text för varje klipp finns i `voices/script.json` och skapas av `voices/write_script.py` från `src/show.json`.
+
+För att byta repliker: ändra i `voices/write_script.py`, kör om det och generera de nya raderna med ElevenLabs (modell `eleven_v4`, röst-id står per rad). Spara varje tagning som `<md5(röst-id|prompt)[:12]>.mp3` i en mapp och bygg sedan banken med FFmpeg och NumPy:
 
 ```bash
-python3 -m pip install kokoro-onnx==0.4.9
-mkdir -p .test/speech/model .test/speech/voices
-(cd .test/speech && npm pack --ignore-scripts kokoro-q8-shards@1.0.0 kokoro-js@1.2.1)
-tar -xf .test/speech/kokoro-q8-shards-1.0.0.tgz -C .test/speech/model
-tar -xf .test/speech/kokoro-js-1.2.1.tgz -C .test/speech/voices
-cat .test/speech/model/package/kokoro-q8.part*.bin > .test/speech/model.onnx
-python3 voices.py .test/speech/model.onnx .test/speech/voices/package/voices
+python3 voices/write_script.py src/show.json voices/script.json
+python3 voices.py voices/script.json /sökväg/till/klippen
 npm run build
 ```
 
@@ -329,7 +326,7 @@ Versionsmenyn i `docs/index.html` fungerar även efter nedladdning av hela repot
 ## Material och licenser
 
 - Spelidé, referensmaterial, figurbilder och ursprunglig studioskiss kommer från Elias SHOPTACULAR-paket. Nya spelmodeller, animationer, gränssnitt, effekter och korta ljudsignaler skapas i projektet med kod. Ingen fri licens för själva spelet eller dess grafik har angivits. Rättigheterna förbehålls respektive rättighetshavare.
-- Dialogen är skriven för spelet och syntetiserad lokalt med Kokoro-82M v1.0 och exporterad via FFmpeg.
+- Dialogen är skriven för spelet och röstsatt med ElevenLabs Eleven v4 (röster ur ElevenLabs röstbibliotek), sedan klippt och normaliserad med FFmpeg.
 - Musiken kommer från de bifogade originalfilerna från Hearth of the Hollow med Treblo. *Shop-tacular!* och *Sändningen från 1974* ligger i spelet i full längd som MP3 i 160 kbit/s stereo.
 - Three.js, MIT. Se [licenstext](lib/THREE-LICENSE).
 - Barlow Semi Condensed 500 och 700, SIL Open Font License 1.1. Se [licenstext](fonts/barlow-semi-condensed-LICENSE.txt). Båda licenstexterna är även inbäddade i spelbygget.

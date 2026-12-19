@@ -646,6 +646,7 @@ export class Show {
     startSegment(this);
     s.nextPick = 7;
     this.beat(0);
+    talk(s, "intro" + s.ids[s.index]);
     this.score(0);
     this.note(this.product.name + "  •  ON AIR");
   }
