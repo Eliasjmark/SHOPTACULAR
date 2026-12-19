@@ -156,6 +156,12 @@ export class Show {
   get goals() {
     return this.s.career ? this.level.goals : [15000, 20000, 25000];
   }
+  get canChooseTheme() {
+    return !this.s.career;
+  }
+  get events() {
+    return this.s.career ? this.level.events : [];
+  }
   // I solospel gäller den lokala rollen. Online kan varje plats ha sin egen styrning.
   human(i) {
     return this.s.humans ? this.s.humans[i] >= 0 : this.s.role === i;
@@ -419,7 +425,7 @@ export class Show {
       this.station(0);
       return;
     }
-    if (/^say[0-7]$/.test(a) && s.phase === "prep" && !s.career && s.role === 0) {
+    if (/^say[0-7]$/.test(a) && s.phase === "prep" && this.canChooseTheme && s.role === 0) {
       const choice = +a[3];
       s.theme = choice;
       const lineup =
@@ -877,8 +883,8 @@ export class Show {
     }
     if (!s.eventFired && s.stage >= s.eventAt) {
       s.eventFired = true;
-      const events = this.level.events;
-      if (s.career && s.index < events.length) this.trigger(events[s.index]);
+      const events = this.events;
+      if (s.index < events.length) this.trigger(events[s.index]);
       else if (s.count > 1) this.trigger(["CALL RUSH", "PAPER STORM", "POWER SURGE", "STAGE FIRE"][s.index]);
     }
     if (s.count >= 3 && s.stage >= 65 && s.extra !== s.index) {

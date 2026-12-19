@@ -2475,6 +2475,9 @@ h3 {
 #nav.enter button:nth-child(8) {
   animation-delay: 0.42s;
 }
+#nav.enter button:nth-child(9) {
+  animation-delay: 0.48s;
+}
 @keyframes slide {
   from {
     transform: translateX(-720px) skewX(-12deg);
@@ -2513,10 +2516,10 @@ h3 {
 }
 #wrap[data-page="title"] #nav {
   top: 330px;
-  gap: 7px;
+  gap: 6px;
 }
 #wrap[data-page="title"] #nav button {
-  padding: 6px 24px;
+  padding: 5px 24px;
 }
 
 .employee small {
@@ -2626,4 +2629,63 @@ h3 {
   background: #226e69;
   color: white;
   font-size: 22px;
+}
+
+/* Dagens körschema på papper bredvid kanalens lokala resultatlista. */
+.dailyBrief {
+  position: absolute;
+  top: 278px;
+  left: 110px;
+  width: 665px;
+  padding: 28px 36px;
+  background: #ffebc9;
+  color: var(--b);
+  font: 500 33px/1.35 Barlow;
+  border-left: 14px solid var(--o);
+  box-shadow: 7px 8px #311b1299;
+  transform: rotate(-1deg);
+}
+.dailyBrief b {
+  color: #962e1d;
+}
+#wrap[data-page="daily"] #nav {
+  top: 600px;
+}
+#wrap[data-page="daily"] .sheet {
+  top: 127px;
+}
+.program > div,
+.dailyGoals {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 29px;
+  padding-block: 15px;
+}
+.program > div {
+  border-top: 2px solid #ffebc941;
+  gap: 24px;
+}
+.program i {
+  background: var(--t);
+  padding: 4px 15px;
+  color: #fff3d6;
+}
+.program strong {
+  margin-right: auto;
+  font-size: 41px;
+}
+.program em {
+  white-space: nowrap;
+  color: #ffbb89;
+}
+.dailyGoals {
+  background: #1d100b;
+  padding-inline: 23px;
+  margin: 15px 0 42px;
+}
+.dailyScore {
+  border-top: 1px solid #ffebc958;
+  padding: 6px 0;
+  font-size: 27px;
 }
