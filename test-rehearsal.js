@@ -115,16 +115,40 @@ try {
   await step(1.7);
   assert.equal(await page.evaluate(() => pilot.game.s.camLoss), 0);
   await shot("clear");
-  await step(6);
-  assert.match(await page.locator("#choices").innerText(), /Slow orders/);
-  await key(await page.evaluate(() => String((pilot.game.s.answer + 1) % 3 + 1)));
+  // Nedtryck och släpp kan hamna på varsin sida om en klockuppdatering.
+  const clickAcross = async (control, second, during) => {
+    await step(second - 0.1 - await page.evaluate(() => pilot.game.s.stage));
+    const box = await control.boundingBox();
+    assert.ok(box);
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await step(0.2);
+    if (during) await during();
+    await page.mouse.up();
+    await step();
+  };
+  await clickAcross(page.locator("#clock button"), 2);
+  assert.equal(await page.evaluate(() => pilot.screen), "pause");
+  await key("Escape");
+  const lines = page.locator("#choices button[data-act^=say]");
+  const wrong = await page.evaluate(() => (pilot.game.s.answer + 1) % 3);
+  await clickAcross(lines.nth(wrong), 6, async () => {
+    assert.match(await page.locator("#choices").innerText(), /Slow orders/);
+  });
   assert.match(await page.locator("#choices .miss").innerText(), /Wrong pitch/);
   await shot("wrong");
-  await step(8);
-  await key(await page.evaluate(() => String(pilot.game.s.answer + 1)));
-  await key("e");
+  await step(5.5);
+  const correct = await page.evaluate(() => pilot.game.s.answer);
+  await clickAcross(lines.nth(correct), 12);
+  assert.match(await page.locator("#choices").innerText(), /Great pitch/);
+  await clickAcross(page.locator("#choices button[data-act=use]"), 14, async () => {
+    assert.match(await page.locator("#choices").innerText(), /NOW!/);
+  });
   assert.match(await page.locator("#choices").innerText(), /Perfect close-up/);
   await shot("right");
+  // Ett klick på en gammal replik får aldrig besvara nästa fråga.
+  await clickAcross(lines.first(), 33);
+  assert.deepEqual(await page.evaluate(() => [pilot.game.s.beat, pilot.game.s.choice]), [3, -1]);
   await page.reload();
   await page.waitForFunction(() => !!window.pilot);
   assert.match(await page.locator("#nav .sel").innerText(), /CAREER/);

@@ -2,6 +2,10 @@
 
 ## Kommande
 
+**Musstyrning**
+
+- Ett klick på paus, en replik eller en demonstration registreras även när klockan, regissörens varning eller NOW! ändras medan musknappen är nere. Håller du inne en gammal replik väljs inget svar på nästa fråga.
+
 **Telethon**
 
 - Nytt överlevnadsläge i solo. Håll sändningen i gång så länge som möjligt genom att sälja och hålla tittarnas hype över noll. Alla 30 varor är med innan tablån blandas på nytt.
