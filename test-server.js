@@ -271,6 +271,10 @@ try {
   await click(host, "door");
   await click(host, "direct");
   await click(host, "make");
+  await host.evaluate(() => {
+    pilot.career.data.best.fill(30000, 0, 7);
+    pilot.career.data.selected = 7;
+  });
   await click(host, "mode");
   await click(host, "copy");
   const message = async (p) => {
@@ -296,6 +300,41 @@ try {
   await wait(rejoin, () => pilot.screen === "lobby");
   await click(rejoin, "ready");
   await click(host, "begin");
+  await wait(rejoin, () => pilot.screen === "play" && pilot.game.s.boss);
+  // Gästens besked ska följa värden även när avrundning till tre
+  // decimaler skulle flytta både försäljning och tittare över gränsen.
+  await host.evaluate(() => {
+    const g = pilot.game;
+    Object.assign(g.s, { money: g.goals[0] - 0.5001, share: 49.9999, hype: 50.0001 });
+    pilot.online.publish();
+  });
+  await wait(rejoin, () => pilot.game.s.money > 0);
+  for (const p of [host, rejoin]) {
+    await p.evaluate(() => pilot.advance(0));
+    assert.match(await p.locator("#sales").innerText(), /\$1 to go/);
+    assert.match(await p.locator(".duel").innerText(), /49.9%/);
+    assert.equal(await p.locator("#score").innerText(), "51");
+  }
+  await host.evaluate(() => {
+    const r = pilot.online.room;
+    const g = r.game;
+    Object.assign(g.s, { phase: "live", index: 2, left: 1 / 30, money: g.goals[0], by: [6000, 6000, 6600] });
+    r.tick();
+    pilot.online.publish();
+  });
+  await wait(rejoin, () => pilot.screen === "results");
+  for (const p of [host, rejoin]) {
+    assert.equal(await p.locator("h1").innerText(), "SHOW LOST");
+    assert.match(await p.locator("#verdict").innerText(), /\$18,600 goal met.*49.9%.*need 50%/s);
+  }
+  await shot(rejoin, "guest-close-loss");
+  assert.equal(await host.evaluate(() => pilot.career.data.best[7]), 0);
+  await host.evaluate(() => { pilot.career.data.selected = 0; });
+  await click(host, "again");
+  await wait(rejoin, () => pilot.screen === "lobby");
+  console.log("The Garage Takeover • säljgräns, hype och 49,9999 % tittare ger samma besked hos gäst och värd");
+  await click(rejoin, "ready");
+  await click(host, "begin");
   await wait(rejoin, () => pilot.screen === "play" && pilot.game.s.career);
   await rejoin.keyboard.press("Escape");
   await click(rejoin, "confirm");
@@ -313,7 +352,7 @@ try {
     }
     pilot.online.publish();
   });
-  assert.equal(await host.evaluate(() => pilot.career.data.nights), 1);
+  assert.equal(await host.evaluate(() => pilot.career.data.nights), 2);
   assert.equal(await rejoin.evaluate(() => pilot.career.data.nights), 0);
   console.log("Direktanslutning och separat sparning OK");
   assert.deepEqual(errors, []);

@@ -12,6 +12,10 @@
 
 - Reveal the Price ger alltid tre skilda belopp, även när två eller tre varor i sändningen har samma pris. Knapp och replik använder samma belopp.
 
+**Nätspel**
+
+- Gäster ser nu samma resultat som värden även precis vid sälj- och tittargränsen. Exempelvis kan 49,9999 procent av tittarna inte längre avrundas till en seger på gästens skärm.
+
 **Daily Show**
 
 - Ny soloutmaning med samma produkter och schemalagda händelser för hela UTC-dygnet. Säljmålen anpassas till produkterna. De fem bästa resultaten per dag sparas lokalt i webbläsarprofilen. Karriären påverkas inte.

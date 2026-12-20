@@ -4,6 +4,8 @@ Arbetet utgår från `main` vid `d716431` (v0.7.0 med ElevenLabs). Funktionerna 
 
 ## Klart
 
+- **codex/score-sync** – Behåll exakta resultatvärden i nätpaketen. Kontrollera båda spelarnas besked i The Garage Takeover när laget nått säljmålet och fått 49,9999 % av tittarna. Samma förlust ska synas hos värd och gäst och ingen stjärna ska sparas.
+
 - **codex/crew-brief** – Rollkort för samtliga åtta roller i vänrum och pausmeny. Regissören förklarar stödrollerna i studion före sändning. Lagets mål följer läge och avsnitt i lobbyn, även på bossbanor. Testat rollbyten mellan olika webbläsarsessioner.
 
 - **codex/telethon-room** – Telethon i vänrum för en till sex spelare. Roterande Host byter vid varje ny produkt. Värden kan bekräfta ett gemensamt avslut utan att stänga rummet. Resultat och sparningar skiljer på lag och solo.
@@ -47,4 +49,5 @@ Arbetet utgår från `main` vid `d716431` (v0.7.0 med ElevenLabs). Funktionerna 
 | [10](https://github.com/Eliasjmark/SHOPTACULAR/pull/10) | Prisfrågan | Ett enda rätt pris |
 | [11](https://github.com/Eliasjmark/SHOPTACULAR/pull/11) | Telethon | Hype, tid, bonus och Sign Off |
 | [12](https://github.com/Eliasjmark/SHOPTACULAR/pull/12) | Telethon med vänner | Samma lagtid i alla fönster |
-| `codex/crew-brief` | Rollkort | Ny instruktion efter rollbyte |
+| [13](https://github.com/Eliasjmark/SHOPTACULAR/pull/13) | Rollkort | Ny instruktion efter rollbyte |
+| `codex/score-sync` | Gemensamt resultat | Samma besked på båda sidor om en målgräns |
