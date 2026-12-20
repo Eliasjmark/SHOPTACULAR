@@ -379,13 +379,30 @@ export class Show {
           dist(x, a) - dist(y, a),
       )[0];
   }
+  // Flera varor kan ha samma pris. Behåll alltid repliken för varan i
+  // bild och byt bara ut krockande felsvar. Samma val styr text och ljud.
+  get cueIds() {
+    const s = this.s;
+    if (s.beat !== 8) return s.ids;
+    const ids = [...s.ids];
+    const prices = new Set([this.product.price]);
+    const listed = new Set(s.ids.map((id) => products[id].price));
+    for (let offset = 1; offset < 3; offset++) {
+      const i = (s.index + offset) % ids.length;
+      if (prices.has(products[ids[i]].price))
+        ids[i] = products.findIndex((p) => !prices.has(p.price) && !listed.has(p.price));
+      prices.add(products[ids[i]].price);
+    }
+    return ids;
+  }
   get cue() {
-    const s = this.s,
-      p = this.product,
-      b = s.beat;
-    const lines = this.lineup.map((q) => q.lines[[0, 1, 1, 2, 3, 1, 2, 3, 0, 0][b] ?? 0]);
+    const b = this.s.beat;
     if (b === 8)
-      return { title: "REVEAL THE PRICE", lines: this.lineup.map((q) => "Tonight only, $" + q.price + "!") };
+      return {
+        title: "REVEAL THE PRICE",
+        lines: this.cueIds.map((id) => "Tonight only, $" + products[id].price + "!"),
+      };
+    const lines = this.lineup.map((q) => q.lines[[0, 1, 1, 2, 3, 1, 2, 3, 0, 0][b] ?? 0]);
     if (b === 9)
       return {
         title: "CLOSE THE SALE",
@@ -512,7 +529,7 @@ export class Show {
     const good = i === s.answer;
     const idx = (s.index + ((i + 3 - s.answer) % 3)) % s.ids.length;
     const cue = [0, 1, 1, 2, 3, 1, 2, 3, 5, 4][s.beat];
-    if (s.muteUntil <= s.time) talk(s, "p" + s.ids[idx] + "." + cue);
+    if (s.muteUntil <= s.time) talk(s, "p" + this.cueIds[idx] + "." + cue);
 
     if (good) {
       s.good++;
