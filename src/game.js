@@ -28,6 +28,7 @@ import data from "./show.json" with { type: "json" };
 import { createShot } from "./shot.js";
 import { boxes, drive, film, shove, tussle, leap } from "./motion.js";
 import { dist, approach } from "./path.js";
+import { quickGoals } from "./goals.js";
 export const { products, roles, levels } = data;
 export const cuts = ["Follow stage", "Close-up", "Audience"];
 export const sounds = ["Applause", "Drumroll", "Sales jingle"];
@@ -154,7 +155,7 @@ export class Show {
     return levels[this.s.level];
   }
   get goals() {
-    return this.s.career ? this.level.goals : [15000, 20000, 25000];
+    return this.s.career ? this.level.goals : quickGoals;
   }
   get canChooseTheme() {
     return !this.s.career && !this.s.telethon;

@@ -24,6 +24,16 @@ try {
       .locator('[data-act="' + a + '"]')
       .first()
       .click({ timeout: 8000 });
+  await click("start");
+  await step(0);
+  await click("role3");
+  await step(1.2);
+  assert.match(await p.locator("#director").innerText(), /caller’s question/);
+  await shot("crew-phones");
+  await key("Escape");
+  assert.match(await p.locator(".roleReminder").innerText(), /PHONES.*1, 2 or 3/s);
+  await shot("crew-pause");
+  await p.evaluate(() => pilot.act("title"));
   await click("guide");
   await click("staff");
   await click("contracts");

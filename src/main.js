@@ -2,6 +2,7 @@ import { studios, gates, meters } from "./network.js";
 import { showGoal, viewerPercent } from "./goals.js";
 import { Rehearsal } from "./rehearsal.js";
 import { cueCard } from "./cue-card.js";
+import { roleTip } from "./crew-card.js";
 import { dailyPlan, dailyBoard, DailyShow, DailyScores } from "./daily.js";
 import { Telethon, TelethonBest } from "./telethon.js";
 import { telethonIntro, telethonMeter, telethonPause, telethonResult } from "./telethon-board.js";
@@ -84,7 +85,7 @@ try {
 const screens = ["door", "lobby"];
 function renderRoom() {
   const lobby = screen === "lobby";
-  html("panel", lobby ? board(net, roomConfirmation) : door(alias, pin, status, !!net));
+  html("panel", lobby ? board(net, roomConfirmation, pad) : door(alias, pin, status, !!net));
 }
 function change() {
   if (!net?.open || !net.me) return;
@@ -122,6 +123,7 @@ function change() {
       net.retry,
       net.signalLost,
       roomConfirmation,
+      pad,
       !!net.game?.s.telethon?.air,
     ]);
     if (stamp !== identity) {
@@ -634,6 +636,9 @@ function menu(next, sel = 0) {
     items.push(["MAIN MENU", "title"]);
   }
   if (next === "results" && !(game instanceof Rehearsal)) panel += honours(s, net?.board);
+  if (next === "pause" && !(game instanceof Rehearsal) && s.role >= 0)
+    info += '<div class="roleReminder"><b>YOU · ' + roles[s.role] + "</b>　" +
+      roleTip(s.role, pad, s.studio === 0) + "</div>";
   if (net && next === "results") {
     info += awards(net.board);
     items = net.host
@@ -1364,7 +1369,8 @@ function hud() {
         dist(t, s.crew[r]).toFixed(1) +
         " m</p>" +
         button("use", t.title || names[t.kind], k, dist(t, s.crew[r]) < 1.65 ? "yes" : "")
-      : "<p>All clear. Switch to Host or stay ready.</p>";
+      : r === 2 ? "<p>Floor clear. Watch for a spill on TV.</p>"
+      : "<p>All set. Stay clear of the camera.</p>";
     if (r === 5 && !["choice", "return", "reroute"].includes(s.crateEvent?.phase)) {
       const near = dist(t, s.crew[5]) <= 1.65;
       const step = !s.carrying ? 1 : s.manifest >= 0 ? 2 : 3;
@@ -1542,6 +1548,7 @@ function hud() {
         ? "<small>Audience shot • " + showLeft + "s</small>"
         : "<small>V　Full screen · E　Reframe</small>");
   if (on && s.muteUntil > s.time && r === 6) director = "<label>MIC CUT OUT</label>E　Restore the sound";
+  if (pre && r > 0) director = "<label>DIRECTOR</label>" + roleTip(r, pad, s.studio === 0);
   const reports = updates(game, opts.full);
   html("station", on || s.boss ? meters(s) : "");
   html("reports", reports);

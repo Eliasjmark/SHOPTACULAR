@@ -107,6 +107,8 @@ try {
     console.log("Anslutna", guests.length + 1);
   }
   await shot(host, "lobby");
+  assert.match(await host.locator(".crewBrief").innerText(), /YOU · HOST.*\$15,000/s);
+  assert.match(await guests[0].locator(".crewBrief").innerText(), /YOU · PROPS.*workbench/s);
   const seventh = await player("Pat", url);
   await click(seventh, "join");
   await wait(
@@ -119,6 +121,7 @@ try {
   assert.equal(await host.evaluate(() => pilot.online.me.role), 0);
   await click(host, "role1");
   await wait(guests[0], () => pilot.online.me.role === 0);
+  assert.match(await guests[0].locator(".crewBrief").innerText(), /YOU · HOST.*demo/s);
   await click(host, "begin");
   await Promise.all([host, ...guests].map((p) => wait(p, () => pilot.screen === "play")));
   console.log("Alla i studion");
@@ -226,6 +229,7 @@ try {
   await click(host, "mode");
   await Promise.all(team.map((p) => wait(p, () => pilot.online.board.mode === "TELETHON")));
   await shot(host, "telethon-lobby");
+  assert.match(await host.locator(".crewBrief").innerText(), /TEAM GOAL.*Keep hype above zero/);
   await Promise.all(team.map((p) => click(p, "ready")));
   await wait(host, () => pilot.online.board.players.every((p) => p.ready));
   await click(host, "begin");

@@ -1,8 +1,41 @@
 import { Room } from "./src/room.js";
-import { Career } from "./src/career.js";
+import { Career, levels, money, roles } from "./src/career.js";
+import { board } from "./src/lobby.js";
+import { roleTip } from "./src/crew-card.js";
 import assert from "node:assert/strict";
 
 const store = { getItem() {}, setItem() {} };
+{
+  const c = new Career(store);
+  const r = new Room(c, "Kim");
+  const net = { board: r.board, host: true, id: 0, me: r.players[0], code: "ABC123" };
+  assert.match(board(net), /TEAM GOAL.*\$15,000/);
+  r.command(0, "mode");
+  for (let i = 0; i < levels.length; i++) {
+    c.data.selected = i;
+    r.config();
+    const tip = board(net);
+    assert.ok(tip.includes(money(levels[i].goals[0])));
+    assert.equal(tip.includes("50% of viewers"), !!levels[i].boss);
+  }
+  for (let i = 0; i < roles.length; i++) {
+    r.command(0, "role" + i);
+    const keyboard = board(net), pad = board(net, "", true);
+    assert(keyboard.includes("YOU · " + roles[i]));
+    assert(keyboard.includes(roleTip(i)) && pad.includes(roleTip(i, true)));
+    assert.notEqual(roleTip(i), roleTip(i, true));
+    if (i === 5) {
+      assert.match(keyboard, /the truck/);
+      c.data.selected = 0;
+      r.config();
+      assert.match(board(net), /Pickup/);
+      c.data.selected = levels.length - 1;
+      r.config();
+    }
+  }
+  r.command(0, "mode");
+  assert.match(board(net), /TEAM GOAL.*Keep hype above zero/);
+}
 for (let n = 1; n <= 6; n++) {
   const room = new Room(new Career(store), "Host");
   room.command(0, "lock7");

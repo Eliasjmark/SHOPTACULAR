@@ -2,6 +2,7 @@
 // strax under 50 % får däremot aldrig visas som en seger.
 export const audienceMet = (s) => !s.boss || s.share >= 50;
 export const viewerPercent = (s) => Math.floor(s.share * 10) / 10;
+export const quickGoals = [15000, 20000, 25000];
 
 export function showGoal(s, goals) {
   const sales = Math.round(s.money);
