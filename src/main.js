@@ -22,6 +22,7 @@ let pointer = null,
   trigger = false,
   zoomStick = 0;
 import { makePair, finishPair } from "./pair.js";
+import { roomProtocol, compatible } from "./invite.js";
 import { Online, cleanCode } from "./online.js";
 import { cleanName } from "./room.js";
 import { door, board, displayCode, awards } from "./lobby.js";
@@ -186,7 +187,7 @@ async function pairing(a) {
       return;
     }
     dialog.innerHTML =
-      '<h2>DIRECT PAIRING</h2><p>Use this if room codes are unavailable. Exchange private connection details with one friend at a time. Only share these with someone you trust.</p><button class="ok" data-act="mp-make">HOST A ROOM</button><p>Joining instead? Paste the host’s invite below.</p><textarea id="offerText" aria-label="Private invite" placeholder="TV5-…" maxlength="26000"></textarea><button data-act="mp-answer">MAKE REPLY</button><button data-act="mp-cancel">CANCEL</button><p id="pairInfo"></p>';
+      `<h2>DIRECT PAIRING</h2><p>Use this if room codes are unavailable. Exchange private connection details with one friend at a time. Only share these with someone you trust.</p><button class="ok" data-act="mp-make">HOST A ROOM</button><p>Joining instead? Paste the host’s invite below.</p><textarea id="offerText" aria-label="Private invite" placeholder="${roomProtocol}-…" maxlength="26000"></textarea><button data-act="mp-answer">MAKE REPLY</button><button data-act="mp-cancel">CANCEL</button><p id="pairInfo"></p>`;
     dialog.showModal();
     return;
   }
@@ -206,6 +207,13 @@ async function pairing(a) {
       note("Press Ctrl+C or Cmd+C to copy.");
     }
     return;
+  }
+  if (a === "answer" || a === "apply") {
+    const value = $(a === "answer" ? "offerText" : "replyText").value;
+    if (!compatible(value)) {
+      note("Use the same game build. Paste the full text starting with " + roomProtocol + "-");
+      return;
+    }
   }
   if (a === "apply") {
     try {
@@ -300,11 +308,15 @@ async function multiplayer(a) {
     }
 
     const link = net.link;
+    const codeOnly = link === net.code;
+    const hint = "Open the same build and enter the code in Play with Friends.";
     try {
       await navigator.clipboard.writeText(link);
-      if ($("roomNote")) $("roomNote").textContent = "Invite copied! Send the link to your friends.";
+      if ($("roomNote")) $("roomNote").textContent = codeOnly
+        ? "Code copied! " + hint
+        : "Invite copied! Send the link to your friends.";
     } catch {
-      window.prompt("Copy this invite link", link);
+      window.prompt(codeOnly ? "Copy the room code. " + hint : "Copy this invite link", link);
     }
     return;
   }

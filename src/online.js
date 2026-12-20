@@ -1,6 +1,7 @@
 import { Peer } from "peerjs";
 import { Room } from "./room.js";
 import { Show } from "./game.js";
+import { channel, inviteLink } from "./invite.js";
 
 // Koden är bara en inbjudan till den här versionen och lever lika länge som rummet.
 const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -10,7 +11,7 @@ export const cleanCode = (v) =>
     .toUpperCase()
     .replace(/[^A-Z2-9]/g, "")
     .slice(0, 6);
-const channel = (code) => "shoptacular-" + VERSION.replaceAll(".", "-") + "-" + code;
+const peerId = (code) => channel(VERSION, code);
 const local =
   location.hostname === "127.0.0.1" &&
   location.protocol === "http:" &&
@@ -96,14 +97,10 @@ export class Online {
     return this.board?.players.find((p) => p.id === this.id);
   }
   get link() {
-    const url = new URL(location.href);
-    url.hash = "room=" + this.code;
-    if (url.protocol === "file:")
-      return "https://eliasjmark.github.io/SHOPTACULAR/docs/v" + VERSION + "/#room=" + this.code;
-    return url.href;
+    return inviteLink(location.href, this.code);
   }
   start() {
-    const peer = (this.peer = new Peer(this.host ? channel(this.code) : channel(random(18)), options));
+    const peer = (this.peer = new Peer(peerId(this.host ? this.code : random(18)), options));
     this.watch = setInterval(() => this.pulse(), 1000);
     peer.on("open", () => {
       if (this.closed) return;
@@ -240,7 +237,7 @@ export class Online {
   }
   connect(wire) {
     const c = (this.conn =
-      wire || this.peer.connect(channel(this.code), { serialization: "raw", reliable: true }));
+      wire || this.peer.connect(peerId(this.code), { serialization: "raw", reliable: true }));
     if (!c) {
       this.fail("Room unavailable. Try joining again.");
       return;

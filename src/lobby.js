@@ -3,6 +3,7 @@ import { cleanName } from "./room.js";
 import { roleTip } from "./crew-card.js";
 import { quickGoals } from "./goals.js";
 import { teams } from "./versus.js";
+import { roomProtocol } from "./invite.js";
 const colors = ["#ac371e", "#226f70", "#774275", "#345783", "#8b5512", "#44682a"];
 const btn = (a, t, cls = "", disabled = false) =>
   '<button class="' +
@@ -14,7 +15,7 @@ const btn = (a, t, cls = "", disabled = false) =>
   "</button>";
 export const displayCode = (c) => c.slice(0, 3) + "·" + c.slice(3);
 export function door(name, code, status, busy) {
-  return `<div class="topline"><div><h1>PLAY WITH FRIENDS</h1><h3>CHANNEL 34　 /　 ONLINE　 /　 1–6 PLAYERS</h3></div><div>${btn("direct", "DIRECT PAIRING", "", busy)}　${btn("back", "BACK")}</div></div>
+  return `<div class="topline"><div><h1>PLAY WITH FRIENDS</h1><h3>CHANNEL 34　 /　 ONLINE ${roomProtocol}　 /　 1–6 PLAYERS</h3></div><div>${btn("direct", "DIRECT PAIRING", "", busy)}　${btn("back", "BACK")}</div></div>
  <div class="casting"><div class="castingArt"><div class="ticket">★　CHANNEL 34　★</div><div class="av3"></div><div class="av0"></div><div class="av1"></div><strong>YOUR CREW. YOUR SHOW.</strong></div>
  <div class="entry"><h2>YOUR ON-AIR NAME</h2><input id="alias" maxlength="12" value="${cleanName(name)}" autocomplete="off" placeholder="Enter nickname" aria-label="On-air name">
  ${btn("host", "CREATE ROOM ▶", "gold", busy)}
@@ -127,7 +128,7 @@ export function board(net, confirm, pad = false) {
     : 'AUTO DIFFICULTY<small>' + count + (count === 1 ? " player" : " players") + "　·　" +
       (marathon ? "Endless" : (live ? net.game.s.ids.length : count >= 4 ? 4 : 3) + " products");
   return `<div class="topline"><div><h1>${live ? "CREW BOARD" : "PLAY WITH FRIENDS"}</h1><h3>${b.players.length} / 6 ONLINE　 ·　 ROOM HOST　 ${cleanName(b.players[0].name)}　 /　 ${live ? "LIVE　·　CLOCK RUNNING" : show}</h3></div>
- <div class="invite">${net.direct ? (net.host ? btn("copy", "PAIR FRIEND") : "") : btn("copy", "COPY INVITE")}<div><h2>${net.direct ? "CONNECTION" : "ROOM CODE"}</h2><strong>${net.direct ? "DIRECT" : displayCode(net.code)}</strong></div></div></div>
+ <div class="invite">${net.direct ? (net.host ? btn("copy", "PAIR FRIEND") : "") : btn("copy", net.link === net.code ? "COPY CODE" : "COPY INVITE")}<div><h2>${net.direct ? "CONNECTION" : "ROOM CODE"}</h2><strong>${net.direct ? "DIRECT" : displayCode(net.code)}</strong></div></div></div>
  <div class="slots">${slots}</div>
  <div class="roleline"><h2>${versus ? teams[me.team] + "　/　" : ""}CHOOSE YOUR ROLE</h2><p id="roomNote">${note}</p></div>
  <div class="jobs">${jobs}</div>

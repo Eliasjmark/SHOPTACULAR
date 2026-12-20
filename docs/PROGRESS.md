@@ -4,6 +4,8 @@ Arbetet utgår från `main` vid `d716431` (v0.7.0 med ElevenLabs). Funktionerna 
 
 ## Klart
 
+- **codex/playtest-invites** – Lokala testpaket delar bara de sex tecknen i rumskoden. Tidigare ledde länken till en utgåva utan de nya spellägena. Webben använder aktuellt spel och rum i länken. TV6 skiljer rummens nya format från äldre direktinbjudningar och rumskoder.
+
 - **codex/versus-room** – Versus i vänrum. Gold och Teal har var sin studio, rolltavla och turordning. Lediga roller täcks av bottar. Prov i sex lokala webbläsarsessioner med ett avsiktligt gränsfall där Teal vinner med en cent trots bara 30 % av tittarna. Samma vinnare och rätt lagbesked hos alla sex.
 
 - **codex/versus** – Två samtidiga sändningar. Högst försäljning vinner och större tittarandel ger fler kunder enligt Elias beslut. Spelaren möter bottar i solo. `test-versus.js` kontrollerar gemensam tablå och sluttid, avbrott, tittarfördelning, oavgjort, en cents marginal och returmatch. Två likadana botlag fick oavgjort i 15 av 15 simuleringar. En andra serie med 15 tablåer gav fyra vinster med åtta av tio rätt och inga demonstrationer, tolv vinster med samma svar och två tajmade demonstrationer per produkt.
@@ -44,7 +46,7 @@ Arbetet utgår från `main` vid `d716431` (v0.7.0 med ElevenLabs). Funktionerna 
 
 1. Provspela med ovana spelare. Be dem förklara sin roll, första handlingen, vad som ger pengar och när banan är klar utan hjälp av testledaren.
 2. Granska ändringarna i ordningen nedan. Varje gren bygger på föregående. Kontrollera basgrenen efter respektive sammanfogning.
-3. I M4 återstår bland annat garderob och slagord. Se också till att lokala testbyggen bjuder in till samma spelversion. En topplista för olika datorer skulle behöva gemensam lagring och ett separat beslut om vad som ska skickas.
+3. I M4 återstår bland annat garderob och slagord. En topplista för olika datorer skulle behöva gemensam lagring och ett separat beslut om vad som ska skickas.
 
 ## Granskningsordning
 
@@ -64,4 +66,5 @@ Arbetet utgår från `main` vid `d716431` (v0.7.0 med ElevenLabs). Funktionerna 
 | [15](https://github.com/Eliasjmark/SHOPTACULAR/pull/15) | Klick under nedräkning | Paus, rätt och fel svar, NOW! samt ny fråga |
 | [16](https://github.com/Eliasjmark/SHOPTACULAR/pull/16) | Lästid | Byt hastighet i paus, ladda om och prova en annan spelform |
 | [17](https://github.com/Eliasjmark/SHOPTACULAR/pull/17) | Versus i solo | Följ båda lagens försäljning, jämför per produkt och spela om |
-| `codex/versus-room` | Versus i vänrum | Byt lag före start, byt roll i laget och jämför slutresultatet |
+| [18](https://github.com/Eliasjmark/SHOPTACULAR/pull/18) | Versus i vänrum | Byt lag före start, byt roll i laget och jämför slutresultatet |
+| `codex/playtest-invites` | Inbjudningar | Kontrollera Copy Code från lokal fil och Copy Invite från webben |

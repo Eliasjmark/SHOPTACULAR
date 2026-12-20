@@ -2,9 +2,20 @@ import { Room } from "./src/room.js";
 import { Career, levels, money, roles } from "./src/career.js";
 import { board } from "./src/lobby.js";
 import { roleTip } from "./src/crew-card.js";
+import { channel, compatible, inviteLink, roomProtocol } from "./src/invite.js";
 import assert from "node:assert/strict";
 
 const store = { getItem() {}, setItem() {} };
+{
+  const code = "QWERT2";
+  assert.equal(inviteLink("file:///C:/Test%20Folder/dist/index.html#room=OLD", code), code);
+  assert.equal(inviteLink("https://example.org/studio/?lobby=1#room=OLD", code),
+    "https://example.org/studio/?lobby=1#room=" + code);
+  assert.notEqual(channel("0.7.0", code), "shoptacular-0-7-0-" + code);
+  assert.notEqual(channel("0.7.0", code), channel("0.8.0", code));
+  assert.ok(compatible("  " + roomProtocol + "-ABC"));
+  assert.ok(!compatible("TV5-ABC"));
+}
 {
   const c = new Career(store);
   const r = new Room(c, "Kim");
