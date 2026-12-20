@@ -267,6 +267,65 @@ try {
   console.log("Telethon • alla sex fick samma tid och kunde återvända till rummet utan att skriva solorekord");
   await click(host, "again");
   await wait(rejoin, () => pilot.screen === "lobby");
+  // Samma sex klienter spelar nu för två olika studior med egna kommandon.
+  await click(host, "mode");
+  const players = [host, ...team];
+  await Promise.all(players.map((p) => wait(p, () => pilot.online.board.mode === "VERSUS")));
+  await shot(host, "versus-room");
+  await shot(rejoin, "versus-guest-room");
+  assert.match(await host.locator(".crewBrief").innerText(), /YOU · HOST.*Outsell TEAL/s);
+  assert.match(await rejoin.locator(".crewBrief").innerText(), /YOU · HOST.*Outsell GOLD/s);
+  await Promise.all(team.map((p) => click(p, "ready")));
+  await wait(host, () => pilot.online.board.players.every((p) => p.ready));
+  await click(host, "begin");
+  await Promise.all(players.map((p) => wait(p, () => pilot.screen === "play" && !!pilot.game.s.versus)));
+  await host.evaluate(() => {
+    const r = pilot.online.room;
+    for (const g of [r.game, r.game.rival]) Object.assign(g.s, { ready: true, stock: 3 });
+    r.command(0, "skip");
+    r.tick();
+    pilot.online.publish();
+  });
+  await wait(rejoin, () => pilot.game.live);
+  await rejoin.evaluate(() => pilot.act("say" + pilot.game.s.answer));
+  await wait(host, () => pilot.game.rival.s.good === 1);
+  assert.equal(await host.evaluate(() => pilot.game.s.good), 0);
+  for (const p of [host, rejoin]) await p.evaluate(() => pilot.advance(0));
+  assert.match(await host.locator("#sales").innerText(), /GOLD · YOU/);
+  assert.match(await rejoin.locator("#sales").innerText(), /TEAL · YOU/);
+  assert.match(await host.locator("#tags").innerText(), /Alex · PROPS/i);
+  assert.match(await rejoin.locator("#tags").innerText(), /Kim · PROPS/i);
+  for (const p of [host, rejoin]) {
+    const [roles, board, delivery] = await Promise.all(
+      ["#roles", "#team button", "#delivery"].map((selector) => p.locator(selector).boundingBox()),
+    );
+    assert.ok(roles.y + roles.height <= board.y && board.y + board.height <= delivery.y);
+  }
+  await shot(rejoin, "versus-guest");
+  await host.evaluate(() => {
+    const r = pilot.online.room;
+    const [a, b] = [r.game.s, r.game.rival.s];
+    for (const s of [a, b])
+      Object.assign(s, { phase: "live", index: 2, left: 1 / 30, black: 0 });
+    Object.assign(a, { money: 18600, by: [6000, 6000, 6600], share: 70 });
+    Object.assign(b, { money: 18600.01, by: [6100, 5900, 6600.01], share: 30 });
+    r.tick();
+    pilot.online.publish();
+  });
+  await Promise.all(players.map((p) => wait(p, () => pilot.screen === "results")));
+  for (const [i, p] of players.entries()) {
+    assert.equal(await p.locator("h1").innerText(), i % 2 ? "MATCH WON!" : "MATCH LOST");
+    assert.match(await p.locator("#verdict").innerText(), /TEAL won by \$0.01/);
+    assert.equal(await p.locator("#honours .worker").count(), 3);
+    assert.equal(await p.evaluate(() => pilot.career.data.nights), 0);
+  }
+  await shot(host, "versus-team-loss");
+  await shot(rejoin, "versus-team-win");
+  await click(host, "again");
+  await wait(rejoin, () => pilot.screen === "lobby");
+  await click(host, "mode");
+  await wait(rejoin, () => pilot.online.board.mode === "QUICK SHOW");
+  console.log("Versus • tre mot tre, en cent avgör trots lägre tittarandel, alla sex ser rätt lag och besked");
   await click(host, "confirm");
   await click(host, "leave");
   await wait(rejoin, () => pilot.screen === "door");

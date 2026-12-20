@@ -129,7 +129,7 @@ function change() {
   }
   if (screen === "lobby") {
     const stamp = JSON.stringify([
-      b.players.map((p) => [p.id, p.role, p.name, p.ready, p.ask]),
+      b.players.map((p) => [p.id, p.team, p.role, p.name, p.ready, p.ask]),
       b.locks,
       b.mode,
       b.rotating,
@@ -672,12 +672,15 @@ function menu(next, sel = 0) {
     if (game instanceof DailyShow) items.push(["TODAY’S SCORES", "daily"]);
     items.push(["MAIN MENU", "title"]);
   }
-  if (next === "results" && !(game instanceof Rehearsal)) panel += honours(s, net?.board);
+  const resultsBoard = next === "results" && net && s.versus
+    ? { ...net.board, players: net.board.players.filter((p) => p.team === net.me.team) }
+    : net?.board;
+  if (next === "results" && !(game instanceof Rehearsal)) panel += honours(s, resultsBoard);
   if (next === "pause" && !(game instanceof Rehearsal) && s.role >= 0)
     info += '<div class="roleReminder"><b>YOU · ' + roles[s.role] + "</b>　" +
       roleTip(s.role, pad, s.studio === 0) + "</div>";
   if (net && next === "results") {
-    info += awards(net.board);
+    info += awards(resultsBoard);
     items = net.host
       ? [
           ["BACK TO LOBBY", "mp-again"],
@@ -1160,14 +1163,12 @@ function hud() {
   // Uppdatera de tickande texterna för sig och behåll samma pausknapp.
   if (!lesson) html("timeLeft", time(match ? s.left : s.black || s.left) + (canAdjustSpeed() && speed < 100 ? " · " + speed + "%" : ""));
   const roster = net?.board.players || [];
-  const asked = roster.find((p) => p.ask === r);
+  const asked = roster.find((p) => p.team === net.me.team && p.ask === r);
   html(
     "team",
     net
-      ? button(
-          "mp-board",
-          (net.direct ? "DIRECT" : displayCode(net.code)) + "　•　" + roster.length + "/6　 CREW　 ESC",
-        )
+      ? button("mp-board", (match ? teams[match.team] + " TEAM" : net.direct ? "DIRECT" : displayCode(net.code)) +
+          "　•　" + roster.length + "/6　 CREW　 ESC")
       : "",
   );
   html("score", Math.ceil(s.hype) + (run && on ? " · −" + run.pressure.toFixed(1) + "/s" : ""));
@@ -1671,7 +1672,7 @@ function hud() {
           ? tag(
               a,
               3.35,
-              (r === i ? "YOU" : cleanName(roster.find((p) => p.role === i)?.name)) + " · " + roles[i],
+              (r === i ? "YOU" : cleanName(roster.find((p) => p.id === s.humans[i])?.name)) + " · " + roles[i],
               "player" + s.humans[i] + (r === i ? " me" : ""),
             )
           : lesson && r !== i
