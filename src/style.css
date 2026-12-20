@@ -2457,6 +2457,9 @@ h3 {
 #nav.enter button:nth-child(7) {
   animation-delay: 0.36s;
 }
+#nav.enter button:nth-child(8) {
+  animation-delay: 0.42s;
+}
 @keyframes slide {
   from {
     transform: translateX(-720px) skewX(-12deg);
@@ -2495,10 +2498,10 @@ h3 {
 }
 #wrap[data-page="title"] #nav {
   top: 330px;
-  gap: 10px;
+  gap: 7px;
 }
 #wrap[data-page="title"] #nav button {
-  padding: 8px 24px;
+  padding: 6px 24px;
 }
 
 .employee small {
@@ -2524,4 +2527,88 @@ h3 {
   left: auto;
   right: 60px;
   width: 470px;
+}
+
+/* Regissörens kort sitter bredvid studion. Bara den aktuella uppgiften är spelbar. */
+#lesson:empty,
+#ui.rehearsal > div:not(#clock, #lesson, #tags, #sales, #hype, #tv, #caption) {
+  display: none;
+}
+#ui.rehearsal #tv {
+  pointer-events: none;
+}
+#ui.rehearsal #caption {
+  bottom: 60px;
+  width: 735px;
+  white-space: normal;
+}
+#lesson {
+  top: 126px;
+  left: 30px;
+  width: 510px;
+  background: #ffebc9;
+  color: var(--b);
+  border: 6px solid var(--b);
+  border-radius: 12px;
+  box-shadow: 9px 10px #2b19118a;
+  overflow: hidden;
+  z-index: 4;
+}
+#lesson header {
+  display: flex;
+  justify-content: space-between;
+  letter-spacing: 3px;
+  color: var(--c);
+  background: #226e69;
+  padding: 13px 22px;
+  border-bottom: 8px solid var(--o);
+}
+#lesson header span {
+  color: #ffda7c;
+}
+.directions {
+  padding: 22px 24px 27px;
+}
+#lesson h2 {
+  font: italic 700 46px/1.1 Barlow;
+  color: var(--b);
+  margin-bottom: 10px;
+  letter-spacing: 0;
+}
+#lesson p {
+  font: 500 30px/1.25 Barlow;
+  margin-bottom: 20px;
+}
+#lesson b {
+  display: block;
+  color: #196660;
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+#lesson button,
+#lesson .standby {
+  width: 100%;
+  font-size: 26px;
+  margin-top: 9px;
+  color: var(--c);
+  background: var(--b);
+  border-left: 9px solid var(--o);
+  padding: 14px 10px;
+}
+#lesson button.yes,
+#lesson button:hover {
+  background: var(--y);
+  color: var(--b);
+}
+#lesson .retry {
+  color: #942816;
+  margin-bottom: 5px;
+}
+#lesson button.no {
+  background: #982d1b;
+}
+#lesson kbd {
+  background: #226e69;
+  color: white;
+  font-size: 22px;
 }

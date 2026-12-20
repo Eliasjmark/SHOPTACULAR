@@ -2,6 +2,14 @@
 
 **[▶ Spela senaste versionen](https://eliasjmark.github.io/SHOPTACULAR/)** · [Alla versioner](https://eliasjmark.github.io/SHOPTACULAR/docs/) · [Ladda ner v0.7.0 som ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.7.0/SHOPTACULAR-v0.7.0.zip)
 
+## Nytt i källbygget
+
+Välj **First Show** för att öva i garaget. Regissören ger dig en uppgift åt gången. Du spelar Host, säljer mixern för sammanlagt minst 500 dollar och byter till Cleanup när skummet hamnar i bild. Klockan väntar medan du läser. **Esc** öppnar pausmenyn. Du kan alltid hoppa direkt till **Career** eller spela om repetitionen. Den ger varken pengar eller stjärnor till karriären.
+
+Under en vanlig sändning visar **Sales Goal** hur mycket som saknas till en stjärna, även i tv-vyn. Nå målet senast i sista segmentet. På bossbanorna behöver laget dessutom minst 50 % av tittarna när tiden går ut. **Show Won** eller **Show Lost** visar vad som avgjorde.
+
+Kör `npm ci` och `npm run build` och öppna `dist/index.html` för att spela källbygget. Länkarna överst går till släppta versioner. Se [utvecklingsloggen](docs/PROGRESS.md).
+
 ## Vad är nytt i M3?
 
 [Spela v0.7.0](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.7.0/) · [Lyssna på rösterna](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.7.0/voices-sample.mp3) · [Se kontoret](docs/v0.7.0/contracts.jpg)

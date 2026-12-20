@@ -86,7 +86,7 @@ try {
     window.fakePad.buttons[13].pressed = true;
     pilot.advance(0);
   });
-  assert.match(await page.locator("#nav .sel").textContent(), /PLAY WITH FRIENDS/);
+  assert.match(await page.locator("#nav .sel").textContent(), /CAREER/);
   await page.evaluate(() => {
     window.fakePad.buttons[13].pressed = false;
     pilot.advance(0);

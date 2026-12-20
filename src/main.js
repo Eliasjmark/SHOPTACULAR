@@ -1,5 +1,7 @@
 import { studios, gates, meters } from "./network.js";
 import { showGoal, viewerPercent } from "./goals.js";
+import { Rehearsal } from "./rehearsal.js";
+import { cueCard } from "./cue-card.js";
 import { updates, honours } from "./bulletin.js";
 import { mixer, subtitle } from "./voices.js";
 import { themes } from "./mishaps.js";
@@ -23,6 +25,10 @@ import { Show, products, roles, names, cuts, sounds, crowd, callers, replies } f
 import { Career, levels, money, progress, bonusMet } from "./career.js";
 import { office } from "./office.js";
 const career = new Career();
+let newPlayer = !career.data.nights;
+try {
+  if (localStorage.getItem("channel34.rehearsed") === "yes") newPlayer = false;
+} catch {}
 let feedback = "",
   audioMark = 0,
   teaser = null;
@@ -394,14 +400,26 @@ function menu(next, sel = 0) {
   }
   if (next === "title") {
     if (fresh) fx.enter();
+    const lesson = ["FIRST SHOW", "rehearse", "Tutorial · Be the Host and sell on live TV"];
     items = [
+      ...(newPlayer ? [lesson] : []),
       ["CAREER", "guide", "Channel 34　•　" + career.total + " / 72 stars　•　" + money(career.data.cash)],
       ["PLAY WITH FRIENDS", "mp-door", "Online　•　1–6 players"],
       ["QUICK SHOW", "start", "Pilot episode  •  No career progress"],
       ["THE OFFICE", "staff"],
+      ...(!newPlayer ? [lesson] : []),
       ["HOW TO PLAY", "help"],
       ["SETTINGS", "settings"],
-      ["WATCH THE CREW", "auto", "Hands-off broadcast  •  All bots"],
+      ["WATCH THE CREW", "auto"],
+    ];
+  } else if (next === "pause" && game instanceof Rehearsal) {
+    title = "REHEARSAL PAUSED";
+    description = "NO TIMER　 /　 NO CAREER COST";
+    items = [
+      ["RESUME", "play"],
+      ["START OVER", "rehearse"],
+      ["SETTINGS", "settings"],
+      ["MAIN MENU", "title"],
     ];
   } else if (next === "pause") {
     title = "PAUSED";
@@ -457,6 +475,17 @@ function menu(next, sel = 0) {
     ];
     info =
       "<h2>STUDIO MONITOR</h2><p>Low turns off shadows. High renders the studio at full resolution.</p><p>Camera field marks the floor visible to the audience.</p><p>Retro TV adds a vignette and scan lines. Sound controls effects. Voices controls dialogue. M mutes music.</p><h2>SOUNDTRACK</h2><p>Menus · Shop-tacular!<br>Shows · Sändningen från 1974</p>";
+  } else if (next === "results" && game instanceof Rehearsal) {
+    title = "YOU DID IT!";
+    description = "REHEARSAL COMPLETE　 /　 NO CAREER COST";
+    panel = `<div id="verdict"><strong>★　${money(s.money)}</strong>
+      <b>Sales goal met · ${money(game.goals[0])} needed</b>
+      <div>${s.sent} blenders shipped · 1 perfect demo · 1 cleanup</div></div>`;
+    info = "<h2>FROM THE DIRECTOR</h2><p>You sold the blender, saved the picture and hit your goal. You’re ready for live TV!</p>" +
+      "<h2>YOUR NEXT SHOW</h2><p>You start as Host. Match each pitch to the product on TV. " +
+      (pad ? "LB and RB cycle through the full crew." : "Tab cycles through the full crew. Click a role to switch directly.") +
+      "</p><p>Only shipped orders earn sales. Reach the ★ goal by the end of the last segment to win. A bonus is optional.</p>";
+    items = [["CAREER", "guide"], ["REHEARSE AGAIN", "rehearse"], ["MAIN MENU", "title"]];
   } else if (next === "results") {
     const { won, stars, remaining, target, viewers } = showGoal(s, goals);
     title = won ? "SHOW WON!" : "SHOW LOST";
@@ -553,7 +582,7 @@ function menu(next, sel = 0) {
     else items.unshift(replay);
     items.push(["MAIN MENU", "title"]);
   }
-  if (next === "results") panel += honours(s, net?.board);
+  if (next === "results" && !(game instanceof Rehearsal)) panel += honours(s, net?.board);
   if (net && next === "results") {
     info += awards(net.board);
     items = net.host
@@ -695,12 +724,12 @@ function act(a) {
     menu("staff", position);
     return;
   }
-  if (["start", "auto", "careerStart", "replay"].includes(a)) {
+  if (["start", "auto", "careerStart", "replay", "rehearse"].includes(a)) {
     if (a === "replay") {
       career.data.selected = game.s.level;
       career.save();
     }
-    game = new Show(
+    game = a === "rehearse" ? new Rehearsal() : new Show(
       a === "auto",
       test ? 1 : undefined,
       a === "careerStart" || a === "replay" ? career.start() : null,
@@ -762,6 +791,7 @@ function act(a) {
   }
   if (screen !== "play") return;
   const s = game.s;
+  if (game instanceof Rehearsal && a === "tv") return;
   if (a === "use" && pad && s.phase === "prep" && s.ready && s.role === 0) a = "skip";
   if (a === "tv") {
     opts.full = !opts.full;
@@ -818,6 +848,10 @@ function key(k) {
     return;
   }
   const s = game.s;
+  if (game instanceof Rehearsal && (k === "Tab" || k === "[")) {
+    if (game.nextRole !== undefined) act("role" + game.nextRole);
+    return;
+  }
   if (net && (k === "Tab" || k === "[")) {
     for (let n = 1; n < 8; n++) {
       const i = (s.role + (k === "[" ? 7 : 1) * n) % 8;
@@ -981,18 +1015,23 @@ function hud() {
     on = game.live,
     pre = s.phase === "prep",
     k = pad ? "A" : "E";
+  const lesson = game instanceof Rehearsal;
+  $("ui").classList.toggle("rehearsal", lesson);
+  html("lesson", lesson ? cueCard(game, pad, button) : "");
   html(
     "clock",
-    "<b>" +
-      (on ? "● LIVE" : s.black ? "OFF AIR" : pre ? "PREP" : "AD BREAK") +
-      "</b><i>" +
-      time(s.black || s.left) +
-      "</i><span>SEGMENT " +
-      (s.index + 1) +
-      " / " +
-      s.ids.length +
-      "</span>" +
-      button("escape", net ? "☰" : "Ⅱ"),
+    lesson
+      ? "<b>REHEARSAL</b><i>YOU · " + roles[r] + "</i>" + button("escape", pad ? "MENU" : "Ⅱ ESC")
+      : "<b>" +
+        (on ? "● LIVE" : s.black ? "OFF AIR" : pre ? "PREP" : "AD BREAK") +
+        "</b><i>" +
+        time(s.black || s.left) +
+        "</i><span>SEGMENT " +
+        (s.index + 1) +
+        " / " +
+        s.ids.length +
+        "</span>" +
+        button("escape", net ? "☰" : "Ⅱ"),
   );
   const roster = net?.board.players || [];
   const asked = roster.find((p) => p.ask === r);
@@ -1042,7 +1081,7 @@ function hud() {
     ${s.orders} orders · ${s.calls} calls waiting`);
   html(
     "roles",
-    roles
+    lesson ? "" : roles
       .map((role, i) =>
         button(
           "role" + i,
@@ -1055,7 +1094,7 @@ function hud() {
   );
   // Larmet ligger kvar även när någon annan utför en handling på samma bildruta.
   voice.tick(s, opts);
-  const crash = on && s.burst != null && s.time - s.burst < 4.6;
+  const crash = !lesson && on && s.burst != null && s.time - s.burst < 4.6;
   const lines = s.pending.length,
     oldest = lines ? Math.max(0, Math.ceil(s.pending[0].due - s.time)) : 0;
   const activeJob = s.rush && jobs[s.rush.id];
@@ -1300,7 +1339,7 @@ function hud() {
         ? "<p>Ready · Waiting for room host</p>"
         : button("skip", "GO LIVE", pad ? "↑" : "ENTER", "yes")
       : "<p>Preparing " + p.name + "…</p>";
-  html("choices", "<label>" + label + "</label>" + body);
+  html("choices", lesson ? "" : "<label>" + label + "</label>" + body);
   const actor = s.crew[r],
     hands = mobile.includes(r);
   html(
@@ -1359,7 +1398,7 @@ function hud() {
   const reports = updates(game, opts.full);
   html("station", on || s.boss ? meters(s) : "");
   html("reports", reports);
-  html("director", reports && !opts.full && s.role !== 0 ? "" : director);
+  html("director", lesson || (reports && !opts.full && s.role !== 0) ? "" : director);
   $("ui").classList.toggle("news", !!reports);
   $("ui").classList.toggle("editor", s.role === 0 && !!director);
 
@@ -1412,7 +1451,9 @@ function hud() {
               (r === i ? "YOU" : cleanName(roster.find((p) => p.role === i)?.name)) + " · " + roles[i],
               "player" + s.humans[i] + (r === i ? " me" : ""),
             )
-          : tag(a, 3.35, (r === i ? "P1" : "BOT") + " · " + roles[i], r === i ? "me" : ""),
+          : lesson && r !== i
+            ? ""
+            : tag(a, 3.35, (r === i ? "YOU" : "BOT") + " · " + roles[i], r === i ? "me" : ""),
     )
     .join("");
 
@@ -1477,6 +1518,12 @@ function update(dt) {
     }
     if (game.s.phase === "done") {
       jingle();
+      if (game instanceof Rehearsal) {
+        newPlayer = false;
+        try {
+          localStorage.setItem("channel34.rehearsed", "yes");
+        } catch {}
+      }
       if (!net) career.finish(game.s);
       menu("results");
       return;

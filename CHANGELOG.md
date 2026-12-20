@@ -2,6 +2,11 @@
 
 ## Kommande
 
+**Första sändningen**
+
+- First Show låter dig öva i garaget med regissören. Välj replik, tajma närbilden, städa i bild och avslöja priset. Ingen tidspress eller påverkan på din karriär.
+- Mål och mätare följer laget genom sändningen. Resultatet visar seger eller förlust med förklaring, även när MegaMart tar hem tittarkampen.
+
 **ElevenLabs-röster**
 
 - Alla Kokoro-klipp är ersatta med 646 nya engelska klipp från ElevenLabs Eleven v4. Varje karaktär har en egen röst, totalt 19: programledaren, lagerchefen, regissören, kylskåpet, polisen, MegaMart, Royal Hotel, sex personer på första raden och sex kunder i telefon.
