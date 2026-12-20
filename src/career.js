@@ -1,4 +1,5 @@
-import { gates, sponsors, suppliers, sponsorMet, wonShow } from "./network.js";
+import { gates, sponsors, suppliers, sponsorMet } from "./network.js";
+import { audienceMet } from "./goals.js";
 import { leaderboard } from "./live.js";
 import data from "./show.json" with { type: "json" };
 export const { products, roles, levels, staff } = data;
@@ -204,7 +205,7 @@ export class Career {
     }
     c.cash += profit;
     c.nights++;
-    if (wonShow(s)) c.best[n] = Math.max(prev, Math.round(s.money));
+    if (audienceMet(s)) c.best[n] = Math.max(prev, Math.round(s.money));
     for (const [j, id] of s.ids.entries())
       if (s.by[j] > 0) {
         c.mastery[id]++;

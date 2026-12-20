@@ -35,11 +35,15 @@ try {
   await click("guide");
   await click("careerStart");
   await step(12);
+  const meter = p.locator('#sales [role="progressbar"]');
+  assert.equal(await meter.getAttribute("aria-valuemax"), "10500");
+  assert.equal(await meter.getAttribute("aria-valuenow"), "0");
   await key("Enter");
   await step(0.15);
   await key("v");
   await step(0.05);
   await shot("garage");
+  assert(await meter.isVisible());
   await p.evaluate(() => {
     pilot.act("title");
     pilot.career.data.best.fill(100000);
@@ -63,6 +67,25 @@ try {
   });
   await shot("duel");
   assert.ok(await p.evaluate(() => pilot.game.s.boss && pilot.game.s.crateEvent?.fake));
+  await p.evaluate(() => {
+    Object.assign(pilot.game.s, { phase: "break", money: 32000, by: [12000, 11500, 8500], share: 49.999 });
+    pilot.advance(0);
+  });
+  assert.match(await p.locator("#sales").innerText(), /Need 50%/);
+  assert.match(await p.locator(".duel").innerText(), /49.9%/);
+  await p.evaluate(() => {
+    pilot.game.s.phase = "done";
+    pilot.advance(0);
+  });
+  assert.equal(await p.locator("h1").innerText(), "SHOW LOST");
+  assert.match(await p.locator("#verdict").innerText(), /goal met.*49.9%.*need 50%/s);
+  await shot("lost-duel");
+  await key("Enter");
+  await p.evaluate(() => {
+    Object.assign(pilot.game.s, { phase: "done", money: pilot.game.goals[0] - 123, share: 52 });
+    pilot.advance(0);
+  });
+  assert.match(await p.locator("#verdict").innerText(), /\$123 short/);
   await p.evaluate(() => {
     pilot.act("title");
     pilot.act("start");

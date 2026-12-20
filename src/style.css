@@ -365,19 +365,51 @@ h3 {
   display: none;
 }
 #sales {
-  top: 22px;
-  right: 34px;
-  text-align: right;
-  font-size: 21px;
-  letter-spacing: 1px;
-  text-shadow: 2px 2px var(--b);
+  top: 20px;
+  right: 32px;
+  width: 430px;
+  z-index: 4;
+  background: #2e1a13f2;
+  border-left: 9px solid var(--y);
+  border-radius: 5px;
+  padding: 9px 18px 10px;
+  font-size: 20px;
+}
+#sales header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 23px;
+  color: var(--y);
+}
+#sales header span {
+  color: var(--c);
 }
 #sales strong {
   display: block;
-  font-size: 52px;
+  font-size: 43px;
   color: var(--y);
   font-style: italic;
   line-height: 1.05;
+}
+#sales strong i {
+  color: var(--c);
+  font-size: 32px;
+}
+#sales [role="progressbar"] {
+  background: #76513a;
+  margin: 5px 0;
+  height: 12px;
+}
+#sales [role="progressbar"] i {
+  display: block;
+  background: repeating-linear-gradient(-50deg, var(--o) 0 14px, var(--y) 14px 28px);
+  height: 100%;
+}
+#ui.tvonly #sales {
+  display: block;
+  z-index: 6;
+  right: auto;
+  left: 32px;
 }
 #msg {
   left: 50%;
@@ -587,7 +619,7 @@ h3 {
   color: var(--b);
   font-size: 21px;
 }
-#ui.tvonly > div:not(#tv) {
+#ui.tvonly > div:not(#tv, #sales) {
   display: none;
 }
 #tv.big #lower {
@@ -602,15 +634,6 @@ h3 {
   background: var(--t);
   color: var(--c);
   padding: 10px 24px;
-}
-#tv.big:after {
-  content: "CHANNEL 34  •  LATE NIGHT DEALS";
-  position: absolute;
-  top: 50px;
-  left: 45px;
-  color: var(--c);
-  text-shadow: 2px 2px var(--b);
-  letter-spacing: 3px;
 }
 #choices button:disabled {
   opacity: 0.94;
@@ -1556,7 +1579,7 @@ h3 {
 }
 #tv.big #finder b {
   font-size: 27px;
-  top: 48px;
+  top: 178px;
   left: 65px;
 }
 #tv.big #finder i {
@@ -1602,9 +1625,6 @@ h3 {
   padding-block: 11px;
 }
 
-#tv.lens.big:after {
-  display: none;
-}
 #tv.lens #finder i {
   inset: 15% 6% 18%;
   clip-path: none;
@@ -1885,6 +1905,28 @@ h3 {
   background: #af271b;
   color: #fff4d0;
   border: 2px solid #ffc651;
+}
+#verdict {
+  position: absolute;
+  top: 230px;
+  left: 110px;
+  width: 705px;
+  font-size: 27px;
+}
+#verdict strong {
+  font-size: 70px;
+  color: var(--y);
+}
+#verdict b {
+  display: block;
+  background: #226e69;
+  padding: 9px 16px;
+  margin: 6px 0 9px;
+  border-radius: 4px;
+  font-size: 30px;
+}
+#verdict b.lost {
+  background: #a4301c;
 }
 #honours {
   position: absolute;
@@ -2477,8 +2519,9 @@ h3 {
 }
 #ui.tvonly #station:not(:empty) {
   display: block;
+  z-index: 6;
   bottom: 250px;
   left: auto;
   right: 60px;
-  width: 391px;
+  width: 470px;
 }

@@ -4,10 +4,25 @@ import { Room } from "./src/room.js";
 import { order } from "./src/dispatch.js";
 import { tickLive } from "./src/live.js";
 import { channelTick } from "./src/network.js";
+import { showGoal, viewerPercent } from "./src/goals.js";
 import assert from "node:assert/strict";
 const memory = { getItem() {}, setItem() {} };
 const c = new Career(memory);
 assert.equal(levels.length, 24);
+for (const { goals, boss } of levels) {
+  const check = (money, share = 50) => showGoal({ money, share, boss }, goals);
+  assert.equal(check(0).percent, 0);
+  assert.equal(check(goals[0] - 0.51).remaining, 1);
+  assert.equal(check(goals[0] - 0.51).won, false);
+  assert.equal(check(goals[0] - 0.5).won, true);
+  goals.forEach((value, i) => {
+    assert.equal(check(value).stars, i + 1);
+    assert.equal(check(value).percent, 100);
+    assert.equal(check(value, 49.999).stars, boss ? 0 : i + 1);
+  });
+}
+assert.equal(viewerPercent({ share: 49.999 }), 49.9);
+assert.equal(showGoal({ money: 14999 }, new Show().goals).won, false);
 assert(!c.deal("supplier", 2));
 for (let i = 0; i < 8; i++) c.data.best[i] = levels[i].goals[i === 0 ? 0 : 1];
 assert.equal(c.total, 15);
