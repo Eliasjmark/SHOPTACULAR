@@ -4,6 +4,8 @@ Arbetet utgår från `main` vid `d716431` (v0.7.0 med ElevenLabs). Funktionerna 
 
 ## Klart
 
+- **codex/show-speed** – Valbart tempo i Career och Quick Show för en spelare. Hastigheten visas vid klockan, kan ändras i pausmenyn och sparas lokalt. `test-speed.js` jämför kompletta premiärer och kontrollerar att rekordlägena behåller sin klocka.
+
 - **codex/steady-controls** – Tid, varning och NOW! uppdateras utan att byta ut knapparna. Före rättningen missades tre av tre repliker och tre av tre pausklick vid sekundskiftet. Samma sex klick gick igenom efteråt. `test-rehearsal.js` täcker även ett klick som går över till nästa replik och därför ska ignoreras.
 
 - **codex/score-sync** – Behåll exakta resultatvärden i nätpaketen. Kontrollera båda spelarnas besked i The Garage Takeover när laget nått säljmålet och fått 49,9999 % av tittarna. Samma förlust ska synas hos värd och gäst och ingen stjärna ska sparas.
@@ -55,4 +57,5 @@ Arbetet utgår från `main` vid `d716431` (v0.7.0 med ElevenLabs). Funktionerna 
 | [12](https://github.com/Eliasjmark/SHOPTACULAR/pull/12) | Telethon med vänner | Samma lagtid i alla fönster |
 | [13](https://github.com/Eliasjmark/SHOPTACULAR/pull/13) | Rollkort | Ny instruktion efter rollbyte |
 | [14](https://github.com/Eliasjmark/SHOPTACULAR/pull/14) | Gemensamt resultat | Samma besked på båda sidor om en målgräns |
-| `codex/steady-controls` | Klick under nedräkning | Paus, rätt och fel svar, NOW! samt ny fråga |
+| [15](https://github.com/Eliasjmark/SHOPTACULAR/pull/15) | Klick under nedräkning | Paus, rätt och fel svar, NOW! samt ny fråga |
+| `codex/show-speed` | Lästid | Byt hastighet i paus, ladda om och prova en annan spelform |
