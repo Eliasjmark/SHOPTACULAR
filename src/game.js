@@ -157,7 +157,10 @@ export class Show {
     return this.s.career ? this.level.goals : [15000, 20000, 25000];
   }
   get canChooseTheme() {
-    return !this.s.career;
+    return !this.s.career && !this.s.telethon;
+  }
+  get segment() {
+    return this.s.telethon?.segment ?? this.s.index + 1;
   }
   get events() {
     return this.s.career ? this.level.events : [];

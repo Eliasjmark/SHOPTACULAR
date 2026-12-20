@@ -220,6 +220,46 @@ try {
   );
   await click(host, "again");
   await wait(rejoin, () => pilot.screen === "lobby");
+  // Samma sex anslutningar byter till överlevnadsläget.
+  const team = [rejoin, ...guests.slice(1)];
+  await click(host, "mode");
+  await click(host, "mode");
+  await Promise.all(team.map((p) => wait(p, () => pilot.online.board.mode === "TELETHON")));
+  await shot(host, "telethon-lobby");
+  await Promise.all(team.map((p) => click(p, "ready")));
+  await wait(host, () => pilot.online.board.players.every((p) => p.ready));
+  await click(host, "begin");
+  await Promise.all(team.map((p) => wait(p, () => pilot.screen === "play" && !!pilot.game.s.telethon)));
+  await host.evaluate(() => {
+    const r = pilot.online.room;
+    r.game.s.stock = 2;
+    r.game.s.ready = true;
+    r.command(0, "skip");
+    for (let i = 0; i < 180; i++) r.tick();
+    r.game.s.left = 1 / 30;
+    r.tick();
+    pilot.online.publish();
+  });
+  await wait(rejoin, () => pilot.game.segment === 2);
+  await rejoin.evaluate(() => pilot.advance(0));
+  assert.match(await rejoin.locator("#sales").innerText(), /TELETHON/);
+  assert.doesNotMatch(await rejoin.locator("#clock").innerText(), /\/ 3/);
+  await host.keyboard.press("Escape");
+  await click(host, "confirmEnd");
+  await click(host, "stay");
+  assert.equal(await host.evaluate(() => pilot.online.board.phase), "show");
+  await click(host, "confirmEnd");
+  await click(host, "signOff");
+  await Promise.all([host, ...team].map((p) => wait(p, () => pilot.screen === "results")));
+  await shot(host, "telethon-team");
+  const times = await Promise.all([host, ...team].map((p) => p.locator("#verdict").innerText()));
+  assert.equal(new Set(times).size, 1);
+  assert.match(times[0], /Team time/);
+  for (const p of [host, rejoin])
+    assert.equal(await p.evaluate(() => localStorage.getItem("channel34.telethon.v1")), null);
+  console.log("Telethon • alla sex fick samma tid och kunde återvända till rummet utan att skriva solorekord");
+  await click(host, "again");
+  await wait(rejoin, () => pilot.screen === "lobby");
   await click(host, "confirm");
   await click(host, "leave");
   await wait(rejoin, () => pilot.screen === "door");

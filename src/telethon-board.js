@@ -36,14 +36,19 @@ export function telethonPause(s, best) {
 
 export function telethonResult(s, best, record) {
   const run = s.telethon;
-  const reason = run.signedOff ? "You signed off with " + Math.ceil(s.hype) + " hype." : "Hype hit zero in segment " + run.segment + ".";
+  const reason = run.signedOff
+    ? (best ? "You" : "The team") + " signed off with " + Math.ceil(s.hype) + " hype."
+    : "Hype hit zero in segment " + run.segment + ".";
+  const result = best
+    ? (record ? "New personal best!" : "Best time · " + airTime(best.seconds)) + "　/　" + best.status
+    : "Team time　/　Solo records unchanged";
   const tip = s.cancelled
     ? "Help Loader ship waiting orders. Ship " + batch + " packages for up to " + reward + " hype."
     : "Demo at NOW! and save your Crowd break for when hype runs low.";
   return {
     panel: `<div id="verdict"><strong>${airTime(run.air)} LIVE</strong>
       <b class="${run.signedOff ? "won" : "lost"}">${reason}</b>
-      <div>${record ? "New personal best!" : "Best time · " + airTime(best.seconds)}　/　${best.status}</div></div>`,
+      <div>${result}</div></div>`,
     info: `<h2>TELETHON TOTALS</h2>
       <p><b>${money(s.money)}</b> in sales · ${s.sent} shipped · ${s.cancelled} cancelled</p>
       <p><b>${s.good}</b> great pitches · ${s.wows} demos · ${s.cleaned} cleanups</p>

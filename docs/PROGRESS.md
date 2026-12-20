@@ -4,6 +4,8 @@ Arbetet utgår från `main` vid `d716431` (v0.7.0 med ElevenLabs). Funktionerna 
 
 ## Klart
 
+- **codex/telethon-room** – Telethon i vänrum för en till sex spelare. Roterande Host byter vid varje ny produkt. Värden kan bekräfta ett gemensamt avslut utan att stänga rummet. Resultat och sparningar skiljer på lag och solo.
+
 - **codex/telethon** – Obegränsad solosändning med stigande hypetapp, leveransbonus, Sign Off och eget lokalt tidsrekord. `test-telethon.js` kontrollerar 60 produktbyten, försäljning, tid, avbrott, lagring och omspel. Tolv simulerade starter per spelstil gav i snitt 1 min 14 s utan knapptryck, 3 min 48 s med varannan replik, 6 min 42 s med alla repliker och 10 min 5 s med demonstrationer och publikpauser dessutom.
 
 - **codex/price-cues** – Tre skilda priser i varje prisfråga, med ett entydigt rätt svar. Vid kontroll av 365 dygn från 20 december 2026 hade 22 dagar dubbletter före rättningen. `test-daily.js` jämför knappar, repliknycklar och poäng även när alla tre produkterna har samma pris och när programmet innehåller fyra produkter.
@@ -27,5 +29,5 @@ Arbetet utgår från `main` vid `d716431` (v0.7.0 med ElevenLabs). Funktionerna 
 ## Härnäst
 
 1. Provspela med ovana spelare. Be dem förklara sin roll, första handlingen, vad som ger pengar och när banan är klar utan hjälp av testledaren.
-2. Granska [mål och resultat](https://github.com/Eliasjmark/SHOPTACULAR/pull/4), [repetitionen](https://github.com/Eliasjmark/SHOPTACULAR/pull/5), [premiären](https://github.com/Eliasjmark/SHOPTACULAR/pull/6), [Daily Show](https://github.com/Eliasjmark/SHOPTACULAR/pull/7), [snabbstart](https://github.com/Eliasjmark/SHOPTACULAR/pull/8), [lagerhjälpen](https://github.com/Eliasjmark/SHOPTACULAR/pull/9), [prisfrågan](https://github.com/Eliasjmark/SHOPTACULAR/pull/10) och `codex/telethon`. Varje gren bygger på föregående. Kontrollera basgrenen efter respektive sammanfogning.
-3. I M4 återstår bland annat Telethon med vänner, Versus och garderob. En topplista för olika datorer skulle behöva gemensam lagring och ett separat beslut om vad som ska skickas.
+2. Granska [mål och resultat](https://github.com/Eliasjmark/SHOPTACULAR/pull/4), [repetitionen](https://github.com/Eliasjmark/SHOPTACULAR/pull/5), [premiären](https://github.com/Eliasjmark/SHOPTACULAR/pull/6), [Daily Show](https://github.com/Eliasjmark/SHOPTACULAR/pull/7), [snabbstart](https://github.com/Eliasjmark/SHOPTACULAR/pull/8), [lagerhjälpen](https://github.com/Eliasjmark/SHOPTACULAR/pull/9), [prisfrågan](https://github.com/Eliasjmark/SHOPTACULAR/pull/10), [Telethon](https://github.com/Eliasjmark/SHOPTACULAR/pull/11) och `codex/telethon-room`. Varje gren bygger på föregående. Kontrollera basgrenen efter respektive sammanfogning.
+3. I M4 återstår bland annat Versus och garderob. En topplista för olika datorer skulle behöva gemensam lagring och ett separat beslut om vad som ska skickas.

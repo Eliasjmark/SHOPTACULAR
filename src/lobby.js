@@ -25,6 +25,7 @@ export function board(net, confirm) {
   const b = net.board,
     me = net.me,
     live = b.phase === "show",
+    marathon = b.mode === "TELETHON",
     all = b.players.every((p) => p.ready);
   const slots = Array.from({ length: 6 }, (_, id) => {
     const p = b.players.find((q) => q.id === id);
@@ -74,7 +75,11 @@ export function board(net, confirm) {
   const show =
     b.mode === "CAREER"
       ? cleanName(b.players[0].name) + "’s save　/　" + levels[b.level].name
-      : "Quick show　/　No save";
+      : marathon ? "Telethon　/　Keep hype above zero" : "Quick show　/　No save";
+  const endShow = confirm === "confirmEnd" && net.host && live && marathon;
+  const mode = live && marathon && net.host
+    ? btn("confirmEnd", "SIGN OFF", "", !net.game.s.telethon.air)
+    : btn("mode", b.mode + (!live && net.host ? "　›" : ""), "", live || !net.host);
   const primary = live
     ? btn("resume", "BACK TO SHOW ▶", "gold")
     : net.host
@@ -101,12 +106,12 @@ export function board(net, confirm) {
  <div class="roomBar">${
    confirm
      ? "<b>" +
-       (net.host ? "End the room for everyone?" : "Leave this room?") +
+       (endShow ? "End the broadcast for the whole team?" : net.host ? "End the room for everyone?" : "Leave this room?") +
        "</b>" +
        btn("stay", "CANCEL") +
-       btn("leave", net.host ? "CLOSE ROOM" : "LEAVE ROOM", "danger")
+       (endShow ? btn("signOff", "SIGN OFF", "danger") : btn("leave", net.host ? "CLOSE ROOM" : "LEAVE ROOM", "danger"))
      : btn("confirm", net.host ? "CLOSE ROOM" : "LEAVE") +
-       btn("mode", b.mode, "", live || !net.host) +
+       mode +
        btn(
          "rotate",
          "ROTATING HOST　" + (b.rotating ? "ON" : "OFF"),
@@ -117,8 +122,8 @@ export function board(net, confirm) {
        b.players.length +
        (b.players.length === 1 ? " player" : " players") +
        "　·　" +
-       (live ? net.game.s.ids.length : b.players.length >= 4 ? 4 : 3) +
-       " products</small></div>" +
+       (marathon ? "Endless" : (live ? net.game.s.ids.length : b.players.length >= 4 ? 4 : 3) + " products") +
+       "</small></div>" +
        primary
  }</div>`;
 }
