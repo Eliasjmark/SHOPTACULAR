@@ -1,5 +1,7 @@
 import { sets } from "./sets.js";
 import { makeProducts } from "./props.js";
+import { dresser } from "./costume.js";
+import { fittingStage } from "./fitting-stage.js";
 import * as THREE from "../lib/three.module.js";
 export function studio() {
   const STYLE = "C";
@@ -203,102 +205,7 @@ export function studio() {
   M(new THREE.BoxGeometry(3.4, 0.08, 1.25), mat(PAL.counterStripe), 0.6, 1.44, 0.5);
 
   // ---------- Figurer ----------
-  function person(o) {
-    const g = new THREE.Group();
-    const skin = mat(o.skin),
-      shirt = mat(o.shirt),
-      pants = mat(o.pants ?? PAL.pants),
-      hairM = mat(o.hair),
-      shoe = mat(PAL.dark);
-    const body = new THREE.Group();
-    body.position.y = 0.62;
-    g.add(body);
-    g.userData.body = body;
-    M(new THREE.CapsuleGeometry(0.34, 0.42, 6, 16), shirt, 0, 0.42, 0, body);
-    if (o.tie) M(new THREE.BoxGeometry(0.1, 0.36, 0.05), mat(o.tie), 0, 0.5, 0.33, body, { noLine: true });
-    // Huvud
-    const head = new THREE.Group();
-    head.position.y = 1.2;
-    body.add(head);
-    g.userData.head = head;
-    M(new THREE.SphereGeometry(0.44, 28, 20), skin, 0, 0, 0, head);
-    const eyeW = mat(0xffffff, { basic: STYLE !== "B" }),
-      pupil = mat(0x1a1a22, { basic: true });
-    for (const s of [-1, 1]) {
-      M(
-        new THREE.SphereGeometry(0.021, 7, 5),
-        mat(0xfffcdd, { basic: true }),
-        s * 0.16 - 0.017,
-        0.105,
-        0.524,
-        head,
-      );
-      const e = M(
-        new THREE.SphereGeometry(o.bigEyes ? 0.13 : 0.1, 16, 12),
-        eyeW,
-        s * 0.16,
-        0.08,
-        0.36,
-        head,
-        { noLine: true },
-      );
-      M(
-        new THREE.SphereGeometry(o.bigEyes ? 0.065 : 0.055, 12, 10),
-        pupil,
-        s * 0.16 + (o.look ?? 0) * 0.03,
-        0.08,
-        0.47,
-        head,
-        { noLine: true },
-      );
-      M(
-        new THREE.BoxGeometry(0.17, 0.035, 0.04),
-        mat(o.hair, { basic: true }),
-        s * 0.16,
-        0.27 + (o.brow ?? 0) * s * 0.03,
-        0.4,
-        head,
-        { noLine: true },
-      );
-    }
-    M(
-      new THREE.SphereGeometry(0.06, 10, 8),
-      mat(new THREE.Color(o.skin).multiplyScalar(0.92)),
-      0,
-      -0.04,
-      0.44,
-      head,
-      { noLine: true },
-    );
-    // Mun
-    if (o.mouth === "O")
-      M(new THREE.SphereGeometry(0.08, 12, 10), mat(0x5a1a22, { basic: true }), 0, -0.2, 0.39, head, {
-        noLine: true,
-      });
-    else {
-      const m = M(
-        new THREE.TorusGeometry(0.11, 0.028, 8, 16, Math.PI),
-        mat(0x5a1a22, { basic: true }),
-        0,
-        -0.15,
-        0.4,
-        head,
-        { noLine: true },
-      );
-      m.rotation.z = Math.PI;
-      if (o.mouth === "grin")
-        M(
-          new THREE.CircleGeometry(0.105, 16, 0, Math.PI),
-          mat(0xffffff, { basic: true }),
-          0,
-          -0.155,
-          0.405,
-          head,
-          { noLine: true },
-        ).rotation.z = Math.PI;
-    }
-    // Hår
-    const hs = o.hairStyle ?? "cap";
+  function haircut(head, hs, hairM) {
     if (hs === "cap") {
       const h = M(
         new THREE.SphereGeometry(0.46, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.45),
@@ -337,6 +244,109 @@ export function studio() {
       const a = M(new THREE.SphereGeometry(0.58, 20, 16), hairM, 0, 0.18, -0.12, head);
       a.scale.set(1, 0.85, 0.95);
     }
+  }
+  function person(o) {
+    const g = new THREE.Group();
+    const skin = mat(o.skin),
+      shirt = mat(o.shirt),
+      pants = mat(o.pants ?? PAL.pants),
+      hairM = mat(o.hair),
+      brows = mat(o.hair, { basic: true }),
+      nose = mat(new THREE.Color(o.skin).multiplyScalar(0.92)),
+      shoe = mat(PAL.dark);
+    const originals = [];
+    g.userData.outfit = { skin, shirt, pants, shoe, brows, nose, originals };
+    const body = new THREE.Group();
+    body.position.y = 0.62;
+    g.add(body);
+    g.userData.body = body;
+    M(new THREE.CapsuleGeometry(0.34, 0.42, 6, 16), shirt, 0, 0.42, 0, body);
+    if (o.tie) originals.push(M(new THREE.BoxGeometry(0.1, 0.36, 0.05), mat(o.tie), 0, 0.5, 0.33, body));
+    // Huvud
+    const head = new THREE.Group();
+    head.position.y = 1.2;
+    body.add(head);
+    g.userData.head = head;
+    M(new THREE.SphereGeometry(0.44, 28, 20), skin, 0, 0, 0, head);
+    const eyeW = mat(0xffffff, { basic: STYLE !== "B" }),
+      pupil = mat(0x1a1a22, { basic: true });
+    for (const s of [-1, 1]) {
+      M(
+        new THREE.SphereGeometry(0.021, 7, 5),
+        mat(0xfffcdd, { basic: true }),
+        s * 0.16 - 0.017,
+        0.105,
+        0.524,
+        head,
+      );
+      const e = M(
+        new THREE.SphereGeometry(o.bigEyes ? 0.13 : 0.1, 16, 12),
+        eyeW,
+        s * 0.16,
+        0.08,
+        0.36,
+        head,
+        { noLine: true },
+      );
+      M(
+        new THREE.SphereGeometry(o.bigEyes ? 0.065 : 0.055, 12, 10),
+        pupil,
+        s * 0.16 + (o.look ?? 0) * 0.03,
+        0.08,
+        0.47,
+        head,
+        { noLine: true },
+      );
+      M(
+        new THREE.BoxGeometry(0.17, 0.035, 0.04),
+        brows,
+        s * 0.16,
+        0.27 + (o.brow ?? 0) * s * 0.03,
+        0.4,
+        head,
+        { noLine: true },
+      );
+    }
+    M(
+      new THREE.SphereGeometry(0.06, 10, 8),
+      nose,
+      0,
+      -0.04,
+      0.44,
+      head,
+      { noLine: true },
+    );
+    // Mun
+    if (o.mouth === "O")
+      M(new THREE.SphereGeometry(0.08, 12, 10), mat(0x5a1a22, { basic: true }), 0, -0.2, 0.39, head, {
+        noLine: true,
+      });
+    else {
+      const m = M(
+        new THREE.TorusGeometry(0.11, 0.028, 8, 16, Math.PI),
+        mat(0x5a1a22, { basic: true }),
+        0,
+        -0.15,
+        0.4,
+        head,
+        { noLine: true },
+      );
+      m.rotation.z = Math.PI;
+      if (o.mouth === "grin")
+        M(
+          new THREE.CircleGeometry(0.105, 16, 0, Math.PI),
+          mat(0xffffff, { basic: true }),
+          0,
+          -0.155,
+          0.405,
+          head,
+          { noLine: true },
+        ).rotation.z = Math.PI;
+    }
+    const hair = new THREE.Group();
+    head.add(hair);
+    haircut(hair, o.hairStyle ?? "cap", hairM);
+    originals.push(hair);
     if (o.headset) {
       const hs2 = M(new THREE.TorusGeometry(0.47, 0.03, 8, 24, Math.PI), mat(PAL.dark), 0, 0.03, 0, head, {
         noLine: true,
@@ -348,13 +358,16 @@ export function studio() {
       }).rotation.x = 1.0;
     }
     if (o.cap) {
+      const cap = new THREE.Group();
+      head.add(cap);
+      g.userData.outfit.cap = cap;
       M(
         new THREE.SphereGeometry(0.47, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.4),
         mat(o.cap),
         0,
         0.05,
         0,
-        head,
+        cap,
       );
       M(
         new THREE.CylinderGeometry(0.3, 0.3, 0.04, 20, 1, false, -Math.PI / 2, Math.PI),
@@ -362,7 +375,7 @@ export function studio() {
         0,
         0.12,
         0.3,
-        head,
+        cap,
       );
     }
     // Armar och ben (leder som grupper)
@@ -1028,6 +1041,7 @@ export function studio() {
     );
     stache.scale.set(1.25, 0.44, 0.55);
     stache.rotation.z = -k * 0.25;
+    host.userData.outfit.originals.push(lapel, stache);
   }
   const ring = M(new THREE.RingGeometry(0.72, 0.81, 32), mat(0xffed81, { basic: true }), 0, 0, 0, scene, {
     cast: false,
@@ -1063,6 +1077,15 @@ export function studio() {
   const extras = makeProducts(scene, M, mat, C2);
   const models = [blender, toaster, robo, ...extras.models];
   const model = [host, loader, prop, bot, op, runner, director, cohost];
+  const wear = model.map((p) => dresser(p, M, mat, haircut));
+  let preview;
+  function fitting(canvas, look, turn, time) {
+    if (!preview) {
+      const actor = person({ skin: PAL.skin[0], shirt: PAL.shirts[0], hair: PAL.hair[3], mouth: "grin", brow: 1 });
+      preview = fittingStage(renderer, actor, dresser(actor, M, mat, haircut));
+    }
+    preview(canvas, look, turn, time);
+  }
   const crate = parcel.clone();
   oops.add(crate);
   crate.position.set(0, 0.92, 0);
@@ -1401,7 +1424,7 @@ export function studio() {
     return [(v.x + 1) * 960, (1 - v.y) * 540];
   }
   const drawSet = sets(scene, M, mat, person, PAL, signTex);
-  function draw(game, opts) {
+  function draw(game, opts, looks) {
     const { s, shot } = game,
       t = s.time;
     const scale = opts.quality === 0 ? 0.55 : opts.quality === 1 ? 0.8 : 1;
@@ -1525,6 +1548,7 @@ export function studio() {
         c = Math.sin(t * 13 + i),
         walk = a.walk ? (a.stride && game.human(i) ? Math.sin(a.stride) : c) : 0;
       p.visible = game.staffed(i);
+      wear[i](looks?.[i] ?? null);
       shadows[i].visible = p.visible;
       shadows[i].position.set(a.x, ground(a.x, a.z) + 0.012, a.z);
       const pace = a.walk ? Math.min(1, Math.hypot(a.dx || 0, a.dz || 0) / 8) : 0;
@@ -1769,6 +1793,6 @@ export function studio() {
     if (ambient) ambient.intensity = power;
     renderer.setScissorTest(false);
   }
-  return { draw, project, floorPoint, canvas: renderer.domElement };
+  return { draw, fitting, project, floorPoint, canvas: renderer.domElement };
 }
 import { ground } from "./shot.js";

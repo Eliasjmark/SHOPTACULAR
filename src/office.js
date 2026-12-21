@@ -290,6 +290,7 @@ export function office(screen, c, feedback) {
       heading +
       cards +
       actionBar +
+      button("wardrobe", "WARDROBE") +
       button("guide", "TV GUIDE") +
       button("careerStart", "GO LIVE ▶", "primary") +
       '</div><div class="feedback">' +

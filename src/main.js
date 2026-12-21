@@ -31,7 +31,11 @@ import { titleFx } from "./title.js";
 import { Show, products, roles, names, cuts, sounds, crowd, callers, replies } from "./game.js";
 import { Career, levels, money, progress, bonusMet } from "./career.js";
 import { office } from "./office.js";
+import { Wardrobe } from "./wardrobe.js";
+import { fittingView, browse, navigate } from "./wardrobe-view.js";
 const career = new Career();
+const wardrobe = new Wardrobe(career.total);
+let wardrobeIndex = 0;
 const dailyScores = new DailyScores();
 const telethonBest = new TelethonBest();
 let plan;
@@ -407,6 +411,12 @@ function menu(next, sel = 0) {
     description = "";
   const s = game.s,
     goals = game.goals;
+  if (next === "wardrobe") {
+    html("nav", "");
+    html("hints", "");
+    fitLook();
+    return;
+  }
   items = [];
   if (screens.includes(next)) {
     html("nav", "");
@@ -741,6 +751,11 @@ function highlight() {
   const buttons = Array.from(document.querySelectorAll("#panel.office button:not([disabled]),#nav button"));
   buttons.forEach((b, i) => b.classList.toggle("sel", selection === i));
 }
+function fitLook() {
+  html("panel", fittingView(wardrobe, pad));
+  stage.fitting($("model"), wardrobe.draft, wardrobe.turn, stamp / 1000);
+  prior = stamp;
+}
 function act(a) {
   if (!stage) return;
   if (!audio && (!test || location.search.includes("audio=1")) && window.AudioContext) {
@@ -755,6 +770,27 @@ function act(a) {
   }
   if (a.startsWith("mp-")) {
     multiplayer(a.slice(3));
+    return;
+  }
+  if (a === "wardrobe" && screen === "staff") {
+    wardrobeIndex = items.findIndex((i) => i[1] === "wardrobe");
+    wardrobe.open(career.total);
+    menu("wardrobe");
+    return;
+  }
+  if (screen === "wardrobe") {
+    if (a === "escape" || a === "dress-back" || a === "dress-save") {
+      if (a === "dress-save") {
+        const saved = wardrobe.save();
+        feedback = saved
+          ? wardrobe.look ? "Look saved! Wear it in your next solo show." : "Original cast restored."
+          : "Look applied for this session. Browser storage is unavailable.";
+      }
+      menu("staff", wardrobeIndex);
+    } else if (a.startsWith("dress-")) {
+      browse(wardrobe, a.slice(6));
+      fitLook();
+    }
     return;
   }
   if (a === "escape" && screen === "door") {
@@ -937,6 +973,12 @@ function act(a) {
 }
 function key(k) {
   if (k === "Escape") return act("escape");
+  if (screen === "wardrobe") {
+    if (k === "Enter" || k === " ") return act("dress-" + wardrobe.focus);
+    navigate(wardrobe, k);
+    fitLook();
+    return;
+  }
   if (screens.includes(screen)) {
     const controls = Array.from($("panel").querySelectorAll("input,button:not([disabled])"));
     const focused = document.activeElement,
@@ -1129,8 +1171,8 @@ function gamepad() {
           "Escape",
           null,
           null,
-          null,
-          null,
+          screen === "wardrobe" ? "q" : null,
+          screen === "wardrobe" ? "e" : null,
           null,
           null,
           null,
@@ -1766,8 +1808,13 @@ function update(dt) {
       menu("results");
       return;
     }
-    stage.draw(game, opts);
+    const looks = !net && wardrobe.look && !game.s.auto && !(game instanceof Rehearsal)
+      ? { [game.s.role]: wardrobe.look } : null;
+    stage.draw(game, opts, looks);
     hud();
+  } else if (screen === "wardrobe" && stamp - prior >= 1000 / 30) {
+    prior = stamp;
+    stage.fitting($("model"), wardrobe.draft, wardrobe.turn, stamp / 1000);
   } else if (screen === "daily" && Date.now() >= plan.expires) {
     menu("daily", selection);
   } else if (screen === "guide" && dirty) {
