@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { ratings } from "./src/pitch.js";
 import { mkdirSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright";
@@ -68,7 +69,7 @@ assert.equal(run.air, air);
 s.left = 1 / 30;
 show.tick(1 / 30);
 s.hype = 1;
-show.command("say" + ((s.answer + 1) % 3));
+show.command("say" + ratings(s).findIndex((n) => n < 0));
 assert.equal(s.phase, "done");
 assert.equal(s.hype, 0);
 assert(!run.signedOff);

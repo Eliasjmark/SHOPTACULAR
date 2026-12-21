@@ -4,6 +4,10 @@
 
 ## Nytt i v0.8.0
 
+Som **Host** väljer du ton med **1–8** eller musen. På handkontroll används **X, Y, B, ↑** och samma knappar med **RT** nedtryckt. Läs **Crowd** och variera dig. ★ markerar en ton som brukar passa varan. ↻ visar ditt förra val. En upprepad ton sänker hype och halverar inflödet av nya beställningar för resten av repliken. Vid ett haveri kan **Bluff** eller **Get silly** rädda sändningen. Vid prisavslöjandet gäller fortfarande tre konkreta priser.
+
+Alla 30 produkter har åtta nya egna repliker. Den valda meningen står kvar på ett kort även när en kund avbryter. Nya repliker är textade. De tidigare inspelade klippen används till motsvarande texter. Alla i vänrummet behöver samma uppdaterade bygge.
+
 Välj **First Show** för att öva i garaget. Regissören ger dig en uppgift åt gången. Du spelar Host, säljer mixern för sammanlagt minst 500 dollar och byter till Cleanup när skummet hamnar i bild. Klockan väntar medan du läser. **Esc** öppnar pausmenyn. Du kan alltid hoppa direkt till **Career** eller spela om repetitionen. Den ger varken pengar eller stjärnor till karriären.
 
 På kvittot ser du vad varorna gav och hur stor leveransbonusen blev. Var tionde order som skickas i följd utan att lagret tar slut ger ett extra försäljningsbelopp motsvarande den varans pris avrundat till hela dollar. I **Career** får kanalen 12 % av försäljningen. **Channel Account** visar därefter hur bonusar, löner och avtal påverkar saldot.
@@ -26,7 +30,7 @@ I **Career → Grand Opening Night** sköter Doris lagret gratis om det är obem
 
 **Play with Friends** visar vad just din roll ska göra och vad hela laget ska klara innan sändningen börjar. Byter du roll får du motsvarande instruktion. Under sändning kan du läsa den igen med **Esc**. I solo pausar spelet då. I vänrum fortsätter klockan medan **Crew Board** är öppen.
 
-**Bjud in från ett testbygge.** Öppna samma bygge på alla datorer. När ni startar från en uppackad ZIP väljer värden **Copy Code**. De andra öppnar **Play with Friends**, fyller i de sex tecknen och väljer **Join Room**. På webben finns även **Copy Invite** som ger en länk. Rummen i v0.8.0 (TV6) är skilda från äldre versioners rum, även vid **Direct Pairing**.
+**Bjud in från ett testbygge.** Öppna samma bygge på alla datorer. När ni startar från en uppackad ZIP väljer värden **Copy Code**. De andra öppnar **Play with Friends**, fyller i de sex tecknen och väljer **Join Room**. På webben finns även **Copy Invite** som ger en länk. Rummen i v0.8.0 (TV7) är skilda från äldre versioners rum, även vid **Direct Pairing**.
 
 **Telethon med vänner** finns under **Play with Friends**. Rumsvärden växlar från **Quick Show** via **Career** till **Telethon**. Alla delar tiden och samma hypemätare. **Rotating Host** byter programledare vid varje ny produkt. Rumsvärden kan öppna **Crew Board** med **Esc**, välja **Sign Off** och bekräfta för att visa lagets resultat utan att stänga rummet. Solorekordet är separat.
 

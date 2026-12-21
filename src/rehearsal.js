@@ -1,4 +1,5 @@
 import { Show } from "./game.js";
+import { setMood } from "./pitch.js";
 import { order } from "./dispatch.js";
 import { dist } from "./path.js";
 
@@ -10,6 +11,9 @@ export class Rehearsal extends Show {
     Object.assign(this.s, { studio: 0, stock: 1, ready: true });
     this.cueCard = "start";
     this.hint = "";
+  }
+  options() {
+    return this.s.beat === 8 ? super.options() : super.options().slice(0, 3);
   }
   get goals() {
     return [500];
@@ -30,12 +34,13 @@ export class Rehearsal extends Show {
     if (s.swap || s.phase === "done") return;
     if (this.cueCard === "start" && (action === "use" || action === "skip")) {
       this.go();
+      setMood(s, 0);
       this.setCard("pitch");
     } else if (["pitch", "price"].includes(this.cueCard) && /^say[0-2]$/.test(action)) {
       const choice = Number(action[3]);
       if (choice !== s.answer) {
         this.hint = this.cueCard === "pitch"
-          ? "Try again. A blender makes smoothies."
+          ? "Try again. They want excitement. Pick Get excited!"
           : "Try again. Read the price on the TV strip.";
         this.note("TRY AGAIN");
         s.choice = choice;

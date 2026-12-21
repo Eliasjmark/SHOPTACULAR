@@ -4,7 +4,7 @@ export function roleTip(role, pad = false, garage = false) {
   const use = pad ? "A" : "E";
   switch (role) {
     case 0:
-      return `Pick a line for the product with ${choose}. Press ${use} at NOW! to demo.`;
+      return `Match the crowd’s mood with ${pad ? "X/Y/B/↑ or RT + those" : "1–8"}. Press ${use} at NOW! to demo.`;
     case 1:
       return `Follow the gold ring. Press ${use} at storage, the workbench, then the counter.`;
     case 2:

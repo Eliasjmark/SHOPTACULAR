@@ -4,6 +4,12 @@
 
 Huvudadressen öppnar `play/`, som byggs från samma källa som den fristående versionen. Rumskoder och webblänkar använder den aktuella versionen. Det befintliga arkivet ligger kvar i `docs/`.
 
+**Host**
+
+- Välj ett av åtta tonlägen. Publikens önskemål, produktens karaktär och haverier påverkar vilka repliker som ger hype. Den som använder samma ton igen får färre nya beställningar tills nästa replik.
+- 240 nya produktrepliker i text. Den valda repliken, responsen och ett råd syns efter valet. Prisfrågan har kvar tre priser. First Show lär ut tonvalet med tre knappar.
+- Alla åtta valen fungerar med mus, tangentbord och handkontroll i solo och vänrum. Nya vänrum använder TV7.
+
 **Wardrobe**
 
 - Prova 70-talskläder i 3D i The Office. Sex kategorier, fyra modeller i varje, färgval och upplåsning med stjärnor. Ditt utseende sparas separat och följer med vid rollbyten i solo.

@@ -23,7 +23,7 @@ export function cueCard(game, pad, button) {
       return card(1, "You’re the Host!", "See the orange suit? That’s you. Sell $500 worth of blenders on live TV. The crew will handle the rest.",
         action("Go live", pad ? "A" : "ENTER", "skip"));
     case "pitch":
-      return card(2, "Pitch the blender", "Pick the line that fits. A good pitch builds hype and brings in orders. Think smoothies!", lines());
+      return card(2, "Read the crowd", "They want a big entrance! Choose a tone for your blender pitch. A good match builds hype and brings in orders.", lines());
     case "zoom":
     case "demo": {
       const ready = game.cueCard === "demo";

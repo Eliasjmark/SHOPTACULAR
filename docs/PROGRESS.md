@@ -6,6 +6,8 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 
 ## Klart
 
+- **codex/host-tones** – Åtta tonlägen och 240 nya engelska textrader för 30 produkter. Valen bedöms utifrån publik, vara, haveri och upprepning. Röstbanken är oförändrad. I åtta simulerade premiärer med rätt pris och utan demonstrationer vann samma ton 2 av 8 gånger, jämfört med 8 av 8 med de två mest passande valen. I First Show får spelaren öva med tre tonlägen och sedan avslöja priset. TV7 skiljer vänrum från den förra uppsättningen repliker.
+
 - **codex/sales-receipt** – Regissören förklarar vad den tionde leveransen gav. I First Show visar kvittot hur 13 mixrar à 39,99 dollar och 40 dollar i bonus ger 559,87 dollar. Övningen ger ingen karriärstjärna. På kontot i Career syns leverantörens avgift eller bidrag och hur mycket av förlusten som ströks när saldot nådde noll.
 
 - **codex/versus-break** – Ett sent sändningsavbrott kunde visa OFF AIR under reklam. Med en halv sekund kvar och noll hype visade klockan förut OFF AIR 00:15 i segment två. Nu säger klockan AD BREAK, tv:n visar reklam och nästa produkt syns medan signalen återhämtar sig. Samma matchtid och försäljning som tidigare.
@@ -88,4 +90,5 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 | [21](https://github.com/Eliasjmark/SHOPTACULAR/pull/21) | Spela från GitHub | Öppna startsidan och följ en rumslänk |
 | [22](https://github.com/Eliasjmark/SHOPTACULAR/pull/22) | Garderob i vänrum | Byt roll, lämna och anslut igen med eget utseende |
 | [23](https://github.com/Eliasjmark/SHOPTACULAR/pull/23) | Reklam under avbrott | Klocka, tv-bild och nästa produkt efter noll hype |
-| `codex/sales-receipt` | Kvitto | Leveransbonus efter övningen och förändring på kontot i Career |
+| [24](https://github.com/Eliasjmark/SHOPTACULAR/pull/24) | Kvitto | Leveransbonus efter övningen och förändring på kontot i Career |
+| `codex/host-tones` | Host väljer ton | Prova Tell a story, jämför två tonlägen under haveri och upprepa ett val |

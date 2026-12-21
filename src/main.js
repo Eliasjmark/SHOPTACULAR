@@ -10,6 +10,7 @@ import { Versus, teams } from "./versus.js";
 import { versusMeter, versusPause, versusResult } from "./versus-board.js";
 import { updates, honours } from "./bulletin.js";
 import { mixer, subtitle } from "./voices.js";
+import { hostLine, pitchPanel } from "./pitch-view.js";
 import { themes } from "./mishaps.js";
 import { jobs } from "./dispatch.js";
 const voice = mixer();
@@ -482,7 +483,7 @@ function menu(next, sel = 0) {
     panel = `<div class="dailyBrief">You’re the Host on <b>Team Gold</b>. Outsell Team Teal over three segments to win.</div>`;
     info = "<h2>TWO STUDIOS　 /　 ONE AUDIENCE</h2>" +
       "<p>Both teams sell the same three products at the same time. You have a full crew.</p>" +
-      "<p>Pick the right lines and demo at <b>NOW!</b> Keep the Host and product on TV. A better show draws viewers from the other channel.</p>" +
+      "<p>Read the crowd, vary your tone and demo at <b>NOW!</b> Keep the Host and product on TV. A better show draws viewers from the other channel.</p>" +
       "<h2>MORE VIEWERS, MORE ORDERS</h2>" +
       "<p>Ship the orders. The team with the highest sales wins, down to the last cent. An outage costs airtime while the other studio keeps selling.</p>";
     items = [["GO LIVE", "versusStart", "Three products · No career progress"], ["BACK", "title"]];
@@ -562,12 +563,12 @@ function menu(next, sel = 0) {
     description = back === "pause" && s.versus ? "VERSUS　 /　 SELL MORE TO WIN"
       : back === "pause" && s.telethon ? "TELETHON　 /　 KEEP HYPE ABOVE ZERO" : "EARN A STAR TO UNLOCK THE NEXT SHOW";
     info =
-      "<h2>THE CAMERA DECIDES</h2><p><b>HOST</b> • Pick the line that fits the product. Hit " +
+      "<h2>THE CAMERA DECIDES</h2><p><b>HOST</b> • Read the crowd. ★ fits the product. Repeating ↻ loses hype. If it breaks, try Bluff or Get silly. Hit " +
       (pad ? "A" : "E") +
       " during a close-up for a big demo. Stay in shot.</p><p><b>PROPS</b> • Follow the gold marker. Collect a box, prep it and bring it to the counter.</p><p><b>CLEANUP</b> • Sweep foam, grab toast and catch the vacuum. Mess and crew on TV cost hype every second.</p><p><b>CREW</b> • Match truck labels as Loader. Carry stock to storage or orders get cancelled. Phones buys time. Sound fixes mics. Co-host cheers up fans.</p><p><b>CAMERA</b> • Walk with WASD, aim with arrows or right drag. Z/X zoom. V fills the screen. E follows the stage.</p>";
     items = [
       [pad ? "LEFT STICK" : "WASD / CLICK", "back", "Move  •  " + (pad ? "RT" : "Shift") + " to run"],
-      [pad ? "X   Y   B" : "1   2   3", "back", "Choose a line"],
+      [pad ? "X Y B ↑  /  RT +" : "1 – 8", "back", "Pitch tone  •  1–3 for prices"],
       [pad ? "A   /   LB  RB" : "E   /   TAB", "back", "Use or demo  /  Switch role"],
       ["BACK", "back"],
     ];
@@ -609,7 +610,7 @@ function menu(next, sel = 0) {
       </div></div>`;
     info = "<h2>FROM THE DIRECTOR</h2><p>Perfect demo. Clean picture. And ten orders shipped in a row earned you an extra " +
       money(s.shippingBonus) + "!</p>" +
-      "<h2>YOUR NEXT SHOW</h2><p>You start as Host. Match each pitch to the product on TV. " +
+      "<h2>YOUR NEXT SHOW</h2><p>You start as Host. Choose a tone to suit the crowd. Avoid repeating it. " +
       (pad ? "LB and RB cycle through the full crew." : "Tab cycles through the full crew. Click a role to switch directly.") +
       "</p><p>Choose <b>Career</b> to start earning stars. Only shipped orders earn sales. Reach the ★ goal by the end of the last segment to win. Bonuses are optional.</p>";
     items = [["CAREER", "guide"], ["REHEARSE AGAIN", "rehearse"], ["MAIN MENU", "title"]];
@@ -624,7 +625,7 @@ function menu(next, sel = 0) {
     else if (!won)
       advice = s.cancelled
         ? "Restock as Loader. Cancelled orders earn nothing."
-        : "Match each pitch to the product. More hype brings more orders.";
+        : "Vary your tone to fit the crowd. More hype brings more orders.";
     info =
       "<h2>SALES BY SEGMENT</h2>" +
       game.lineup
@@ -1169,13 +1170,15 @@ function gamepad() {
     if (screen !== "play" && !screens.includes(screen)) menu(screen, selection);
   }
   if (axis.some(Boolean)) to = null;
+  const hostTones = screen === "play" && game.live && game.s.role === 0 && game.s.beat !== 8 && !(game instanceof Rehearsal);
+  const alt = hostTones && b[7];
   const bindings =
     screen === "play"
       ? [
           "e",
-          "3",
-          "1",
-          "2",
+          alt ? "7" : "3",
+          alt ? "5" : "1",
+          alt ? "6" : "2",
           "[",
           "Tab",
           null,
@@ -1184,7 +1187,7 @@ function gamepad() {
           "Escape",
           game.s.role === 1 && game.s.step ? "q" : "c",
           "r",
-          game.s.visitor ? "j" : "g",
+          hostTones ? (alt ? "8" : "4") : game.s.visitor ? "j" : "g",
           "o",
           "b",
           "n",
@@ -1327,7 +1330,7 @@ function hud() {
         : caller
           ? subtitle(s.callout, onAir)
           : speech
-            ? subtitle(s.lastLine, onAir)
+            ? hostLine(s.lastLine, onAir)
             : "";
   const who =
     !caller && !reaction && s.lastLine?.key === "rival"
@@ -1464,31 +1467,13 @@ function hud() {
     body = "",
     pitchNote = "",
     timing = "";
-  if (r === 0 && on) {
+  if (!lesson && r === 0 && on) {
     const seconds = Math.ceil(11 - (s.stage % 11));
     label = "HOST · " + game.cue.title + " · " + seconds + "s";
-    const hit = s.choice === s.answer;
     const gain = (n) => n ? " · " + (n > 0 ? "+" : "") + n + " hype" : "";
-    let response = "Sell " + p.name;
-    if (!s.hostIn) response = "Move back into the TV picture";
-    else if (s.answered) response = (hit ? "✓ Great pitch" : "× Wrong pitch") + gain(s.pitchHype);
-    else if (game.quietStage) response = "Slow orders · Pick a line now";
-    body = game
-      .options()
-      .map((line, i) =>
-        button(
-          "say" + i,
-          (s.answered && !hit && i === s.answer ? "✓ " : "") + line,
-          pad ? ["X", "Y", "B"][i] : i + 1,
-          s.answered && i === s.answer ? "yes" : s.choice === i ? "no" : "",
-        ),
-      )
-      .join("");
-    if (s.answered) body = body.replaceAll("<button ", "<button disabled ");
-    const tone = !s.hostIn || game.quietStage || (s.answered && !hit) ? "miss" : s.answered ? "hit" : "";
-    pitchNote = '<div class="response ' + tone + '">' + response + "</div>";
-    // En ny replik ska däremot bryta ett pågående klick, även vid lika svarsalternativ.
-    body = '<div id="pitchNote" data-cue="' + s.beat + '"></div>' + body;
+    const pitch = pitchPanel(game, pad, button, gain);
+    pitchNote = pitch.note;
+    body = pitch.body;
     if (game.wow && s.hostIn) {
       timing = game.perfectTiming ? "NOW!" : s.stage % 11 < 8 ? "wait for NOW" : "late";
       body += button("use", p.wow + ' · <span id="demoTiming"></span>', k);
@@ -1594,11 +1579,11 @@ function hud() {
         : offAir
           ? match ? "Hype hit zero. The match clock is still running!" : "Hype hit zero. We lost viewers, but the show will resume."
           : pre && match
-            ? "Sell " + p.name + " with " + (pad ? "X, Y or B." : "1, 2 or 3.") + " Beat the other studio’s sales to win."
+            ? "Sell " + p.name + ". Match your tone to the crowd. Beat the other studio’s sales to win."
           : pre && run
-            ? "Keep hype above zero. Pick a line for " + p.name + " with " + (pad ? "X, Y or B." : "1, 2 or 3.")
+            ? "Keep hype above zero. Match your tone to the crowd for " + p.name + "."
           : pre
-            ? "Sell " + p.name + " on TV. Pick a line with " + (pad ? "X, Y or B." : "1, 2 or 3.") +
+            ? "Sell " + p.name + " on TV. Choose a tone with " + (pad ? "X/Y/B/↑ or RT + those." : "1–8.") +
               " Reach " + dollars(goal.target) + " across all " + s.ids.length + " segments."
             : "Next up · " + p.name) +
       "</p>";
@@ -1675,12 +1660,11 @@ function hud() {
       (s.special === "boost" ? "Watch the phones!" : "Film the audience for hype");
   else if (on && !s.special && r === 0 && game.openingNight && !s.index)
     director = "<label>DIRECTOR</label>" +
-      (s.answered && s.choice !== s.answer
-        ? "The line with the check fits the blender. Try the next cue!"
-        : s.mess.length ? "Keep selling. The crew can clean up, or you can switch to Cleanup."
+      (s.beat === 8 ? "Read the price on TV. Pick the matching offer."
         : game.wow && s.stage % 11 < 8 ? "Press " + k + " at NOW to demo the blender in close-up."
-        : s.answered ? "Nice work! Watch for your next line. Higher hype brings in more orders."
-        : "Pick a line for each cue. Six seconds of silence slow down orders.");
+        : s.mood === 4 ? "The lid blew off! Laugh about it or bluff your way through."
+        : s.answered ? "Vary your tone. A repeat loses its punch. Hype brings more orders."
+        : "Read the crowd’s request. ★ suits this product. Silence slows orders.");
   else if (on && !s.special && r === 0)
     director =
       "<label>ONE PER SEGMENT</label>" +

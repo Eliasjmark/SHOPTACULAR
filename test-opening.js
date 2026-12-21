@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { ratings } from "./src/pitch.js";
 import { Career, payroll } from "./src/career.js";
 import { Show } from "./src/game.js";
 import { Room } from "./src/room.js";
@@ -60,8 +61,8 @@ assert(g.s.perfectDemo);
 assert.equal(g.s.demoHype, 7);
 g.s.stage = 19;
 assert(!g.perfectTiming);
-g.command("say" + ((g.s.answer + 1) % 3));
-assert.equal(g.s.pitchHype, -8);
+g.command("say" + ratings(g.s).findIndex((n) => n === -3));
+assert.equal(g.s.pitchHype, -3);
 g.s.stage = 28;
 g.beat(2);
 assert(g.quietStage);

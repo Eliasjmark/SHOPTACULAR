@@ -29,6 +29,7 @@ import { createShot } from "./shot.js";
 import { boxes, drive, film, shove, tussle, leap } from "./motion.js";
 import { dist, approach } from "./path.js";
 import { quickGoals } from "./goals.js";
+import { tones, ratings, setMood, startPitch, pitchKey } from "./pitch.js";
 export const { products, roles, levels } = data;
 export const cuts = ["Follow stage", "Close-up", "Audience"];
 export const sounds = ["Applause", "Drumroll", "Sales jingle"];
@@ -406,26 +407,15 @@ export class Show {
         title: "REVEAL THE PRICE",
         lines: this.cueIds.map((id) => "Tonight only, $" + products[id].price + "!"),
       };
-    const lines = this.lineup.map((q) => q.lines[[0, 1, 1, 2, 3, 1, 2, 3, 0, 0][b] ?? 0]);
-    if (b === 9)
-      return {
-        title: "CLOSE THE SALE",
-        lines: this.lineup.map((q) => q.lines[4]),
-      };
     return {
-      title:
-        b === 0
-          ? "INTRODUCE IT"
-          : b === 3 || b === 6
-            ? "SAVE THE SHOW"
-            : b === 4 || b === 7
-              ? "SELL THE BENEFIT"
-              : "SHOW IT OFF",
-      lines,
+      title: b === 0 ? "INTRODUCE IT" : b === 9 ? "CLOSE THE SALE"
+        : b === 3 || b === 6 ? "SAVE THE SHOW" : b === 4 || b === 7 ? "SELL THE BENEFIT" : "SHOW IT OFF",
+      lines: tones,
     };
   }
   options() {
     const s = this.s;
+    if (s.beat !== 8) return tones;
     const lines = this.cue.lines;
     return [0, 1, 2].map((n) => lines[(s.index + ((n + 3 - s.answer) % 3)) % lines.length]);
   }
@@ -492,9 +482,9 @@ export class Show {
     }
     if (a === "skip" && s.phase === "prep" && s.ready) this.requestLive();
     if (a === "use") this.action();
-    if (/^say[0-2]$/.test(a)) {
-      if (s.role === 0) this.pitch(+a.slice(-1));
-      else this.station(+a.slice(-1));
+    if (/^say[0-7]$/.test(a)) {
+      if (s.role === 0) this.pitch(+a[3]);
+      else if (+a[3] < 3) this.station(+a[3]);
     }
     if (a === "sale" && this.saleReady) {
       s.oops = true;
@@ -523,6 +513,7 @@ export class Show {
   pitch(i, bot = false) {
     const s = this.s;
     if (!this.live || s.answered || s.swap > 0 || (!bot && s.role !== 0)) return;
+    if (!Number.isInteger(i) || i < 0 || i >= (s.beat === 8 ? 3 : tones.length)) return;
     if (!s.hostIn) {
       this.note("RETURN TO THE STAGE");
       return;
@@ -530,10 +521,16 @@ export class Show {
     s.answered = true;
     s.choice = i;
     s.flash = 1;
-    const good = i === s.answer;
+    const price = s.beat === 8;
+    const points = price ? (i === s.answer ? 8 : -8) : ratings(s)[i];
+    const good = points >= 4;
+    s.pitchPoints = points;
+    s.repeatPitch = !price && i === s.previousTone;
     const idx = (s.index + ((i + 3 - s.answer) % 3)) % s.ids.length;
-    const cue = [0, 1, 1, 2, 3, 1, 2, 3, 5, 4][s.beat];
-    if (s.muteUntil <= s.time) talk(s, "p" + this.cueIds[idx] + "." + cue);
+    const key = price ? "p" + this.cueIds[idx] + ".5" : pitchKey(s, i);
+    if (!price) s.lastTone = i;
+    s.pitchKey = s.muteUntil <= s.time ? key : "";
+    if (s.pitchKey) talk(s, key);
 
     if (good) {
       s.good++;
@@ -542,10 +539,11 @@ export class Show {
     }
     if (s.beat === 8) s.deal = good;
     const before = s.hype;
-    this.note(
-      good ? ["GREAT PITCH!", "SOLD!", "THEY LOVE IT!", "ENCORE!"][s.index] : "WRONG PITCH!",
-      good ? (bot ? (s.career ? 6 : 5) : 8) : -8,
-    );
+    const best = i === s.answer;
+    const reply = price ? good ? "SOLD!" : "WRONG PRICE!"
+      : best ? "GREAT PITCH!" : good ? "THEY LIKE IT!" : points > 0 ? "POLITE APPLAUSE"
+      : i === s.previousTone ? "TRY A FRESH TONE!" : "TOUGH CROWD!";
+    this.note(reply, bot ? (good ? (s.career ? 6 : 5) : -8) : points);
     s.pitchHype = Math.ceil(s.hype) - Math.ceil(before);
   }
   action(role = this.s.role, bot = false) {
@@ -734,16 +732,15 @@ export class Show {
     s.beat = b;
     s.answered = false;
     s.choice = -1;
+    s.repeatPitch = false;
     s.used = false;
     s.perfectDemo = false;
     s.cameraPoint = false;
     s.cueSound = false;
     s.cueCrowd = false;
-    s.answer = Math.floor(this.random() * 3);
-    s.botAnswer =
-      this.random() > 0.15 + Math.max(0, s.stress[0] - 55) * 0.006 - 0.045 * (s.ranks[0] - 1)
-        ? s.answer
-        : (s.answer + 1) % 3;
+    const draw = this.random();
+    s.botSlip = this.random() <= 0.15 + Math.max(0, s.stress[0] - 55) * 0.006 - 0.045 * (s.ranks[0] - 1);
+    startPitch(s, draw);
   }
   accident() {
     const s = this.s,
@@ -751,6 +748,7 @@ export class Show {
     this.note(p.alert);
     const first = s.mess.length;
     s.burst = s.time;
+    if (this.live && !s.answered && s.beat !== 8) setMood(s, 4);
     incident(this);
     if (!this.openingNight || s.index > 0) beginChain(this);
     const h = p.hazard;
@@ -968,7 +966,7 @@ export class Show {
     s.delay +=
       dt *
       p.rate *
-      (this.quietStage ? 0.5 : 1) *
+      (this.quietStage || s.repeatPitch ? 0.5 : 1) *
       (s.raid?.end > s.time ? 0.18 : 1) *
       (s.walkby && this.shot.visible(s.walkby) ? 0.72 : 1) *
       (s.boss ? 0.65 + s.share * 0.007 : 1) *
