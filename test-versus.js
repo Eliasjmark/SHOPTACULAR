@@ -129,6 +129,28 @@ try {
   await shot("finish");
   await key("Enter", 12);
   assert.deepEqual(await page.evaluate(() => pilot.game.s.ids), ids);
+  // Ett avbrott precis före reklamen får inte dölja pausen på ena lagets skärm.
+  await key("Enter", 1);
+  await page.evaluate(() => {
+    const g = pilot.game;
+    g.s.left = g.rival.s.left = 0.5;
+    g.s.hype = 0;
+    pilot.advance(0.1);
+  });
+  assert.match(await page.locator("#clock").innerText(), /OFF AIR/);
+  assert.match(await page.locator("#off").innerText(), /TECHNICAL DIFFICULTIES/);
+  await step(0.6);
+  assert.ok(await page.evaluate(() => {
+    const g = pilot.game;
+    return g.s.phase === "break" && g.rival.s.phase === "break" && g.s.black > 0;
+  }));
+  assert.match(await page.locator("#clock").innerText(), /AD BREAK.*00:15/s);
+  assert.match(await page.locator("#off").innerText(), /COMMERCIAL BREAK/);
+  assert.match(await page.locator("#choices").innerText(), /Next up/);
+  await shot("late-cut");
+  await step(10);
+  assert.equal(await page.evaluate(() => pilot.game.s.black), 0);
+  assert.match(await page.locator("#clock").innerText(), /AD BREAK/);
   const lastFrame = (score) => page.evaluate((score) => {
     const g = pilot.game;
     for (const s of [g.s, g.rival.s]) {
