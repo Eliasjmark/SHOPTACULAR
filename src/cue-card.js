@@ -1,4 +1,5 @@
 import { dist } from "./path.js";
+import { money } from "./career.js";
 
 // En enda regianvisning med spelbara knappar. Regissören väntar på rätt handling.
 export function cueCard(game, pad, button) {
@@ -44,7 +45,7 @@ export function cueCard(game, pad, button) {
     case "price":
       return card(6, "Name the price", "One last pitch. Match the price on the TV to bring in the orders we need.", lines());
     case "wrap":
-      return card(6, "You hit $500!", "That’s a win! In Career, hit the sales goal by the end of the last segment to earn a star.",
-        action("Finish rehearsal"), "6 more orders shipped!");
+      return card(6, money(game.goals[0]) + " goal met!", "That’s a win! In Career, hit the sales goal by the end of the last segment to earn a star.",
+        action("Finish rehearsal"), "6 more shipped, plus a " + money(s.shippingBonus) + " bonus!");
   }
 }

@@ -49,6 +49,7 @@ Huvudadressen öppnar `play/`, som byggs från samma källa som den fristående 
 **Första sändningen**
 
 - First Show låter dig öva i garaget med regissören. Välj replik, tajma närbilden, städa i bild och avslöja priset. Ingen tidspress eller påverkan på din karriär.
+- Efter repetitionen ser du ett kvitto med antal mixrar, pris, leveransbonus och avrundning. I Career visar kanalkontot hur försäljning, kostnader och intäkter påverkar saldot. Nollbelopp saknar plus- och minustecken.
 - Mål och mätare följer laget genom sändningen. Resultatet visar seger eller förlust med förklaring, även när MegaMart tar hem tittarkampen.
 - Solopremiären har tillfällig lagerhjälp, färre sidouppdrag och lägre ordertakt efter sex sekunders tystnad. Repliker och demonstrationer visar hur de påverkade hype. NOW följer det faktiska tidsfönstret även när kameran zoomar in tidigt.
 - Startar du som Host i solo precis när produkten kommer på plats hinner Props gå ur bild innan sändningen börjar. Du behöver bara trycka en gång.

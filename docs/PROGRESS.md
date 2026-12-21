@@ -6,6 +6,8 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 
 ## Klart
 
+- **codex/sales-receipt** – Regissören förklarar vad den tionde leveransen gav. I First Show visar kvittot hur 13 mixrar à 39,99 dollar och 40 dollar i bonus ger 559,87 dollar. Övningen ger ingen karriärstjärna. På kontot i Career syns leverantörens avgift eller bidrag och hur mycket av förlusten som ströks när saldot nådde noll.
+
 - **codex/versus-break** – Ett sent sändningsavbrott kunde visa OFF AIR under reklam. Med en halv sekund kvar och noll hype visade klockan förut OFF AIR 00:15 i segment två. Nu säger klockan AD BREAK, tv:n visar reklam och nästa produkt syns medan signalen återhämtar sig. Samma matchtid och försäljning som tidigare.
 
 - **codex/crew-looks** – Garderoben gäller även i vänrum. Varje spelares val kontrolleras på båda sidor om anslutningen. Prov av rollbyte, bortkoppling, återinträde och två programledare i olika studior med egna kläder.
@@ -48,6 +50,8 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 
 ## Pågår
 
+- Efter #23 har jag jämfört både den vanliga länken och en länk med versionsnummer på GitHub Pages med webbbygget i `main`. Kontrollsummorna stämmer. På långsamma anslutningar kan laddningstexten före menyn hamna utanför fönstret. Återskapat vid 720 × 405 och 390 × 844. Kontrollera laddningsskärmen i nästa webbändring.
+
 - Publik kontroll efter #21. GitHub Pages visade v0.8.0 och filens kontrollsumma stämde med `main`. I en ny Chromium-session utan testläge fungerade omtag, demo, rollbyte, städning, pris och övergången till Career. En rumslänk från huvuddomänen fyllde i rätt kod.
 
 - Test från uppackad ZIP i Chromium. En automatiserad realtidskörning utan spelets testläge klarade First Show med ett omtag, alla tre segmenten i premiären, resultat, omladdning och start av andra avsnittet. Med 30 rätta repliker och nio demonstrationer blev det 33 247 dollar. Kontrollen visar att flödet fungerar tekniskt. Den mäter inte hur lätt det är att förstå spelet.
@@ -83,4 +87,5 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 | [20](https://github.com/Eliasjmark/SHOPTACULAR/pull/20) | Garderob i solo | Välj färg, vrid, spara, byt roll och återställ originalfigurerna |
 | [21](https://github.com/Eliasjmark/SHOPTACULAR/pull/21) | Spela från GitHub | Öppna startsidan och följ en rumslänk |
 | [22](https://github.com/Eliasjmark/SHOPTACULAR/pull/22) | Garderob i vänrum | Byt roll, lämna och anslut igen med eget utseende |
-| `codex/versus-break` | Reklam under avbrott | Klocka, tv-bild och nästa produkt efter noll hype |
+| [23](https://github.com/Eliasjmark/SHOPTACULAR/pull/23) | Reklam under avbrott | Klocka, tv-bild och nästa produkt efter noll hype |
+| `codex/sales-receipt` | Kvitto | Leveransbonus efter övningen och förändring på kontot i Career |

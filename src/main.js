@@ -29,7 +29,7 @@ import { door, board, displayCode, awards } from "./lobby.js";
 import { studio } from "./studio.js";
 import { titleFx } from "./title.js";
 import { Show, products, roles, names, cuts, sounds, crowd, callers, replies } from "./game.js";
-import { Career, levels, money, progress, bonusMet } from "./career.js";
+import { Career, levels, money, changeInCash, progress, bonusMet } from "./career.js";
 import { office } from "./office.js";
 import { Wardrobe, crewLooks } from "./wardrobe.js";
 import { fittingView, browse, navigate } from "./wardrobe-view.js";
@@ -598,14 +598,20 @@ function menu(next, sel = 0) {
     items = [["PLAY AGAIN", "telethonStart"], ["TELETHON", "telethon"], ["MAIN MENU", "title"]];
   } else if (next === "results" && game instanceof Rehearsal) {
     title = "YOU DID IT!";
-    description = "REHEARSAL COMPLETE　 /　 NO CAREER COST";
-    panel = `<div id="verdict"><strong>★　${money(s.money)}</strong>
-      <b>Sales goal met · ${money(game.goals[0])} needed</b>
-      <div>${s.sent} blenders shipped · 1 perfect demo · 1 cleanup</div></div>`;
-    info = "<h2>FROM THE DIRECTOR</h2><p>You sold the blender, saved the picture and hit your goal. You’re ready for live TV!</p>" +
+    description = "REHEARSAL COMPLETE　 /　 PRACTICE ONLY";
+    panel = `<div id="verdict"><strong>${money(s.money)} in sales</strong>
+      <b>${money(game.goals[0])} goal met · You won the rehearsal!</b>
+      <div class="practiceReceipt">
+        <span>${s.sent} blenders shipped × $${game.product.price.toFixed(2)}</span>
+        <span>$${(s.money - s.shippingBonus).toFixed(2)}</span>
+        <span>10 in a row · Dispatch bonus</span><span>+$${s.shippingBonus.toFixed(2)}</span>
+        <span>Sales before rounding</span><span>$${s.money.toFixed(2)}</span>
+      </div></div>`;
+    info = "<h2>FROM THE DIRECTOR</h2><p>Perfect demo. Clean picture. And ten orders shipped in a row earned you an extra " +
+      money(s.shippingBonus) + "!</p>" +
       "<h2>YOUR NEXT SHOW</h2><p>You start as Host. Match each pitch to the product on TV. " +
       (pad ? "LB and RB cycle through the full crew." : "Tab cycles through the full crew. Click a role to switch directly.") +
-      "</p><p>Only shipped orders earn sales. Reach the ★ goal by the end of the last segment to win. A bonus is optional.</p>";
+      "</p><p>Choose <b>Career</b> to start earning stars. Only shipped orders earn sales. Reach the ★ goal by the end of the last segment to win. Bonuses are optional.</p>";
     items = [["CAREER", "guide"], ["REHEARSE AGAIN", "rehearse"], ["MAIN MENU", "title"]];
   } else if (next === "results") {
     const { won, stars, remaining, target, viewers } = showGoal(s, goals);
@@ -667,22 +673,23 @@ function menu(next, sel = 0) {
     if (s.career && (!net || net.host) && career.receipt) {
       const bill = career.receipt;
       info +=
-        "<hr><h2>CHANNEL ACCOUNT</h2>12% share " +
-        money(bill.share) +
+        "<hr><h2>CHANNEL ACCOUNT</h2>12% of sales " +
+        changeInCash(bill.share) +
         "　•　Bonus " +
-        money(bill.bonus) +
+        changeInCash(bill.bonus) +
         (bill.award ? "　•　Crew +$150" : "") +
-        "　•　Payroll −" +
-        money(bill.salary) +
+        "　•　Payroll " +
+        changeInCash(-bill.salary) +
         "<br>Supplier " +
-        money(-bill.supply) +
-        "　•　Sponsor +" +
-        money(bill.sponsor) +
+        changeInCash(-bill.supply) +
+        "　•　Sponsor " +
+        changeInCash(bill.sponsor) +
         (s.damage ? "　•　Fine −" + money(s.damage) : "") +
+        (bill.waived ? "　•　Fees waived " + changeInCash(bill.waived) : "") +
         (bill.resigned.length ? "<br>Resigned · " + bill.resigned.join(", ") : "") +
         (bill.promoted.length ? "<br>Promoted · " + bill.promoted.join(", ") : "") +
         "<br><b>Net " +
-        money(bill.profit) +
+        changeInCash(bill.profit) +
         "　 /　 Balance " +
         money(career.data.cash) +
         "</b>";

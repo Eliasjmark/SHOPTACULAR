@@ -1,6 +1,13 @@
 import assert from "node:assert/strict";
-import { Career, levels, stars } from "./src/career.js";
+import { Career, levels, stars, money, changeInCash } from "./src/career.js";
 import { Show } from "./src/game.js";
+
+assert.equal(changeInCash(-0), "$0");
+assert.equal(changeInCash(0), "$0");
+assert.equal(changeInCash(-260), "−$260");
+assert.equal(changeInCash(180), "+$180");
+assert.equal(money(-0.02), "$0");
+assert.equal(money(10500), "$10,500");
 
 const memory = {
   getItem() {
@@ -32,6 +39,8 @@ failed.phase = "done";
 c.finish(failed);
 assert.equal(c.open(1), false);
 assert.equal(c.data.cash, 0);
+assert.equal(changeInCash(c.receipt.profit), "−$100");
+assert.equal(c.receipt.salary - c.receipt.waived, 100);
 
 // Pröva kontorets startbemanning och hoppa in själv på lediga stationer.
 const save = { getItem() {}, setItem() {} };
@@ -109,6 +118,8 @@ for (const [i, l] of levels.entries()) {
   if (l.boss) assert.ok(state.share >= 50);
   if (i === 0) assert.ok(state.sale > 0);
   season.finish(state);
+  assert.equal(season.receipt.waived, 0);
+  assert.equal(season.receipt.share, Math.round(state.money * 0.12));
   season.finish(state);
   assert.equal(season.data.nights, i + 1);
   console.log(l.name, Math.round(state.money), stars(i, state.money), "★");

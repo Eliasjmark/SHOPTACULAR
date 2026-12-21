@@ -47,6 +47,8 @@ g.command("use");
 assert.equal(g.s.phase, "done");
 assert.equal(g.s.career, false);
 assert.equal(g.s.sent, 13);
+assert.equal(g.s.shippingBonus, 40);
+assert.equal(Math.round(g.s.money * 100), 55987);
 
 mkdirSync(".test", { recursive: true });
 const browser = await chromium.launch({
@@ -98,8 +100,16 @@ try {
   await click("Switch to Host", 1.5);
   await shot("price");
   await click("$39.99");
+  assert.match(await page.locator("#lesson").innerText(), /\$40 bonus/);
   await shot("wrap");
   await key("Enter");
+  assert.match(await page.locator("#verdict").innerText(), /\$560 in sales.*\$500 goal met/s);
+  assert.deepEqual(await page.locator(".practiceReceipt span").allTextContents(), [
+    "13 blenders shipped × $39.99", "$519.87", "10 in a row · Dispatch bonus", "+$40.00",
+    "Sales before rounding", "$559.87",
+  ]);
+  assert.ok(await page.evaluate(() => document.getElementById("verdict").getBoundingClientRect().bottom <
+    document.getElementById("nav").getBoundingClientRect().top));
   await shot("finish");
   assert.equal(await page.evaluate(() => pilot.screen), "results");
   assert.deepEqual(await page.evaluate(() => pilot.career.data), save);

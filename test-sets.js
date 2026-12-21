@@ -137,6 +137,7 @@ try {
     pilot.advance(0);
   });
   assert.equal(await p.locator("h1").innerText(), "SHOW LOST");
+  assert.match(await p.locator(".sheet").innerText(), /12% of sales \+\$3,840.*Supplier \+\$180/s);
   assert.match(await p.locator("#verdict").innerText(), /goal met.*49.9%.*need 50%/s);
   await shot("lost-duel");
   await key("Enter");

@@ -3,7 +3,11 @@ import { audienceMet } from "./goals.js";
 import { leaderboard } from "./live.js";
 import data from "./show.json" with { type: "json" };
 export const { products, roles, levels, staff } = data;
-export const money = (n) => "$" + Math.round(n).toLocaleString("en-US");
+export const money = (n) => {
+  const amount = Math.round(n);
+  return (amount < 0 ? "−$" : "$") + Math.abs(amount).toLocaleString("en-US");
+};
+export const changeInCash = (n) => (Math.round(n) > 0 ? "+" : "") + money(n);
 export const stars = (level, total) => levels[level].goals.filter((g) => total >= g).length;
 export const starText = (n) => "★".repeat(n) + "☆".repeat(3 - n);
 export const progress = (s) =>
@@ -174,7 +178,8 @@ export class Career {
     const award = leaderboard(s)[0]?.points >= 18 ? 150 : 0;
     const sponsor = sponsorMet(s) ? sponsors[s.sponsor].fee : 0,
       supply = suppliers[s.supplier].fee;
-    const profit = Math.max(-c.cash, share + bonus + award + sponsor - supply - salary - s.damage);
+    const net = share + bonus + award + sponsor - supply - salary - s.damage;
+    const profit = Math.max(-c.cash, net);
     const resigned = [],
       promoted = [];
     const next = this.open(n + 1);
@@ -216,6 +221,7 @@ export class Career {
     if (unlocked) c.selected = n + 1;
     this.receipt = {
       profit,
+      waived: profit - net,
       bonus,
       award,
       share,
