@@ -137,7 +137,7 @@ export function honours(s, board) {
         roles[entry.role] +
         "</span><span>" +
         entry.jobs +
-        " plays</span><strong>" +
+        (entry.jobs === 1 ? " play" : " plays") + "</span><strong>" +
         entry.points +
         " pts</strong></div>",
     )

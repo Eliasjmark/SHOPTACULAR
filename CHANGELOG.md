@@ -2,6 +2,11 @@
 
 ## Kommande
 
+**Versus**
+
+- Team Gold möter ett datorstyrt Team Teal i två studior med gemensam publik. Högst försäljning vinner. Se båda beloppen och tittarandelen under hela matchen och jämför försäljningen per produkt efteråt.
+- Esc på resultatskärmen går tillbaka till rätt läge i Versus, Daily Show och Telethon.
+
 **Lästid i solo**
 
 - Välj 75 eller 50 procent i **Show Speed** för mer tid att läsa och agera i Career och Quick Show. Det går att växla under paus och återgå till 100 procent utan att starta om sändningen.

@@ -2567,15 +2567,81 @@ h3 {
   padding: 5px 24px;
   grid-column: span 2;
 }
-#wrap[data-page="title"] #nav :is([data-act="daily"], [data-act="telethon"]) {
+#wrap[data-page="title"] #nav :is([data-act="start"], [data-act="versus"], [data-act="daily"], [data-act="telethon"]) {
   grid-column: span 1;
   text-align: center;
   padding-inline: 8px;
   background: #f7c478;
 }
-#wrap[data-page="title"] #nav :is([data-act="daily"], [data-act="telethon"]):is(:hover, .sel) {
+#wrap[data-page="title"] #nav :is([data-act="start"], [data-act="versus"], [data-act="daily"], [data-act="telethon"]):is(:hover, .sel) {
   background: var(--y);
   transform: translateX(3px);
+}
+/* Två stationer delar tittarna. Samma färg följer laget även på motståndarens skärm. */
+#sales[data-team="GOLD"],
+#sales[data-team="TEAL"] {
+  --ours: #ffce58;
+  --theirs: #76ddcb;
+  border-color: var(--ours);
+}
+#sales[data-team="TEAL"] {
+  --ours: #76ddcb;
+  --theirs: #ffce58;
+}
+#sales .tally,
+.matchTotals {
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: 1fr auto;
+  font-variant-numeric: tabular-nums;
+}
+#sales .tally {
+  font-size: 23px;
+  color: var(--theirs);
+  line-height: 1;
+}
+#sales .tally strong {
+  color: var(--ours);
+  font-size: 32px;
+}
+#sales .tally b:first-child {
+  color: var(--ours);
+}
+#sales .tally span {
+  text-align: right;
+}
+.audienceBar {
+  height: 9px;
+  background: var(--theirs);
+  margin: 6px 0 2px;
+}
+.audienceBar i {
+  display: block;
+  height: 100%;
+  background: var(--ours);
+  border-right: 4px solid var(--b);
+}
+.viewerLabel {
+  display: flex;
+  justify-content: space-between;
+  font-size: 19px;
+}
+.matchTotals {
+  grid-template-columns: 1fr auto auto;
+  font-size: 26px;
+  color: var(--c);
+  gap: 9px 24px;
+}
+.matchTotals > :not(:nth-child(3n + 1)) {
+  text-align: right;
+}
+.matchTotals > :nth-last-child(-n + 3) {
+  border-top: 2px solid #ffebc94a;
+  padding-top: 7px;
+}
+.matchTotals span.higher {
+  color: #86ead2;
+  font-weight: 700;
 }
 #sales.warning {
   border-color: var(--r);
@@ -2734,10 +2800,10 @@ h3 {
 .dailyBrief b {
   color: #962e1d;
 }
-#wrap:is([data-page="daily"], [data-page="telethon"]) #nav {
+#wrap:is([data-page="daily"], [data-page="telethon"], [data-page="versus"]) #nav {
   top: 600px;
 }
-#wrap:is([data-page="daily"], [data-page="telethon"]) .sheet {
+#wrap:is([data-page="daily"], [data-page="telethon"], [data-page="versus"]) .sheet {
   top: 127px;
 }
 .program > div,

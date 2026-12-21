@@ -22,6 +22,8 @@ I **Career → Grand Opening Night** sköter Doris lagret gratis om det är obem
 
 **Telethon med vänner** finns under **Play with Friends**. Rumsvärden växlar från **Quick Show** via **Career** till **Telethon**. Alla delar tiden och samma hypemätare. **Rotating Host** byter programledare vid varje ny produkt. Rumsvärden kan öppna **Crew Board** med **Esc**, välja **Sign Off** och bekräfta för att visa lagets resultat utan att stänga rummet. Solorekordet är separat.
 
+Välj **Versus** för att tävla mot ett datorstyrt lag. Du är programledare i Team Gold. Team Teal säljer samma tre produkter i en egen studio med samma schemalagda händelser och sluttid. Håll programledare och produkt i bild och bygg hype. En större tittarandel ger snabbare orderingång. Vid ett sändningsavbrott kan det andra laget fortsätta sälja. Högst sammanlagd försäljning i dollar och cent vinner. Lika belopp ger oavgjort. **Rematch** upprepar tablån och **New Match** lottar en ny. Karriären påverkas inte.
+
 Kör `npm ci` och `npm run build` och öppna `dist/index.html` för att spela källbygget. Länkarna överst går till släppta versioner. Se [utvecklingsloggen](docs/PROGRESS.md).
 
 ## Vad är nytt i M3?

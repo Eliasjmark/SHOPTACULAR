@@ -4,6 +4,8 @@ Arbetet utgår från `main` vid `d716431` (v0.7.0 med ElevenLabs). Funktionerna 
 
 ## Klart
 
+- **codex/versus** – Två samtidiga sändningar. Högst försäljning vinner och större tittarandel ger fler kunder enligt Elias beslut. Spelaren möter bottar i solo. `test-versus.js` kontrollerar gemensam tablå och sluttid, avbrott, tittarfördelning, oavgjort, en cents marginal och returmatch. Två likadana botlag fick oavgjort i 15 av 15 simuleringar. En andra serie med 15 tablåer gav fyra vinster med åtta av tio rätt och inga demonstrationer, tolv vinster med samma svar och två tajmade demonstrationer per produkt.
+
 - **codex/show-speed** – Valbart tempo i Career och Quick Show för en spelare. Hastigheten visas vid klockan, kan ändras i pausmenyn och sparas lokalt. `test-speed.js` jämför kompletta premiärer och kontrollerar att rekordlägena behåller sin klocka.
 
 - **codex/steady-controls** – Tid, varning och NOW! uppdateras utan att byta ut knapparna. Före rättningen missades tre av tre repliker och tre av tre pausklick vid sekundskiftet. Samma sex klick gick igenom efteråt. `test-rehearsal.js` täcker även ett klick som går över till nästa replik och därför ska ignoreras.
@@ -40,7 +42,7 @@ Arbetet utgår från `main` vid `d716431` (v0.7.0 med ElevenLabs). Funktionerna 
 
 1. Provspela med ovana spelare. Be dem förklara sin roll, första handlingen, vad som ger pengar och när banan är klar utan hjälp av testledaren.
 2. Granska ändringarna i ordningen nedan. Varje gren bygger på föregående. Kontrollera basgrenen efter respektive sammanfogning.
-3. I M4 återstår bland annat Versus och garderob. En topplista för olika datorer skulle behöva gemensam lagring och ett separat beslut om vad som ska skickas.
+3. I M4 återstår bland annat Versus i vänrum och garderob. En topplista för olika datorer skulle behöva gemensam lagring och ett separat beslut om vad som ska skickas.
 
 ## Granskningsordning
 
@@ -58,4 +60,5 @@ Arbetet utgår från `main` vid `d716431` (v0.7.0 med ElevenLabs). Funktionerna 
 | [13](https://github.com/Eliasjmark/SHOPTACULAR/pull/13) | Rollkort | Ny instruktion efter rollbyte |
 | [14](https://github.com/Eliasjmark/SHOPTACULAR/pull/14) | Gemensamt resultat | Samma besked på båda sidor om en målgräns |
 | [15](https://github.com/Eliasjmark/SHOPTACULAR/pull/15) | Klick under nedräkning | Paus, rätt och fel svar, NOW! samt ny fråga |
-| `codex/show-speed` | Lästid | Byt hastighet i paus, ladda om och prova en annan spelform |
+| [16](https://github.com/Eliasjmark/SHOPTACULAR/pull/16) | Lästid | Byt hastighet i paus, ladda om och prova en annan spelform |
+| `codex/versus` | Versus i solo | Följ båda lagens försäljning, jämför per produkt och spela om |

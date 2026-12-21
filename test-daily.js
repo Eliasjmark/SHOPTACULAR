@@ -142,7 +142,8 @@ try {
   await page.keyboard.press("Enter");
   assert.deepEqual(await page.evaluate(() => pilot.game.s.ids), plan.ids);
   await page.evaluate(() => pilot.advance(850));
-  await click("daily");
+  await page.keyboard.press("Escape");
+  assert.equal(await page.evaluate(() => pilot.screen), "daily");
   assert.match(await page.locator("#panel").innerText(), /2026-12-20/);
   assert.equal(await page.locator(".dailyScore").count(), 0);
   const longest = Array.from({ length: 366 }, (_, i) => new Date(Date.UTC(2027, 0, i + 1)))

@@ -176,6 +176,8 @@ try {
   assert.match(await p.locator("#verdict").innerText(), /Hype hit zero/);
   assert.match(await p.locator("#verdict").innerText(), /Best time · 00:05/);
   await shot("out");
+  await key("Escape");
+  assert.equal(await p.evaluate(() => pilot.screen), "telethon");
   assert.equal(await p.evaluate(() => JSON.stringify(pilot.career.data)), career);
   await p.reload();
   await click("telethon");

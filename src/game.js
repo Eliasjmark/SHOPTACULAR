@@ -158,7 +158,7 @@ export class Show {
     return this.s.career ? this.level.goals : quickGoals;
   }
   get canChooseTheme() {
-    return !this.s.career && !this.s.telethon;
+    return !this.s.career && !this.s.telethon && !this.s.versus;
   }
   get segment() {
     return this.s.telethon?.segment ?? this.s.index + 1;
@@ -972,6 +972,7 @@ export class Show {
       (s.raid?.end > s.time ? 0.18 : 1) *
       (s.walkby && this.shot.visible(s.walkby) ? 0.72 : 1) *
       (s.boss ? 0.65 + s.share * 0.007 : 1) *
+      (s.versus ? 0.5 + s.share / 100 : 1) *
       (s.tv?.won ? 1.55 : 1) *
       (s.visitor?.seen ? 0.68 : 1) *
       (interval ? 0.48 : s.special === "boost" && s.specialEnd > s.time ? 2 : 1) *
@@ -1012,7 +1013,8 @@ export class Show {
     for (const k of ["cheers", "storm", "outage"]) s[k] = Math.max(0, s[k] - dt);
     s.swap = Math.max(0, s.swap - dt);
     s.flash = Math.max(0, s.flash - dt);
-    if (s.black > 0) {
+    const interrupted = s.black > 0;
+    if (interrupted) {
       s.black = Math.max(0, s.black - dt);
       if (!s.black) {
         s.hype = 32;
@@ -1023,7 +1025,9 @@ export class Show {
           s.recovered = s.time;
         }
       }
-    } else {
+    }
+    // I Versus fortsätter matchklockan för båda lagen även när ett av dem tappar bilden.
+    if (!interrupted || s.versus) {
       s.left -= dt;
       if (s.phase === "live") {
         s.stage += dt;
