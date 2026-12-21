@@ -186,6 +186,11 @@ try {
   await wait(rejoin, () => pilot.game.s.phase === "live");
   await rejoin.evaluate(() => pilot.act("say" + pilot.game.s.answer));
   await wait(host, () => pilot.game.s.good === 1);
+  await wait(rejoin, () => pilot.game.s.good === 1);
+  await rejoin.evaluate(() => pilot.advance(0));
+  assert.equal(await rejoin.locator(".airCopy").count(), 1);
+  assert.equal(await rejoin.locator(".toneKeys").count(), 0);
+  assert.equal(await host.evaluate(() => pilot.game.s.pitchKey), await rejoin.evaluate(() => pilot.game.s.pitchKey));
   await rejoin.evaluate(() => pilot.act("break"));
   await wait(host, () => pilot.game.s.special === "break");
   await guests[3].evaluate(() => pilot.act("say2"));

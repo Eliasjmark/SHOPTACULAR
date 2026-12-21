@@ -18,7 +18,7 @@ run(120);
 assert.equal(g.cueCard, "pitch");
 assert.equal(g.s.orders, 0);
 g.command("say" + ((g.s.answer + 1) % 3));
-assert.match(g.hint, /smoothies/);
+assert.match(g.hint, /Get excited/);
 g.command("say" + g.s.answer);
 g.command("use");
 assert.equal(g.s.wows, 0);
@@ -79,10 +79,10 @@ try {
   await shot("intro");
   await click("Go live");
   await key("v");
-  await click("breakfast");
+  await click("Be serious");
   assert.match(await page.locator("#lesson").innerText(), /Try again/);
   await shot("retry");
-  await click("smoothies", 0.4);
+  await click("Get excited", 0.4);
   await key("Escape", 20);
   assert.equal(await page.evaluate(() => pilot.game.cueCard), "zoom");
   await key("Escape", 5);
@@ -141,11 +141,11 @@ try {
   assert.equal(await page.evaluate(() => pilot.screen), "pause");
   await key("Escape");
   const lines = page.locator("#choices button[data-act^=say]");
-  const wrong = await page.evaluate(() => (pilot.game.s.answer + 1) % 3);
+  const wrong = 5; // Get mad passar inte en publik som vill ha fakta.
   await clickAcross(lines.nth(wrong), 6, async () => {
     assert.match(await page.locator("#choices").innerText(), /Slow orders/);
   });
-  assert.match(await page.locator("#choices .miss").innerText(), /Wrong pitch/);
+  assert.match(await page.locator("#choices .miss").innerText(), /Poor fit/);
   await shot("wrong");
   await step(5.5);
   const correct = await page.evaluate(() => pilot.game.s.answer);

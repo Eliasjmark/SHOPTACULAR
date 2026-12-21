@@ -7,7 +7,7 @@ export function telethonIntro(best) {
     info: `<h2>LONGEST BROADCAST　 /　 ${best.status}</h2>
       <div class="airRecord"><b>${airTime(best.seconds)}</b><span>MIN / SEC</span></div>
       <h2>STAY ON THE AIR</h2>
-      <p>Pick a line for the product on TV. Demo at <b>NOW!</b> for extra hype.</p>
+      <p>Match your tone to the crowd. Vary it! Demo at <b>NOW!</b> for extra hype.</p>
       <p>Ship <b>${batch} packages</b> for up to ${reward} hype. Take a <b>Crowd break</b> for a quick boost once per segment.</p>
       <p>Hype drains faster as you play. Only live time counts. Pause and sign off to save your time early.</p>`,
   };
