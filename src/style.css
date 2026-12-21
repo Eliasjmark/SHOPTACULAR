@@ -1993,6 +1993,23 @@ h3 {
 #verdict b.lost {
   background: #a4301c;
 }
+.practiceReceipt {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 7px 24px;
+  background: var(--c);
+  color: var(--b);
+  padding: 17px 22px;
+  margin-top: 20px;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 6px 6px #311b1299;
+}
+.practiceReceipt span:nth-child(even) { text-align: right; }
+.practiceReceipt span:nth-last-child(-n+2) {
+  border-top: 2px dashed #7e6043;
+  padding-top: 7px;
+  color: #155e5c;
+}
 #honours {
   position: absolute;
   top: 445px;

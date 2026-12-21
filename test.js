@@ -177,6 +177,9 @@ try {
   assert.equal(await page.evaluate(() => pilot.screen), "results");
   assert.equal(await page.locator("h1").innerText(), "SHOW WON!");
   assert.match(await page.locator("#verdict").innerText(), /\$10,500 goal met/);
+  const account = await page.locator(".sheet").innerText();
+  assert.match(account, /12% of sales \+\$[\d,]+.*Payroll −\$[\d,]+/s);
+  assert.match(account, /Supplier \$0.*Net \+\$[\d,]+.*Balance \$[\d,]+/s);
   await snap("results");
   const saved = await page.evaluate(() => pilot.career.data);
   assert.equal(saved.selected, 1);
