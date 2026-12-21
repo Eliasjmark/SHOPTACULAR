@@ -7,6 +7,7 @@ Huvudadressen öppnar `play/`, som byggs från samma källa som den fristående 
 **Wardrobe**
 
 - Prova 70-talskläder i 3D i The Office. Sex kategorier, fyra modeller i varje, färgval och upplåsning med stjärnor. Ditt utseende sparas separat och följer med vid rollbyten i solo.
+- Vänner ser ditt val i lobbyn och i studion, även efter lagbyte, roterande programledare och återanslutning.
 
 **Inbjudningar**
 

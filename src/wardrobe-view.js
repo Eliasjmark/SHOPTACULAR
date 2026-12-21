@@ -114,7 +114,7 @@ export function fittingView(w, pad) {
   }).join("");
   const label = w.original ? "ORIGINAL CAST" : "YOUR LOOK";
   const directions = w.original ? "Save to restore each role’s original outfit."
-    : "Your look follows you between roles in solo shows.";
+    : "Your look follows you between roles, solo or with friends.";
   const tip = w.tab === 5 && !style ? "Pick a pair to try the frame colors." : directions;
   return `<div class="topline">
     <div><h1>WARDROBE</h1><h3>CHANNEL 34　 /　 THE OFFICE</h3></div>

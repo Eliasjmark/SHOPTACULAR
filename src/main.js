@@ -31,7 +31,7 @@ import { titleFx } from "./title.js";
 import { Show, products, roles, names, cuts, sounds, crowd, callers, replies } from "./game.js";
 import { Career, levels, money, progress, bonusMet } from "./career.js";
 import { office } from "./office.js";
-import { Wardrobe } from "./wardrobe.js";
+import { Wardrobe, crewLooks } from "./wardrobe.js";
 import { fittingView, browse, navigate } from "./wardrobe-view.js";
 const career = new Career();
 const wardrobe = new Wardrobe(career.total);
@@ -101,9 +101,24 @@ try {
   alias = cleanName(localStorage.getItem("channel34.nickname"));
 } catch {}
 const screens = ["door", "lobby"];
+const portraits = new Map();
 function renderRoom() {
   const lobby = screen === "lobby";
   html("panel", lobby ? board(net, roomConfirmation, pad) : door(alias, pin, status, !!net));
+  if (!lobby) return;
+  // Rita varje provrumsfigur en gång, även om någon klickar READY eller byter roll.
+  for (const canvas of $("panel").querySelectorAll(".portrait canvas")) {
+    const id = Number(canvas.dataset.player);
+    const look = net.board.players.find((p) => p.id === id)?.look;
+    if (!look) continue;
+    const cached = portraits.get(id);
+    if (cached?.key === look.join(",")) {
+      if (canvas !== cached.canvas) canvas.getContext("2d").drawImage(cached.canvas, 0, 0);
+    } else {
+      stage.fitting(canvas, look, -0.07, 0, true);
+      portraits.set(id, { key: look.join(","), canvas });
+    }
+  }
 }
 function change() {
   if (!net?.open || !net.me) return;
@@ -134,7 +149,7 @@ function change() {
   }
   if (screen === "lobby") {
     const stamp = JSON.stringify([
-      b.players.map((p) => [p.id, p.team, p.role, p.name, p.ready, p.ask]),
+      b.players.map((p) => [p.id, p.team, p.role, p.name, p.ready, p.ask, p.look]),
       b.locks,
       b.mode,
       b.rotating,
@@ -151,6 +166,7 @@ function change() {
   }
 }
 function disconnect(msg = "") {
+  portraits.clear();
   if (dialog.open) dialog.close();
   if (net && !net.host && !net.direct) pin = net.code;
   net?.close();
@@ -196,7 +212,7 @@ async function pairing(a) {
     return;
   }
   if (a === "make") {
-    net = new Online(career, alias, "", change, disconnect, true);
+    net = new Online(career, alias, "", change, disconnect, true, wardrobe.look);
     change();
     dialog.close();
     return;
@@ -232,7 +248,7 @@ async function pairing(a) {
   }
   const guest = a === "answer";
   const offer = guest ? $("offerText").value : "";
-  if (guest) net = new Online(career, alias, "DIRECT", change, disconnect, true);
+  if (guest) net = new Online(career, alias, "DIRECT", change, disconnect, true, wardrobe.look);
   const current = net;
   dialog.innerHTML =
     '<h2>DIRECT PAIRING</h2><p id="pairInfo">Preparing your connection…</p><button data-act="mp-cancel">CANCEL</button>';
@@ -297,7 +313,7 @@ async function multiplayer(a) {
     } catch {}
     status = a === "host" ? "Opening a room…" : "Connecting to " + displayCode(pin) + "…";
     try {
-      net = new Online(career, alias, a === "join" ? pin : "", change, disconnect);
+      net = new Online(career, alias, a === "join" ? pin : "", change, disconnect, false, wardrobe.look);
       renderRoom();
     } catch {
       disconnect("WebRTC unavailable. Open the game in a current desktop browser.");
@@ -1808,8 +1824,9 @@ function update(dt) {
       menu("results");
       return;
     }
-    const looks = !net && wardrobe.look && !game.s.auto && !(game instanceof Rehearsal)
-      ? { [game.s.role]: wardrobe.look } : null;
+    const looks = net ? crewLooks(game.s, net.board.players)
+      : wardrobe.look && !game.s.auto && !(game instanceof Rehearsal)
+        ? { [game.s.role]: wardrobe.look } : null;
     stage.draw(game, opts, looks);
     hud();
   } else if (screen === "wardrobe" && stamp - prior >= 1000 / 30) {

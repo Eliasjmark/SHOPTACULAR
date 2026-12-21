@@ -2,10 +2,35 @@ import { Room } from "./src/room.js";
 import { Career, levels, money, roles } from "./src/career.js";
 import { board } from "./src/lobby.js";
 import { roleTip } from "./src/crew-card.js";
+import { crewLooks, newLook } from "./src/wardrobe.js";
 import { channel, compatible, inviteLink, roomProtocol } from "./src/invite.js";
 import assert from "node:assert/strict";
 
 const store = { getItem() {}, setItem() {} };
+{
+  const first = newLook(), second = newLook();
+  first[0] = 2;
+  second[1] = 4;
+  const r = new Room(new Career(store), "Lee", first);
+  const sleeve = second.slice();
+  r.join("Sam", null, "sam", sleeve);
+  sleeve[0] = 3;
+  assert.deepEqual(r.players[1].look, second);
+  r.join("Mia", null, "mia", [10, 4]);
+  assert.equal(r.players[2].look, null);
+  r.command(1, "ready");
+  r.command(2, "ready");
+  r.command(0, "begin");
+  const worn = () => crewLooks(r.game.s, r.players);
+  assert.deepEqual(worn(), { 0: first, 1: second });
+  r.command(0, "role1");
+  r.command(1, "role0");
+  assert.deepEqual(worn(), { 0: second, 1: first });
+  r.leave(1, "sam");
+  assert.deepEqual(worn(), { 1: first });
+  r.join("Sam", null, "sam", second);
+  assert.deepEqual(worn(), { 0: second, 1: first });
+}
 {
   const code = "QWERT2";
   assert.equal(inviteLink("file:///C:/Test%20Folder/dist/index.html#room=OLD", code), code);

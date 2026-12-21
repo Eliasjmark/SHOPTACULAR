@@ -3,6 +3,8 @@ import * as THREE from "../lib/three.module.js";
 // Samma karaktär och renderare som i studion, men med egen kamera och ljussättning.
 export function fittingStage(renderer, actor, wear) {
   const room = new THREE.Scene();
+  const scenery = new THREE.Group();
+  room.add(scenery);
   const camera = new THREE.PerspectiveCamera(29, 1, 0.1, 35);
   camera.position.set(0, 2.45, 8.45);
   camera.lookAt(0, 1.48, 0);
@@ -13,7 +15,7 @@ export function fittingStage(renderer, actor, wear) {
   rim.position.set(3, 5, -4);
   room.add(actor, key, rim, new THREE.AmbientLight(0xffede4, 1.02));
   const paint = (color) => new THREE.MeshBasicMaterial({ color });
-  const put = (shape, material, x, y, z, group = room) => {
+  const put = (shape, material, x, y, z, group = scenery) => {
     const m = new THREE.Mesh(shape, material);
     m.position.set(x, y, z);
     group.add(m);
@@ -35,7 +37,7 @@ export function fittingStage(renderer, actor, wear) {
     put(lamp, cream, 2.485 * Math.cos(a), 1.07 + 2.485 * Math.sin(a), -2.14);
   }
   const stand = new THREE.Group();
-  room.add(stand);
+  scenery.add(stand);
   const drum = (r, h, y, m) => put(new THREE.CylinderGeometry(r, r, h, 72), m, 0, y, 0, stand);
   drum(1.63, 0.44, -0.36, paint(0x572617));
   drum(1.66, 0.08, -0.382, gold);
@@ -53,8 +55,10 @@ export function fittingStage(renderer, actor, wear) {
     depthWrite: false, blending: THREE.AdditiveBlending });
   put(new THREE.CylinderGeometry(0.23, 1.42, 5, 48, 1, true), beam, 0, 2.45, 0);
   const u = actor.userData;
-  return (canvas, look, turn, t) => {
+  return (canvas, look, turn, t, portrait = false) => {
     wear(look);
+    scenery.visible = !portrait;
+    room.background.setHex(portrait ? 0xf4a640 : 0x371b18);
     actor.position.y = look[8] >= 2 ? -0.118 : -0.2;
     const sway = Math.sin(t * 2.3);
     actor.rotation.y = turn + 0.07 * sway;
@@ -62,7 +66,8 @@ export function fittingStage(renderer, actor, wear) {
     u.body.position.y = 0.62 + 0.019 * sway;
     u.head.rotation.z = 0.054 * Math.cos(t * 2.3);
     u.armL.rotation.z = -0.32 - 0.08 * sway;
-    u.armR.rotation.z = 0.35 + 0.08 * sway;
+    u.armR.rotation.z = portrait ? 2.26 : 0.35 + 0.08 * sway;
+    u.body.rotation.z = portrait ? 0.075 : 0;
     const { width, height } = canvas;
     if (renderer.domElement.width !== width || renderer.domElement.height !== height)
       renderer.setSize(width, height, false);

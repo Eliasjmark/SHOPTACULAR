@@ -1079,12 +1079,12 @@ export function studio() {
   const model = [host, loader, prop, bot, op, runner, director, cohost];
   const wear = model.map((p) => dresser(p, M, mat, haircut));
   let preview;
-  function fitting(canvas, look, turn, time) {
+  function fitting(canvas, look, turn, time, portrait = false) {
     if (!preview) {
       const actor = person({ skin: PAL.skin[0], shirt: PAL.shirts[0], hair: PAL.hair[3], mouth: "grin", brow: 1 });
       preview = fittingStage(renderer, actor, dresser(actor, M, mat, haircut));
     }
-    preview(canvas, look, turn, time);
+    preview(canvas, look, turn, time, portrait);
   }
   const crate = parcel.clone();
   oops.add(crate);
