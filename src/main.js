@@ -2,6 +2,7 @@ import { studios, gates, meters } from "./network.js";
 import { showGoal, viewerPercent } from "./goals.js";
 import { Rehearsal } from "./rehearsal.js";
 import { cueCard } from "./cue-card.js";
+import { dailyPlan, dailyBoard, DailyShow, DailyScores } from "./daily.js";
 import { updates, honours } from "./bulletin.js";
 import { mixer, subtitle } from "./voices.js";
 import { themes } from "./mishaps.js";
@@ -25,6 +26,8 @@ import { Show, products, roles, names, cuts, sounds, crowd, callers, replies } f
 import { Career, levels, money, progress, bonusMet } from "./career.js";
 import { office } from "./office.js";
 const career = new Career();
+const dailyScores = new DailyScores();
+let plan;
 let newPlayer = !career.data.nights;
 try {
   if (localStorage.getItem("channel34.rehearsed") === "yes") newPlayer = false;
@@ -405,13 +408,23 @@ function menu(next, sel = 0) {
       ...(newPlayer ? [lesson] : []),
       ["CAREER", "guide", "Channel 34　•　" + career.total + " / 72 stars　•　" + money(career.data.cash)],
       ["PLAY WITH FRIENDS", "mp-door", "Online　•　1–6 players"],
-      ["QUICK SHOW", "start", "Pilot episode  •  No career progress"],
+      ["QUICK SHOW", "start"],
+      ["DAILY SHOW", "daily"],
       ["THE OFFICE", "staff"],
       ...(!newPlayer ? [lesson] : []),
       ["HOW TO PLAY", "help"],
       ["SETTINGS", "settings"],
       ["WATCH THE CREW", "auto"],
     ];
+  } else if (next === "daily") {
+    plan = dailyPlan();
+    dailyScores.refresh();
+    title = "DAILY SHOW";
+    description = plan.day + " UTC　 /　 SOLO　 /　 CHANNEL 34";
+    panel = `<div class="dailyBrief">You’re the Host. Sell <b>${money(plan.goals[0])}</b> across three segments to win.
+      Everyone gets the same line-up and scheduled events. A fresh show airs at midnight UTC.</div>`;
+    info = dailyBoard(plan, dailyScores);
+    items = [["GO LIVE", "dailyStart", "Full crew · No career progress"], ["BACK", "title"]];
   } else if (next === "pause" && game instanceof Rehearsal) {
     title = "REHEARSAL PAUSED";
     description = "NO TIMER　 /　 NO CAREER COST";
@@ -423,7 +436,7 @@ function menu(next, sel = 0) {
     ];
   } else if (next === "pause") {
     title = "PAUSED";
-    description = "CHANNEL 34  /  " + game.product.name;
+    description = game instanceof DailyShow ? "DAILY SHOW　 /　 " + game.plan.day + " UTC" : "CHANNEL 34  /  " + game.product.name;
     info =
       "<h2>WIN WITH ONE STAR" + (s.boss ? " + 50% OF VIEWERS" : "") + "</h2>" +
       goals.map((v, i) => "<p><b>" + "★".repeat(i + 1) + "</b> " + dollars(v) + "</p>").join("") +
@@ -538,6 +551,11 @@ function menu(next, sel = 0) {
       " comebacks</p>";
     if (s.sale) info += "<p>OOPS SALE included　" + money(s.sale) + "</p>";
     let outcome = s.career ? "Host’s career" : "Practice show · No career progress";
+    if (game instanceof DailyShow) {
+      description = "DAILY SHOW　 /　 " + game.plan.day + " UTC";
+      outcome = (game.result.record ? "New daily best!" : "Daily best · " + money(game.result.best)) +
+        "　 /　 " + dailyScores.status;
+    }
     if (s.career && (!net || net.host) && career.receipt) {
       const bill = career.receipt;
       info +=
@@ -577,10 +595,11 @@ function menu(next, sel = 0) {
       <strong>${"★".repeat(stars)}${"☆".repeat(3 - stars)}　${dollars(s.money)}</strong>
       <b class="${won ? "won" : "lost"}">${saleResult}${duel}</b>
       <div>${outcome}</div></div>`;
-    const replay = ["REPLAY", s.career ? "replay" : s.auto ? "auto" : "start"];
+    const replay = ["REPLAY", game instanceof DailyShow ? "dailyStart" : s.career ? "replay" : s.auto ? "auto" : "start"];
     items = s.career ? [["TV GUIDE", "guide"], ["THE OFFICE", "staff"]] : [];
     if (won) items.push(replay);
     else items.unshift(replay);
+    if (game instanceof DailyShow) items.push(["TODAY’S SCORES", "daily"]);
     items.push(["MAIN MENU", "title"]);
   }
   if (next === "results" && !(game instanceof Rehearsal)) panel += honours(s, net?.board);
@@ -725,16 +744,19 @@ function act(a) {
     menu("staff", position);
     return;
   }
-  if (["start", "auto", "careerStart", "replay", "rehearse"].includes(a)) {
+  if (a === "daily") {
+    menu("daily");
+    return;
+  }
+  if (["start", "auto", "careerStart", "replay", "rehearse", "dailyStart"].includes(a)) {
     if (a === "replay") {
       career.data.selected = game.s.level;
       career.save();
     }
-    game = a === "rehearse" ? new Rehearsal() : new Show(
-      a === "auto",
-      test ? 1 : undefined,
-      a === "careerStart" || a === "replay" ? career.start() : null,
-    );
+    if (a === "rehearse") game = new Rehearsal();
+    else if (a === "dailyStart") game = new DailyShow(plan);
+    else game = new Show(a === "auto", test ? 1 : undefined,
+      a === "careerStart" || a === "replay" ? career.start() : null);
     elapsed = 0;
     audioMark = 0;
     lastMoney = 0;
@@ -756,7 +778,7 @@ function act(a) {
         end: "pause",
         help: back,
         settings: back,
-        results: game.s.career ? "guide" : "title",
+        results: game instanceof DailyShow ? "daily" : game.s.career ? "guide" : "title",
         guide: "title",
         staff: "guide",
       }[screen] || "title";
@@ -1386,7 +1408,9 @@ function hud() {
         : !game.staffed(5) ? "No Loader! Switch to Loader to restock. Only shipped orders earn sales."
         : "Stay on camera. A good pitch builds hype and brings in orders.");
   }
-  if (pre && r === 0 && !s.career)
+  if (game instanceof DailyShow && (pre || s.phase === "break"))
+    director = "<label>DAILY SHOW</label>" + game.plan.day + " UTC<small>Up next · " + game.events[s.index] + "</small>";
+  if (pre && r === 0 && game.canChooseTheme)
     director =
       "<label>TONIGHT’S LINE-UP</label>" +
       themes
@@ -1556,12 +1580,15 @@ function update(dt) {
           localStorage.setItem("channel34.rehearsed", "yes");
         } catch {}
       }
-      if (!net) career.finish(game.s);
+      if (game instanceof DailyShow) dailyScores.finish(game);
+      else if (!net) career.finish(game.s);
       menu("results");
       return;
     }
     stage.draw(game, opts);
     hud();
+  } else if (screen === "daily" && Date.now() >= plan.expires) {
+    menu("daily", selection);
   } else if (screen === "guide" && dirty) {
     dirty = false;
     stage.draw(teaser, { ...opts, quality: 0, full: true });

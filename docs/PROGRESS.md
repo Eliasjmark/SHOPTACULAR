@@ -4,6 +4,8 @@ Arbetet utgår från `main` vid `d716431` (v0.7.0 med ElevenLabs). Funktionerna 
 
 ## Klart
 
+- **codex/daily-show** – Daily Show i solo med gemensamt UTC-schema och lokal topp fem. `test-daily.js` täcker spel över midnatt, omspel, avstängd lagring, omladdning och skilda karriärdata. Balansprov 19 december 2026–22 januari 2027, 35 dagar. Alla rätt med demonstrationer och skrotförsäljning gav minst två stjärnor alla dagar. Varannan rätt och resten obesvarade gav vinst 33 dagar. Passiv Host vann ingen dag.
+
 - **codex/opening-night** – Doris täcker en ledig Loader-plats i solopremiären fram till första stjärnan. Ingen anställning, lön eller erfarenhet från vikariatet. Första produkten introducerar försäljning och närbild före sidouppdrag. Regissören förklarar vad som hände. `test-opening.js` jämför aktivt och passivt spel samt avgränsar hjälpen mot nätspel och omspel.
 
 - **codex/first-show** – First Show är förvalt för nya spelare. Sex steg med regissören i Mom’s Garage. Paus, omtag och övergång till Career. Ett separat lokalt val kommer ihåg genomförd repetition. `test-rehearsal.js` provar simulering, tangentbord, mus och simulerad handkontroll.
@@ -16,5 +18,6 @@ Arbetet utgår från `main` vid `d716431` (v0.7.0 med ElevenLabs). Funktionerna 
 
 ## Härnäst
 
-1. M4 – Daily Show med gemensamt dagsprogram och lokal topplista. Ingen ny server.
-2. Provspela med ovana spelare. Be dem förklara sin roll, första handlingen, vad som ger pengar och när banan är klar utan hjälp av testledaren.
+1. Provspela med ovana spelare. Be dem förklara sin roll, första handlingen, vad som ger pengar och när banan är klar utan hjälp av testledaren.
+2. Granska i ordning från `codex/show-goals` via `codex/first-show` och `codex/opening-night` till `codex/daily-show`. Varje gren bygger på föregående. Byt bas till main efter respektive sammanfogning.
+3. I M4 återstår bland annat Telethon, Versus och garderob. En topplista för olika datorer skulle behöva gemensam lagring och ett separat beslut om vad som ska skickas.

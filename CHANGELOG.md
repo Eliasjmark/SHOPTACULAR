@@ -2,6 +2,10 @@
 
 ## Kommande
 
+**Daily Show**
+
+- Ny soloutmaning med samma produkter och schemalagda händelser för hela UTC-dygnet. Säljmålen anpassas till produkterna. De fem bästa resultaten per dag sparas lokalt i webbläsarprofilen. Karriären påverkas inte.
+
 **Första sändningen**
 
 - First Show låter dig öva i garaget med regissören. Välj replik, tajma närbilden, städa i bild och avslöja priset. Ingen tidspress eller påverkan på din karriär.
