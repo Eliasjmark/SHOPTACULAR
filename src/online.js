@@ -50,15 +50,17 @@ function read(raw, max) {
     return;
   }
 }
-// Skicka aldrig sparfilen eller botarnas vägsökning över nätet.
+// En avrundning av t.ex. 49,9999 % före målprövningen skulle ge gästen
+// en stjärna som värden inte får. Låt alla skärmar avrunda resultatet en gång.
+const exact = new Set(["share", "money", "hype", "sold", "air"]);
 function snapshot(room) {
-  return JSON.stringify({ board: room.board, s: room.game?.s }, (k, v) =>
-    k === "path" || k === "seed" || k === "botAnswer"
-      ? undefined
-      : typeof v === "number" && !Number.isInteger(v)
-        ? Math.round(v * 1000) / 1000
-        : v,
-  );
+  const s = room.game?.s;
+  return JSON.stringify({ board: room.board, s }, function (k, v) {
+    if (k === "path" || k === "seed" || k === "botAnswer") return undefined;
+    if (typeof v === "number" && !Number.isInteger(v) && this !== s?.by && !exact.has(k))
+      return Math.round(v * 1000) / 1000;
+    return v;
+  });
 }
 
 export class Online {
