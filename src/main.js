@@ -815,6 +815,11 @@ function act(a) {
   if (screen !== "play") return;
   const s = game.s;
   if (game instanceof Rehearsal && a === "tv") return;
+  if (a === "walkFreight" && s.role === 5) {
+    const { x, z } = game.freight;
+    to = { x, z };
+    return;
+  }
   if (a === "use" && pad && s.phase === "prep" && s.ready && s.role === 0) a = "skip";
   if (a === "tv") {
     opts.full = !opts.full;
@@ -871,6 +876,8 @@ function key(k) {
     return;
   }
   const s = game.s;
+  if (k === "l" && !net && !(game instanceof Rehearsal) && (s.role === 0 || s.role === 5))
+    return act(s.role === 0 ? "role5" : "role0");
   if (game instanceof Rehearsal && (k === "Tab" || k === "[")) {
     if (game.nextRole !== undefined) act("role" + game.nextRole);
     return;
@@ -1094,6 +1101,11 @@ function hud() {
                       : "",
   );
   const goal = showGoal(s, game.goals);
+  const lines = s.pending.length;
+  const salesDetail = lines
+    ? lines + " waiting for stock · Ship to earn sales"
+    : s.orders + (s.orders === 1 ? " order" : " orders") + " · " +
+      s.calls + (s.calls === 1 ? " call" : " calls") + " waiting";
   const targetLabel = goal.remaining ? "SALES GOAL" : "SALES GOAL MET";
   const status = goal.remaining
     ? dollars(goal.remaining) + " to go"
@@ -1102,7 +1114,7 @@ function hud() {
     <strong>${dollars(goal.sales)} <i>/ ${dollars(goal.target)}</i></strong>
     <div role="progressbar" aria-label="Sales goal" aria-valuenow="${Math.min(goal.sales, goal.target)}"
       aria-valuemax="${goal.target}"><i style="width:${goal.percent}%"></i></div>
-    ${s.orders} orders · ${s.calls} calls waiting`);
+    ${salesDetail}`);
   html(
     "roles",
     lesson ? "" : roles
@@ -1119,8 +1131,7 @@ function hud() {
   // Larmet ligger kvar även när någon annan utför en handling på samma bildruta.
   voice.tick(s, opts);
   const crash = !lesson && on && s.burst != null && s.time - s.burst < 4.6;
-  const lines = s.pending.length,
-    oldest = lines ? Math.max(0, Math.ceil(s.pending[0].due - s.time)) : 0;
+  const oldest = lines ? Math.max(0, Math.ceil(s.pending[0].due - s.time)) : 0;
   const activeJob = s.rush && jobs[s.rush.id];
   const fast = s.boosts.map((end, i) => (end > s.time ? roles[i] : "")).filter(Boolean);
   const caller = s.callout && s.time - s.callout.at < 4 && !(s.raid && s.callout.key !== "police");
@@ -1167,10 +1178,18 @@ function hud() {
       : "",
   );
   $("ui").classList.toggle("crash", crash);
+  const low = s.supply < 32;
+  const canLoad = !net && r === 0 && low && !game.staffed(5);
+  $("delivery").hidden = !on && !lines && !(canLoad && s.phase === "break");
+  $("delivery").classList.toggle("empty", low);
+  // Behåll knappen under muspekaren när orderantalet eller timern uppdateras.
+  html("stockHelp", canLoad ? button("role5", pad ? "Cycle to Loader" : "Restock as Loader", pad ? "LB / RB" : "L") : "");
   html(
-    "delivery",
-    !on && !lines
-      ? ""
+    "shippingInfo",
+    canLoad
+      ? "<label>" + (s.supply ? "LOW STOCK · " + s.supply + " LEFT" : "OUT OF STOCK") + "</label>" +
+        (lines ? "<strong>" + lines + " waiting · " + oldest + "s to cancel</strong>"
+          : "<small>Only shipped orders earn sales.</small>")
       : "<label>DISPATCH　/　" +
           s.sent +
           ' SENT</label><div class="stockbar"><i style="width:' +
@@ -1179,12 +1198,11 @@ function hud() {
           (lines
             ? "<strong>" + lines + " waiting · " + oldest + "s to cancel</strong>"
             : "Stock " + s.supply + "　·　Bonus " + dollars(s.shippingBonus)) +
-          (s.supply < 32
+          (low
             ? "<small>LOADER　•　" + (s.studio === 0 ? "Garage" : "Truck") + " → Storage</small>"
             : "") +
           (s.claim ? "<small>PHONES　•　Save the orders</small>" : ""),
   );
-  $("delivery").classList.toggle("empty", s.supply < 32);
   const rescue = s.recovery;
   const comeback =
     rescue && s.time < rescue.end && on
@@ -1304,6 +1322,29 @@ function hud() {
         " m</p>" +
         button("use", t.title || names[t.kind], k, dist(t, s.crew[r]) < 1.65 ? "yes" : "")
       : "<p>All clear. Switch to Host or stay ready.</p>";
+    if (r === 5 && !["choice", "return", "reroute"].includes(s.crateEvent?.phase)) {
+      const near = dist(t, s.crew[5]) <= 1.65;
+      const step = !s.carrying ? 1 : s.manifest >= 0 ? 2 : 3;
+      label += " · " + step + "/3";
+      const depot = s.carrying ? "storage" : s.studio === 0 ? "the garage" : "the truck";
+      body = near
+        ? button("use", t.title, k, "yes")
+        : "<p>" + (pad ? "Stick" : "WASD") + " · Follow the gold ring</p>" +
+          button("walkFreight", "Walk to " + depot + " · " + dist(t, s.crew[5]).toFixed(1) + " m");
+      if (step === 3 && s.express != null)
+        body = (s.express ? '<div class="response hit">✓ Matched · 30 extra units</div>'
+          : '<div class="response miss">× Wrong bay · Standard load</div>') + body;
+      if (step === 1 && s.lastLoad && s.time - s.lastLoad.at < 7) {
+        const delivered = s.lastLoad.saved
+          ? s.lastLoad.saved + " shipped · +" + dollars(s.lastLoad.sales) + " in sales"
+          : "Shelves stocked";
+        if (!net && !low) {
+          label = "YOU · LOADER · DELIVERED";
+          body = button("role0", pad ? "Cycle to Host" : "Back to Host", pad ? "LB / RB" : "L", "yes") + body;
+        }
+        body = '<div class="response hit">✓ ' + delivered + "</div>" + body;
+      }
+    }
     if (r === 5 && s.crateEvent?.phase === "choice")
       body = s.crateEvent.fake
         ? "<p>Fake shipment! Y to reject before the timer ends.</p>"

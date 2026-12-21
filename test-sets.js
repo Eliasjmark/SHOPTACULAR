@@ -44,6 +44,55 @@ try {
   await step(0.05);
   await shot("garage");
   assert(await meter.isVisible());
+  // Andra kvällen utan anställd Loader. Bara de levererade paketen får
+  // mätaren att röra sig. Hela vägen ska gå att spela från panelen.
+  await p.evaluate(() => {
+    pilot.act("title");
+    pilot.career.data.best[0] = 11000;
+    pilot.career.data.selected = 1;
+    pilot.act("careerStart");
+    pilot.advance(12);
+    pilot.act("skip");
+    Object.assign(pilot.game.s, { supply: 31, calls: 1, orders: 1, sent: 1 });
+    pilot.advance(0);
+  });
+  assert.match(await p.locator("#sales").innerText(), /1 order · 1 call waiting/);
+  assert.match(await p.locator("#delivery").innerText(), /LOW STOCK/);
+  await p.evaluate(() => Object.assign(pilot.game.s, { supply: 0, orders: 0, sent: 0 }));
+  await step(2);
+  assert.match(await p.locator("#sales").innerText(), /waiting for stock/);
+  assert.equal(await meter.getAttribute("aria-valuenow"), "0");
+  await shot("low-stock");
+  await p.locator("#stockHelp button").click();
+  await step(1.2);
+  const choices = p.locator("#choices");
+  assert.match(await choices.innerText(), /1\/3/);
+  await click("walkFreight");
+  await step(5);
+  await click("use");
+  await step(0.6);
+  assert.match(await choices.innerText(), /2\/3/);
+  await key(await p.evaluate(() => String(1 + pilot.game.s.manifest)));
+  await step(0.1);
+  assert.match(await choices.innerText(), /Matched · 30 extra/);
+  await shot("load-crate");
+  await click("walkFreight");
+  await step(3);
+  const queued = await p.evaluate(() => pilot.game.s.pending.length);
+  await key("e");
+  await step(0);
+  const amount = Number(await meter.getAttribute("aria-valuenow"));
+  assert(amount > 0);
+  assert((await choices.innerText()).includes(queued + " shipped · +$" + amount.toLocaleString("en-US")));
+  assert.equal(await p.evaluate(() => pilot.game.s.pending.length), 0);
+  await shot("load-paid");
+  await key("l");
+  await step(1.2);
+  assert.equal(await p.evaluate(() => pilot.game.s.role), 0);
+  assert.equal(await p.locator("#stockHelp button").count(), 0);
+  await key("l");
+  await step(1.2);
+  assert.equal(await p.evaluate(() => pilot.game.s.role), 5);
   await p.evaluate(() => {
     pilot.act("title");
     pilot.career.data.best.fill(100000);

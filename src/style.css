@@ -1713,6 +1713,18 @@ h3 {
   border-color: var(--r);
   background: #812c1af7;
 }
+#stockHelp button {
+  display: block;
+  margin-top: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  background: var(--y);
+}
+#stockHelp kbd {
+  background: var(--b);
+  color: var(--c);
+  margin-left: 0;
+}
 #delivery strong,
 #delivery small,
 #opportunity small {

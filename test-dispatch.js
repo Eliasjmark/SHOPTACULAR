@@ -42,6 +42,37 @@ trackOrders(g, true);
 assert.equal(s.orders, s.sent + s.cancelled);
 assert.equal(s.pending.length, 0);
 
+// Visa en vanlig leverans först. Andra produkter och bemannade pass
+// behåller sina specialleveranser.
+const nextNight = new Career({ getItem() {} });
+nextNight.data.best[0] = 11000;
+nextNight.data.selected = 1;
+const loader = new Show(false, 44, nextNight.start());
+const night = loader.s;
+loader.go();
+assert(night.truckAt > night.left);
+night.index++;
+loader.go();
+assert(night.truckAt < night.left);
+night.index = 0;
+night.ranks[5] = 1;
+loader.go();
+assert(night.truckAt < night.left);
+night.role = 5;
+night.supply = 0;
+night.money = 0.75;
+order(loader, 80);
+Object.assign(night.crew[5], loader.freight);
+loader.command("use");
+loader.command("say" + ((night.manifest + 1) % 3));
+assert.equal(night.express, false);
+Object.assign(night.crew[5], loader.freight, { wait: 0 });
+loader.command("use");
+assert.equal(night.lastLoad.saved, 60);
+assert.equal(night.lastLoad.sales, Math.round(night.money) - 1);
+assert.equal(night.pending.length, 20);
+assert.equal(night.supply, 0);
+
 // Den tidigare katalogen behåller även köp och rekord.
 const prev = new Career({ getItem() {} }).data;
 prev.owned = prev.owned.slice(0, 12);

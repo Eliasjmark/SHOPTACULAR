@@ -10,6 +10,8 @@ Under en vanlig sändning visar **Sales Goal** hur mycket som saknas till en stj
 
 I **Career → Grand Opening Night** sköter Doris lagret gratis om det är obemannat tills du vunnit premiären i solo. Efter sex sekunders tystnad halveras det löpande ordertempot tills du svarar eller nästa replik börjar. Första produkten har färre samtidiga händelser. När du tjänat din första stjärna kan du anställa Doris i **The Office** för 600 dollar eller själv växla till Loader. Nätspel följer alltid rumsvärdens bemanning.
 
+**Lagerhjälp** visas när du är Host i solo och har färre än 32 varor kvar utan Loader. Klicka på **Restock as Loader** eller tryck **L**. Följ guldringen med WASD eller klicka på gångknappen. Hämta med **E**, matcha etiketten med **1–3** för 30 extra varor, gå till Storage och lämna med **E**. Väntande beställningar betalas när de skickas. **L** tar dig tillbaka till Host. Med handkontroll bläddrar du bland rollerna med LB eller RB.
+
 **Daily Show** ger samma tre produkter, schemalagda händelser och säljmål för alla med samma bygge och UTC-datum. Välj **Go Live** och spela solo med full bemanning. Varje dygn får ett nytt program vid midnatt UTC. Pågående omgång och **Replay** behåller startdagens program. **Today’s Scores** visar dagens fem bästa resultat i webbläsarprofilen. Spelet sparar högst sju speldagar, separat från karriären. Inget skickas till en gemensam server.
 
 Kör `npm ci` och `npm run build` och öppna `dist/index.html` för att spela källbygget. Länkarna överst går till släppta versioner. Se [utvecklingsloggen](docs/PROGRESS.md).
