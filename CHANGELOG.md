@@ -6,6 +6,7 @@
 
 - First Show låter dig öva i garaget med regissören. Välj replik, tajma närbilden, städa i bild och avslöja priset. Ingen tidspress eller påverkan på din karriär.
 - Mål och mätare följer laget genom sändningen. Resultatet visar seger eller förlust med förklaring, även när MegaMart tar hem tittarkampen.
+- Solopremiären har tillfällig lagerhjälp, färre sidouppdrag och lägre ordertakt efter sex sekunders tystnad. Repliker och demonstrationer visar hur de påverkade hype. NOW följer det faktiska tidsfönstret även när kameran zoomar in tidigt.
 
 **ElevenLabs-röster**
 

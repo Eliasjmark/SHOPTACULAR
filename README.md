@@ -8,6 +8,8 @@ Välj **First Show** för att öva i garaget. Regissören ger dig en uppgift åt
 
 Under en vanlig sändning visar **Sales Goal** hur mycket som saknas till en stjärna, även i tv-vyn. Nå målet senast i sista segmentet. På bossbanorna behöver laget dessutom minst 50 % av tittarna när tiden går ut. **Show Won** eller **Show Lost** visar vad som avgjorde.
 
+I **Career → Grand Opening Night** sköter Doris lagret gratis om det är obemannat tills du vunnit premiären i solo. Efter sex sekunders tystnad halveras det löpande ordertempot tills du svarar eller nästa replik börjar. Första produkten har färre samtidiga händelser. När du tjänat din första stjärna kan du anställa Doris i **The Office** för 600 dollar eller själv växla till Loader. Nätspel följer alltid rumsvärdens bemanning.
+
 Kör `npm ci` och `npm run build` och öppna `dist/index.html` för att spela källbygget. Länkarna överst går till släppta versioner. Se [utvecklingsloggen](docs/PROGRESS.md).
 
 ## Vad är nytt i M3?

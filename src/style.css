@@ -499,6 +499,21 @@ h3 {
 #choices .no {
   background: #eba894;
 }
+.response {
+  font-size: 23px;
+  line-height: 1.15;
+  margin-top: 5px;
+}
+.response.hit {
+  color: #86ead2;
+}
+.response.miss {
+  color: #ffac92;
+}
+#ui.debut #tasks,
+#ui.debut #opportunity {
+  display: none;
+}
 #tv {
   left: 1390px;
   top: 767px;

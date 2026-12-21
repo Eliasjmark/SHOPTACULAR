@@ -492,7 +492,8 @@ function menu(next, sel = 0) {
     description = "CHANNEL 34  /  LATE NIGHT DEALS";
     if (s.career) description = game.level.name.toUpperCase() + "　/　" + studios[s.studio].toUpperCase();
     let advice = stars === 3 ? "★ Prime-time material!" : "Next star at " + dollars(goals[stars]);
-    if (!viewers) advice = "Keep the Host and product in shot to win back viewers.";
+    if (won && game.guestLoader) advice = "Next show · Hire Doris in The Office ($600) or restock as Loader.";
+    else if (!viewers) advice = "Keep the Host and product in shot to win back viewers.";
     else if (!won)
       advice = s.cancelled
         ? "Restock as Loader. Cancelled orders earn nothing."
@@ -1017,6 +1018,7 @@ function hud() {
     k = pad ? "A" : "E";
   const lesson = game instanceof Rehearsal;
   $("ui").classList.toggle("rehearsal", lesson);
+  $("ui").classList.toggle("debut", game.openingNight && s.index === 0 && r === 0);
   html("lesson", lesson ? cueCard(game, pad, button) : "");
   html(
     "clock",
@@ -1239,24 +1241,39 @@ function hud() {
       Math.round(s.audience) +
       (goal.won ? "<br>★ " + (game.goals[goal.stars] ? "Next star at " + dollars(game.goals[goal.stars]) : "All stars earned!") : ""),
   );
-  let label = roles[r] || "ALL BOTS",
+  let label = r < 0 ? "ALL BOTS" : "YOU · " + roles[r],
     body = "";
   if (r === 0 && on) {
-    label += " · " + game.cue.title + " · " + Math.ceil(11 - (s.stage % 11)) + "s";
+    const seconds = Math.ceil(11 - (s.stage % 11));
+    label = "HOST · " + game.cue.title + " · " + seconds + "s";
+    const hit = s.choice === s.answer;
+    const gain = (n) => n ? " · " + (n > 0 ? "+" : "") + n + " hype" : "";
+    let response = "Sell " + p.name;
+    if (!s.hostIn) response = "Move back into the TV picture";
+    else if (s.answered) response = (hit ? "✓ Great pitch" : "× Wrong pitch") + gain(s.pitchHype);
+    else if (game.quietStage) response = "Slow orders · Pick a line now";
     body = game
       .options()
       .map((line, i) =>
         button(
           "say" + i,
-          line,
+          (s.answered && !hit && i === s.answer ? "✓ " : "") + line,
           pad ? ["X", "Y", "B"][i] : i + 1,
           s.answered && i === s.answer ? "yes" : s.choice === i ? "no" : "",
         ),
       )
       .join("");
     if (s.answered) body = body.replaceAll("<button ", "<button disabled ");
-    if (game.wow)
-      body += button("use", p.wow + (s.close ? " · NOW!" : " · wait for close-up"), k, s.close ? "yes" : "");
+    const tone = !s.hostIn || game.quietStage || (s.answered && !hit) ? "miss" : s.answered ? "hit" : "";
+    body = '<div class="response ' + tone + '">' + response + "</div>" + body;
+    if (game.wow && s.hostIn) {
+      const timing = game.perfectTiming ? "NOW!" : s.stage % 11 < 8 ? "wait for NOW" : "late";
+      body += button("use", p.wow + " · " + timing, k, game.perfectTiming ? "yes" : "");
+    } else if (s.used) {
+      body += s.perfectDemo
+        ? '<div class="response hit">✓ Perfect close-up' + gain(s.demoHype) + '</div>'
+        : '<div class="response">Demo' + gain(s.demoHype) + ' · Aim for NOW next time</div>';
+    }
   } else if (r === 1 || r === 2 || r === 5) {
     const t = r === 1 ? game.prep : r === 5 ? game.freight : game.target;
     body = t
@@ -1328,9 +1345,10 @@ function hud() {
       (s.auto
         ? "Take a role at any time."
         : s.black
-          ? "Stand by for the signal."
+          ? "Hype hit zero. We lost viewers, but the show will resume."
           : pre
-            ? "Stay on stage. Pick the best pitch with " + (pad ? "X, Y or B." : "1, 2 or 3.")
+            ? "Sell " + p.name + " on TV. Pick a line with " + (pad ? "X, Y or B." : "1, 2 or 3.") +
+              " Reach " + dollars(goal.target) + " across all " + s.ids.length + " segments."
             : "Next up · " + p.name) +
       "</p>";
   if (pre)
@@ -1349,7 +1367,7 @@ function hud() {
       : "WASD Move　 SHIFT Run　 E Use　 TAB Role　 V TV") +
       "　" +
       (net ? "ESC Crew" : "ESC Pause") +
-      (hands
+      (hands && !(game.openingNight && s.index === 0)
         ? "<br>" +
           (actor?.heldBy != null
             ? "HELD · " + (pad ? "R3" : "R") + " Break free"
@@ -1362,6 +1380,12 @@ function hud() {
   );
   const showLeft = Math.ceil(s.specialEnd - s.time);
   let director = "";
+  if (pre && s.career && r === 0) {
+    director = "<label>DIRECTOR</label>" +
+      (game.guestLoader ? "Doris is on a free shift tonight. She’ll keep the shelves full. You sell!"
+        : !game.staffed(5) ? "No Loader! Switch to Loader to restock. Only shipped orders earn sales."
+        : "Stay on camera. A good pitch builds hype and brings in orders.");
+  }
   if (pre && r === 0 && !s.career)
     director =
       "<label>TONIGHT’S LINE-UP</label>" +
@@ -1379,6 +1403,14 @@ function hud() {
       showLeft +
       "s</label>" +
       (s.special === "boost" ? "Watch the phones!" : "Film the audience for hype");
+  else if (on && !s.special && r === 0 && game.openingNight && !s.index)
+    director = "<label>DIRECTOR</label>" +
+      (s.answered && s.choice !== s.answer
+        ? "The line with the check fits the blender. Try the next cue!"
+        : s.mess.length ? "Keep selling. The crew can clean up, or you can switch to Cleanup."
+        : game.wow && s.stage % 11 < 8 ? "Press " + k + " at NOW to demo the blender in close-up."
+        : s.answered ? "Nice work! Watch for your next line. Higher hype brings in more orders."
+        : "Pick a line for each cue. Six seconds of silence slow down orders.");
   else if (on && !s.special && r === 0)
     director =
       "<label>ONE PER SEGMENT</label>" +

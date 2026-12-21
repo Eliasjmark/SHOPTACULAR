@@ -153,6 +153,7 @@ export class Career {
   start() {
     return {
       level: this.data.selected,
+      debut: this.data.selected === 0 && !stars(0, this.data.best[0]),
       supplier: this.data.supplier,
       sponsor: this.data.sponsor,
       stress: this.data.stress.slice(),

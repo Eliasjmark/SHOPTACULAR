@@ -66,6 +66,7 @@ export class Show {
       special: null,
       theme: 0,
       career: !!config,
+      debut: config?.debut ?? false,
       level: config?.level ?? 0,
       ids: config?.ids ?? [0, 1, 2],
       ranks: config?.ranks ?? [1, 1, 1, 1, 1, 1, 1, 1],
@@ -159,8 +160,19 @@ export class Show {
   human(i) {
     return this.s.humans ? this.s.humans[i] >= 0 : this.s.role === i;
   }
+  get openingNight() {
+    return this.s.debut && !this.s.humans;
+  }
+  get guestLoader() {
+    return this.openingNight && !this.s.ranks[5];
+  }
+  get quietStage() {
+    const s = this.s;
+    return this.openingNight && this.live && !s.answered && s.stage % 11 >= 6 &&
+      !(s.special === "break" && s.specialEnd > s.time);
+  }
   staffed(i) {
-    return this.human(i) || this.s.ranks[i] > 0;
+    return this.human(i) || this.s.ranks[i] > 0 || (i === 5 && this.guestLoader);
   }
   get freight() {
     const m = this.s.crateEvent;
@@ -393,6 +405,10 @@ export class Show {
   get wow() {
     return this.live && [1, 4, 7].includes(this.s.beat) && !this.s.used && this.s.ready;
   }
+  get perfectTiming() {
+    const time = this.s.stage % 11;
+    return this.s.close && time >= 3 && time < 8;
+  }
   command(a) {
     const s = this.s;
     if (s.phase === "done") return;
@@ -481,10 +497,12 @@ export class Show {
       if (s.vip && !s.vip.won) s.vip.pitch = true;
     }
     if (s.beat === 8) s.deal = good;
+    const before = s.hype;
     this.note(
       good ? ["GREAT PITCH!", "SOLD!", "THEY LOVE IT!", "ENCORE!"][s.index] : "WRONG PITCH!",
       good ? (bot ? (s.career ? 6 : 5) : 8) : -8,
     );
+    s.pitchHype = Math.ceil(s.hype) - Math.ceil(before);
   }
   action(role = this.s.role, bot = false) {
     const s = this.s,
@@ -503,8 +521,11 @@ export class Show {
       s.flash = 1.5;
       s.wows++;
       credit(this, 0, 2);
-      const hit = s.close && s.stage % 11 >= 3 && s.stage % 11 < 8;
+      const hit = this.perfectTiming;
+      s.perfectDemo = hit;
+      const before = s.hype;
       this.note(hit ? "PERFECT CLOSE-UP!" : "NICE DEMO", hit ? 7 : 2);
+      s.demoHype = Math.ceil(s.hype) - Math.ceil(before);
       if (this.product.hazard === "ROBOT")
         s.mess = s.mess.filter((m) => m.urgent || !["FOAM", "SUDS"].includes(m.kind));
       if (this.product.hazard === "BALL") s.jump = s.time;
@@ -644,6 +665,11 @@ export class Show {
     s.crashTwo = 61 + this.random() * 10;
     s.lastLine = null;
     startSegment(this);
+    if (this.openingNight) {
+      // Låt spelaren sälja i fred innan sidouppdragen börjar.
+      s.vipAt = s.truckAt = 999;
+      if (s.index === 0) s.jobAt = 999;
+    }
     s.nextPick = 7;
     this.beat(0);
     talk(s, "intro" + s.ids[s.index]);
@@ -658,6 +684,7 @@ export class Show {
     s.answered = false;
     s.choice = -1;
     s.used = false;
+    s.perfectDemo = false;
     s.cameraPoint = false;
     s.cueSound = false;
     s.cueCrowd = false;
@@ -674,7 +701,7 @@ export class Show {
     const first = s.mess.length;
     s.burst = s.time;
     incident(this);
-    beginChain(this);
+    if (!this.openingNight || s.index > 0) beginChain(this);
     const h = p.hazard;
     const add = (...args) => this.add(...args);
     if (h === "FOAM" || h === "SUDS") {
@@ -766,7 +793,8 @@ export class Show {
           s.crateEvent?.phase === "reroute" ||
           s.crateEvent?.phase === "correct"
         ) {
-          if (approach(a, this.freight, dt, 3.8 + 0.65 * (s.ranks[5] - 1), 1.2)) this.action(5, true);
+          const rank = s.ranks[5] || 1;
+          if (approach(a, this.freight, dt, 3.8 + 0.65 * (rank - 1), 1.2)) this.action(5, true);
         } else approach(a, pos(7.6, -5.7), dt, 3);
       } else {
         const t = this.target;
@@ -889,6 +917,7 @@ export class Show {
     s.delay +=
       dt *
       p.rate *
+      (this.quietStage ? 0.5 : 1) *
       (s.raid?.end > s.time ? 0.18 : 1) *
       (s.walkby && this.shot.visible(s.walkby) ? 0.72 : 1) *
       (s.boss ? 0.65 + s.share * 0.007 : 1) *
