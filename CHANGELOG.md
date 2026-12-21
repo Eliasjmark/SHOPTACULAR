@@ -2,6 +2,11 @@
 
 ## Kommande
 
+**Telethon**
+
+- Nytt överlevnadsläge i solo. Håll sändningen i gång så länge som möjligt genom att sälja och hålla tittarnas hype över noll. Alla 30 varor är med innan tablån blandas på nytt.
+- Egen tidsmätare, varning vid låg hype, bonus för skickade paket, frivilligt avslut och lokalt rekord. Reklampaus och förberedelser räknas bort.
+
 **Prisfrågan**
 
 - Reveal the Price ger alltid tre skilda belopp, även när två eller tre varor i sändningen har samma pris. Knapp och replik använder samma belopp.

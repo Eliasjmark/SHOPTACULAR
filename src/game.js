@@ -990,6 +990,11 @@ export class Show {
       order(this, 1);
     }
   }
+  nextSegment() {
+    if (this.s.index === this.s.ids.length - 1) return false;
+    this.s.index++;
+    return true;
+  }
   tick(dt, input = {}) {
     const s = this.s;
     if (s.phase === "done") return;
@@ -1023,7 +1028,7 @@ export class Show {
       }
       if (s.left <= 0.00001 || (s.startQueued && !this.clearingStage)) {
         if (s.phase !== "live") this.go();
-        else if (s.index === s.ids.length - 1) {
+        else if (!this.nextSegment()) {
           trackOrders(this, true);
           s.phase = "done";
           return;
@@ -1031,7 +1036,6 @@ export class Show {
           s.chain = s.tv = s.vip = s.visitor = s.crateEvent = s.walkby = null;
           s.phase = "break";
           s.left = 15;
-          s.index++;
           s.ready = s.stock > s.index;
           s.calls = 0;
           s.stage = 0;

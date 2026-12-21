@@ -2529,9 +2529,51 @@ h3 {
 #wrap[data-page="title"] #nav {
   top: 330px;
   gap: 6px;
+  grid-template-columns: repeat(2, 1fr);
 }
 #wrap[data-page="title"] #nav button {
   padding: 5px 24px;
+  grid-column: span 2;
+}
+#wrap[data-page="title"] #nav :is([data-act="daily"], [data-act="telethon"]) {
+  grid-column: span 1;
+  text-align: center;
+  padding-inline: 8px;
+  background: #f7c478;
+}
+#wrap[data-page="title"] #nav :is([data-act="daily"], [data-act="telethon"]):is(:hover, .sel) {
+  background: var(--y);
+  transform: translateX(3px);
+}
+#sales.warning {
+  border-color: var(--r);
+  background: #77230ff5;
+}
+#hype.warning label {
+  color: #fff;
+  background: #a4301c;
+  padding: 2px 6px;
+}
+#sales .shipment,
+.airRecord {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+#sales .shipment span {
+  color: var(--y);
+}
+.airRecord {
+  margin: 10px 0 30px;
+  padding: 0 25px 6px;
+  color: var(--c);
+  background: var(--b);
+  border-left: 12px solid var(--t);
+  letter-spacing: 3px;
+}
+.airRecord b {
+  font-size: 80px;
+  color: var(--y);
 }
 
 .employee small {
@@ -2660,10 +2702,10 @@ h3 {
 .dailyBrief b {
   color: #962e1d;
 }
-#wrap[data-page="daily"] #nav {
+#wrap:is([data-page="daily"], [data-page="telethon"]) #nav {
   top: 600px;
 }
-#wrap[data-page="daily"] .sheet {
+#wrap:is([data-page="daily"], [data-page="telethon"]) .sheet {
   top: 127px;
 }
 .program > div,

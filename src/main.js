@@ -3,6 +3,8 @@ import { showGoal, viewerPercent } from "./goals.js";
 import { Rehearsal } from "./rehearsal.js";
 import { cueCard } from "./cue-card.js";
 import { dailyPlan, dailyBoard, DailyShow, DailyScores } from "./daily.js";
+import { Telethon, TelethonBest } from "./telethon.js";
+import { telethonIntro, telethonMeter, telethonPause, telethonResult } from "./telethon-board.js";
 import { updates, honours } from "./bulletin.js";
 import { mixer, subtitle } from "./voices.js";
 import { themes } from "./mishaps.js";
@@ -27,6 +29,7 @@ import { Career, levels, money, progress, bonusMet } from "./career.js";
 import { office } from "./office.js";
 const career = new Career();
 const dailyScores = new DailyScores();
+const telethonBest = new TelethonBest();
 let plan;
 let newPlayer = !career.data.nights;
 try {
@@ -410,12 +413,19 @@ function menu(next, sel = 0) {
       ["PLAY WITH FRIENDS", "mp-door", "Online　•　1–6 players"],
       ["QUICK SHOW", "start"],
       ["DAILY SHOW", "daily"],
+      ["TELETHON", "telethon"],
       ["THE OFFICE", "staff"],
       ...(!newPlayer ? [lesson] : []),
       ["HOW TO PLAY", "help"],
       ["SETTINGS", "settings"],
       ["WATCH THE CREW", "auto"],
     ];
+  } else if (next === "telethon") {
+    telethonBest.refresh();
+    title = "TELETHON";
+    description = "ENDLESS SHOW　 /　 SOLO　 /　 CHANNEL 34";
+    ({ panel, info } = telethonIntro(telethonBest));
+    items = [["GO LIVE", "telethonStart", "Full crew · No career progress"], ["BACK", "title"]];
   } else if (next === "daily") {
     plan = dailyPlan();
     dailyScores.refresh();
@@ -433,6 +443,16 @@ function menu(next, sel = 0) {
       ["START OVER", "rehearse"],
       ["SETTINGS", "settings"],
       ["MAIN MENU", "title"],
+    ];
+  } else if (next === "pause" && s.telethon) {
+    title = "PAUSED";
+    description = "TELETHON　 /　 " + game.product.name;
+    info = telethonPause(s, telethonBest);
+    items = [
+      ["RESUME", "play"],
+      ["HOW TO PLAY", "help"],
+      ["SETTINGS", "settings"],
+      [s.telethon.air ? "SIGN OFF" : "END SHOW", "end"],
     ];
   } else if (next === "pause") {
     title = "PAUSED";
@@ -454,6 +474,10 @@ function menu(next, sel = 0) {
       ["SETTINGS", "settings"],
       ["END SHOW", "end"],
     ];
+  } else if (next === "end" && s.telethon?.air) {
+    title = "SIGN OFF?";
+    description = "YOUR LIVE TIME WILL COUNT";
+    items = [["KEEP PLAYING", "play"], ["SIGN OFF", "signOff"]];
   } else if (next === "end") {
     title = "END THIS SHOW?";
     description = "CURRENT SALES WILL BE LOST";
@@ -463,7 +487,7 @@ function menu(next, sel = 0) {
     ];
   } else if (next === "help") {
     title = "HOW TO PLAY";
-    description = "EARN A STAR TO UNLOCK THE NEXT SHOW";
+    description = back === "pause" && s.telethon ? "TELETHON　 /　 KEEP HYPE ABOVE ZERO" : "EARN A STAR TO UNLOCK THE NEXT SHOW";
     info =
       "<h2>THE CAMERA DECIDES</h2><p><b>HOST</b> • Pick the line that fits the product. Hit " +
       (pad ? "A" : "E") +
@@ -488,6 +512,11 @@ function menu(next, sel = 0) {
     ];
     info =
       "<h2>STUDIO MONITOR</h2><p>Low turns off shadows. High renders the studio at full resolution.</p><p>Camera field marks the floor visible to the audience.</p><p>Retro TV adds a vignette and scan lines. Sound controls effects. Voices controls dialogue. M mutes music.</p><h2>SOUNDTRACK</h2><p>Menus · Shop-tacular!<br>Shows · Sändningen från 1974</p>";
+  } else if (next === "results" && s.telethon) {
+    title = s.telethon.signedOff ? "SIGNED OFF" : "OFF THE AIR";
+    description = "TELETHON　 /　 " + game.product.name;
+    ({ panel, info } = telethonResult(s, telethonBest, game.result?.record));
+    items = [["PLAY AGAIN", "telethonStart"], ["TELETHON", "telethon"], ["MAIN MENU", "title"]];
   } else if (next === "results" && game instanceof Rehearsal) {
     title = "YOU DID IT!";
     description = "REHEARSAL COMPLETE　 /　 NO CAREER COST";
@@ -744,16 +773,23 @@ function act(a) {
     menu("staff", position);
     return;
   }
-  if (a === "daily") {
-    menu("daily");
+  if (a === "daily" || a === "telethon") {
+    menu(a);
     return;
   }
-  if (["start", "auto", "careerStart", "replay", "rehearse", "dailyStart"].includes(a)) {
+  if (a === "signOff" && screen === "end" && game instanceof Telethon && !net) {
+    game.end(true);
+    telethonBest.finish(game);
+    menu("results");
+    return;
+  }
+  if (["start", "auto", "careerStart", "replay", "rehearse", "dailyStart", "telethonStart"].includes(a)) {
     if (a === "replay") {
       career.data.selected = game.s.level;
       career.save();
     }
     if (a === "rehearse") game = new Rehearsal();
+    else if (a === "telethonStart") game = new Telethon();
     else if (a === "dailyStart") game = new DailyShow(plan);
     else game = new Show(a === "auto", test ? 1 : undefined,
       a === "careerStart" || a === "replay" ? career.start() : null);
@@ -778,7 +814,7 @@ function act(a) {
         end: "pause",
         help: back,
         settings: back,
-        results: game instanceof DailyShow ? "daily" : game.s.career ? "guide" : "title",
+        results: game instanceof DailyShow ? "daily" : game.s.telethon ? "telethon" : game.s.career ? "guide" : "title",
         guide: "title",
         staff: "guide",
       }[screen] || "title";
@@ -866,6 +902,10 @@ function key(k) {
       highlight();
       sound(226, 0.07);
       return;
+    }
+    if (screen === "title" && ["ArrowRight", "ArrowLeft"].includes(k)) {
+      if (k === "ArrowRight" && items[selection][1] === "daily") k = "ArrowDown";
+      if (k === "ArrowLeft" && items[selection][1] === "telethon") k = "ArrowUp";
     }
     if (screen !== "help" && ["ArrowDown", "ArrowUp", "w", "s"].includes(k)) {
       selection = (selection + (["ArrowDown", "s"].includes(k) ? 1 : -1) + items.length) % items.length;
@@ -1046,6 +1086,7 @@ function hud() {
     pre = s.phase === "prep",
     k = pad ? "A" : "E";
   const lesson = game instanceof Rehearsal;
+  const run = s.telethon;
   $("ui").classList.toggle("rehearsal", lesson);
   $("ui").classList.toggle("debut", game.openingNight && s.index === 0 && r === 0);
   html("lesson", lesson ? cueCard(game, pad, button) : "");
@@ -1058,9 +1099,7 @@ function hud() {
         "</b><i>" +
         time(s.black || s.left) +
         "</i><span>SEGMENT " +
-        (s.index + 1) +
-        " / " +
-        s.ids.length +
+        (run ? run.segment : s.index + 1 + " / " + s.ids.length) +
         "</span>" +
         button("escape", net ? "☰" : "Ⅱ"),
   );
@@ -1075,7 +1114,9 @@ function hud() {
         )
       : "",
   );
-  html("score", Math.ceil(s.hype));
+  html("score", Math.ceil(s.hype) + (run && on ? " · −" + run.pressure.toFixed(1) + "/s" : ""));
+  $("hype").classList.toggle("warning", !!run && s.hype <= 20);
+  $("sales").classList.toggle("warning", !!run && s.hype <= 20);
   $("meter").firstElementChild.style.width = s.hype + "%";
   html("loss", s.camLoss ? "−" + s.camLoss.toFixed(1) + "/s " + (s.dirt ? "MESS" : "CREW") + " IN SHOT" : "");
   html(
@@ -1110,7 +1151,7 @@ function hud() {
   const status = goal.remaining
     ? dollars(goal.remaining) + " to go"
     : !goal.viewers ? "Need 50% of viewers" : "Finish the show";
-  html("sales", `<header>★ ${targetLabel}<span>${status}</span></header>
+  html("sales", run ? telethonMeter(s) : `<header>★ ${targetLabel}<span>${status}</span></header>
     <strong>${dollars(goal.sales)} <i>/ ${dollars(goal.target)}</i></strong>
     <div role="progressbar" aria-label="Sales goal" aria-valuenow="${Math.min(goal.sales, goal.target)}"
       aria-valuemax="${goal.target}"><i style="width:${goal.percent}%"></i></div>
@@ -1279,7 +1320,7 @@ function hud() {
       s.boxes +
       " · Crowd " +
       Math.round(s.audience) +
-      (goal.won ? "<br>★ " + (game.goals[goal.stars] ? "Next star at " + dollars(game.goals[goal.stars]) : "All stars earned!") : ""),
+      (!run && goal.won ? "<br>★ " + (game.goals[goal.stars] ? "Next star at " + dollars(game.goals[goal.stars]) : "All stars earned!") : ""),
   );
   let label = r < 0 ? "ALL BOTS" : "YOU · " + roles[r],
     body = "";
@@ -1409,6 +1450,8 @@ function hud() {
         ? "Take a role at any time."
         : s.black
           ? "Hype hit zero. We lost viewers, but the show will resume."
+          : pre && run
+            ? "Keep hype above zero. Pick a line for " + p.name + " with " + (pad ? "X, Y or B." : "1, 2 or 3.")
           : pre
             ? "Sell " + p.name + " on TV. Pick a line with " + (pad ? "X, Y or B." : "1, 2 or 3.") +
               " Reach " + dollars(goal.target) + " across all " + s.ids.length + " segments."
@@ -1453,6 +1496,9 @@ function hud() {
   }
   if (game instanceof DailyShow && (pre || s.phase === "break"))
     director = "<label>DAILY SHOW</label>" + game.plan.day + " UTC<small>Up next · " + game.events[s.index] + "</small>";
+  if (run && (pre || s.phase === "break"))
+    director = "<label>TELETHON</label>Only live time counts. Hype drains at " + run.pressure.toFixed(1) +
+      " extra per second.<small>Up next · " + run.event + "</small>";
   if (pre && r === 0 && game.canChooseTheme)
     director =
       "<label>TONIGHT’S LINE-UP</label>" +
@@ -1483,7 +1529,7 @@ function hud() {
       "<label>ONE PER SEGMENT</label>" +
       button("boost", "Double orders", pad ? "←" : "B") +
       button("break", "Crowd break", pad ? "→" : "N") +
-      "<small>More calls or a breather?</small>";
+      (run ? "<small>More calls or +10 hype?</small>" : "<small>More calls or a breather?</small>");
   if (r === 4 && s.rig)
     director =
       "<label>VIEWFINDER</label>" +
@@ -1623,7 +1669,8 @@ function update(dt) {
           localStorage.setItem("channel34.rehearsed", "yes");
         } catch {}
       }
-      if (game instanceof DailyShow) dailyScores.finish(game);
+      if (game instanceof Telethon && !net) telethonBest.finish(game);
+      else if (game instanceof DailyShow) dailyScores.finish(game);
       else if (!net) career.finish(game.s);
       menu("results");
       return;

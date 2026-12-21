@@ -14,6 +14,8 @@ I **Career → Grand Opening Night** sköter Doris lagret gratis om det är obem
 
 **Daily Show** ger samma tre produkter, schemalagda händelser och säljmål för alla med samma bygge och UTC-datum. Välj **Go Live** och spela solo med full bemanning. Varje dygn får ett nytt program vid midnatt UTC. Pågående omgång och **Replay** behåller startdagens program. **Today’s Scores** visar dagens fem bästa resultat i webbläsarprofilen. Spelet sparar högst sju speldagar, separat från karriären. Inget skickas till en gemensam server.
 
+**Telethon** är en sändning utan sista segment. Håll tittarnas hype över noll så länge du kan. Var 50:e skickat paket ger upp till fem hype. Sätt replikerna, demonstrera vid **NOW!** och överväg en **Crowd break** när mätaren är låg. Det extra tappet ökar från 0,1 till högst 1,6 hype i sekunden. Noll hype avslutar sändningen direkt. Bara tid i direktsändning räknas. Du kan även välja **Esc → Sign Off** för att avsluta i förtid och behålla tiden. Ditt längsta soloprogram sparas lokalt i webbläsaren, separat från karriären och Daily Show.
+
 Kör `npm ci` och `npm run build` och öppna `dist/index.html` för att spela källbygget. Länkarna överst går till släppta versioner. Se [utvecklingsloggen](docs/PROGRESS.md).
 
 ## Vad är nytt i M3?
