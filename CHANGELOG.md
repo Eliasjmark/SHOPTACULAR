@@ -2,6 +2,10 @@
 
 ## Kommande
 
+**Prisfrågan**
+
+- Reveal the Price ger alltid tre skilda belopp, även när två eller tre varor i sändningen har samma pris. Knapp och replik använder samma belopp.
+
 **Daily Show**
 
 - Ny soloutmaning med samma produkter och schemalagda händelser för hela UTC-dygnet. Säljmålen anpassas till produkterna. De fem bästa resultaten per dag sparas lokalt i webbläsarprofilen. Karriären påverkas inte.

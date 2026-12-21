@@ -4,6 +4,8 @@ Arbetet utgår från `main` vid `d716431` (v0.7.0 med ElevenLabs). Funktionerna 
 
 ## Klart
 
+- **codex/price-cues** – Tre skilda priser i varje prisfråga, med ett entydigt rätt svar. Vid kontroll av 365 dygn från 20 december 2026 hade 22 dagar dubbletter före rättningen. `test-daily.js` jämför knappar, repliknycklar och poäng även när alla tre produkterna har samma pris och när programmet innehåller fyra produkter.
+
 - **codex/loader-guide** – När Doris lämnat premiären får Host en genväg vid lågt lager. Loader går igenom hämtning, etikett och leverans. Knappen **L** växlar mellan rollerna i solo. `test-sets.js` spelar igenom kedjan med mus och tangentbord. `test-dispatch.js` täcker delleverans, fel etikett och specialleveranser.
 
 - **codex/clear-stage** – Startar du direkt som Host i solo får Props gå ur tv-bilden innan direktsändningen börjar. Starttrycket köas i högst 3,5 sekunder. Automatisk nedräkning och nätspel behåller tidigare regler.
@@ -23,5 +25,5 @@ Arbetet utgår från `main` vid `d716431` (v0.7.0 med ElevenLabs). Funktionerna 
 ## Härnäst
 
 1. Provspela med ovana spelare. Be dem förklara sin roll, första handlingen, vad som ger pengar och när banan är klar utan hjälp av testledaren.
-2. Granska [mål och resultat](https://github.com/Eliasjmark/SHOPTACULAR/pull/4), [repetitionen](https://github.com/Eliasjmark/SHOPTACULAR/pull/5), [premiären](https://github.com/Eliasjmark/SHOPTACULAR/pull/6), [Daily Show](https://github.com/Eliasjmark/SHOPTACULAR/pull/7), [snabbstart](https://github.com/Eliasjmark/SHOPTACULAR/pull/8) och `codex/loader-guide`. Varje gren bygger på föregående. Kontrollera basgrenen efter respektive sammanfogning.
+2. Granska [mål och resultat](https://github.com/Eliasjmark/SHOPTACULAR/pull/4), [repetitionen](https://github.com/Eliasjmark/SHOPTACULAR/pull/5), [premiären](https://github.com/Eliasjmark/SHOPTACULAR/pull/6), [Daily Show](https://github.com/Eliasjmark/SHOPTACULAR/pull/7), [snabbstart](https://github.com/Eliasjmark/SHOPTACULAR/pull/8), [lagerhjälpen](https://github.com/Eliasjmark/SHOPTACULAR/pull/9) och `codex/price-cues`. Varje gren bygger på föregående. Kontrollera basgrenen efter respektive sammanfogning.
 3. I M4 återstår bland annat Telethon, Versus och garderob. En topplista för olika datorer skulle behöva gemensam lagring och ett separat beslut om vad som ska skickas.

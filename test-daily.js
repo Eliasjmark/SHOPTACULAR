@@ -5,6 +5,35 @@ import { chromium } from "playwright";
 import { dailyPlan, DailyShow, DailyScores } from "./src/daily.js";
 import { products, Show } from "./src/game.js";
 import { showGoal } from "./src/goals.js";
+import lines from "./src/lines.json" with { type: "json" };
+
+// Samma produktval används av knapparna och de redan inspelade replikerna.
+// Alla tre positioner på säljkortet ska fungera, även med en fjärde gästvara.
+function checkPrices(ids) {
+  const game = new Show(false, 34);
+  const s = game.s;
+  Object.assign(s, { ids: [...ids], beat: 8, hostIn: true, phase: "live" });
+  for (let index = 0; index < ids.length; index++) {
+    s.index = index;
+    for (let answer = 0; answer < 3; answer++) {
+      s.answer = answer;
+      const options = game.options();
+      assert.equal(new Set(options).size, 3);
+      assert.equal(options[answer], "Tonight only, $" + products[ids[index]].price + "!");
+      for (let choice = 0; choice < 3; choice++) {
+        s.answered = false;
+        game.command("say" + choice);
+        assert.equal(s.deal, choice === answer);
+        assert.equal(lines[s.lastLine.key], options[choice]);
+        if (s.deal) assert.equal(s.lastLine.key, "p" + ids[index] + ".5");
+      }
+    }
+  }
+  assert.deepEqual(s.ids, ids);
+  assert.equal(s.seed, 34);
+}
+checkPrices([7, 14, 29]); // Alla kostar $49.99.
+checkPrices([7, 14, 0, 28]);
 
 const plan = dailyPlan(new Date("2026-12-19T00:00:00Z"));
 assert.deepEqual(plan, dailyPlan(new Date("2026-12-20T00:59:59+01:00")));
@@ -14,6 +43,7 @@ for (let d = 0; d < 365; d++) {
   const { ids, goals, schedule } = dailyPlan(new Date(Date.UTC(2027, 0, 1 + d)));
   assert.equal(new Set(ids).size, 3);
   assert.equal(new Set(schedule).size, 3);
+  checkPrices(ids);
   assert(goals[0] > 0 && goals[1] > goals[0] && goals[2] > goals[1]);
   ids.forEach((v) => seen.add(v));
 }
