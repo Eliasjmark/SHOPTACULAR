@@ -1,6 +1,8 @@
 # Ändringslogg
 
-## Kommande
+## 0.8.0 på GitHub Pages
+
+Huvudadressen öppnar `play/`, som byggs från samma källa som den fristående versionen. Rumskoder och webblänkar använder den aktuella versionen. Det befintliga arkivet ligger kvar i `docs/`.
 
 **Wardrobe**
 

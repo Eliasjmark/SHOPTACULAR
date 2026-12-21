@@ -60,43 +60,4 @@ Path('docs/index.html').write_text('''<!doctype html><html lang="sv"><meta chars
 <style>body{background:#3a2618;color:#ffe9c7;font:20px system-ui;margin:4% auto;width:min(92%,900px)}h1{font-size:clamp(28px,8vw,72px);color:#f2c14e;letter-spacing:1px;font-style:italic;text-shadow:4px 4px #d9341c;margin-bottom:0}article{border-left:8px solid #e86a33;background:#5b3a29;padding:24px;margin:36px 0}img{width:100%}a{display:inline-block;background:#ffe9c7;padding:12px 20px;margin:4px;color:#3a2618;font-weight:bold;text-decoration:none}a:first-of-type,a:hover{background:#f2c14e}</style>
 <h1>SHOPTACULAR!</h1><p>Välj en version. Spela på dator med WebGL 2. Från v0.3.0 finns Play with Friends för 1–6 spelare online. Solospelet fungerar även offline.</p>'''+rows+'</html>')
 
-# Huvudadressen för GitHub Pages följer den senaste spelbara versionen.
-latest = versions[0]
-Path('index.html').write_text('''<!doctype html>
-<html lang="sv">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SHOPTACULAR! • Channel 34</title>
-  <style>
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;
-    background:#2b1a12;color:#ffe9c7;font:18px/1.5 system-ui,sans-serif}
-    main{max-width:680px;padding:24px}h1{font-size:clamp(28px,7vw,64px);font-style:italic;
-    color:#f2c14e;text-shadow:4px 4px #d9341c;letter-spacing:1px;margin:0}
-    img{width:100%;border:5px solid #7a4a2e;border-radius:20px;display:block;margin:18px 0}
-    a{color:#ffe9c7;font-weight:bold;display:inline-block;padding:10px 0;margin-right:20px}
-    a:first-of-type{background:#f2c14e;color:#3a2618;text-decoration:none;padding:10px 20px;border-radius:4px}
-  </style>
-</head>
-<body>
-  <main>
-    <h1>SHOPTACULAR!</h1>
-    <p id="status">Spelet kräver JavaScript och WebGL 2.</p>
-    <a id="play" href="./docs/VERSION/index.html">Spela VERSION</a>
-    <a href="./docs/">Alla versioner</a>
-    <script>
-      const statusText = document.getElementById('status');
-      let supported = false;
-      try { supported = !!document.createElement('canvas').getContext('webgl2'); } catch {}
-      if (supported) {
-        statusText.textContent = 'Startar Channel 34 …';
-        location.replace(document.getElementById('play').href + location.search + location.hash);
-      } else {
-        statusText.textContent = 'WebGL 2 är avstängt eller saknas i den här webbläsaren. Öppna sidan på en dator med grafikacceleration aktiverad och ladda om.';
-      }
-    </script>
-    <img src="./docs/VERSION/title.jpg" alt="Startmenyn i SHOPTACULAR!">
-  </main>
-</body>
-</html>
-'''.replace('VERSION',latest), encoding='utf-8')
+# Huvudadressen fortsätter öppna play/ även när en version arkiveras.

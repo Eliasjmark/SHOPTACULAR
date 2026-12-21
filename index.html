@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="sv">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SHOPTACULAR! • Channel 34</title>
+  <link rel="icon" href="./chars/c0-wave.png">
   <style>
     *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;
     background:#2b1a12;color:#ffe9c7;font:18px/1.5 system-ui,sans-serif}
@@ -17,21 +18,21 @@
 <body>
   <main>
     <h1>SHOPTACULAR!</h1>
-    <p id="status">Spelet kräver JavaScript och WebGL 2.</p>
-    <a id="play" href="./docs/v0.7.0/index.html">Spela v0.7.0</a>
-    <a href="./docs/">Alla versioner</a>
+    <p id="status">Enable JavaScript and WebGL 2 to play.</p>
+    <a id="play" href="./play/">Play SHOPTACULAR!</a>
+    <a href="./docs/">Previous versions</a>
     <script>
       const statusText = document.getElementById('status');
       let supported = false;
       try { supported = !!document.createElement('canvas').getContext('webgl2'); } catch {}
       if (supported) {
-        statusText.textContent = 'Startar Channel 34 …';
+        statusText.textContent = 'Tuning in to Channel 34…';
         location.replace(document.getElementById('play').href + location.search + location.hash);
       } else {
-        statusText.textContent = 'WebGL 2 är avstängt eller saknas i den här webbläsaren. Öppna sidan på en dator med grafikacceleration aktiverad och ladda om.';
+        statusText.textContent = 'WebGL 2 is unavailable. Try a desktop browser with hardware acceleration enabled, then reload.';
       }
     </script>
-    <img src="./docs/v0.7.0/title.jpg" alt="Startmenyn i SHOPTACULAR!">
+    <img src="./docs/v0.7.0/title.jpg" alt="SHOPTACULAR! on Channel 34">
   </main>
 </body>
 </html>
