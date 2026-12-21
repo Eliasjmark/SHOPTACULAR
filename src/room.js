@@ -1,6 +1,7 @@
 import { Show, roles } from "./game.js";
 import { Telethon } from "./telethon.js";
 import { Versus } from "./versus.js";
+import { validLook } from "./wardrobe.js";
 const modes = ["QUICK SHOW", "CAREER", "TELETHON", "VERSUS"];
 export const cleanName = (v) =>
   String(v || "")
@@ -12,7 +13,7 @@ const guestAction = /^(?:say[0-7]|extra|sendback|sale|shove|strike|leap|boost|br
 
 // Endast värden äger Room. Gäster identifieras av sin anslutning, aldrig av ett fält i kommandot.
 export class Room {
-  constructor(career, name) {
+  constructor(career, name, look) {
     this.career = career;
     this.controls = [{}, {}];
     this.departed = new Map();
@@ -26,7 +27,7 @@ export class Room {
       level: career.data.selected,
       round: 0,
     };
-    this.join(name);
+    this.join(name, 0, null, look);
   }
   get players() {
     return this.board.players;
@@ -47,7 +48,7 @@ export class Room {
     const staffed = roles.findIndex((_, i) => free(i) && b.staff[i]);
     return staffed >= 0 ? staffed : roles.findIndex((_, i) => free(i));
   }
-  join(name, prefer, token) {
+  join(name, prefer, token, look) {
     const b = this.board;
     if (this.players.length >= 6 || b.phase === "results") return -1;
     const id = [0, 1, 2, 3, 4, 5].find((i) => !this.players.some((p) => p.id === i));
@@ -63,6 +64,7 @@ export class Room {
       id,
       team,
       role,
+      look: validLook(look),
       name: cleanName(name) || "Player " + (id + 1),
       ready: id === 0 || b.phase === "show",
       clean: 0,

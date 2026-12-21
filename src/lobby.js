@@ -39,8 +39,16 @@ export function board(net, confirm, pad = false) {
     const p = versus ? sides[side][slot % 3] : b.players.find((q) => q.id === slot);
     const id = p?.id;
     const badge = versus ? teams[side] : "P" + (id + 1);
+    const ink = versus ? (side ? "#206862" : "#965213") : colors[id];
+    const outfit = p?.look
+      ? `<canvas width="280" height="290" data-player="${id}" aria-hidden="true"></canvas>`
+      : "";
     return p
-      ? `<article style="--ink:${versus ? (side ? "#206862" : "#965213") : colors[id]}"><div class="portrait av${id}"><b>${badge}${id === net.id ? "　YOU" : ""}</b></div><strong>${cleanName(p.name)}</strong><small>${roles[p.role]}　·　${live ? "ON AIR" : p.ready ? "READY" : "CHOOSING"}</small></article>`
+      ? `<article style="--ink:${ink}">
+          <div class="portrait av${id}">${outfit}<b>${badge}${id === net.id ? "　YOU" : ""}</b></div>
+          <strong>${cleanName(p.name)}</strong>
+          <small>${roles[p.role]}　·　${live ? "ON AIR" : p.ready ? "READY" : "CHOOSING"}</small>
+        </article>`
       : btn(
           "copy",
           "<b>+</b>" + (versus ? teams[side] + " · " : "") + (net.direct && !net.host ? "OPEN SLOT" : "INVITE A FRIEND"),

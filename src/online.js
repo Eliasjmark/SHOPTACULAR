@@ -2,6 +2,7 @@ import { Peer } from "peerjs";
 import { Room } from "./room.js";
 import { Show } from "./game.js";
 import { channel, inviteLink } from "./invite.js";
+import { validLook } from "./wardrobe.js";
 
 // Koden är bara en inbjudan till den här versionen och lever lika länge som rummet.
 const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -65,7 +66,7 @@ function snapshot(room, team) {
 }
 
 export class Online {
-  constructor(career, name, code, onUpdate, onFail, direct = false) {
+  constructor(career, name, code, onUpdate, onFail, direct = false, look = null) {
     this.host = !code;
     this.code = code || random(6);
     this.name = name;
@@ -74,7 +75,8 @@ export class Online {
     this.id = this.host ? 0 : -1;
     this.peers = new Map();
     this.token = random(24);
-    this.room = this.host ? new Room(career, name) : null;
+    this.look = validLook(look);
+    this.room = this.host ? new Room(career, name, this.look) : null;
     this.last = Date.now();
     this.next = 0;
     this.retry = 0;
@@ -203,7 +205,7 @@ export class Online {
           id = previous[0];
           this.peers.delete(id);
           previous[1].close();
-        } else id = this.room.join(m.hello, m.prefer, m.token);
+        } else id = this.room.join(m.hello, m.prefer, m.token, m.look);
         clearTimeout(pending);
         if (id < 0) {
           packet(c, { denied: this.board.phase === "results" ? "results" : "full" });
@@ -242,7 +244,9 @@ export class Online {
       this.fail("Room unavailable. Try joining again.");
       return;
     }
-    const hello = () => packet(c, { hello: this.name, token: this.token, prefer: this.me?.role });
+    const hello = () => packet(c, {
+      hello: this.name, token: this.token, prefer: this.me?.role, look: this.look,
+    });
     if (c.open) hello();
     else c.on("open", hello);
     const lost = () => {
@@ -291,6 +295,7 @@ export class Online {
       if (!m.board || !Array.isArray(m.board.players) || !m.board.players.some((p) => p.id === this.id))
         return;
       try {
+        for (const p of m.board.players) p.look = validLook(p.look);
         this.remote = m.board;
         if (m.s) {
           this.view ??= new Show();

@@ -7,6 +7,7 @@ import Turn from "node-turn";
 import { randomUUID } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import { roomProtocol } from "./src/invite.js";
+import { newLook, wardrobeKey } from "./src/wardrobe.js";
 
 // Lokala WebRTC-kanaler med riktig TURN-trafik, även på maskiner utan externa nätverkskort.
 const password = randomUUID();
@@ -57,6 +58,14 @@ async function player(name, url = base) {
       }
     };
   }, password);
+  if (name === "Lou" || name === "Sam") {
+    const look = newLook();
+    look[0] = name === "Lou" ? 3 : 2;
+    look[1] = name === "Lou" ? 3 : 2;
+    look[5] = name === "Lou" ? 5 : 6;
+    look[10] = name === "Lou" ? 1 : 0;
+    await page.addInitScript(([key, look]) => localStorage.setItem(key, JSON.stringify(look)), [wardrobeKey, look]);
+  }
   await page.goto(url);
   await wait(page, () => !!window.pilot);
   if (url === base) await click(page, "door");
@@ -113,6 +122,11 @@ try {
     console.log("Anslutna", guests.length + 1);
   }
   await shot(host, "lobby");
+  for (const p of [host, guests[0], guests[1]]) {
+    assert.equal(await p.locator(".portrait canvas").count(), 2);
+    const [a, b] = await p.locator(".portrait canvas").evaluateAll((cs) => cs.map((c) => c.toDataURL()));
+    assert.notEqual(a, b);
+  }
   assert.match(await host.locator(".crewBrief").innerText(), /YOU · HOST.*\$15,000/s);
   assert.match(await guests[0].locator(".crewBrief").innerText(), /YOU · PROPS.*workbench/s);
   const seventh = await player("Pat", url);
@@ -139,6 +153,17 @@ try {
   await host.evaluate(() => pilot.advance(0));
   assert.doesNotMatch(await host.locator("#clock").innerText(), /50%/);
   await shot(host, "crew");
+  const outfits = async (p) => p.evaluate(() => {
+    const draw = pilot.stage.draw;
+    const worn = {};
+    pilot.stage.draw = (g, o, looks) => {
+      for (const [i, look] of Object.entries(looks)) worn[i] = look[0];
+      draw(g, o, looks);
+    };
+    try { pilot.advance(0); } finally { pilot.stage.draw = draw; }
+    return worn;
+  });
+  for (const p of [host, guests[0]]) assert.deepEqual(await outfits(p), { 0: 2, 1: 3 });
   await guests[0].keyboard.down("a");
   await guests[0].evaluate(() => pilot.advance(0));
   await wait(host, () => pilot.game.s.crew[0].x < -2);
@@ -146,10 +171,12 @@ try {
   await guests[0].evaluate(() => pilot.advance(0));
   await guests[0].close();
   await wait(host, () => pilot.game.s.count === 5 && !pilot.game.human(0));
+  assert.deepEqual(await outfits(host), { 1: 3 });
   const rejoin = await player("Sam", url);
   await click(rejoin, "join");
   await wait(rejoin, () => pilot.screen === "play" && pilot.game.s.role === 0);
   await wait(host, () => pilot.game.s.count === 6);
+  assert.deepEqual(await outfits(rejoin), { 0: 2, 1: 3 });
   console.log("Återansluten under sändning");
   await host.evaluate(() => pilot.act("role6"));
   await wait(host, () => pilot.game.s.ready);
@@ -299,6 +326,8 @@ try {
   assert.match(await rejoin.locator("#sales").innerText(), /TEAL · YOU/);
   assert.match(await host.locator("#tags").innerText(), /Alex · PROPS/i);
   assert.match(await rejoin.locator("#tags").innerText(), /Kim · PROPS/i);
+  assert.deepEqual(await outfits(host), { 0: 3 });
+  assert.deepEqual(await outfits(rejoin), { 0: 2 });
   for (const p of [host, rejoin]) {
     const [roles, board, delivery] = await Promise.all(
       ["#roles", "#team button", "#delivery"].map((selector) => p.locator(selector).boundingBox()),

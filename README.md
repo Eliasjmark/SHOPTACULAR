@@ -6,7 +6,9 @@
 
 Välj **First Show** för att öva i garaget. Regissören ger dig en uppgift åt gången. Du spelar Host, säljer mixern för sammanlagt minst 500 dollar och byter till Cleanup när skummet hamnar i bild. Klockan väntar medan du läser. **Esc** öppnar pausmenyn. Du kan alltid hoppa direkt till **Career** eller spela om repetitionen. Den ger varken pengar eller stjärnor till karriären.
 
-I **The Office → Wardrobe** väljer du hår, ansikte, tröja, byxor, skor och glasögon i 3D. Vrid med **Q/E** eller handkontrollens **LB/RB**. Välj modell och färg och tryck **Save Look**. Fler plagg låses upp med karriärstjärnor. Du behåller både pengarna och stjärnorna. **Esc** avbryter och **Restore Cast → Save Look** återställer originalfigurerna. I solo följer utseendet med i alla åtta roller. First Show har kvar sin orange kostym.
+I **The Office → Wardrobe** väljer du hår, ansikte, tröja, byxor, skor och glasögon i 3D. Vrid med **Q/E** eller handkontrollens **LB/RB**. Välj modell och färg och tryck **Save Look**. Fler plagg låses upp med karriärstjärnor. Du behåller både pengarna och stjärnorna. **Esc** avbryter och **Restore Cast → Save Look** återställer originalfigurerna. Utseendet följer dig i alla åtta roller, både i solo och i vänrum. First Show har kvar sin orange kostym.
+
+I **Play with Friends** ser dina vänner ditt sparade utseende på rolltavlan och under sändningen. Vid anslutning delar spelet en lista med valda modell- och färgnummer. Karriärsparningen stannar i din webbläsare. Vid rollbyte behåller varje spelare sitt utseende. När en bot tar över får den sin vanliga uniform.
 
 Under en vanlig sändning visar **Sales Goal** hur mycket som saknas till en stjärna, även i tv-vyn. Nå målet senast i sista segmentet. På bossbanorna behöver laget dessutom minst 50 % av tittarna när tiden går ut. **Show Won** eller **Show Lost** visar vad som avgjorde.
 

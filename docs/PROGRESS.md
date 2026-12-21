@@ -6,6 +6,8 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 
 ## Klart
 
+- **codex/crew-looks** – Garderoben gäller även i vänrum. Varje spelares val kontrolleras på båda sidor om anslutningen. Prov av rollbyte, bortkoppling, återinträde och två programledare i olika studior med egna kläder.
+
 - **codex/pages** – Huvudadressen på GitHub Pages går till det aktuella spelet under `play/`. `test-pages.js` startar webbbygget på en lokal server med samma sökväg, går till First Show och provar ljud, bilder, typsnitt och rumslänkar.
 
 - **codex/wardrobe** – Provrum med 3D-figur, Q/E, mus och handkontroll i The Office. Sex kategorier med 24 modeller och åtta färgval per kategori. Sparas lokalt. `test-wardrobe.js` täcker 192 modell- och färgval, stjärngränser, åtta roller, återställning och nekad lagring.
@@ -44,6 +46,8 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 
 ## Pågår
 
+- Publik kontroll efter #21. GitHub Pages visade v0.8.0 och filens kontrollsumma stämde med `main`. I en ny Chromium-session utan testläge fungerade omtag, demo, rollbyte, städning, pris och övergången till Career. En rumslänk från huvuddomänen fyllde i rätt kod.
+
 - Test från uppackad ZIP i Chromium. En automatiserad realtidskörning utan spelets testläge klarade First Show med ett omtag, alla tre segmenten i premiären, resultat, omladdning och start av andra avsnittet. Med 30 rätta repliker och nio demonstrationer blev det 33 247 dollar. Kontrollen visar att flödet fungerar tekniskt. Den mäter inte hur lätt det är att förstå spelet.
 
 - Uppföljning av premiären. Före ändringen gav frö 1–12 med startpersonal, perfekta repliker, demonstrationer och skrotförsäljning bara 5 409 dollar mot 10 500. Med lagerhjälp gav varannan replik rätt, resten obesvarade, 13 337–13 922 dollar utan demonstrationer. Inga knapptryck gav 9 198–9 418. Det är simuleringar, mänsklig provspelning återstår.
@@ -52,7 +56,7 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 
 1. Provspela med ovana spelare. Be dem förklara sin roll, första handlingen, vad som ger pengar och när banan är klar utan hjälp av testledaren.
 2. Spela Versus över olika internetanslutningar. Kontrollera försäljning, kundtakt och lagbyte med tre deltagare på varje sida.
-3. I M4 återstår slagord, segerdans och garderob i vänrum. En topplista för olika datorer skulle behöva gemensam lagring och ett separat beslut om vad som ska skickas.
+3. I M4 återstår slagord och segerdans. En topplista för olika datorer skulle behöva gemensam lagring och ett separat beslut om vad som ska skickas.
 
 ## Granskningsordning
 
@@ -75,4 +79,5 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 | [18](https://github.com/Eliasjmark/SHOPTACULAR/pull/18) | Versus i vänrum | Byt lag före start, byt roll i laget och jämför slutresultatet |
 | [19](https://github.com/Eliasjmark/SHOPTACULAR/pull/19) | Inbjudningar | Kontrollera Copy Code från lokal fil och Copy Invite från webben |
 | [20](https://github.com/Eliasjmark/SHOPTACULAR/pull/20) | Garderob i solo | Välj färg, vrid, spara, byt roll och återställ originalfigurerna |
-| `codex/pages` | Spela från GitHub | Öppna startsidan och följ en rumslänk |
+| [21](https://github.com/Eliasjmark/SHOPTACULAR/pull/21) | Spela från GitHub | Öppna startsidan och följ en rumslänk |
+| `codex/crew-looks` | Garderob i vänrum | Byt roll, lämna och anslut igen med eget utseende |

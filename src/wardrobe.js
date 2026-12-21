@@ -33,6 +33,15 @@ export const rack = [
 export const wardrobeKey = "channel34.wardrobe.v1";
 export const newLook = () => Array(rack.length * 2).fill(0);
 
+// Bara rollernas aktuella ägare i den här studion får kläder.
+// Samma roll kan finnas på båda lagen och en bot kan ta över.
+export function crewLooks(s, players) {
+  const looks = {};
+  for (const p of players)
+    if (p.look && s.humans[p.role] === p.id) looks[p.role] = p.look;
+  return looks;
+}
+
 export function validLook(values, stars = Infinity) {
   if (!Array.isArray(values) || values.length !== rack.length * 2) return null;
   for (const [i, group] of rack.entries()) {
