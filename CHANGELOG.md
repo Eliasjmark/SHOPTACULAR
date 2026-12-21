@@ -2,6 +2,10 @@
 
 ## Kommande
 
+**Inbjudningar**
+
+- **Copy Code** kopierar rumskoden när spelet körs från en lokal fil. På webben kopierar **Copy Invite** en länk till samma bygge. Källbyggets rum och direktinbjudningar hålls åtskilda från v0.7.0.
+
 **Versus**
 
 - Team Gold möter ett datorstyrt Team Teal i två studior med gemensam publik. Högst försäljning vinner. Se båda beloppen och tittarandelen under hela matchen och jämför försäljningen per produkt efteråt.

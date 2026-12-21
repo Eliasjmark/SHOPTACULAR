@@ -1,4 +1,5 @@
 import { util } from "peerjs";
+import { roomProtocol, compatible } from "./invite.js";
 
 // Alternativ till rumskoden om signaleringstjänsten inte går att nå.
 // En inbjudan och ett svar gäller en enda datakanal. Inga ljud- eller videospår.
@@ -22,8 +23,8 @@ function wire(pc, dc) {
 }
 const unpack = (type, value) => {
   const token = value.replace(/\s/g, "");
-  if (token.length > 26000 || !token.startsWith("TV5-")) throw Error();
-  const sdp = atob(token.slice(4));
+  if (token.length > 26000 || !compatible(token)) throw Error();
+  const sdp = atob(token.slice(roomProtocol.length + 1));
   if (!sdp.includes("m=application") || /m=(audio|video)/.test(sdp)) throw Error("Wrong connection type");
   return { type, sdp };
 };
@@ -61,7 +62,7 @@ export async function makePair(net, invite) {
     };
   });
   if (!pc.localDescription?.sdp.includes("a=candidate:")) throw Error("No ICE candidates");
-  return "TV5-" + btoa(pc.localDescription.sdp);
+  return roomProtocol + "-" + btoa(pc.localDescription.sdp);
 }
 export async function finishPair(net, value) {
   const pc = net.pending;

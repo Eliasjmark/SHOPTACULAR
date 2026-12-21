@@ -20,6 +20,8 @@ I **Career → Grand Opening Night** sköter Doris lagret gratis om det är obem
 
 **Play with Friends** visar vad just din roll ska göra och vad hela laget ska klara innan sändningen börjar. Byter du roll får du motsvarande instruktion. Under sändning kan du läsa den igen med **Esc**. I solo pausar spelet då. I vänrum fortsätter klockan medan **Crew Board** är öppen.
 
+**Bjud in från ett testbygge.** Öppna samma bygge på alla datorer. När ni startar från en uppackad ZIP väljer värden **Copy Code**. De andra öppnar **Play with Friends**, fyller i de sex tecknen och väljer **Join Room**. På webben finns även **Copy Invite** som ger en länk. Rummen i källbygget (TV6) är skilda från den släppta versionens rum, även vid **Direct Pairing**.
+
 **Telethon med vänner** finns under **Play with Friends**. Rumsvärden växlar från **Quick Show** via **Career** till **Telethon**. Alla delar tiden och samma hypemätare. **Rotating Host** byter programledare vid varje ny produkt. Rumsvärden kan öppna **Crew Board** med **Esc**, välja **Sign Off** och bekräfta för att visa lagets resultat utan att stänga rummet. Solorekordet är separat.
 
 Välj **Versus** för att tävla mot ett datorstyrt lag. Du är programledare i Team Gold. Team Teal säljer samma tre produkter i en egen studio med samma schemalagda händelser och sluttid. Håll programledare och produkt i bild och bygg hype. En större tittarandel ger snabbare orderingång. Vid ett sändningsavbrott kan det andra laget fortsätta sälja. Högst sammanlagd försäljning i dollar och cent vinner. Lika belopp ger oavgjort. **Rematch** upprepar tablån och **New Match** lottar en ny. Karriären påverkas inte.

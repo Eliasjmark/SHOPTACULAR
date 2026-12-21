@@ -5,6 +5,8 @@ import { once } from "node:events";
 import assert from "node:assert/strict";
 import Turn from "node-turn";
 import { randomUUID } from "node:crypto";
+import { pathToFileURL } from "node:url";
+import { roomProtocol } from "./src/invite.js";
 
 // Lokala WebRTC-kanaler med riktig TURN-trafik, även på maskiner utan externa nätverkskort.
 const password = randomUUID();
@@ -81,6 +83,8 @@ try {
   await wait(host, () => !pilot.music.tracks[0].paused && pilot.music.tracks[0].currentTime > 0);
   const url = await host.evaluate(() => pilot.online.link);
   const code = await host.evaluate(() => pilot.online.code);
+  assert.equal(url, base + "#room=" + code);
+  assert.equal(await host.locator(".invite button").innerText(), "COPY INVITE");
   console.log("Lobby", code);
   await click(host, "rotate");
   await click(host, "lock7");
@@ -353,7 +357,12 @@ try {
     return p.locator("#pairOut").inputValue();
   };
   const invite = await message(host);
+  assert.ok(invite.startsWith(roomProtocol + "-"));
   await click(rejoin, "direct");
+  await rejoin.fill("#offerText", "TV5-ABC");
+  await click(rejoin, "answer");
+  assert.match(await rejoin.locator("#pairInfo").innerText(), /same game build/);
+  assert.equal(await rejoin.evaluate(() => !!pilot.online), false);
   await rejoin.fill("#offerText", invite);
   await click(rejoin, "answer");
   const reply = await message(rejoin);
@@ -417,6 +426,36 @@ try {
   assert.equal(await host.evaluate(() => pilot.career.data.nights), 2);
   assert.equal(await rejoin.evaluate(() => pilot.career.data.nights), 0);
   console.log("Direktanslutning och separat sparning OK");
+  // Starta en fristående lobby från fil utan att kontakta publik PeerServer.
+  await host.goto(pathToFileURL("dist/index.html").href + "?test=1");
+  await wait(host, () => !!window.pilot);
+  await click(host, "door");
+  await host.fill("#alias", "Lou");
+  await click(host, "direct");
+  await click(host, "make");
+  const localCode = await host.evaluate(() => {
+    const n = pilot.online;
+    n.direct = false;
+    n.command("rotate");
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: async (value) => { window.copied = value; } },
+    });
+    return n.code;
+  });
+  assert.equal(await host.locator(".invite button").innerText(), "COPY CODE");
+  await click(host, "copy");
+  assert.equal(await host.evaluate(() => window.copied), localCode);
+  assert.match(await host.locator("#roomNote").innerText(), /same build/);
+  await shot(host, "local-invite");
+  await host.evaluate(() => {
+    navigator.clipboard.writeText = async () => { throw Error("No clipboard"); };
+    window.prompt = (text, value) => { window.manual = [text, value]; };
+  });
+  await click(host, "copy");
+  const [hint, value] = await host.evaluate(() => window.manual);
+  assert.match(hint, /same build/);
+  assert.equal(value, localCode);
+  console.log("Samma sex tecken vid kopiering och manuell inbjudan från lokal fil");
   assert.deepEqual(errors, []);
   console.log("Rollbyten, omspel, resultat och stängning OK");
 } finally {
