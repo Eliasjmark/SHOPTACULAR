@@ -1,12 +1,12 @@
 # SHOPTACULAR!
 
-**[▶ Spela senaste versionen](https://eliasjmark.github.io/SHOPTACULAR/)** · [Alla versioner](https://eliasjmark.github.io/SHOPTACULAR/docs/) · [Ladda ner v0.7.0 som ZIP](https://github.com/Eliasjmark/SHOPTACULAR/raw/refs/heads/main/docs/v0.7.0/SHOPTACULAR-v0.7.0.zip)
+**[▶ Spela SHOPTACULAR! på GitHub Pages](https://eliasjmark.github.io/SHOPTACULAR/)** · [Direkt till spelet](https://eliasjmark.github.io/SHOPTACULAR/play/) · [Äldre versioner och ZIP-filer](https://eliasjmark.github.io/SHOPTACULAR/docs/)
 
-## Nytt i källbygget
-
-I **The Office → Wardrobe** väljer du hår, ansikte, tröja, byxor, skor och glasögon i 3D. Vrid med **Q/E** eller handkontrollens **LB/RB**. Välj modell och färg och tryck **Save Look**. Fler plagg låses upp med karriärstjärnor. Du behåller både pengarna och stjärnorna. **Esc** avbryter och **Restore Cast → Save Look** återställer originalfigurerna. I solo följer utseendet med i alla åtta roller. First Show har kvar sin orange kostym.
+## Nytt i v0.8.0
 
 Välj **First Show** för att öva i garaget. Regissören ger dig en uppgift åt gången. Du spelar Host, säljer mixern för sammanlagt minst 500 dollar och byter till Cleanup när skummet hamnar i bild. Klockan väntar medan du läser. **Esc** öppnar pausmenyn. Du kan alltid hoppa direkt till **Career** eller spela om repetitionen. Den ger varken pengar eller stjärnor till karriären.
+
+I **The Office → Wardrobe** väljer du hår, ansikte, tröja, byxor, skor och glasögon i 3D. Vrid med **Q/E** eller handkontrollens **LB/RB**. Välj modell och färg och tryck **Save Look**. Fler plagg låses upp med karriärstjärnor. Du behåller både pengarna och stjärnorna. **Esc** avbryter och **Restore Cast → Save Look** återställer originalfigurerna. I solo följer utseendet med i alla åtta roller. First Show har kvar sin orange kostym.
 
 Under en vanlig sändning visar **Sales Goal** hur mycket som saknas till en stjärna, även i tv-vyn. Nå målet senast i sista segmentet. På bossbanorna behöver laget dessutom minst 50 % av tittarna när tiden går ut. **Show Won** eller **Show Lost** visar vad som avgjorde.
 
@@ -22,7 +22,7 @@ I **Career → Grand Opening Night** sköter Doris lagret gratis om det är obem
 
 **Play with Friends** visar vad just din roll ska göra och vad hela laget ska klara innan sändningen börjar. Byter du roll får du motsvarande instruktion. Under sändning kan du läsa den igen med **Esc**. I solo pausar spelet då. I vänrum fortsätter klockan medan **Crew Board** är öppen.
 
-**Bjud in från ett testbygge.** Öppna samma bygge på alla datorer. När ni startar från en uppackad ZIP väljer värden **Copy Code**. De andra öppnar **Play with Friends**, fyller i de sex tecknen och väljer **Join Room**. På webben finns även **Copy Invite** som ger en länk. Rummen i källbygget (TV6) är skilda från den släppta versionens rum, även vid **Direct Pairing**.
+**Bjud in från ett testbygge.** Öppna samma bygge på alla datorer. När ni startar från en uppackad ZIP väljer värden **Copy Code**. De andra öppnar **Play with Friends**, fyller i de sex tecknen och väljer **Join Room**. På webben finns även **Copy Invite** som ger en länk. Rummen i v0.8.0 (TV6) är skilda från äldre versioners rum, även vid **Direct Pairing**.
 
 **Telethon med vänner** finns under **Play with Friends**. Rumsvärden växlar från **Quick Show** via **Career** till **Telethon**. Alla delar tiden och samma hypemätare. **Rotating Host** byter programledare vid varje ny produkt. Rumsvärden kan öppna **Crew Board** med **Esc**, välja **Sign Off** och bekräfta för att visa lagets resultat utan att stänga rummet. Solorekordet är separat.
 
@@ -30,7 +30,7 @@ Välj **Versus** för att tävla mot ett datorstyrt lag. Du är programledare i 
 
 I **Play with Friends** kan rumsvärden välja **Versus** efter Telethon. Upp till sex spelare fördelas på två lag med högst tre personer i varje. Värden är i Gold. Som gäst kan du byta lag före start om det finns plats. Markera dig som redo igen efter ett byte. Bottar tar de lediga jobben. Båda lagen har en egen programledare och kan byta roller inom laget. **Rotating Host** går runt i vart och ett av lagen. Värden kan starta tidigt när båda studiorna har sin första produkt på plats.
 
-Kör `npm ci` och `npm run build` och öppna `dist/index.html` för att spela källbygget. Länkarna överst går till släppta versioner. Se [utvecklingsloggen](docs/PROGRESS.md).
+Kör `npm ci` och `npm run build` och öppna `dist/index.html` för att spela källbygget. För att spela direkt i webbläsaren kan du använda [huvudadressen](https://eliasjmark.github.io/SHOPTACULAR/). Se [utvecklingsloggen](docs/PROGRESS.md).
 
 ## Vad är nytt i M3?
 
@@ -308,7 +308,7 @@ npx playwright install chromium
 npm test
 ```
 
-Bygget skapar `dist/index.html` och `dist/music/`. Testerna kör 24 avsnitt med styrda knapptryckningar och kontrollerar även upplåsning, bonusförsäljning och lokalt sparande. Webbläsartestet använder Playwright med ett styrt spelur, spelar en hel botsändning, kontrollerar rollbyten, synlig röra, försäljning, omstart och sparar bilder i `.test/`. Miljövariabeln `CHROMIUM` kan ange en befintlig Chromium-fil. Det går också att välja **WATCH THE CREW** för att se en sändning i normal hastighet.
+Bygget skapar `dist/index.html` och `dist/music/` för lokalt spel samt `play/index.html` för GitHub Pages. Webben använder även `chars/`, `fonts/`, `lib/`, `music/` och den befintliga `src/voices.mp3`. Ta med `play/index.html` i PR:n när spelkoden ändras. `test-pages.js` startar webbbygget från samma sökväg som på GitHub och kontrollerar ljud, grafik, First Show och rumslänkar. Testerna kör 24 avsnitt med styrda knapptryckningar och kontrollerar även upplåsning, bonusförsäljning och lokalt sparande. Webbläsartestet använder Playwright med ett styrt spelur, spelar en hel botsändning, kontrollerar rollbyten, synlig röra, försäljning, omstart och sparar bilder i `.test/`. Miljövariabeln `CHROMIUM` kan ange en befintlig Chromium-fil. Det går också att välja **WATCH THE CREW** för att se en sändning i normal hastighet.
 
 ### Produkter, lager och röster
 
@@ -342,16 +342,16 @@ Efter bygget kan du köra `npm run studio` och öppna [den lokala studion](http:
 
 1. Ändra versionsnumret med exempelvis `npm version patch --no-git-tag-version`. Uppdatera ändringsloggen.
 2. Kör `npm run build` och `npm test`. Kontrollera skärmbilderna och provspela.
-3. Kör `python3 release.py` med Python 3.10 eller senare. Skriptet skapar en ny versionsmapp, kontrollerar ZIP-filen mot bygget och uppdaterar både `index.html` och `docs/index.html`. Det avbryter om mappen redan finns.
+3. Kör `python3 release.py` med Python 3.10 eller senare. Skriptet skapar en ny versionsmapp, kontrollerar ZIP-filen mot bygget och uppdaterar `docs/index.html`. Det avbryter om mappen redan finns.
 4. Lägg till en rad överst i versionsarkivet, uppdatera länken till senaste versionen och checka in kod, dokumentation och den nya mappen. Behåll tidigare versioner oförändrade.
 
-Versionsmenyn i `docs/index.html` fungerar även efter nedladdning av hela repot. GitHub Pages publicerar från `main` och `/(root)`. Öppna [Settings → Pages](https://github.com/Eliasjmark/SHOPTACULAR/settings/pages) och välj **Visit site**. Rotens `index.html` öppnar den senaste versionen och `docs/index.html` visar hela arkivet.
+Versionsmenyn i `docs/index.html` fungerar även efter nedladdning av hela repot. GitHub Pages publicerar från `main` och `/(root)`. Öppna [Settings → Pages](https://github.com/Eliasjmark/SHOPTACULAR/settings/pages) och välj **Visit site**. Rotens `index.html` skickar vidare till `play/`, även med en rumskod i URL:en. `docs/index.html` visar hela arkivet.
 
 ## Vad återstår?
 
 - **M2** behöver provspelning från olika nät med verklig fördröjning. Det finns ingen automatisk flytt av värdskapet. Den nuvarande studion har en plats per roll. Handkontroll är testad med simulerade menytryck, inte med fysisk utrustning.
 - **M3** behöver fler balansprov av tittarkampen, stress och leverantörer. Garaget har tre kärnroller och behåller möjligheten att spela stödroller med kompisar. Studiorna delar fortfarande flera arbetsstationer.
-- **M4–M5** omfattar studiorna fyra och fem, större katalog, extralägen, garderob, mer röstarbete och mobilstöd.
+- **M4–M5** omfattar studiorna fyra och fem, större katalog, garderob i vänrum, slagord, segerdans och mobilstöd.
 
 ## Material och licenser
 

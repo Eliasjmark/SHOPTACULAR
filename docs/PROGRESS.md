@@ -1,8 +1,12 @@
 # SHOPTACULAR – utvecklingslogg
 
-Arbetet utgår från `main` vid `d716431` (v0.7.0 med ElevenLabs). Funktionerna nedan gäller källbygget. Starta det med `npm ci`, `npm run build` och öppna `dist/index.html`. Kör `npm test` efter bygget med Playwright Chromium eller miljövariabeln `CHROMIUM`. Versionsarkivet, Pages och röstbanken lämnas orörda.
+[Spela aktuell version på GitHub Pages](https://eliasjmark.github.io/SHOPTACULAR/) · [Äldre versioner](https://eliasjmark.github.io/SHOPTACULAR/docs/)
+
+Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html` för webben och `dist/index.html` för lokalt spel med `npm ci` och `npm run build`. Kör `npm test` med Playwright Chromium eller miljövariabeln `CHROMIUM`. Ta med det uppdaterade webbbygget i speländringens PR. Röstbank och äldre utgåvor ligger orörda.
 
 ## Klart
+
+- **codex/pages** – Huvudadressen på GitHub Pages går till det aktuella spelet under `play/`. `test-pages.js` startar webbbygget på en lokal server med samma sökväg, går till First Show och provar ljud, bilder, typsnitt och rumslänkar.
 
 - **codex/wardrobe** – Provrum med 3D-figur, Q/E, mus och handkontroll i The Office. Sex kategorier med 24 modeller och åtta färgval per kategori. Sparas lokalt. `test-wardrobe.js` täcker 192 modell- och färgval, stjärngränser, åtta roller, återställning och nekad lagring.
 
@@ -47,8 +51,8 @@ Arbetet utgår från `main` vid `d716431` (v0.7.0 med ElevenLabs). Funktionerna 
 ## Härnäst
 
 1. Provspela med ovana spelare. Be dem förklara sin roll, första handlingen, vad som ger pengar och när banan är klar utan hjälp av testledaren.
-2. Granska ändringarna i ordningen nedan. Varje gren bygger på föregående. Kontrollera basgrenen efter respektive sammanfogning.
-3. Gör det aktuella spelet åtkomligt via GitHub Pages. I M4 återstår slagord, segerdans och garderob i vänrum. En topplista för olika datorer skulle behöva gemensam lagring och ett separat beslut om vad som ska skickas.
+2. Spela Versus över olika internetanslutningar. Kontrollera försäljning, kundtakt och lagbyte med tre deltagare på varje sida.
+3. I M4 återstår slagord, segerdans och garderob i vänrum. En topplista för olika datorer skulle behöva gemensam lagring och ett separat beslut om vad som ska skickas.
 
 ## Granskningsordning
 
@@ -70,4 +74,5 @@ Arbetet utgår från `main` vid `d716431` (v0.7.0 med ElevenLabs). Funktionerna 
 | [17](https://github.com/Eliasjmark/SHOPTACULAR/pull/17) | Versus i solo | Följ båda lagens försäljning, jämför per produkt och spela om |
 | [18](https://github.com/Eliasjmark/SHOPTACULAR/pull/18) | Versus i vänrum | Byt lag före start, byt roll i laget och jämför slutresultatet |
 | [19](https://github.com/Eliasjmark/SHOPTACULAR/pull/19) | Inbjudningar | Kontrollera Copy Code från lokal fil och Copy Invite från webben |
-| `codex/wardrobe` | Garderob i solo | Välj färg, vrid, spara, byt roll och återställ originalfigurerna |
+| [20](https://github.com/Eliasjmark/SHOPTACULAR/pull/20) | Garderob i solo | Välj färg, vrid, spara, byt roll och återställ originalfigurerna |
+| `codex/pages` | Spela från GitHub | Öppna startsidan och följ en rumslänk |
