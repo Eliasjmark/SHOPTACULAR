@@ -4,6 +4,8 @@ Arbetet utgår från `main` vid `d716431` (v0.7.0 med ElevenLabs). Funktionerna 
 
 ## Klart
 
+- **codex/crew-brief** – Rollkort för samtliga åtta roller i vänrum och pausmeny. Regissören förklarar stödrollerna i studion före sändning. Lagets mål följer läge och avsnitt i lobbyn, även på bossbanor. Testat rollbyten mellan olika webbläsarsessioner.
+
 - **codex/telethon-room** – Telethon i vänrum för en till sex spelare. Roterande Host byter vid varje ny produkt. Värden kan bekräfta ett gemensamt avslut utan att stänga rummet. Resultat och sparningar skiljer på lag och solo.
 
 - **codex/telethon** – Obegränsad solosändning med stigande hypetapp, leveransbonus, Sign Off och eget lokalt tidsrekord. `test-telethon.js` kontrollerar 60 produktbyten, försäljning, tid, avbrott, lagring och omspel. Tolv simulerade starter per spelstil gav i snitt 1 min 14 s utan knapptryck, 3 min 48 s med varannan replik, 6 min 42 s med alla repliker och 10 min 5 s med demonstrationer och publikpauser dessutom.
@@ -29,5 +31,20 @@ Arbetet utgår från `main` vid `d716431` (v0.7.0 med ElevenLabs). Funktionerna 
 ## Härnäst
 
 1. Provspela med ovana spelare. Be dem förklara sin roll, första handlingen, vad som ger pengar och när banan är klar utan hjälp av testledaren.
-2. Granska [mål och resultat](https://github.com/Eliasjmark/SHOPTACULAR/pull/4), [repetitionen](https://github.com/Eliasjmark/SHOPTACULAR/pull/5), [premiären](https://github.com/Eliasjmark/SHOPTACULAR/pull/6), [Daily Show](https://github.com/Eliasjmark/SHOPTACULAR/pull/7), [snabbstart](https://github.com/Eliasjmark/SHOPTACULAR/pull/8), [lagerhjälpen](https://github.com/Eliasjmark/SHOPTACULAR/pull/9), [prisfrågan](https://github.com/Eliasjmark/SHOPTACULAR/pull/10), [Telethon](https://github.com/Eliasjmark/SHOPTACULAR/pull/11) och `codex/telethon-room`. Varje gren bygger på föregående. Kontrollera basgrenen efter respektive sammanfogning.
+2. Granska ändringarna i ordningen nedan. Varje gren bygger på föregående. Kontrollera basgrenen efter respektive sammanfogning.
 3. I M4 återstår bland annat Versus och garderob. En topplista för olika datorer skulle behöva gemensam lagring och ett separat beslut om vad som ska skickas.
+
+## Granskningsordning
+
+| Steg | Förändring | Kontrollera i spelet |
+| --- | --- | --- |
+| [4](https://github.com/Eliasjmark/SHOPTACULAR/pull/4) | Mål och resultat | Säljmål och tittarkrav i studio och tv-vy |
+| [5](https://github.com/Eliasjmark/SHOPTACULAR/pull/5) | First Show | Fel replik, omtag, demo, rollbyte och pris |
+| [6](https://github.com/Eliasjmark/SHOPTACULAR/pull/6) | Solopremiär | Doris hjälper till före första stjärnan |
+| [7](https://github.com/Eliasjmark/SHOPTACULAR/pull/7) | Daily Show | Samma program under ett UTC-dygn |
+| [8](https://github.com/Eliasjmark/SHOPTACULAR/pull/8) | Snabbstart | Fri bild vid tidig start |
+| [9](https://github.com/Eliasjmark/SHOPTACULAR/pull/9) | Lagerhjälp | Väntande order, genvägen L och kvitto |
+| [10](https://github.com/Eliasjmark/SHOPTACULAR/pull/10) | Prisfrågan | Ett enda rätt pris |
+| [11](https://github.com/Eliasjmark/SHOPTACULAR/pull/11) | Telethon | Hype, tid, bonus och Sign Off |
+| [12](https://github.com/Eliasjmark/SHOPTACULAR/pull/12) | Telethon med vänner | Samma lagtid i alla fönster |
+| `codex/crew-brief` | Rollkort | Ny instruktion efter rollbyte |

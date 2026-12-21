@@ -16,6 +16,8 @@ I **Career → Grand Opening Night** sköter Doris lagret gratis om det är obem
 
 **Telethon** är en sändning utan sista segment. Håll tittarnas hype över noll så länge du kan. Var 50:e skickat paket ger upp till fem hype. Sätt replikerna, demonstrera vid **NOW!** och överväg en **Crowd break** när mätaren är låg. Det extra tappet ökar från 0,1 till högst 1,6 hype i sekunden. Noll hype avslutar sändningen direkt. Bara tid i direktsändning räknas. Du kan även välja **Esc → Sign Off** för att avsluta i förtid och behålla tiden. Ditt längsta soloprogram sparas lokalt i webbläsaren, separat från karriären och Daily Show.
 
+**Play with Friends** visar vad just din roll ska göra och vad hela laget ska klara innan sändningen börjar. Byter du roll får du motsvarande instruktion. Under sändning kan du läsa den igen med **Esc**. I solo pausar spelet då. I vänrum fortsätter klockan medan **Crew Board** är öppen.
+
 **Telethon med vänner** finns under **Play with Friends**. Rumsvärden växlar från **Quick Show** via **Career** till **Telethon**. Alla delar tiden och samma hypemätare. **Rotating Host** byter programledare vid varje ny produkt. Rumsvärden kan öppna **Crew Board** med **Esc**, välja **Sign Off** och bekräfta för att visa lagets resultat utan att stänga rummet. Solorekordet är separat.
 
 Kör `npm ci` och `npm run build` och öppna `dist/index.html` för att spela källbygget. Länkarna överst går till släppta versioner. Se [utvecklingsloggen](docs/PROGRESS.md).

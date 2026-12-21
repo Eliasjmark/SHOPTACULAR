@@ -1,5 +1,7 @@
 import { roles, levels, staff, money } from "./career.js";
 import { cleanName } from "./room.js";
+import { roleTip } from "./crew-card.js";
+import { quickGoals } from "./goals.js";
 const colors = ["#ac371e", "#226f70", "#774275", "#345783", "#8b5512", "#44682a"];
 const btn = (a, t, cls = "", disabled = false) =>
   '<button class="' +
@@ -15,13 +17,13 @@ export function door(name, code, status, busy) {
  <div class="casting"><div class="castingArt"><div class="ticket">★　CHANNEL 34　★</div><div class="av3"></div><div class="av0"></div><div class="av1"></div><strong>YOUR CREW. YOUR SHOW.</strong></div>
  <div class="entry"><h2>YOUR ON-AIR NAME</h2><input id="alias" maxlength="12" value="${cleanName(name)}" autocomplete="off" placeholder="Enter nickname" aria-label="On-air name">
  ${btn("host", "CREATE ROOM ▶", "gold", busy)}
- <p>Run a quick show or use your own career. Keep this tab open while your friends play.</p>
+ <p>Choose Quick Show, Career or Telethon. Keep this tab open while your friends play.</p>
  <hr><h2>GOT AN INVITE?</h2>
  <div class="join"><input id="pin" maxlength="8" value="${code}" placeholder="ABC·123" aria-label="Room code" autocomplete="off">${btn("join", "JOIN ROOM", "gold", busy)}</div>
  <p>Share your code only with friends. WebRTC connects players through PeerJS. No microphone or camera needed.</p>
  </div></div><div class="message" role="status">${status || "Choose a nickname, then create a room or enter a six-character code."}</div>`;
 }
-export function board(net, confirm) {
+export function board(net, confirm, pad = false) {
   const b = net.board,
     me = net.me,
     live = b.phase === "show",
@@ -72,6 +74,11 @@ export function board(net, confirm) {
       );
     })
     .join("");
+  const episode = b.mode === "CAREER" ? levels[b.level] : null;
+  const goal = marathon
+    ? "Keep hype above zero"
+    : "Sell " + money(episode?.goals[0] ?? quickGoals[0]) +
+      (episode?.boss ? " + finish with 50% of viewers" : " by the end of the show");
   const show =
     b.mode === "CAREER"
       ? cleanName(b.players[0].name) + "’s save　/　" + levels[b.level].name
@@ -103,6 +110,10 @@ export function board(net, confirm) {
  <div class="slots">${slots}</div>
  <div class="roleline"><h2>CHOOSE YOUR ROLE</h2><p id="roomNote">${note}</p></div>
  <div class="jobs">${jobs}</div>
+ <div class="crewBrief" role="status"><b>YOU · ${roles[me.role]}</b>
+   <span>${roleTip(me.role, pad, episode?.studio === 0)}</span>
+   <strong>TEAM GOAL　${goal}</strong>
+ </div>
  <div class="roomBar">${
    confirm
      ? "<b>" +

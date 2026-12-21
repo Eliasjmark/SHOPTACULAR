@@ -1413,6 +1413,38 @@ h3 {
 .job .locked {
   border-top: 6px solid var(--o);
 }
+.crewBrief,
+.roleReminder {
+  color: var(--b);
+  background: var(--c);
+  border-left: 9px solid var(--o);
+  padding: 14px 20px;
+  font: 500 25px/1.2 Barlow;
+}
+.roleReminder {
+  margin-top: 28px;
+}
+.crewBrief {
+  display: flex;
+  gap: 18px;
+  margin: -10px 0 18px;
+  align-items: center;
+}
+.crewBrief strong {
+  margin-left: auto;
+  text-align: right;
+  color: #155750;
+}
+.crewBrief b,
+.sheet .roleReminder b {
+  color: #962e1d;
+  white-space: nowrap;
+}
+.online .roomBar button.gold:disabled {
+  color: #ffe3b5;
+  background: #59321f;
+  border-color: #b27846;
+}
 .roomBar {
   border-top: 3px solid #81583b;
   padding-top: 24px;

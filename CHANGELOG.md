@@ -23,6 +23,7 @@
 - Solopremiären har tillfällig lagerhjälp, färre sidouppdrag och lägre ordertakt efter sex sekunders tystnad. Repliker och demonstrationer visar hur de påverkade hype. NOW följer det faktiska tidsfönstret även när kameran zoomar in tidigt.
 - Startar du som Host i solo precis när produkten kommer på plats hinner Props gå ur bild innan sändningen börjar. Du behöver bara trycka en gång.
 - Lågt lager utan personal ger en genväg till Loader i solo. Tre steg visar hur du fyller på. Du ser hur många väntande beställningar som skickades och hur mycket de gav. I andra soloprogrammet utan anställd Loader får du öva en vanlig leverans före den första felmärkta lådan.
+- Varje roll har en egen kort instruktion i vänrummet och i pausmenyn. Lagets gemensamma mål syns redan innan spelarna gör sig redo. Regissören hjälper stödrollerna under förberedelserna.
 
 **ElevenLabs-röster**
 
