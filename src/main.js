@@ -1374,11 +1374,13 @@ function hud() {
             : "Next up · " + p.name) +
       "</p>";
   if (pre)
-    body += s.ready
-      ? net && !net.host
+    body += !s.ready
+      ? "<p>Preparing " + p.name + "…</p>"
+      : net && !net.host
         ? "<p>Ready · Waiting for room host</p>"
-        : button("skip", "GO LIVE", pad ? "↑" : "ENTER", "yes")
-      : "<p>Preparing " + p.name + "…</p>";
+        : s.startQueued
+          ? "<p>Going live as soon as the crew leaves the shot…</p>"
+          : button("skip", game.clearingStage ? "START WHEN CLEAR" : "GO LIVE", pad ? "↑" : "ENTER", "yes");
   html("choices", lesson ? "" : "<label>" + label + "</label>" + body);
   const actor = s.crew[r],
     hands = mobile.includes(r);

@@ -68,3 +68,26 @@ assert(g.quietStage);
 g.command("say" + g.s.answer);
 assert(!g.quietStage);
 assert.equal(g.s.pitchHype, 8);
+
+// Spelaren ska kunna starta på första möjliga bildrutan utan att Props
+// skymmer programledaren. Samma sak gäller A-knappen och Enter.
+for (const config of [null, c.start()]) {
+  for (const command of ["use", "skip"]) {
+    const show = new Show(false, 34, config);
+    for (let i = 0; i < 450 && !show.s.ready; i++) show.tick(1 / 30);
+    assert(show.clearingStage);
+    show.command(command);
+    assert(show.s.startQueued && !show.live);
+    for (let i = 0; i < 90 && !show.live; i++) show.tick(1 / 30);
+    assert(show.live && !show.s.startQueued);
+    assert.equal(show.s.camLoss, 0);
+    assert(show.s.hostIn);
+  }
+}
+const stuck = new Show();
+for (let i = 0; i < 450 && !stuck.s.ready; i++) stuck.tick(1 / 30);
+stuck.s.crew[1].wait = 10;
+stuck.command("skip");
+for (let i = 0; i < 110; i++) stuck.tick(1 / 30);
+assert(stuck.live);
+console.log("Fri bild vid direktstart, även med tidigt knapptryck, och reservstart vid hinder OK");
