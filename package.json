@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.js",
-    "test": "node test-room.js && node test-career.js && node test-opening.js && node test-pitch.js && node test-dispatch.js && node test-live.js && node test-network.js && node test-sets.js && node test-rehearsal.js && node test-speed.js && node test-wardrobe.js && node test-daily.js && node test-telethon.js && node test-versus.js && node test.js && node test-mayhem.js && node test-show.js && node test-server.js && node test-pages.js",
+    "test": "node test-room.js && node test-career.js && node test-opening.js && node test-pitch.js && node test-scenic.js && node test-dispatch.js && node test-live.js && node test-network.js && node test-sets.js && node test-rehearsal.js && node test-speed.js && node test-wardrobe.js && node test-daily.js && node test-telethon.js && node test-versus.js && node test.js && node test-mayhem.js && node test-show.js && node test-server.js && node test-pages.js",
     "studio": "node server.js"
   },
   "devDependencies": {

@@ -1,4 +1,5 @@
 import { sets } from "./sets.js";
+import { paintSet, appliances, stagePresence, highlights } from "./scenic.js";
 import { makeProducts } from "./props.js";
 import { dresser } from "./costume.js";
 import { fittingStage } from "./fitting-stage.js";
@@ -60,7 +61,7 @@ export function studio() {
     t.needsUpdate = true;
     return t;
   }
-  const G = STYLE === "A" ? gradMap([110, 190, 255]) : gradMap([150, 255]);
+  const G = STYLE === "A" ? gradMap([110, 190, 255]) : gradMap([98, 148, 212, 255]);
   function mat(color, o = {}) {
     if (o.basic)
       return new THREE.MeshBasicMaterial({
@@ -115,13 +116,7 @@ export function studio() {
     noLine: true,
     cast: false,
   });
-  for (let i = -7; i <= 6; i++)
-    M(new THREE.BoxGeometry(31, 0.01, 0.05), mat(PAL.floorLine, { basic: true }), 0, 0.005, i * 1.4, scene, {
-      noLine: true,
-      cast: false,
-    });
-  // Scen
-  M(new THREE.BoxGeometry(12, 0.4, 4), mat(PAL.stage), 0, 0.2, 1);
+  const stageFloor = M(new THREE.BoxGeometry(12, 0.4, 4), mat(PAL.stage), 0, 0.2, 1);
   M(new THREE.BoxGeometry(12.1, 0.12, 0.12), mat(PAL.stageEdge), 0, 0.36, 3.02, scene, { noLine: true });
   for (let i = -5; i <= 5; i++)
     M(new THREE.SphereGeometry(0.07, 12, 8), mat(0xffffff, { basic: true }), i * 1.05, 0.22, 3.04, scene, {
@@ -203,6 +198,7 @@ export function studio() {
   M(new THREE.BoxGeometry(3.2, 1.0, 1.1), mat(PAL.counter), 0.6, 0.9, 0.5);
   M(new THREE.BoxGeometry(3.25, 0.16, 1.15), mat(PAL.counterStripe), 0.6, 0.75, 0.5, scene, { noLine: true });
   M(new THREE.BoxGeometry(3.4, 0.08, 1.25), mat(PAL.counterStripe), 0.6, 1.44, 0.5);
+  paintSet(scene, M, mat, floor, stageFloor);
 
   // ---------- Figurer ----------
   function haircut(head, hs, hairM) {
@@ -270,34 +266,43 @@ export function studio() {
     M(new THREE.SphereGeometry(0.44, 28, 20), skin, 0, 0, 0, head);
     const eyeW = mat(0xffffff, { basic: STYLE !== "B" }),
       pupil = mat(0x1a1a22, { basic: true });
+    const eyes = new THREE.Group();
+    eyes.position.y = 0.08;
+    head.add(eyes);
+    g.userData.eyes = eyes;
+    g.userData.brows = [];
     for (const s of [-1, 1]) {
+      if (!o.headset) {
+        const ear = M(new THREE.SphereGeometry(0.094, 10, 8), skin, s * 0.428, -0.024, 0.013, head);
+        ear.scale.set(0.84, 1.18, 0.79);
+      }
       M(
         new THREE.SphereGeometry(0.021, 7, 5),
         mat(0xfffcdd, { basic: true }),
         s * 0.16 - 0.017,
-        0.105,
+        0.025,
         0.524,
-        head,
+        eyes,
       );
-      const e = M(
+      M(
         new THREE.SphereGeometry(o.bigEyes ? 0.13 : 0.1, 16, 12),
         eyeW,
         s * 0.16,
-        0.08,
+        0,
         0.36,
-        head,
+        eyes,
         { noLine: true },
       );
       M(
         new THREE.SphereGeometry(o.bigEyes ? 0.065 : 0.055, 12, 10),
         pupil,
         s * 0.16 + (o.look ?? 0) * 0.03,
-        0.08,
+        0,
         0.47,
-        head,
+        eyes,
         { noLine: true },
       );
-      M(
+      const brow = M(
         new THREE.BoxGeometry(0.17, 0.035, 0.04),
         brows,
         s * 0.16,
@@ -306,6 +311,7 @@ export function studio() {
         head,
         { noLine: true },
       );
+      g.userData.brows.push(brow);
     }
     M(
       new THREE.SphereGeometry(0.06, 10, 8),
@@ -322,13 +328,17 @@ export function studio() {
         noLine: true,
       });
     else {
+      const smile = new THREE.Group();
+      smile.position.y = -0.15;
+      head.add(smile);
+      g.userData.smile = smile;
       const m = M(
         new THREE.TorusGeometry(0.11, 0.028, 8, 16, Math.PI),
         mat(0x5a1a22, { basic: true }),
         0,
-        -0.15,
+        0,
         0.4,
-        head,
+        smile,
         { noLine: true },
       );
       m.rotation.z = Math.PI;
@@ -337,9 +347,9 @@ export function studio() {
           new THREE.CircleGeometry(0.105, 16, 0, Math.PI),
           mat(0xffffff, { basic: true }),
           0,
-          -0.155,
+          -0.005,
           0.405,
-          head,
+          smile,
           { noLine: true },
         ).rotation.z = Math.PI;
     }
@@ -426,7 +436,7 @@ export function studio() {
   M(new THREE.CylinderGeometry(0.26, 0.2, 0.7, 20), mat(0xbfe8ff, { opacity: 0.55 }), 0, 0.7, 0, blender, {
     noLine: true,
   });
-  M(new THREE.CylinderGeometry(0.24, 0.24, 0.5, 20), mat(0xff5aa0), 0, 0.62, 0, blender, { noLine: true });
+  M(new THREE.CylinderGeometry(0.232, 0.186, 0.5, 20), mat(0xff5aa0), 0, 0.62, 0, blender, { noLine: true });
   const lid = M(new THREE.CylinderGeometry(0.27, 0.27, 0.08, 20), mat(PAL.dark), 0, 1.08, 0, blender);
   lid.rotation.set(0.6, 0, 0.9);
   const rng = (() => {
@@ -1043,6 +1053,8 @@ export function studio() {
     stache.rotation.z = -k * 0.25;
     host.userData.outfit.originals.push(lapel, stache);
   }
+  const perform = stagePresence(host, M, mat);
+  const spin = appliances(M, mat, blender, lid, toaster, robo);
   const ring = M(new THREE.RingGeometry(0.72, 0.81, 32), mat(0xffed81, { basic: true }), 0, 0, 0, scene, {
     cast: false,
   });
@@ -1191,6 +1203,8 @@ export function studio() {
     scene.add(batch);
   }
   groups.clear();
+  // Skapa rörliga reflexer efter hopslagningen av statiska kulisser.
+  const gleam = highlights(scene, M, mat);
   // Kuliss för handkameran. Ensidiga väggar lämnar spelplanen öppen ovanifrån.
   const scenery = new THREE.Group();
   scene.add(scenery);
@@ -1584,12 +1598,10 @@ export function studio() {
       u.head.rotation.z = Math.sin(t * 3 + i) * 0.075;
       if (i === 0) {
         u.body.rotation.z = s.rattle > t ? 0.26 * Math.sin(t * 36) : Math.sin(t * 3) * 0.07;
-        if (s.lastLine?.key.startsWith("p") && t - s.lastLine.at < 1.9)
-          u.head.scale.y = 1 + 0.075 * Math.sin(t * 28);
-        else u.head.scale.y = 1;
         u.armR.rotation.z = s.flash > 0 ? 2.45 + 0.32 * Math.sin(t * 18) : 0.65 + 0.42 * Math.cos(t * 3);
         u.armL.rotation.x = -1 + 0.24 * Math.cos(t * 5);
         u.head.rotation.x = -0.09 + 0.1 * Math.sin(t * 5);
+        perform(s, t);
       }
       if (i === 1) {
         parcel.visible = s.step > 0;
@@ -1654,11 +1666,13 @@ export function studio() {
       p.rotation.y = 0.23 * Math.sin(t * 3) + (age < 1.3 ? Math.sin(age * 20) * 0.77 : 0);
       p.rotation.x = age < 1.5 ? 0.24 * Math.sin(age * 23) : 0;
       p.position.y =
-        1.48 +
+        1.56 +
         (i === 17 ? 0.17 * Math.sin(t * 3) : 0) +
         (age < 1.1 ? 0.45 * Math.abs(Math.sin(age * 8)) : 0) +
-        (s.flash > 0 ? 0.1 * Math.abs(Math.sin(t * 10)) : 0);
+        (s.flash > 0 && s.perfectDemo ? 0.075 * Math.abs(Math.sin(t * 10)) : 0);
     });
+    gleam(s, game.live, age);
+    spin(t, game.live && s.flash > 0);
     lid.position.y = 1.08 + Math.max(0, 1.8 - 1.8 * (age - 1) ** 2);
     lid.rotation.set(0, 0, age < 2 ? age * Math.PI : 0);
     for (const p of batches) p.count = 0;

@@ -4,6 +4,8 @@
 
 ## Nytt i v0.8.0
 
+Tryck **V** i en sändning för att se tv-bilden i helskärm. Se hur programledarens gester förändras med tonen och håll utkik efter sockelns mässingslist, mixerns bubblor, brödrostens spak och robotens lysande ögon. **V** igen tar dig tillbaka till studion.
+
 Som **Host** väljer du ton med **1–8** eller musen. På handkontroll används **X, Y, B, ↑** och samma knappar med **RT** nedtryckt. Läs **Crowd** och variera dig. ★ markerar en ton som brukar passa varan. ↻ visar ditt förra val. En upprepad ton sänker hype och halverar inflödet av nya beställningar för resten av repliken. Vid ett haveri kan **Bluff** eller **Get silly** rädda sändningen. Vid prisavslöjandet gäller fortfarande tre konkreta priser.
 
 Alla 30 produkter har åtta nya egna repliker. Den valda meningen står kvar på ett kort även när en kund avbryter. Nya repliker är textade. De tidigare inspelade klippen används till motsvarande texter. Alla i vänrummet behöver samma uppdaterade bygge.
