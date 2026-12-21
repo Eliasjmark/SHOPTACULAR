@@ -6,6 +6,8 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 
 ## Klart
 
+- **codex/versus-break** – Ett sent sändningsavbrott kunde visa OFF AIR under reklam. Med en halv sekund kvar och noll hype visade klockan förut OFF AIR 00:15 i segment två. Nu säger klockan AD BREAK, tv:n visar reklam och nästa produkt syns medan signalen återhämtar sig. Samma matchtid och försäljning som tidigare.
+
 - **codex/crew-looks** – Garderoben gäller även i vänrum. Varje spelares val kontrolleras på båda sidor om anslutningen. Prov av rollbyte, bortkoppling, återinträde och två programledare i olika studior med egna kläder.
 
 - **codex/pages** – Huvudadressen på GitHub Pages går till det aktuella spelet under `play/`. `test-pages.js` startar webbbygget på en lokal server med samma sökväg, går till First Show och provar ljud, bilder, typsnitt och rumslänkar.
@@ -80,4 +82,5 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 | [19](https://github.com/Eliasjmark/SHOPTACULAR/pull/19) | Inbjudningar | Kontrollera Copy Code från lokal fil och Copy Invite från webben |
 | [20](https://github.com/Eliasjmark/SHOPTACULAR/pull/20) | Garderob i solo | Välj färg, vrid, spara, byt roll och återställ originalfigurerna |
 | [21](https://github.com/Eliasjmark/SHOPTACULAR/pull/21) | Spela från GitHub | Öppna startsidan och följ en rumslänk |
-| `codex/crew-looks` | Garderob i vänrum | Byt roll, lämna och anslut igen med eget utseende |
+| [22](https://github.com/Eliasjmark/SHOPTACULAR/pull/22) | Garderob i vänrum | Byt roll, lämna och anslut igen med eget utseende |
+| `codex/versus-break` | Reklam under avbrott | Klocka, tv-bild och nästa produkt efter noll hype |

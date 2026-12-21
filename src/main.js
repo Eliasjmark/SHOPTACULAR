@@ -1211,6 +1211,8 @@ function hud() {
     r = s.role,
     on = game.live,
     pre = s.phase === "prep",
+    // I Versus kan signalen fortfarande återhämta sig när båda lagen går till reklam.
+    offAir = s.phase === "live" && s.black > 0,
     k = pad ? "A" : "E";
   const lesson = game instanceof Rehearsal;
   const run = s.telethon;
@@ -1223,7 +1225,7 @@ function hud() {
     lesson
       ? "<b>REHEARSAL</b><i>YOU · " + roles[r] + "</i>" + button("escape", pad ? "MENU" : "Ⅱ ESC")
       : "<b>" +
-        (on ? "● LIVE" : s.black ? "OFF AIR" : pre ? "PREP" : "AD BREAK") +
+        (on ? "● LIVE" : offAir ? "OFF AIR" : pre ? "PREP" : "AD BREAK") +
         '</b><i id="timeLeft"></i><span>SEGMENT ' +
         game.segment + (run ? "" : " / " + s.ids.length) +
         "</span>" +
@@ -1231,7 +1233,7 @@ function hud() {
   );
   // Om en knapp ersätts mellan nedtryck och släpp tappar webbläsaren klicket.
   // Uppdatera de tickande texterna för sig och behåll samma pausknapp.
-  if (!lesson) html("timeLeft", time(match ? s.left : s.black || s.left) + (canAdjustSpeed() && speed < 100 ? " · " + speed + "%" : ""));
+  if (!lesson) html("timeLeft", time(offAir && !match ? s.black : s.left) + (canAdjustSpeed() && speed < 100 ? " · " + speed + "%" : ""));
   const roster = net?.board.players || [];
   const asked = roster.find((p) => p.team === net.me.team && p.ask === r);
   html(
@@ -1582,7 +1584,7 @@ function hud() {
       "<p>" +
       (s.auto
         ? "Take a role at any time."
-        : s.black
+        : offAir
           ? match ? "Hype hit zero. The match clock is still running!" : "Hype hit zero. We lost viewers, but the show will resume."
           : pre && match
             ? "Sell " + p.name + " with " + (pad ? "X, Y or B." : "1, 2 or 3.") + " Beat the other studio’s sales to win."
@@ -1720,15 +1722,7 @@ function hud() {
   html("price", "$" + p.price);
   html(
     "off",
-    r === 4 && !on && !s.black
-      ? ""
-      : on
-        ? ""
-        : s.black
-          ? "TECHNICAL DIFFICULTIES"
-          : pre
-            ? "PLEASE STAND BY"
-            : "COMMERCIAL BREAK",
+    offAir ? "TECHNICAL DIFFICULTIES" : on || r === 4 ? "" : pre ? "PLEASE STAND BY" : "COMMERCIAL BREAK",
   );
   const tag = (a, h, name, cls = "") => {
     const [x, y] = stage.project(a, h);
