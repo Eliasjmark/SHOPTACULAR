@@ -4,6 +4,8 @@ Arbetet utgår från `main` vid `d716431` (v0.7.0 med ElevenLabs). Funktionerna 
 
 ## Klart
 
+- **codex/steady-controls** – Tid, varning och NOW! uppdateras utan att byta ut knapparna. Före rättningen missades tre av tre repliker och tre av tre pausklick vid sekundskiftet. Samma sex klick gick igenom efteråt. `test-rehearsal.js` täcker även ett klick som går över till nästa replik och därför ska ignoreras.
+
 - **codex/score-sync** – Behåll exakta resultatvärden i nätpaketen. Kontrollera båda spelarnas besked i The Garage Takeover när laget nått säljmålet och fått 49,9999 % av tittarna. Samma förlust ska synas hos värd och gäst och ingen stjärna ska sparas.
 
 - **codex/crew-brief** – Rollkort för samtliga åtta roller i vänrum och pausmeny. Regissören förklarar stödrollerna i studion före sändning. Lagets mål följer läge och avsnitt i lobbyn, även på bossbanor. Testat rollbyten mellan olika webbläsarsessioner.
@@ -28,6 +30,8 @@ Arbetet utgår från `main` vid `d716431` (v0.7.0 med ElevenLabs). Funktionerna 
 
 ## Pågår
 
+- Test från uppackad ZIP i Chromium. En automatiserad realtidskörning utan spelets testläge klarade First Show med ett omtag, alla tre segmenten i premiären, resultat, omladdning och start av andra avsnittet. Med 30 rätta repliker och nio demonstrationer blev det 33 247 dollar. Kontrollen visar att flödet fungerar tekniskt. Den mäter inte hur lätt det är att förstå spelet.
+
 - Uppföljning av premiären. Före ändringen gav frö 1–12 med startpersonal, perfekta repliker, demonstrationer och skrotförsäljning bara 5 409 dollar mot 10 500. Med lagerhjälp gav varannan replik rätt, resten obesvarade, 13 337–13 922 dollar utan demonstrationer. Inga knapptryck gav 9 198–9 418. Det är simuleringar, mänsklig provspelning återstår.
 
 ## Härnäst
@@ -50,4 +54,5 @@ Arbetet utgår från `main` vid `d716431` (v0.7.0 med ElevenLabs). Funktionerna 
 | [11](https://github.com/Eliasjmark/SHOPTACULAR/pull/11) | Telethon | Hype, tid, bonus och Sign Off |
 | [12](https://github.com/Eliasjmark/SHOPTACULAR/pull/12) | Telethon med vänner | Samma lagtid i alla fönster |
 | [13](https://github.com/Eliasjmark/SHOPTACULAR/pull/13) | Rollkort | Ny instruktion efter rollbyte |
-| `codex/score-sync` | Gemensamt resultat | Samma besked på båda sidor om en målgräns |
+| [14](https://github.com/Eliasjmark/SHOPTACULAR/pull/14) | Gemensamt resultat | Samma besked på båda sidor om en målgräns |
+| `codex/steady-controls` | Klick under nedräkning | Paus, rätt och fel svar, NOW! samt ny fråga |

@@ -1103,13 +1103,14 @@ function hud() {
       ? "<b>REHEARSAL</b><i>YOU · " + roles[r] + "</i>" + button("escape", pad ? "MENU" : "Ⅱ ESC")
       : "<b>" +
         (on ? "● LIVE" : s.black ? "OFF AIR" : pre ? "PREP" : "AD BREAK") +
-        "</b><i>" +
-        time(s.black || s.left) +
-        "</i><span>SEGMENT " +
+        '</b><i id="timeLeft"></i><span>SEGMENT ' +
         game.segment + (run ? "" : " / " + s.ids.length) +
         "</span>" +
         button("escape", net ? "☰" : "Ⅱ"),
   );
+  // Om en knapp ersätts mellan nedtryck och släpp tappar webbläsaren klicket.
+  // Uppdatera de tickande texterna för sig och behåll samma pausknapp.
+  if (!lesson) html("timeLeft", time(s.black || s.left));
   const roster = net?.board.players || [];
   const asked = roster.find((p) => p.ask === r);
   html(
@@ -1330,7 +1331,9 @@ function hud() {
       (!run && goal.won ? "<br>★ " + (game.goals[goal.stars] ? "Next star at " + dollars(game.goals[goal.stars]) : "All stars earned!") : ""),
   );
   let label = r < 0 ? "ALL BOTS" : "YOU · " + roles[r],
-    body = "";
+    body = "",
+    pitchNote = "",
+    timing = "";
   if (r === 0 && on) {
     const seconds = Math.ceil(11 - (s.stage % 11));
     label = "HOST · " + game.cue.title + " · " + seconds + "s";
@@ -1353,10 +1356,12 @@ function hud() {
       .join("");
     if (s.answered) body = body.replaceAll("<button ", "<button disabled ");
     const tone = !s.hostIn || game.quietStage || (s.answered && !hit) ? "miss" : s.answered ? "hit" : "";
-    body = '<div class="response ' + tone + '">' + response + "</div>" + body;
+    pitchNote = '<div class="response ' + tone + '">' + response + "</div>";
+    // En ny replik ska däremot bryta ett pågående klick, även vid lika svarsalternativ.
+    body = '<div id="pitchNote" data-cue="' + s.beat + '"></div>' + body;
     if (game.wow && s.hostIn) {
-      const timing = game.perfectTiming ? "NOW!" : s.stage % 11 < 8 ? "wait for NOW" : "late";
-      body += button("use", p.wow + " · " + timing, k, game.perfectTiming ? "yes" : "");
+      timing = game.perfectTiming ? "NOW!" : s.stage % 11 < 8 ? "wait for NOW" : "late";
+      body += button("use", p.wow + ' · <span id="demoTiming"></span>', k);
     } else if (s.used) {
       body += s.perfectDemo
         ? '<div class="response hit">✓ Perfect close-up' + gain(s.demoHype) + '</div>'
@@ -1473,7 +1478,15 @@ function hud() {
         : s.startQueued
           ? "<p>Going live as soon as the crew leaves the shot…</p>"
           : button("skip", game.clearingStage ? "START WHEN CLEAR" : "GO LIVE", pad ? "↑" : "ENTER", "yes");
-  html("choices", lesson ? "" : "<label>" + label + "</label>" + body);
+  html("choices", lesson ? "" : '<label id="actionLabel"></label>' + body);
+  if (!lesson) {
+    html("actionLabel", label);
+    if (pitchNote) html("pitchNote", pitchNote);
+    if (timing) {
+      html("demoTiming", timing);
+      $("demoTiming").parentElement.classList.toggle("yes", game.perfectTiming);
+    }
+  }
   const actor = s.crew[r],
     hands = mobile.includes(r);
   html(
