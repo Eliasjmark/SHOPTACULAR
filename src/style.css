@@ -1483,13 +1483,14 @@ h3 {
 }
 #team {
   left: 30px;
-  top: 193px;
+  top: 181px;
 }
 #team button {
   background: #246b68;
   color: white;
-  font-size: 21px;
-  padding: 9px 18px;
+  font-size: 19px;
+  line-height: 20px;
+  padding: 4px 18px;
 }
 #tags .player0 {
   background: #ac371e;
@@ -1788,9 +1789,6 @@ h3 {
 #tasks {
   line-height: 1.2;
   font-size: 21px;
-}
-#team {
-  top: 149px;
 }
 #alarm,
 #caption {

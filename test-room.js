@@ -142,9 +142,111 @@ for (let n = 1; n <= 6; n++) {
   assert.equal(JSON.stringify(c.data), before);
   room.command(0, "again");
   room.command(0, "mode");
+  assert.equal(room.board.mode, "VERSUS");
+  room.command(0, "mode");
   assert.equal(room.board.mode, "QUICK SHOW");
 }
 console.log("Telethon • 1–6 spelare, 7 rollbyten, behörighet, noll hype och gemensamt avslut OK");
+
+// Versus håller roller, kommandon och återanslutningar inom rätt studio.
+for (let n = 1; n <= 6; n++) {
+  const c = new Career(store);
+  const saved = JSON.stringify(c.data);
+  const room = new Room(c, "Lou");
+  for (let i = 1; i < n; i++) room.join("Guest " + i);
+  for (let i = 0; i < 3; i++) room.command(0, "mode");
+  assert.equal(room.board.mode, "VERSUS");
+  for (const p of room.players) {
+    assert.equal(p.team, p.id % 2);
+    assert.equal(p.role, Math.floor(p.id / 2));
+  }
+  room.command(0, "lock7");
+  assert.deepEqual(room.board.locks, []);
+  room.command(0, "team");
+  assert.equal(room.players[0].team, 0);
+  if (n === 2) {
+    room.command(1, "ready");
+    room.command(1, "team");
+    assert.equal(room.players[1].team, 0);
+    assert(!room.players[1].ready);
+    assert.equal(room.players[1].role, 1);
+    room.command(1, "team");
+    room.command(1, "role0");
+  }
+  if (n === 6) {
+    room.command(1, "team");
+    assert.equal(room.players[1].team, 1);
+    room.command(2, "role0");
+    room.command(1, "role1");
+    assert.equal(room.at(0, 0).id, 0);
+    assert.equal(room.at(0, 1).id, 1);
+    room.command(0, "role1");
+    assert.equal(room.at(0, 0).id, 2);
+    assert.equal(room.at(0, 1).ask, 1);
+    room.command(1, "role0");
+    room.command(0, "role0");
+    room.command(2, "role1");
+  }
+  room.command(0, "rotate");
+  for (const p of room.players.slice(1)) room.command(p.id, "ready");
+  room.command(0, "begin");
+  const a = room.game, b = a.rival;
+  assert.equal(room.board.phase, "show");
+  assert.equal(a.s.count, b.s.count);
+  assert(!a.s.career && !b.s.career);
+  assert.deepEqual(a.s.ids, b.s.ids);
+  assert.equal(room.at(0).id, 0);
+  assert.equal(b.human(0), n > 1);
+  if (n > 1) {
+    room.command(1, "team");
+    assert.equal(room.at(0, 1).id, 1);
+    room.input(0, { role: 0, x: -1 });
+    room.input(1, { role: 0, x: 1 });
+    room.tick();
+    assert(a.s.crew[0].x < b.s.crew[0].x);
+    room.input(0, { role: 0, x: 0 });
+    room.input(1, { role: 0, x: 0 });
+  }
+  for (const g of [a, b]) Object.assign(g.s, { ready: true, stock: 3 });
+  room.command(1, "skip");
+  room.command(1, "use");
+  room.tick();
+  assert.equal(b.s.phase, "prep");
+  room.command(0, "skip");
+  room.tick();
+  assert(a.live && b.live);
+  if (n > 1) {
+    room.command(1, "say" + b.s.answer);
+    assert.equal(b.s.good, 1);
+    assert.equal(a.s.good, 0);
+    room.leave(1, "returning");
+    assert(!b.human(0));
+    assert(a.human(0));
+    assert.equal(room.join("Rejoin", 0, "returning"), 1);
+    assert.equal(room.at(0, 1).id, 1);
+    assert.equal(b.s.merit[1].points, 2);
+    assert.equal(a.s.merit[1], undefined);
+  }
+  const next = [0, 1].map((t) => room.crew(t)[1]?.id ?? room.crew(t)[0]?.id);
+  a.s.left = b.s.left = 1 / 30;
+  room.tick();
+  assert.equal(a.segment, 2);
+  assert.equal(b.segment, 2);
+  for (const team of [0, 1]) assert.equal(room.at(0, team)?.id, next[team]);
+  for (let i = 0; i < 8500 && room.board.phase === "show"; i++) room.tick();
+  assert.equal(room.board.phase, "results");
+  assert.equal(a.s.phase, "done");
+  assert.equal(b.s.phase, "done");
+  assert.equal(b.s.versus.rivalCents, Math.round(a.s.money * 100));
+  assert.equal(a.s.versus.rivalCents, Math.round(b.s.money * 100));
+  assert.equal(JSON.stringify(c.data), saved);
+  room.command(0, "again");
+  room.command(0, "mode");
+  assert.equal(room.board.mode, "QUICK SHOW");
+  assert.equal(new Set(room.players.map((p) => p.role)).size, n);
+  assert(room.players.every((p) => p.team === 0));
+}
+console.log("Versus • två lag, 1–6 spelare, separata roller, återanslutning och omspel OK");
 
 // Två spelare griper, bryter sig loss och knuffar varandra i samma simulering.
 {

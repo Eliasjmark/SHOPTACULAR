@@ -5,6 +5,7 @@
 **Versus**
 
 - Team Gold möter ett datorstyrt Team Teal i två studior med gemensam publik. Högst försäljning vinner. Se båda beloppen och tittarandelen under hela matchen och jämför försäljningen per produkt efteråt.
+- Versus i vänrum med upp till tre personer per lag. Egen rolltavla, programledare och utmärkelser för varje studio. Byt lag i lobbyn när det finns plats.
 - Esc på resultatskärmen går tillbaka till rätt läge i Versus, Daily Show och Telethon.
 
 **Lästid i solo**

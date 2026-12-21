@@ -53,8 +53,8 @@ function read(raw, max) {
 // En avrundning av t.ex. 49,9999 % före målprövningen skulle ge gästen
 // en stjärna som värden inte får. Låt alla skärmar avrunda resultatet en gång.
 const exact = new Set(["share", "money", "hype", "sold", "air"]);
-function snapshot(room) {
-  const s = room.game?.s;
+function snapshot(room, team) {
+  const s = room.studio(team)?.s;
   return JSON.stringify({ board: room.board, s }, function (k, v) {
     if (k === "path" || k === "seed" || k === "botAnswer") return undefined;
     if (typeof v === "number" && !Number.isInteger(v) && this !== s?.by && !exact.has(k))
@@ -159,9 +159,13 @@ export class Online {
   publish() {
     if (!this.host || this.closed) return;
     if (this.peers.size) {
-      const state = snapshot(this.room);
-      for (const c of this.peers.values())
-        if ((c.dataChannel?.bufferedAmount || 0) < 48000 || this.board.phase !== "show") packet(c, state);
+      // Skicka bara den egna studion. Motståndarens försäljning finns redan på resultattavlan.
+      const state = [];
+      for (const [id, c] of this.peers) {
+        const player = this.board.players.find((p) => p.id === id);
+        if (player && ((c.dataChannel?.bufferedAmount || 0) < 48000 || this.board.phase !== "show"))
+          packet(c, state[player.team] ??= snapshot(this.room, player.team));
+      }
     }
     this.onUpdate();
   }
@@ -225,7 +229,7 @@ export class Online {
       if (
         typeof m.action === "string" &&
         m.round === this.board.round &&
-        /^(ready|role[0-7]|use|drop|sale|boost|break|shove|strike|leap|extra|sendback|say[0-7])$/.test(
+        /^(ready|team|role[0-7]|use|drop|sale|boost|break|shove|strike|leap|extra|sendback|say[0-7])$/.test(
           m.action,
         )
       ) {
