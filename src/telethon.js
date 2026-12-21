@@ -32,9 +32,6 @@ export class Telethon extends Show {
     this.deck.splice(this.deck.indexOf(id), 1);
     return id;
   }
-  get canChooseTheme() {
-    return false;
-  }
   get events() {
     return [this.s.telethon.event];
   }

@@ -74,7 +74,7 @@ let net = null,
   alias = "",
   pin = cleanCode(new URLSearchParams(location.hash.slice(1)).get("room")),
   status = "",
-  confirmLeave = false,
+  roomConfirmation = "",
   phase = "",
   lastRole = -1,
   identity = "";
@@ -84,7 +84,7 @@ try {
 const screens = ["door", "lobby"];
 function renderRoom() {
   const lobby = screen === "lobby";
-  html("panel", lobby ? board(net, confirmLeave) : door(alias, pin, status, !!net));
+  html("panel", lobby ? board(net, roomConfirmation) : door(alias, pin, status, !!net));
 }
 function change() {
   if (!net?.open || !net.me) return;
@@ -98,7 +98,7 @@ function change() {
   }
   if (phase !== b.phase) {
     phase = b.phase;
-    confirmLeave = false;
+    roomConfirmation = "";
     if (phase === "lobby") menu("lobby");
     if (phase === "show") {
       lastMoney = 0;
@@ -121,7 +121,8 @@ function change() {
       b.rotating,
       net.retry,
       net.signalLost,
-      confirmLeave,
+      roomConfirmation,
+      !!net.game?.s.telethon?.air,
     ]);
     if (stamp !== identity) {
       identity = stamp;
@@ -137,7 +138,7 @@ function disconnect(msg = "") {
   phase = "";
   identity = "";
   lastRole = -1;
-  confirmLeave = false;
+  roomConfirmation = "";
   status = msg;
   menu(msg ? "door" : "title");
 }
@@ -296,17 +297,18 @@ async function multiplayer(a) {
     menu("play");
     return;
   }
-  if (a === "confirm" || a === "stay") {
-    confirmLeave = a === "confirm";
+  if (a === "confirm" || a === "confirmEnd" || a === "stay") {
+    roomConfirmation = a === "stay" ? "" : a;
     renderRoom();
     return;
   }
+  if (a === "signOff" && (!net.host || roomConfirmation !== "confirmEnd")) return;
   if (a === "leave") {
     disconnect();
     return;
   }
   if (a === "board") {
-    confirmLeave = false;
+    roomConfirmation = "";
     menu("lobby");
     return;
   }
@@ -514,8 +516,8 @@ function menu(next, sel = 0) {
       "<h2>STUDIO MONITOR</h2><p>Low turns off shadows. High renders the studio at full resolution.</p><p>Camera field marks the floor visible to the audience.</p><p>Retro TV adds a vignette and scan lines. Sound controls effects. Voices controls dialogue. M mutes music.</p><h2>SOUNDTRACK</h2><p>Menus · Shop-tacular!<br>Shows · Sändningen från 1974</p>";
   } else if (next === "results" && s.telethon) {
     title = s.telethon.signedOff ? "SIGNED OFF" : "OFF THE AIR";
-    description = "TELETHON　 /　 " + game.product.name;
-    ({ panel, info } = telethonResult(s, telethonBest, game.result?.record));
+    description = "TELETHON　 /　 " + (net ? "TEAM BROADCAST" : "SOLO") + "　 /　 CHANNEL 34";
+    ({ panel, info } = telethonResult(s, net ? null : telethonBest, game.result?.record));
     items = [["PLAY AGAIN", "telethonStart"], ["TELETHON", "telethon"], ["MAIN MENU", "title"]];
   } else if (next === "results" && game instanceof Rehearsal) {
     title = "YOU DID IT!";
@@ -711,7 +713,7 @@ function act(a) {
       if (net.host) net.command("again");
       return;
     }
-    if (screen === "lobby" && confirmLeave) {
+    if (screen === "lobby" && roomConfirmation) {
       multiplayer("stay");
       return;
     }
@@ -880,7 +882,7 @@ function key(k) {
     if (k === "Enter" || k === " ") {
       if (index >= 0 && focused.tagName === "BUTTON") focused.click();
       else if (screen === "door") act($("pin").value ? "mp-join" : "mp-host");
-      else if (!confirmLeave) act(phase === "show" ? "mp-resume" : net.host ? "mp-begin" : "mp-ready");
+      else if (!roomConfirmation) act(phase === "show" ? "mp-resume" : net.host ? "mp-begin" : "mp-ready");
       return;
     }
     if (screen === "lobby" && k === "i") act("mp-copy");
@@ -1099,7 +1101,7 @@ function hud() {
         "</b><i>" +
         time(s.black || s.left) +
         "</i><span>SEGMENT " +
-        (run ? run.segment : s.index + 1 + " / " + s.ids.length) +
+        game.segment + (run ? "" : " / " + s.ids.length) +
         "</span>" +
         button("escape", net ? "☰" : "Ⅱ"),
   );

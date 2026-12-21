@@ -63,6 +63,56 @@ for (let n = 1; n <= 6; n++) {
 }
 console.log("Rum med 1–6 spelare, lås, samtidiga inmatningar och botövertagande OK");
 
+// Telethon roterar på segment, trots att tablån alltid börjar på plats noll.
+for (let n = 1; n <= 6; n++) {
+  const c = new Career(store);
+  const before = JSON.stringify(c.data);
+  const room = new Room(c, "Host");
+  for (let i = 1; i < n; i++) room.join("P" + i);
+  room.command(0, "mode");
+  assert.equal(room.board.mode, "CAREER");
+  room.command(0, "mode");
+  assert.equal(room.board.mode, "TELETHON");
+  room.command(0, "rotate");
+  for (let i = 1; i < n; i++) room.command(i, "ready");
+  room.command(0, "begin");
+  const g = room.game, s = g.s;
+  assert.equal(s.ids.length, 3);
+  assert(!s.career && s.telethon && !g.canChooseTheme);
+  room.command(0, "signOff");
+  assert.equal(room.board.phase, "show");
+  for (let i = 0; i < 7; i++) {
+    s.stock = 2;
+    g.go();
+    s.left = 1 / 30;
+    const product = s.ids[1];
+    room.tick();
+    assert.equal(s.phase, "break");
+    assert.equal(g.segment, i + 2);
+    assert.equal(room.at(0).id, (i + 1) % n);
+    assert.equal(s.ids[0], product);
+  }
+  if (n > 1) {
+    room.command(1, "signOff");
+    assert.equal(room.board.phase, "show");
+  }
+  if (n % 2) {
+    room.command(0, "signOff");
+    assert(s.telethon.signedOff);
+  } else {
+    g.go();
+    s.hype = 0;
+    room.tick();
+    assert(!s.telethon.signedOff);
+  }
+  assert.equal(room.board.phase, "results");
+  assert.equal(JSON.stringify(c.data), before);
+  room.command(0, "again");
+  room.command(0, "mode");
+  assert.equal(room.board.mode, "QUICK SHOW");
+}
+console.log("Telethon • 1–6 spelare, 7 rollbyten, behörighet, noll hype och gemensamt avslut OK");
+
 // Två spelare griper, bryter sig loss och knuffar varandra i samma simulering.
 {
   const r = new Room(new Career(store), "Host");

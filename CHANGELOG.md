@@ -6,6 +6,7 @@
 
 - Nytt överlevnadsläge i solo. Håll sändningen i gång så länge som möjligt genom att sälja och hålla tittarnas hype över noll. Alla 30 varor är med innan tablån blandas på nytt.
 - Egen tidsmätare, varning vid låg hype, bonus för skickade paket, frivilligt avslut och lokalt rekord. Reklampaus och förberedelser räknas bort.
+- Spela Telethon med upp till sex personer i ett vänrum. Gemensam tid, roterande programledare och möjlighet för rumsvärden att avsluta sändningen men hålla rummet öppet. Lagtider påverkar inga solorekord.
 
 **Prisfrågan**
 

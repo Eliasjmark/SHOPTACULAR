@@ -1,4 +1,6 @@
 import { Show, roles } from "./game.js";
+import { Telethon } from "./telethon.js";
+const modes = ["QUICK SHOW", "CAREER", "TELETHON"];
 export const cleanName = (v) =>
   String(v || "")
     .replace(/[^a-zA-Z0-9ÅÄÖåäöÉéüÜ _-]/g, "")
@@ -119,7 +121,9 @@ export class Room {
   start() {
     const b = this.board;
     if (b.phase !== "lobby" || this.players.some((p) => !p.ready)) return;
-    this.game = new Show(false, undefined, b.mode === "CAREER" ? this.career.start() : null);
+    this.game = b.mode === "TELETHON"
+      ? new Telethon()
+      : new Show(false, undefined, b.mode === "CAREER" ? this.career.start() : null);
     const s = this.game.s;
     b.phase = "show";
     this.departed.clear();
@@ -131,7 +135,7 @@ export class Room {
     }
     this.sync();
     // En större grupp får ett extra segment och ytterligare en vara att förbereda.
-    if (s.count >= 4) {
+    if (s.count >= 4 && !s.telethon) {
       s.ids.push([4, 3, 7, 5].find((i) => !s.ids.includes(i)));
       s.by.push(0);
     }
@@ -160,7 +164,7 @@ export class Room {
       if (id !== 0) return;
       if (a === "begin") this.start();
       if (a === "mode") {
-        b.mode = b.mode === "CAREER" ? "QUICK SHOW" : "CAREER";
+        b.mode = modes[(modes.indexOf(b.mode) + 1) % modes.length];
         this.config();
       }
       if (a === "rotate" && !b.locks.includes(0)) b.rotating = !b.rotating;
@@ -169,6 +173,11 @@ export class Room {
         if (b.locks.includes(i)) b.locks = b.locks.filter((v) => v !== i);
         else if (!this.at(i) && b.staff[i] && b.locks.length < 2 && !(i === 0 && b.rotating)) b.locks.push(i);
       }
+      return;
+    }
+    if (a === "signOff" && id === 0 && s.telethon?.air) {
+      this.game.end(true);
+      b.phase = "results";
       return;
     }
     if (s.crew[p.role].until > s.time) return;
@@ -230,12 +239,12 @@ export class Room {
       if (now - input.at > 700) delete this.controls[role];
     const g = this.game,
       s = g.s,
-      idx = s.index,
+      segment = g.segment,
       prev = s.money,
       host = this.at(0);
     g.tick(1 / 30, this.controls);
     if (host) host.sold += s.money - prev;
-    if (this.board.rotating && idx !== s.index)
+    if (this.board.rotating && segment !== g.segment)
       this.switchTo(this.players[(this.players.indexOf(host) + 1) % this.players.length], 0, true);
     if (s.phase === "done") {
       this.career.finish(s);
