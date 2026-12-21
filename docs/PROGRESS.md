@@ -6,7 +6,9 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 
 ## Klart
 
-- **codex/host-tones** – Åtta tonlägen och 240 nya engelska textrader för 30 produkter. Valen bedöms utifrån publik, vara, haveri och upprepning. Röstbanken är oförändrad. I åtta simulerade premiärer med rätt pris och utan demonstrationer vann samma ton 2 av 8 gånger, jämfört med 8 av 8 med de två mest passande valen. I First Show får spelaren öva med tre tonlägen och sedan avslöja priset. TV7 skiljer vänrum från den förra uppsättningen repliker.
+- **codex/studio-details** – Nya ytor på scengolv och disk, fyra steg i ljussättningen och 3D-detaljer på mixern, brödrosten och robotdammsugaren. Programledaren gestikulerar och höjer ögonbrynen efter tonvalet. Åtta olika poser kontrolleras i samma kameravinkel i test-scenic.js. Garderobstestet jämför pixlarna i figurens bildyta före och efter vridning.
+
+- **codex/host-tones** – Åtta tonlägen och 240 nya engelska textrader för 30 produkter. Valen bedöms utifrån publik, vara, haveri och upprepning. Röstbanken är oförändrad. Vid simulering av premiären med frö 1–8, rätt pris och inga demonstrationer vann upprepad Be serious 2 av 8 gånger. Check in vann 5 av 8, bäst av de åtta tonlägena vid upprepning. Att välja det bästa eller näst bästa tonläget varje gång gav 8 av 8 vinster i båda fallen. I First Show får spelaren öva med tre tonlägen och sedan avslöja priset. TV7 skiljer vänrum från den förra uppsättningen repliker.
 
 - **codex/sales-receipt** – Regissören förklarar vad den tionde leveransen gav. I First Show visar kvittot hur 13 mixrar à 39,99 dollar och 40 dollar i bonus ger 559,87 dollar. Övningen ger ingen karriärstjärna. På kontot i Career syns leverantörens avgift eller bidrag och hur mycket av förlusten som ströks när saldot nådde noll.
 
@@ -52,6 +54,8 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 
 ## Pågår
 
+- Kontroll av Host efter #25. I en ny Chromium-session på GitHub Pages utan testläge gick det att göra ett omtag i First Show, slutföra övningen och välja bland åtta tonlägen i Career. Be serious gav +8 hype när tittarna bad om fakta. Kontrollerade även att inbjudan till ett vänrum öppnar rätt kod.
+
 - Efter #23 har jag jämfört både den vanliga länken och en länk med versionsnummer på GitHub Pages med webbbygget i `main`. Kontrollsummorna stämmer. På långsamma anslutningar kan laddningstexten före menyn hamna utanför fönstret. Återskapat vid 720 × 405 och 390 × 844. Kontrollera laddningsskärmen i nästa webbändring.
 
 - Publik kontroll efter #21. GitHub Pages visade v0.8.0 och filens kontrollsumma stämde med `main`. I en ny Chromium-session utan testläge fungerade omtag, demo, rollbyte, städning, pris och övergången till Career. En rumslänk från huvuddomänen fyllde i rätt kod.
@@ -62,7 +66,7 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 
 ## Härnäst
 
-1. Provspela med ovana spelare. Be dem förklara sin roll, första handlingen, vad som ger pengar och när banan är klar utan hjälp av testledaren.
+1. Provspela med ovana spelare. Be dem förklara sin roll, första handlingen, vad som ger pengar och när banan är klar utan hjälp av testledaren. Se om de förstår skillnaden mellan produktens stjärna, publikens önskemål och symbolen för upprepning.
 2. Spela Versus över olika internetanslutningar. Kontrollera försäljning, kundtakt och lagbyte med tre deltagare på varje sida.
 3. I M4 återstår slagord och segerdans. En topplista för olika datorer skulle behöva gemensam lagring och ett separat beslut om vad som ska skickas.
 
@@ -91,4 +95,5 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 | [22](https://github.com/Eliasjmark/SHOPTACULAR/pull/22) | Garderob i vänrum | Byt roll, lämna och anslut igen med eget utseende |
 | [23](https://github.com/Eliasjmark/SHOPTACULAR/pull/23) | Reklam under avbrott | Klocka, tv-bild och nästa produkt efter noll hype |
 | [24](https://github.com/Eliasjmark/SHOPTACULAR/pull/24) | Kvitto | Leveransbonus efter övningen och förändring på kontot i Career |
-| `codex/host-tones` | Host väljer ton | Prova Tell a story, jämför två tonlägen under haveri och upprepa ett val |
+| [25](https://github.com/Eliasjmark/SHOPTACULAR/pull/25) | Host väljer ton | Prova Tell a story, jämför två tonlägen under haveri och upprepa ett val |
+| `codex/studio-details` | Studio och mimik | Tryck V, jämför Get mad med Tell a story och se vad som händer under en lyckad demo |

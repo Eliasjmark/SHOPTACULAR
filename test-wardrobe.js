@@ -89,11 +89,13 @@ try {
   await click("wardrobe");
   assert.equal(await page.locator(".clothesTab").count(), rack.length);
   assert.equal(await page.locator(".swatch").count(), 8);
-  const front = await page.locator("#model").screenshot();
+  // Jämför samma bildyta före och efter vridning utan animerade lager ovanpå.
+  const pose = () => page.locator("#model").evaluate(canvas => canvas.toDataURL());
+  const front = await pose();
   await key("q");
-  assert.ok(!front.equals(await page.locator("#model").screenshot()));
+  assert.ok(front !== await pose());
   await key("e");
-  assert.ok(front.equals(await page.locator("#model").screenshot()));
+  assert.ok(front === await pose());
   await shot("new");
   await click("dress-tab2");
   await click("dress-style2");

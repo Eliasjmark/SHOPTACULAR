@@ -1,5 +1,6 @@
 import * as T from "../lib/three.module.js";
 import { ground } from "./shot.js";
+import { garageSign } from "./scenic.js";
 // Kulisserna använder samma mått som kamerans siktprov och arbetsstationerna.
 export function sets(scene, M, mat, person, PAL, signTex) {
   const group = (parent = scene) => {
@@ -34,12 +35,15 @@ export function sets(scene, M, mat, person, PAL, signTex) {
     const x = -4.25 + i * 1.52;
     cube(garage, ink, x, 3.165, -0.595, 1.4, 0.51, 0.06);
     cube(garage, 0xffd493, x, 3.165, -0.55, 1.31, 0.418, 0.04);
+    for (const j of [0, 1])
+      cube(garage, 0xffe6bc, x + 0.26 + j * 0.162, 3.165, -0.526, j ? 0.036 : 0.117, 0.42, 0.005).rotation.z = -0.45;
   }
   for (let i = 0; i < 6; i++) {
     cube(garage, amber, 3.2 + i * 0.42, 2.13 + (i % 2) * 0.24, -0.58, 0.086, 0.78, 0.122);
     cube(garage, cream, 3.2 + i * 0.42, 2.53 + (i % 2) * 0.24, -0.56, 0.248, 0.199, 0.12);
   }
-  text(garage, "MOM’S GARAGE", "#8c3121", "#fff3bb", -1.02, 2.17, -0.483, 5.08, 0.88).rotation.z = 0.043;
+  const badge = new T.MeshBasicMaterial({ map: garageSign(), alphaTest: 0.5 });
+  M(new T.PlaneGeometry(2.07, 1.13), badge, -0.51, 2.2, -0.483, garage, { cast: false }).rotation.z = 0.055;
   cube(garage, 0x793f2c, -8.7, 0.433, 1.9, 1.34, 0.86, 1.49);
   cube(garage, amber, -8.7, 0.9, 1.9, 1.39, 0.14, 1.51);
   for (let i = 0; i < 2; i++) cube(garage, 0xd18d4d, -8.8, 1.23, 1.5 + i * 0.71, 0.76, 0.58, 0.64);

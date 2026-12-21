@@ -4,6 +4,11 @@
 
 Huvudadressen öppnar `play/`, som byggs från samma källa som den fristående versionen. Rumskoder och webblänkar använder den aktuella versionen. Det befintliga arkivet ligger kvar i `docs/`.
 
+**Studion**
+
+- Nya färgsteg, trägolv, scendekor och Channel 34-disk. Programledaren använder mimik och olika gester för de åtta tonlägena.
+- I närbild syns mixerns rörliga vred och skum, brödrostens spak och robotdammsugarens lysande ögon. Vid en stark replik eller perfekt demonstration glimmar det kring produkten.
+
 **Host**
 
 - Välj ett av åtta tonlägen. Publikens önskemål, produktens karaktär och haverier påverkar vilka repliker som ger hype. Den som använder samma ton igen får färre nya beställningar tills nästa replik.
