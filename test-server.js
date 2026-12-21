@@ -44,6 +44,8 @@ async function player(name, url = base) {
   });
 
   await page.addInitScript((password) => {
+    // Sparat solotempo ska aldrig sänka farten i ett vänrum.
+    if (location.protocol === "http:") localStorage.setItem("channel34.soloSpeed.v1", "50");
     window.RTCPeerConnection = class extends RTCPeerConnection {
       constructor(options) {
         super({
@@ -131,6 +133,7 @@ try {
       !pilot.music.tracks[1].paused && pilot.music.tracks[1].currentTime > 0 && pilot.music.tracks[0].paused,
   );
   await host.evaluate(() => pilot.advance(0));
+  assert.doesNotMatch(await host.locator("#clock").innerText(), /50%/);
   await shot(host, "crew");
   await guests[0].keyboard.down("a");
   await guests[0].evaluate(() => pilot.advance(0));

@@ -2,6 +2,10 @@
 
 ## Kommande
 
+**Lästid i solo**
+
+- Välj 75 eller 50 procent i **Show Speed** för mer tid att läsa och agera i Career och Quick Show. Det går att växla under paus och återgå till 100 procent utan att starta om sändningen.
+
 **Musstyrning**
 
 - Ett klick på paus, en replik eller en demonstration registreras även när klockan, regissörens varning eller NOW! ändras medan musknappen är nere. Håller du inne en gammal replik väljs inget svar på nästa fråga.

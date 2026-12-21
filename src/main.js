@@ -51,9 +51,19 @@ const dollars = (n) => "$" + Math.round(n).toLocaleString("en-US");
 const time = (n) =>
   [Math.floor(Math.ceil(n) / 60), Math.ceil(n) % 60].map((i) => ("0" + i).slice(-2)).join(":");
 const opts = { quality: 1, retro: true, field: true, sound: true, voices: true, full: false };
+const speeds = [100, 75, 50];
+const speedKey = "channel34.soloSpeed.v1";
+let speed = 100;
 try {
   opts.voices = localStorage.getItem("channel34.voices") !== "off";
+  const saved = Number(localStorage.getItem(speedKey));
+  if (speeds.includes(saved)) speed = saved;
 } catch {}
+// Hela solostudion delar en klocka. Nätspel och rekordlägen går alltid i originaltempo.
+function canAdjustSpeed() {
+  return !net && !game.s.auto && !game.s.telethon && !(game instanceof Rehearsal || game instanceof DailyShow);
+}
+const speedOption = () => ["SHOW SPEED　·　" + speed + "%", "speed"];
 let game,
   stage,
   screen = "title",
@@ -474,6 +484,7 @@ function menu(next, sel = 0) {
         (s.level === 2 ? (bonusMet(s) ? "On track" : "Missed") : progress(s) + " / " + game.level.goal);
     items = [
       ["RESUME", "play"],
+      ...(canAdjustSpeed() ? [[...speedOption(), "Choose 75% or 50% for more reading time"]] : []),
       ["HOW TO PLAY", "help"],
       ["SETTINGS", "settings"],
       ["END SHOW", "end"],
@@ -505,6 +516,7 @@ function menu(next, sel = 0) {
   } else if (next === "settings") {
     title = "SETTINGS";
     description = "CHANNEL 34  /  STUDIO CONTROLS";
+    const showSpeed = back !== "pause" || canAdjustSpeed();
     items = [
       ["QUALITY   ·   " + ["LOW", "MEDIUM", "HIGH"][opts.quality], "quality"],
       ["MUSIC　·　" + music.label(), "music"],
@@ -512,9 +524,11 @@ function menu(next, sel = 0) {
         ["RETRO TV", "CAMERA FIELD", "SOUND", "VOICES"][i] + "   ·   " + (opts[k] ? "ON" : "OFF"),
         k,
       ]),
+      ...(showSpeed ? [speedOption()] : []),
       ["BACK", "back"],
     ];
     info =
+      (showSpeed ? "<h2>SHOW SPEED</h2><p>More time to read? Slow down solo Career and Quick Show. Change speed from Pause at any time. Goals stay the same.</p>" : "") +
       "<h2>STUDIO MONITOR</h2><p>Low turns off shadows. High renders the studio at full resolution.</p><p>Camera field marks the floor visible to the audience.</p><p>Retro TV adds a vignette and scan lines. Sound controls effects. Voices controls dialogue. M mutes music.</p><h2>SOUNDTRACK</h2><p>Menus · Shop-tacular!<br>Shows · Sändningen från 1974</p>";
   } else if (next === "results" && s.telethon) {
     title = s.telethon.signedOff ? "SIGNED OFF" : "OFF THE AIR";
@@ -833,6 +847,14 @@ function act(a) {
   }
   if (a === "back") a = back;
   if (a === "help" || a === "settings") back = screen;
+  if (a === "speed" && items.some((item) => item[1] === a)) {
+    speed = speeds[(speeds.indexOf(speed) + 1) % speeds.length];
+    try {
+      localStorage.setItem(speedKey, String(speed));
+    } catch {}
+    menu(screen, items.findIndex((item) => item[1] === a));
+    return;
+  }
   if (a === "music") {
     music.cycle();
     menu("settings", 1);
@@ -1110,7 +1132,7 @@ function hud() {
   );
   // Om en knapp ersätts mellan nedtryck och släpp tappar webbläsaren klicket.
   // Uppdatera de tickande texterna för sig och behåll samma pausknapp.
-  if (!lesson) html("timeLeft", time(s.black || s.left));
+  if (!lesson) html("timeLeft", time(s.black || s.left) + (canAdjustSpeed() && speed < 100 ? " · " + speed + "%" : ""));
   const roster = net?.board.players || [];
   const asked = roster.find((p) => p.ask === r);
   html(
@@ -1495,7 +1517,7 @@ function hud() {
       ? "STICK Move　 RT Run　 A Use　 LB/RB Role　 VIEW TV"
       : "WASD Move　 SHIFT Run　 E Use　 TAB Role　 V TV") +
       "　" +
-      (net ? "ESC Crew" : "ESC Pause") +
+      (pad ? "MENU" : "ESC") + (net ? " Crew" : canAdjustSpeed() ? " Pause & speed" : " Pause") +
       (hands && !(game.openingNight && s.index === 0)
         ? "<br>" +
           (actor?.heldBy != null
@@ -1678,7 +1700,7 @@ function update(dt) {
     }
     if (to && game.s.role >= 0 && dist(game.s.crew[game.s.role], to) < 0.3) to = null;
     if (net) net.input(input);
-    else elapsed += dt;
+    else elapsed += dt * (canAdjustSpeed() ? speed / 100 : 1);
     while (!net && elapsed >= 1 / 30) {
       game.tick(1 / 30, input);
       elapsed -= 1 / 30;
