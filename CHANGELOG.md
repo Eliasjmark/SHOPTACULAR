@@ -2,6 +2,10 @@
 
 ## Kommande
 
+**Wardrobe**
+
+- Prova 70-talskläder i 3D i The Office. Sex kategorier, fyra modeller i varje, färgval och upplåsning med stjärnor. Ditt utseende sparas separat och följer med vid rollbyten i solo.
+
 **Inbjudningar**
 
 - **Copy Code** kopierar rumskoden när spelet körs från en lokal fil. På webben kopierar **Copy Invite** en länk till samma bygge. Källbyggets rum och direktinbjudningar hålls åtskilda från v0.7.0.

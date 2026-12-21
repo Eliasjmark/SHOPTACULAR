@@ -2839,3 +2839,197 @@ h3 {
   padding: 6px 0;
   font-size: 27px;
 }
+
+/* Provrummet */
+#wrap[data-page="wardrobe"] #panel {
+  padding: 38px 62px;
+  background: radial-gradient(ellipse at 50% 32%, #ea9b481c, #1d0d0777),
+    repeating-linear-gradient(90deg, #6b3f2a 0 118px, #5b3420 118px 122px);
+}
+.fitting {
+  margin: 30px 0 26px;
+  display: grid;
+  grid-template-columns: 380px 680px 1fr;
+  height: 730px;
+  gap: 26px;
+}
+.fitting > div,
+.fitBar {
+  background: #301a12ed;
+  border-radius: 6px;
+  box-shadow: 7px 8px #2e170e60;
+}
+.racks, .fabrics {
+  padding: 27px;
+  border-top: 8px solid var(--t);
+}
+.racks {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.racks h2 { margin-bottom: 4px; }
+.fitting button,
+.fitBar button {
+  font-size: 29px;
+  color: var(--c);
+  background: var(--p);
+  text-align: center;
+  letter-spacing: 1.5px;
+}
+.fitting .clothesTab {
+  text-align: left;
+  padding: 0 17px;
+  flex: 1;
+  font-size: 27px;
+}
+.clothesTab span {
+  margin-right: 22px;
+  font-size: 23px;
+  color: var(--y);
+}
+.fitting .worn, .fitBar .worn {
+  background: #216763;
+  box-shadow: inset 8px 0 var(--y);
+}
+.fitting button.sel, .fitting button:hover,
+.fitBar button.sel, .fitBar button:hover {
+  transform: none;
+  outline: 4px solid var(--y);
+  outline-offset: 3px;
+  z-index: 1;
+}
+.racks p, .tryNote {
+  font-size: 24px;
+  line-height: 1.28;
+  margin: 8px 0 0;
+  color: var(--c);
+}
+.mirror {
+  position: relative;
+  overflow: hidden;
+  outline: 5px solid var(--y);
+  outline-offset: -5px;
+}
+.fitTag, .turn {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--y);
+  background: #301a12f2;
+  letter-spacing: 4px;
+  border-radius: 4px;
+}
+.fitTag {
+  top: 24px;
+  padding: 9px 23px;
+  font-size: 24px;
+  white-space: nowrap;
+}
+.turn {
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 23px;
+}
+.turn button { font-size: 23px; }
+.fabrics { border-color: var(--o); }
+.fabrics h2, .fabrics h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--y);
+}
+.fabrics h2 span, .fabrics h3 span {
+  color: var(--c);
+  font-size: 23px;
+  letter-spacing: 2px;
+}
+.styles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin: 24px 0 30px;
+}
+.styles .fabric {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 165px;
+  font-size: 27px;
+  background: var(--c);
+  color: var(--b);
+  letter-spacing: 1px;
+}
+.styles .fabric.worn {
+  background: #ffce63;
+  box-shadow: inset 0 -7px var(--t);
+}
+.fabric.worn::after {
+  content: "✓";
+  font-size: 20px;
+  color: white;
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  line-height: 35px;
+  width: 35px;
+  border-radius: 50%;
+  background: var(--t);
+}
+.fabric svg {
+  height: 96px;
+  width: 125px;
+  filter: drop-shadow(3px 4px #7f432631);
+}
+.styles .locked {
+  background: repeating-linear-gradient(-40deg, #523525, #523525 9px, #593d2e 9px, #593d2e 18px);
+  color: var(--c);
+}
+.fabric .mystery { color: #daac7c; font-size: 64px; }
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 14px;
+  margin-top: 18px;
+}
+.swatches .swatch {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 3px solid #fff4d598;
+  border-radius: 50%;
+  background: var(--dye);
+  height: 64px;
+  box-shadow: none;
+}
+.swatch i {
+  background: #21150ee3;
+  font-size: 21px;
+  line-height: 29px;
+  width: 29px;
+  border-radius: 50%;
+  font-style: normal;
+}
+.tryNote {
+  margin-top: 23px;
+  padding: 14px 18px;
+  background: #1b5853;
+  border-left: 7px solid var(--y);
+}
+.fitBar {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  background: #215e59;
+  padding: 18px 22px;
+}
+.fitBar button { padding: 16px 27px; }
+.fitBar div { flex: 1; text-align: center; font-size: 24px; }
+.fitBar .keepLook {
+  color: var(--b);
+  background: var(--y);
+  width: 312px;
+  border-left: 10px solid var(--o);
+}
