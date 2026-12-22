@@ -27,7 +27,7 @@ for key in ('p27.1','oops27','p0.2','oops0','missing','warning','police','rival'
     reel.extend(bytes(14400))
 subprocess.run(['ffmpeg','-v','error','-f','s16le','-ar','24000','-ac','1','-i','-','-b:a','80k',str(out/'voices-sample.mp3')],input=reel,check=True)
 music = sorted(Path('dist/music').glob('*.mp3'))
-assert len(music)==2
+assert len(music)==3
 (out/'music').mkdir()
 for f in music:
     (out/'music'/f.name).write_bytes(f.read_bytes())

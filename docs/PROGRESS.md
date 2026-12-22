@@ -6,6 +6,8 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 
 ## Klart
 
+- **codex/title-music** – Ny original-MP3 för startskärmen. Testar spårbyte mellan startsida, hjälpmeny och studio. Övrig musik är oförändrad.
+
 - **codex/studio-arcade** – Åtta frivilliga minispel under direktsändning med två knappar, egen grafik, ljudsignaler och rollbonusar. Vänrum använder TV9. 32 testomgångar per roll och webbläsartester för grafiken, handkontroll, mus och tangentbord. Även provspelat hela vägen till vinst i alla åtta minispel i det lokala Quick Show-bygget med Playwright utan spelets testläge. Prisändringen publicerad via #31.
 
 - **codex/host-pricing** – Två prisbeslut per vara, fem nivåer, ordertakt utifrån förtroende och tre fria val i övningen. Testat 30 produkter, prisbyte med restorder, gäst som Host, övningsalternativen, mus och handkontroll. Vänrum använder TV8. Rollkorten finns på main via #30.
@@ -120,4 +122,5 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 | [29](https://github.com/Eliasjmark/SHOPTACULAR/pull/29) | Tv i menyn | Jämför med minskad rörelse |
 | [30](https://github.com/Eliasjmark/SHOPTACULAR/pull/30) | Rollkort | Växla mellan Sound och Cleanup, se båda bockarna och vänta på nästa kort |
 | [31](https://github.com/Eliasjmark/SHOPTACULAR/pull/31) | Pris | Jämför fem priser vid 55 s och 88 s. Kontrollera priset på tv och en restorder |
-| `codex/studio-arcade` | Minispel | Välj Quick Show, gå live och spela med G/H. Byt roll mitt i en sekvens och gå tillbaka |
+| [32](https://github.com/Eliasjmark/SHOPTACULAR/pull/32) | Minispel | Välj Quick Show, gå live och spela med G/H. Byt roll mitt i en sekvens och gå tillbaka |
+| `codex/title-music` | Startmusik | Klicka på musikknappen, öppna How to Play, gå tillbaka och starta Quick Show |

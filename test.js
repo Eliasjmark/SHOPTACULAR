@@ -67,17 +67,20 @@ try {
   await snap("title");
   await page.keyboard.press("m");
   await page.locator("#nowPlaying").click();
-  await page.waitForFunction(() => pilot.music.tracks[0].volume > 0);
+  const playing = (i) => page.waitForFunction(i => pilot.music.tracks.every((track, n) =>
+    n === i ? track.currentTime > 0 && !track.paused && track.volume > 0 : track.paused && !track.volume
+  ), i, { timeout: 8000 });
+  await playing(2);
+  assert.deepEqual(await page.evaluate(() => pilot.music.tracks.map(t => t.src.split("/").pop())),
+    ["shop-tacular.mp3", "sandningen-1974.mp3", "shoptacular-treblo.mp3"]);
+  assert.ok(await page.evaluate(() => Math.abs(pilot.music.tracks[2].duration - 168) < 1));
 
   const click = async (a) => page.locator('[data-act="' + a + '"]').click({ timeout: 8000 });
   await click("help");
-  await page.waitForFunction(
-    () => pilot.music.tracks[0].currentTime > 0 && !pilot.music.tracks[0].paused,
-    null,
-    { timeout: 4000 },
-  );
+  await playing(0);
   assert.equal(await page.evaluate(() => pilot.screen), "help");
   await key("Escape");
+  await playing(2);
   await page.evaluate(() => {
     window.fakePad = { axes: [0, 0], buttons: Array.from({ length: 16 }, () => ({ pressed: false })) };
     Object.defineProperty(navigator, "getGamepads", { value: () => [window.fakePad] });
@@ -94,11 +97,7 @@ try {
     pilot.advance(0);
   });
   await click("start");
-  await page.waitForFunction(
-    () => pilot.music.tracks[1].currentTime > 0 && !pilot.music.tracks[1].paused,
-    null,
-    { timeout: 4000 },
-  );
+  await playing(1);
   await step(11);
   await snap("prep");
   await key("Enter");

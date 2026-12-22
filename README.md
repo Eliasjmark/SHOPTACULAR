@@ -213,7 +213,7 @@ Starta **QUICK SHOW**, tryck **2** under förberedelserna för **Disco Night** o
 - Håll **F** nära en låda, ett löst föremål eller en rörlig kollega. Dra med dig det du håller i. Släpp **F** för att släppa taget eller tryck **R** för att kasta. Utan grepp knuffar **R** den närmaste. Om någon håller fast dig kan du ta dig loss med **R**. Phones och Sound stannar vid sina stationer.
 - I Quick Show finns även **1 Classics**, **2 Disco Night** och **3 Kitchen Chaos**. I karriären kan du boka varorna i **The Office**.
 
-**Musik** · *Shop-tacular!* spelas i menyerna och lobbyn. *Sändningen från 1974* tar över när du kliver in i studion. Klicka i spelet om webbläsaren spärrar automatisk uppspelning. **M** växlar tyst läge. Volymen under **SETTINGS → MUSIC** sparas separat från ljudeffekterna.
+**Musik** · *Shoptacular!* av Hearth of the Hollow med Treblo spelas på startskärmen. I övriga menyer och lobbyn spelas *Shop-tacular!*. *Sändningen från 1974* tar över när du kliver in i studion. Klicka i spelet om webbläsaren spärrar automatisk uppspelning. **M** växlar tyst läge. Volymen under **SETTINGS → MUSIC** sparas separat från ljudeffekterna.
 
 [Se kameravyn](docs/v0.4.0/camera.jpg) · [Discomoppen i tv](docs/v0.4.0/disco.jpg) · [Grepp om en låda](docs/v0.4.0/grab.jpg) · [Hela katalogen](docs/v0.5.0/office.jpg)
 
@@ -409,7 +409,7 @@ Versionsmenyn i `docs/index.html` fungerar även efter nedladdning av hela repot
 
 - Spelidé, referensmaterial, figurbilder och ursprunglig studioskiss kommer från Elias SHOPTACULAR-paket. Nya spelmodeller, animationer, gränssnitt, effekter och korta ljudsignaler skapas i projektet med kod. Ingen fri licens för själva spelet eller dess grafik har angivits. Rättigheterna förbehålls respektive rättighetshavare.
 - Ursprungliga röster från ElevenLabs Eleven v4. De nya tonvalen använder separat syntetiskt tal från Kokoro med betoning och klang bearbetade i Praat och SciPy. Ljudet har kodats med FFmpeg.
-- Musiken kommer från de bifogade originalfilerna från Hearth of the Hollow med Treblo. *Shop-tacular!* och *Sändningen från 1974* ligger i spelet i full längd som MP3 i 160 kbit/s stereo.
+- Musiken kommer från de bifogade originalfilerna från Hearth of the Hollow med Treblo. Startskärmens *Shoptacular!* är originalfilen utan omkodning. *Shop-tacular!* och *Sändningen från 1974* ligger i spelet i full längd som MP3 i 160 kbit/s stereo.
 - Three.js, MIT. Se [licenstext](lib/THREE-LICENSE).
 - Barlow Semi Condensed 500 och 700, SIL Open Font License 1.1. Se [licenstext](fonts/barlow-semi-condensed-LICENSE.txt). Båda licenstexterna är även inbäddade i spelbygget.
 - PeerJS 1.5.5 (MIT) ingår i bygget. Licenser för klienten och medföljande bibliotek finns i HTML-filen. PeerServer och node-turn används lokalt för utveckling och test. Byggverktyget är esbuild och webbläsartesterna använder Playwright.

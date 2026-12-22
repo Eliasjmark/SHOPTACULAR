@@ -409,7 +409,7 @@ function menu(next, sel = 0) {
   if (next !== "play") voice.reset();
   screen = next;
   pointer = null;
-  music.scene(next === "play" || (next === "lobby" && phase === "show"));
+  music.scene(next === "lobby" && phase === "show" ? "play" : next);
 
   $("wrap").dataset.page = next;
   const isOffice = next === "guide" || next === "staff";
@@ -588,7 +588,7 @@ function menu(next, sel = 0) {
     ];
     info =
       (showSpeed ? "<h2>SHOW SPEED</h2><p>More time to read? Slow down solo Career and Quick Show. Change speed from Pause at any time. Goals stay the same.</p>" : "") +
-      "<h2>STUDIO MONITOR</h2><p>Low turns off shadows. High renders the studio at full resolution.</p><p>Camera field marks the floor visible to the audience.</p><p>Retro TV adds a vignette and scan lines. Sound controls effects. Voices controls dialogue. M mutes music.</p><h2>SOUNDTRACK</h2><p>Menus · Shop-tacular!<br>Shows · Sändningen från 1974</p>";
+      "<h2>STUDIO MONITOR</h2><p>Low turns off shadows. High renders the studio at full resolution.</p><p>Camera field marks the floor visible to the audience.</p><p>Retro TV adds a vignette and scan lines. Sound controls effects. Voices controls dialogue. M mutes music.</p><h2>SOUNDTRACK</h2><p>Title · Shoptacular!<br>Menus · Shop-tacular!<br>Shows · Sändningen från 1974</p>";
   } else if (next === "results" && s.versus) {
     ({ title, description, panel, info } = versusResult(s));
     items = [["REMATCH", "rematch", "Same three products"], ["NEW MATCH", "versusStart"], ["MAIN MENU", "title"]];
@@ -1882,13 +1882,12 @@ async function start() {
   promo.go();
   promo.s.answered = true;
   html("edition", "CHANNEL 34　 /　 V" + VERSION);
-  const track = music.tracks[0];
+  const track = music.tracks[2];
   const songText = () =>
     ($("nowPlaying").textContent = track.paused
-      ? "♫　SHOP-TACULAR!　·　CLICK FOR MUSIC"
-      : "♫　SHOP-TACULAR!　·　TREBLO");
+      ? "♫　SHOPTACULAR!　·　CLICK FOR MUSIC"
+      : "♫　SHOPTACULAR!　·　TREBLO");
   track.onplaying = track.onpause = songText;
-  music.start();
   menu(pin.length === 6 ? "door" : "title");
   update(0);
   $("load").textContent = "";
