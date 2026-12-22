@@ -4,6 +4,12 @@
 
 Huvudadressen öppnar `play/`, som byggs från samma källa som den fristående versionen. Rumskoder och webblänkar använder den aktuella versionen. Det befintliga arkivet ligger kvar i `docs/`.
 
+**Egen prissättning**
+
+- Host väljer mellan fem prisnivåer två gånger per produkt. Tonval och demonstrationer bygger förtroende och påverkar hur känsliga tittarna är för höga priser. Spelaren ser pris och ordertakt före beslutet.
+- Tv:n, nya beställningar och leveransbonusar följer valt pris. Restorder behåller priset från köptillfället. Vid andra priser än ordinarie används varans inspelade köpuppmaning.
+- I First Show får spelaren välja mellan tre erbjudanden. Alla kan nå övningens mål. Kvittot visar hur många mixrar som såldes till varje pris.
+
 **Rollkort**
 
 - Åtta roller får egna uppgifter i direktsändning. Två bockar ger högre ordertakt och ett nytt kort. Bonusen löper minst åtta sekunder och förlänger en aktiv bonus med fyra sekunder upp till 16 sekunder kvar.
@@ -13,7 +19,7 @@ Huvudadressen öppnar `play/`, som byggs från samma källa som den fristående 
 
 - Tv:n rör sig sakta och visar programledaren med tre olika varor. Diskreta reflexer runt menyn. Minskad rörelse ger stillbild.
 
-- Fast logotyp, stillbild från Mom’s Garage och tydlig markering av det valda programmet. Knapparna ligger kvar när man för pekaren över dem. Laddningsbilden ryms även i små fönster före spelstart.
+- Fast logotyp, studioscen från Mom’s Garage och tydlig markering av det valda programmet. Knapparna ligger kvar när man för pekaren över dem. Laddningsbilden ryms även i små fönster före spelstart.
 
 **Studion**
 
@@ -24,8 +30,8 @@ Huvudadressen öppnar `play/`, som byggs från samma källa som den fristående 
 
 - Alla 240 tonrepliker har nu ljud. Programledaren har företräde vid haverier och samtidiga kundkommentarer. Ljudnivån styr munnen och musiken dämpas under tal. Med trasig mikrofon hör spelaren repliken i studion som OFF MIC. De befintliga ElevenLabs-klippen ligger kvar.
 - Välj ett av åtta tonlägen. Publikens önskemål, produktens karaktär och haverier påverkar vilka repliker som ger hype. Den som använder samma ton igen får färre nya beställningar tills nästa replik.
-- Den valda repliken, responsen och ett råd syns efter valet. Prisfrågan har kvar tre priser. First Show lär ut tonvalet med tre knappar.
-- Alla åtta valen fungerar med mus, tangentbord och handkontroll i solo och vänrum. Nya vänrum använder TV7.
+- Den valda repliken, responsen och ett råd syns efter valet. First Show lär ut tonvalet med tre knappar.
+- Alla åtta valen fungerar med mus, tangentbord och handkontroll i solo och vänrum. Nya vänrum använder TV8.
 
 **Wardrobe**
 

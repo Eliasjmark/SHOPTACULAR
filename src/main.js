@@ -565,7 +565,7 @@ function menu(next, sel = 0) {
       " during a close-up for a big demo. Stay in shot.</p><p><b>PROPS</b> • Follow the gold marker. Collect a box, prep it and bring it to the counter.</p><p><b>CLEANUP</b> • Sweep foam, grab toast and catch the vacuum. Mess and crew on TV cost hype every second.</p><p><b>CREW</b> • Match truck labels as Loader. Carry stock to storage or orders get cancelled. Phones buys time. Sound fixes mics. Co-host cheers up fans.</p><p><b>CAMERA</b> • Walk with WASD, aim with arrows or right drag. Z/X zoom. V fills the screen. E follows the stage.</p>";
     items = [
       [pad ? "LEFT STICK" : "WASD / CLICK", "back", "Move  •  " + (pad ? "RT" : "Shift") + " to run"],
-      [pad ? "X Y B ↑  /  RT +" : "1 – 8", "back", "Pitch tone  •  1–3 for prices"],
+      [pad ? "X Y B ↑  /  RT +" : "1 – 8", "back", "Pitch tone  •  1–5 for prices"],
       [pad ? "A   /   LB  RB" : "E   /   TAB", "back", "Use or demo  /  Switch role"],
       ["BACK", "back"],
     ];
@@ -600,7 +600,9 @@ function menu(next, sel = 0) {
     panel = `<div id="verdict"><strong>${money(s.money)} in sales</strong>
       <b>${money(game.goals[0])} goal met · You won the rehearsal!</b>
       <div class="practiceReceipt">
-        <span>${s.sent} blenders shipped × $${game.product.price.toFixed(2)}</span>
+        <span>${game.unitPrice === game.product.price
+          ? s.sent + " blenders shipped × $" + game.unitPrice.toFixed(2)
+          : "7 × $" + game.product.price.toFixed(2) + " + " + (s.sent - 7) + " × $" + game.unitPrice.toFixed(2)}</span>
         <span>$${(s.money - s.shippingBonus).toFixed(2)}</span>
         <span>10 in a row · Dispatch bonus</span><span>+$${s.shippingBonus.toFixed(2)}</span>
         <span>Sales before rounding</span><span>$${s.money.toFixed(2)}</span>
@@ -1159,7 +1161,7 @@ function gamepad() {
     if (screen !== "play" && !screens.includes(screen)) menu(screen, selection);
   }
   if (axis.some(Boolean)) to = null;
-  const hostTones = screen === "play" && game.live && game.s.role === 0 && game.s.beat !== 8 && !(game instanceof Rehearsal);
+  const hostTones = screen === "play" && game.live && game.s.role === 0 && !(game instanceof Rehearsal);
   const alt = hostTones && b[7];
   const bindings =
     screen === "play"
@@ -1665,7 +1667,7 @@ function hud() {
       (s.special === "boost" ? "Watch the phones!" : "Film the audience for hype");
   else if (on && !s.special && r === 0 && game.openingNight && !s.index)
     director = "<label>DIRECTOR</label>" +
-      (s.beat === 8 ? "Read the price on TV. Pick the matching offer."
+      (s.beat === 5 || s.beat === 8 ? "You set the price. Compare the order rates. A good pitch earns trust."
         : game.wow && s.stage % 11 < 8 ? "Press " + k + " at NOW to demo the blender in close-up."
         : s.mood === 4 ? "The lid blew off! Laugh about it or bluff your way through."
         : s.answered ? "Vary your tone. A repeat loses its punch. Hype brings more orders."
@@ -1713,9 +1715,9 @@ function hud() {
       (on ? "● ON AIR · " : "PREVIEW · ") +
       (s.rig ? "HANDHELD" : s.close ? "CLOSE-UP" : s.cut === 2 ? "CAM 2" : "CAM 1"),
   );
-  html("lower", p.name + "  •  $" + p.price + "  •  CALL 555-SHOP");
-  $("price").hidden = s.beat < 8;
-  html("price", "$" + p.price);
+  html("lower", p.name + "  •  $" + game.unitPrice.toFixed(2) + "  •  CALL 555-SHOP");
+  $("price").hidden = !s.deal || !on;
+  html("price", "$" + game.unitPrice.toFixed(2));
   html(
     "off",
     offAir ? "TECHNICAL DIFFICULTIES" : on || r === 4 ? "" : pre ? "PLEASE STAND BY" : "COMMERCIAL BREAK",

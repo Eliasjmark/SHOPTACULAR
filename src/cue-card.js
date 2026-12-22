@@ -43,9 +43,9 @@ export function cueCard(game, pad, button) {
       return card(5, "Back on stage", "The TV picture is clear. Take the mic back for the price reveal.",
         action("Switch to Host", swap, "role0"), "All clean! Hype up.");
     case "price":
-      return card(6, "Name the price", "One last pitch. Match the price on the TV to bring in the orders we need.", lines());
+      return card(6, "Name the price", "You earned their trust! A higher price pays more per blender, but fewer people will call. Pick any deal.", lines());
     case "wrap":
       return card(6, money(game.goals[0]) + " goal met!", "That’s a win! In Career, hit the sales goal by the end of the last segment to earn a star.",
-        action("Finish rehearsal"), "6 more shipped, plus a " + money(s.shippingBonus) + " bonus!");
+        action("Finish rehearsal"), s.deal.units + " more shipped, plus a " + money(s.shippingBonus) + " bonus!");
   }
 }

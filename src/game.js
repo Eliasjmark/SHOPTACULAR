@@ -1,5 +1,6 @@
 import { channel, channelTick, suppliers } from "./network.js";
 import { floorTarget, handleFollowUp, mark, startCards, tickCards } from "./crew-jobs.js";
+import { offers, pickForCrew, priceBeat } from "./pricing.js";
 import {
   chains,
   liveState,
@@ -399,29 +400,16 @@ export class Show {
           dist(x, a) - dist(y, a),
       )[0];
   }
-  // Flera varor kan ha samma pris. Behåll alltid repliken för varan i
-  // bild och byt bara ut krockande felsvar. Samma val styr text och ljud.
-  get cueIds() {
-    const s = this.s;
-    if (s.beat !== 8) return s.ids;
-    const ids = [...s.ids];
-    const prices = new Set([this.product.price]);
-    const listed = new Set(s.ids.map((id) => products[id].price));
-    for (let offset = 1; offset < 3; offset++) {
-      const i = (s.index + offset) % ids.length;
-      if (prices.has(products[ids[i]].price))
-        ids[i] = products.findIndex((p) => !prices.has(p.price) && !listed.has(p.price));
-      prices.add(products[ids[i]].price);
-    }
-    return ids;
+  get offers() {
+    return offers(this.s, this.product.price);
+  }
+  get unitPrice() {
+    return this.s.deal?.price ?? this.product.price;
   }
   get cue() {
     const b = this.s.beat;
-    if (b === 8)
-      return {
-        title: "REVEAL THE PRICE",
-        lines: this.cueIds.map((id) => "Tonight only, $" + products[id].price + "!"),
-      };
+    if (priceBeat(b))
+      return { title: b === 5 ? "SET YOUR PRICE" : "FINAL OFFER", lines: this.offers.map(o => o.text) };
     return {
       title: b === 0 ? "INTRODUCE IT" : b === 9 ? "CLOSE THE SALE"
         : b === 3 || b === 6 ? "SAVE THE SHOW" : b === 4 || b === 7 ? "SELL THE BENEFIT" : "SHOW IT OFF",
@@ -429,10 +417,7 @@ export class Show {
     };
   }
   options() {
-    const s = this.s;
-    if (s.beat !== 8) return tones;
-    const lines = this.cue.lines;
-    return [0, 1, 2].map((n) => lines[(s.index + ((n + 3 - s.answer) % 3)) % lines.length]);
+    return this.cue.lines;
   }
   get wow() {
     return this.live && [1, 4, 7].includes(this.s.beat) && !this.s.used && this.s.ready;
@@ -528,7 +513,7 @@ export class Show {
   pitch(i, bot = false) {
     const s = this.s;
     if (!this.live || s.answered || s.swap > 0 || (!bot && s.role !== 0)) return;
-    if (!Number.isInteger(i) || i < 0 || i >= (s.beat === 8 ? 3 : tones.length)) return;
+    if (!Number.isInteger(i) || i < 0 || i >= (priceBeat(s.beat) ? this.offers.length : tones.length)) return;
     if (!s.hostIn) {
       this.note("RETURN TO THE STAGE");
       return;
@@ -536,13 +521,17 @@ export class Show {
     s.answered = true;
     s.choice = i;
     s.flash = 1;
-    const price = s.beat === 8;
-    const points = price ? (i === s.answer ? 8 : -8) : ratings(s)[i];
+    const price = priceBeat(s.beat);
+    const offer = price ? this.offers[i] : null;
+    const points = price ? (offer.gap > 15 ? -4 : offer.gap > 4 ? 1 : 5) : ratings(s)[i];
+    if (price) s.deal = offer;
+    else if (s.beat < 8) s.pitchPower = Math.max(0, (s.pitchPower || 0) + points);
     const good = points >= 4;
     s.pitchPoints = points;
     s.repeatPitch = !price && i === s.previousTone;
-    const idx = (s.index + ((i + 3 - s.answer) % 3)) % s.ids.length;
-    const key = price ? "p" + this.cueIds[idx] + ".5" : pitchKey(s, i);
+    // Bara ordinarie pris har ett inspelat belopp. Använd varans köpuppmaning för övriga.
+    const key = price ? "p" + s.ids[s.index] + (offer.price === this.product.price ? ".5" : ".4")
+      : s.beat === 9 && i === 0 && s.deal && s.deal.price !== this.product.price ? "tone0" : pitchKey(s, i);
     if (!price) s.lastTone = i;
     s.pitchKey = s.muteUntil <= s.time ? key : "";
     // Olyckor och kunder kan ändra undertexten före nästa bildruta.
@@ -556,10 +545,9 @@ export class Show {
       credit(this, 0, 2);
       if (s.vip && !s.vip.won) s.vip.pitch = true;
     }
-    if (s.beat === 8) s.deal = good;
     const before = s.hype;
     const best = i === s.answer;
-    const reply = price ? good ? "SOLD!" : "WRONG PRICE!"
+    const reply = price ? offer.text + (good ? " • LINES ARE OPEN!" : " • FEWER BUYERS")
       : best ? "GREAT PITCH!" : good ? "THEY LIKE IT!" : points > 0 ? "POLITE APPLAUSE"
       : i === s.previousTone ? "TRY A FRESH TONE!" : "TOUGH CROWD!";
     this.note(reply, bot ? (good ? (s.career ? 6 : 5) : -8) : points);
@@ -585,6 +573,7 @@ export class Show {
       credit(this, 0, 2);
       const hit = this.perfectTiming;
       s.perfectDemo = hit;
+      s.pitchPower = (s.pitchPower || 0) + (hit ? 4 : 2);
       const before = s.hype;
       this.note(hit ? "PERFECT CLOSE-UP!" : "NICE DEMO", hit ? 7 : 2);
       s.demoHype = Math.ceil(s.hype) - Math.ceil(before);
@@ -728,7 +717,8 @@ export class Show {
     s.left = 110;
     s.stage = 0;
     s.beat = -1;
-    s.deal = false;
+    s.deal = null;
+    s.pitchPower = 0;
     s.ready = s.stock > s.index;
     s.calls = 0;
     s.nextCall = 4;
@@ -778,7 +768,8 @@ export class Show {
     s.cueCrowd = false;
     const draw = this.random();
     s.botSlip = this.random() <= 0.15 + Math.max(0, s.stress[0] - 55) * 0.006 - 0.045 * (s.ranks[0] - 1);
-    startPitch(s, draw);
+    if (priceBeat(b)) pickForCrew(s, this.product.price);
+    else startPitch(s, draw);
   }
   accident() {
     const s = this.s,
@@ -786,7 +777,7 @@ export class Show {
     this.note(p.alert);
     const first = s.mess.length;
     s.burst = s.time;
-    if (this.live && !s.answered && s.beat !== 8) setMood(s, 4);
+    if (this.live && !s.answered && !priceBeat(s.beat)) setMood(s, 4);
     incident(this);
     if (!this.openingNight || s.index > 0) beginChain(this);
     const h = p.hazard;
@@ -1015,7 +1006,7 @@ export class Show {
       (interval ? 0.48 : s.special === "boost" && s.specialEnd > s.time ? 2 : 1) *
       (s.rig && !s.productIn && !interval ? 0.64 : 1) *
       (0.2 + 0.018 * s.hype) *
-      (s.deal ? 1.45 : 1) *
+      (s.deal?.rate ?? 1) *
       s.viewers *
       (s.ready ? 1 : 0.1) *
       (s.fixUntil > s.time ? 0.62 : 1) *
@@ -1080,6 +1071,7 @@ export class Show {
         } else {
           s.chain = s.tv = s.vip = s.visitor = s.crateEvent = s.walkby = null;
           s.phase = "break";
+          s.deal = null;
           s.left = 15;
           s.ready = s.stock > s.index;
           s.calls = 0;
