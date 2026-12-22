@@ -1,5 +1,6 @@
 import { channel, channelTick, suppliers } from "./network.js";
 import { floorTarget, handleFollowUp, mark, startCards, tickCards } from "./crew-jobs.js";
+import { startArcade, tickArcade, playArcade } from "./arcade.js";
 import { offers, pickForCrew, priceBeat } from "./pricing.js";
 import {
   chains,
@@ -446,6 +447,7 @@ export class Show {
   command(a) {
     const s = this.s;
     if (s.phase === "done") return;
+    if (a.startsWith("arc")) return playArcade(this, a);
     if (a === "extra" || a === "sendback") return extraCommand(this, a);
     if (a === "shove" || a === "strike") shove(this, s.role, a === "strike");
     if (a === "leap") leap(this, s.role);
@@ -737,7 +739,10 @@ export class Show {
     if (s.supplier === 1) s.crashAt -= 7;
     s.crashTwo = 61 + this.random() * 10;
     s.lastLine = null;
-    if (!this.cueCard) startCards(s);
+    if (!this.cueCard) {
+      startCards(s);
+      startArcade(this);
+    }
     s.hostCue = null;
     startSegment(this);
     if (this.openingNight) {
@@ -905,6 +910,7 @@ export class Show {
     s.hostIn = body(s.crew[0]);
     s.productIn = this.shot.sees(0.9, 2.04, 0.55);
     tickCards(this, dt);
+    tickArcade(this, dt);
     const interval = s.specialEnd > s.time && s.special === "break";
     if (interval && s.rig && this.shot.sees(10.3, 1.9, 1.5)) s.hype = clamp(s.hype + dt * 1.1);
     const staff = (s.rig ? [1, 2, 3, 5, 6, 7] : [1, 2, 5]).filter(

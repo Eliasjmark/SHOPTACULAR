@@ -3,6 +3,8 @@ import { showGoal, viewerPercent } from "./goals.js";
 import { Rehearsal } from "./rehearsal.js";
 import { cueCard } from "./cue-card.js";
 import { roleTip } from "./crew-card.js";
+import { readyGame } from "./arcade.js";
+import { arcadeHUD } from "./arcade-view.js";
 import { cardView, followUp } from "./crew-jobs.js";
 import { dailyPlan, dailyBoard, DailyShow, DailyScores } from "./daily.js";
 import { Telethon, TelethonBest } from "./telethon.js";
@@ -567,6 +569,7 @@ function menu(next, sel = 0) {
       [pad ? "LEFT STICK" : "WASD / CLICK", "back", "Move  •  " + (pad ? "RT" : "Shift") + " to run"],
       [pad ? "X Y B ↑  /  RT +" : "1 – 8", "back", "Pitch tone  •  1–5 for prices"],
       [pad ? "A   /   LB  RB" : "E   /   TAB", "back", "Use or demo  /  Switch role"],
+      [pad ? "RT + ← / →" : "G / H", "back", "Play your role’s bonus game"],
       ["BACK", "back"],
     ];
   } else if (next === "settings") {
@@ -1056,6 +1059,11 @@ function key(k) {
     return;
   }
   if (k === "Tab" || k === "[") return act("role" + ((s.role + (k === "[" ? 7 : 1)) % 8));
+  if ((k === "g" || k === "h") && game.live && !opts.full) {
+    const m = readyGame(game, s.role);
+    if (m && !m.wait) act("arc" + s.role + Number(k === "h") + ":" + m.ticket);
+    return;
+  }
   if (k === "t") return act("extra");
   if (k === "y") return act("sendback");
   if ("12345678".includes(k)) return act("say" + (Number(k) - 1));
@@ -1154,7 +1162,8 @@ function gamepad() {
   axis = [0, 1].map((i) => (Math.abs(g.axes[i]) > 0.23 ? g.axes[i] : 0));
   rightStick = [2, 3].map((i) => (Math.abs(g.axes[i]) > 0.19 ? g.axes[i] : 0));
   trigger = !!b[6];
-  zoomStick = Number(!!b[15]) - Number(!!b[14]);
+  const bonus = screen === "play" && b[7] && !opts.full && readyGame(game, game.s.role);
+  zoomStick = bonus ? 0 : Number(!!b[15]) - Number(!!b[14]);
   dash = b[7];
   if (!pad && (b.some(Boolean) || axis.some(Boolean))) {
     pad = true;
@@ -1178,10 +1187,10 @@ function gamepad() {
           "Escape",
           game.s.role === 1 && game.s.step ? "q" : "c",
           "r",
-          hostTones ? (alt ? "8" : "4") : game.s.visitor ? "j" : "g",
+          hostTones ? (alt ? "8" : "4") : game.s.visitor ? "j" : game.s.phase === "prep" ? "g" : null,
           "o",
-          "b",
-          "n",
+          bonus ? "g" : "b",
+          bonus ? "h" : "n",
         ]
       : [
           "Enter",
@@ -1221,6 +1230,8 @@ function hud() {
   $("ui").classList.toggle("rehearsal", lesson);
   $("ui").classList.toggle("debut", game.openingNight && s.index === 0 && r === 0);
   html("lesson", lesson ? cueCard(game, pad, button) : "");
+  if (opts.full) html("arcade", "");
+  else arcadeHUD(game, pad, html, button, sound);
   html(
     "clock",
     lesson

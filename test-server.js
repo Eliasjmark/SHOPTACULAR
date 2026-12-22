@@ -191,6 +191,12 @@ try {
   assert.equal(await rejoin.locator(".airCopy").count(), 1);
   assert.equal(await rejoin.locator(".toneKeys").count(), 0);
   assert.equal(await host.evaluate(() => pilot.game.s.pitchKey), await rejoin.evaluate(() => pilot.game.s.pitchKey));
+  await rejoin.keyboard.press("g");
+  await wait(host, () => pilot.game.s.arcade[0].step === 1 && !pilot.game.s.arcade[0].lock);
+  await rejoin.keyboard.press("h");
+  await wait(rejoin, () => pilot.game.s.arcade[0].prize === "+1 hype");
+  assert.equal(await host.evaluate(() => pilot.game.s.arcade[0].prize), "+1 hype");
+  console.log("Gästens minispel och vinst syns hos värden");
   await rejoin.evaluate(() => pilot.act("break"));
   await wait(host, () => pilot.game.s.special === "break");
   await guests[3].evaluate(() => pilot.act("say2"));
