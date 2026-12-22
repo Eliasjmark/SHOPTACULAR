@@ -11,6 +11,15 @@
 
 Huvudadressen öppnar `play/`, som byggs från samma källa som den fristående versionen. Rumskoder och webblänkar använder den aktuella versionen. Det befintliga arkivet ligger kvar i `docs/`.
 
+**Ny bild i hela spelet**
+
+- Studioljus med strålkastare, mjuka skuggor, skärpedjup och glöd i alla studior, sändningar, startmenyn, TV Guide och garderoben. Eld, explosioner, disco och polisrazzian lyser upp scenen. Garaget, Channel 34, gallerian och MegaMart har egna färgtoner.
+- Kameran sitter närmare och följer din roll. Den lyfts när du går bakom kulissen, zoomar in vid demonstrationer och åker upp från golvet när en sändning börjar. Reglerna är oförändrade, och klick på golvet fungerar som förut.
+- **PICTURE** i inställningarna växlar mellan **CINEMA** och **CLASSIC**, den fasta vyn uppifrån. Valet sparas. Om datorn inte hinner med sänks bilden automatiskt under sändningen.
+- Med Minskad rörelse i datorns inställningar står kameran still mellan rollbytena.
+- Rättat: golv, scen och programledare saknade skuggor i den klassiska bilden efter besök i startmenyn. Hörlursbygeln låg tvärs över ansiktet.
+- Nya porträtt av personalen på kontoret.
+
 **Startmusik**
 
 - På startskärmen spelas nu den nya inspelningen av *Shoptacular!* från Hearth of the Hollow med Treblo. Övriga menyer, lobbyn och sändningarna har kvar sin musik.

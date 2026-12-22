@@ -116,13 +116,14 @@ export function paintSet(scene, M, mat, floor, stage) {
   stage.material.color.setHex(0xffffff);
   stage.material.map = print(1536, 512, deck);
   const front = new T.MeshBasicMaterial({ map: print(1024, 320, counter) });
-  M(new T.PlaneGeometry(3.2, 0.99), front, 0.6, 0.902, 1.083, scene, { cast: false });
+  const face = M(new T.PlaneGeometry(3.2, 0.99), front, 0.6, 0.902, 1.083, scene, { cast: false });
   for (const [y, color, h] of [[1.4, 0x692d19, 0.07], [1.435, 0xffedb5, 0.026], [0.435, 0x522318, 0.065]]) {
     M(new T.BoxGeometry(3.41, h, 1.26), mat(color), 0.6, y, 0.5);
   }
   // Vridskiva med mörk gummikant, mässingslist och blank ovansida.
   for (const [y, color, r] of [[1.491, 0x49261e, 0.64], [1.518, 0xffb33e, 0.625], [1.545, 0xffedc4, 0.603]])
     M(new T.CylinderGeometry(r, r, 0.028, 48), mat(color), 0.9, y, 0.5);
+  return face;
 }
 
 // Tre produkter som syns i premiären får mekaniska detaljer i närbild.

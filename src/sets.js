@@ -162,10 +162,11 @@ export function sets(scene, M, mat, person, PAL, signTex) {
     text(body, "POLICE", "#162d46", "#ffffff", 0, 0.384, 0.36, 0.549, 0.161);
     return p;
   });
+  const siren = group();
   const glow = [0x287eff, 0xff3049].map((c, i) => {
     const light = new T.PointLight(c, 0, 9, 2);
     light.position.set(i ? 2 : -2, 3, 3.1);
-    raid.add(light);
+    siren.add(light);
     return light;
   });
   const burst = group();
@@ -174,7 +175,7 @@ export function sets(scene, M, mat, person, PAL, signTex) {
     cube(burst, j % 2 ? cream : amber, Math.cos(a), Math.sin(a), 0, 0.41, 0.09, 0.078).rotation.z = a;
   }
   const impact = text(burst, "!", "#a12418", "#ffdf6c", 0, 0, 0.1, 0.76, 0.55);
-  return function draw(s) {
+  return function draw(s, cinema) {
     const t = s.time;
     garage.visible = s.studio === 0;
     mall.visible = s.studio === 2;
@@ -190,6 +191,9 @@ export function sets(scene, M, mat, person, PAL, signTex) {
       walker.userData.legL.rotation.x = -walker.userData.legR.rotation.x;
     }
     raid.visible = !!s.raid;
+    // Nya bilden håller antalet lampor konstant, så att razzian inte hackar.
+    siren.visible = cinema || raid.visible;
+    if (!s.raid) for (const l of glow) l.intensity = 0;
     if (s.raid) {
       const elapsed = t - s.raid.at;
       cops.forEach((p, i) => {

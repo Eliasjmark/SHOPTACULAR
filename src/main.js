@@ -60,11 +60,12 @@ const html = (id, str) => {
 const dollars = (n) => "$" + Math.round(n).toLocaleString("en-US");
 const time = (n) =>
   [Math.floor(Math.ceil(n) / 60), Math.ceil(n) % 60].map((i) => ("0" + i).slice(-2)).join(":");
-const opts = { quality: 1, retro: true, field: true, sound: true, voices: true, full: false };
+const opts = { quality: 1, retro: true, field: true, sound: true, voices: true, full: false, cinema: true };
 const speeds = [100, 75, 50];
 const speedKey = "channel34.soloSpeed.v1";
 let speed = 100;
 try {
+  opts.cinema = localStorage.getItem("channel34.look") !== "classic";
   opts.voices = localStorage.getItem("channel34.voices") !== "off";
   const saved = Number(localStorage.getItem(speedKey));
   if (speeds.includes(saved)) speed = saved;
@@ -118,7 +119,7 @@ function renderRoom() {
     if (cached?.key === look.join(",")) {
       if (canvas !== cached.canvas) canvas.getContext("2d").drawImage(cached.canvas, 0, 0);
     } else {
-      stage.fitting(canvas, look, -0.07, 0, true);
+      stage.fitting(canvas, look, -0.07, 0, true, opts);
       portraits.set(id, { key: look.join(","), canvas });
     }
   }
@@ -577,6 +578,7 @@ function menu(next, sel = 0) {
     description = "CHANNEL 34  /  STUDIO CONTROLS";
     const showSpeed = back !== "pause" || canAdjustSpeed();
     items = [
+      ["PICTURE　·　" + (opts.cinema ? "CINEMA" : "CLASSIC"), "cinema"],
       ["QUALITY   ·   " + ["LOW", "MEDIUM", "HIGH"][opts.quality], "quality"],
       ["MUSIC　·　" + music.label(), "music"],
       ...["retro", "field", "sound", "voices"].map((k, i) => [
@@ -588,7 +590,7 @@ function menu(next, sel = 0) {
     ];
     info =
       (showSpeed ? "<h2>SHOW SPEED</h2><p>More time to read? Slow down solo Career and Quick Show. Change speed from Pause at any time. Goals stay the same.</p>" : "") +
-      "<h2>STUDIO MONITOR</h2><p>Low turns off shadows. High renders the studio at full resolution.</p><p>Camera field marks the floor visible to the audience.</p><p>Retro TV adds a vignette and scan lines. Sound controls effects. Voices controls dialogue. M mutes music.</p><h2>SOUNDTRACK</h2><p>Title · Shoptacular!<br>Menus · Shop-tacular!<br>Shows · Sändningen från 1974</p>";
+      "<h2>STUDIO MONITOR</h2><p>Cinema adds studio lights, depth and a moving camera. Classic is the fixed view from above, for slower computers.</p><p>Low is fastest. High renders the studio at full resolution.</p><p>Camera field marks the floor visible to the audience.</p><p>Retro TV adds a vignette and scan lines. Sound controls effects. Voices controls dialogue. M mutes music.</p><h2>SOUNDTRACK</h2><p>Title · Shoptacular!<br>Menus · Shop-tacular!<br>Shows · Sändningen från 1974</p>";
   } else if (next === "results" && s.versus) {
     ({ title, description, panel, info } = versusResult(s));
     items = [["REMATCH", "rematch", "Same three products"], ["NEW MATCH", "versusStart"], ["MAIN MENU", "title"]];
@@ -772,7 +774,7 @@ function highlight() {
 }
 function fitLook() {
   html("panel", fittingView(wardrobe, pad));
-  stage.fitting($("model"), wardrobe.draft, wardrobe.turn, stamp / 1000);
+  stage.fitting($("model"), wardrobe.draft, wardrobe.turn, stamp / 1000, false, opts);
   prior = stamp;
 }
 function act(a) {
@@ -950,8 +952,15 @@ function act(a) {
     menu("settings", 1);
     return;
   }
-  if (["quality", "retro", "sound", "field", "voices"].includes(a)) {
+  if (["cinema", "quality", "retro", "sound", "field", "voices"].includes(a)) {
     opts[a] = a === "quality" ? (opts[a] + 1) % 3 : !opts[a];
+    if (a === "cinema" || a === "quality") chosen = true;
+    if (a === "cinema") {
+      portraits.clear();
+      try {
+        localStorage.setItem("channel34.look", opts.cinema ? "cinema" : "classic");
+      } catch {}
+    }
     if (a === "voices")
       try {
         localStorage.setItem("channel34.voices", opts.voices ? "on" : "off");
@@ -1836,19 +1845,32 @@ function update(dt) {
     previewShow(dt);
   } else if (screen === "wardrobe" && stamp - prior >= 1000 / 30) {
     prior = stamp;
-    stage.fitting($("model"), wardrobe.draft, wardrobe.turn, stamp / 1000);
+    stage.fitting($("model"), wardrobe.draft, wardrobe.turn, stamp / 1000, false, opts);
   } else if (screen === "daily" && Date.now() >= plan.expires) {
     menu("daily", selection);
   } else if (screen === "guide" && dirty) {
     dirty = false;
-    stage.draw(teaser, { ...opts, quality: 0, full: true });
+    stage.draw(teaser, { ...opts, quality: 0, detail: opts.quality, full: true });
     $("teaser").getContext("2d").drawImage(stage.canvas, 0, 0, 640, 360);
   }
+}
+// Sänk bilden i två steg om datorn inte hinner med. Eget val i menyn gäller före.
+let pace = 0.016, slow = 0, chosen = false;
+function protect(dt) {
+  if (screen !== "play" || !opts.cinema || chosen || document.hidden) return;
+  pace += (dt - pace) * 0.05;
+  slow = pace > 0.05 ? slow + dt : 0;
+  if (slow < 3) return;
+  slow = 0;
+  pace = 0.016;
+  if (opts.quality > 0) opts.quality = 0;
+  else opts.cinema = false;
 }
 function frame(now) {
   const dt = Math.min(0.35, (now - stamp) / 1000);
   stamp = now;
   update(test ? 0 : dt);
+  protect(dt);
   requestAnimationFrame(frame);
 }
 let hadLoss = false,
@@ -1868,7 +1890,7 @@ function previewShow(dt) {
   s.pitchKey = "tone" + s.choice;
   s.lastLine = { key: s.pitchKey, at: s.time - age };
   s.flash = cue % 2 ? Math.max(0, 1.1 - age) : 0;
-  stage.draw(promo, { ...opts, quality: 0, full: true });
+  stage.draw(promo, { ...opts, quality: 0, detail: opts.quality, full: true });
   const preview = $("preview");
   preview.getContext("2d").drawImage(stage.canvas, 0, 0, preview.width, preview.height);
 }
