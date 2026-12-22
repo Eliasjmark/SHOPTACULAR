@@ -12,8 +12,12 @@ export class Rehearsal extends Show {
     this.cueCard = "start";
     this.hint = "";
   }
+  get offers() {
+    // Komprimera sju tonval till ett lyckat tonval och en demo under övningen.
+    return super.offers.slice(1, 4).map((o, i) => ({ ...o, units: 7 - i, gap: 0 }));
+  }
   options() {
-    return this.s.beat === 8 ? super.options() : super.options().slice(0, 3);
+    return this.s.beat === 8 ? this.offers.map(o => o.text + " · " + o.units + " orders") : super.options().slice(0, 3);
   }
   get goals() {
     return [500];
@@ -38,16 +42,12 @@ export class Rehearsal extends Show {
       this.setCard("pitch");
     } else if (["pitch", "price"].includes(this.cueCard) && /^say[0-2]$/.test(action)) {
       const choice = Number(action[3]);
-      if (choice !== s.answer) {
-        this.hint = this.cueCard === "pitch"
-          ? "Try again. They want excitement. Pick Get excited!"
-          : "Try again. Read the price on the TV strip.";
+      if (this.cueCard === "pitch" && choice !== s.answer) {
+        this.hint = "Try again. They want excitement. Pick Get excited!";
         this.note("TRY AGAIN");
         s.choice = choice;
-        if (this.cueCard === "pitch") {
-          s.hostCue = { key: "tone" + choice, at: s.time, id: s.ids[s.index] };
-          s.lastLine = s.hostCue;
-        }
+        s.hostCue = { key: "tone" + choice, at: s.time, id: s.ids[s.index] };
+        s.lastLine = s.hostCue;
         return;
       }
       this.pitch(choice);
@@ -57,7 +57,7 @@ export class Rehearsal extends Show {
         s.stage = 11;
         this.setCard("zoom");
       } else {
-        order(this, 6);
+        order(this, s.deal.units);
         this.setCard("wrap");
       }
     } else if (this.cueCard === "zoom" && action === "use") {
@@ -79,6 +79,7 @@ export class Rehearsal extends Show {
         // Hoppa över mellanliggande repliker utan avdrag för död sändningstid.
         s.beat = -1;
         this.beat(8);
+        s.answer = 1;
         s.stage = 88;
         this.setCard("price");
       }

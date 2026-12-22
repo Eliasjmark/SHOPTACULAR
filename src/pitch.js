@@ -45,11 +45,6 @@ export function startPitch(s, draw) {
     s.spoken = 0;
   }
   s.previousTone = s.lastTone;
-  if (s.beat === 8) {
-    s.answer = Math.floor(draw * 3);
-    s.botAnswer = s.botSlip ? (s.answer + 1) % 3 : s.answer;
-    return;
-  }
   const broken = s.fixUntil > s.time || (s.burst != null && s.time - s.burst < 6);
   let mood = s.beat === 0 ? signature(s)
     : broken ? 4

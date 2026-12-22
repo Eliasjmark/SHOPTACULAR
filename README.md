@@ -15,7 +15,9 @@ Startmenyn visar en liten sändning från garaget. Logotyp och menyval står sti
 
 Tryck **V** i en sändning för att se tv-bilden i helskärm. Se hur programledarens gester förändras med tonen och håll utkik efter sockelns mässingslist, mixerns bubblor, brödrostens spak och robotens lysande ögon. **V** igen tar dig tillbaka till studion.
 
-Som **Host** väljer du ton med **1–8** eller musen. På handkontroll används **X, Y, B, ↑** och samma knappar med **RT** nedtryckt. Läs **Crowd** och variera dig. ★ markerar en ton som brukar passa varan. ↻ visar ditt förra val. En upprepad ton sänker hype och halverar inflödet av nya beställningar för resten av repliken. Vid ett haveri kan **Bluff** eller **Get silly** rädda sändningen. Vid prisavslöjandet gäller fortfarande tre konkreta priser.
+Som **Host** väljer du ton med **1–8** eller musen. På handkontroll används **X, Y, B, ↑** och samma knappar med **RT** nedtryckt. Läs **Crowd** och variera dig. ★ markerar en ton som brukar passa varan. ↻ visar ditt förra val. En upprepad ton sänker hype och halverar inflödet av nya beställningar för resten av repliken. Vid ett haveri kan **Bluff** eller **Get silly** rädda sändningen.
+
+**Sätt ditt eget pris med 1–5** efter 55 sekunder av varje produktsegment och justera det efter 88 sekunder. Jämför beloppet per vara med ordertakten. **Trust** bygger på dina tonval och demonstrationer för just den här produkten. När tittarna litar på dig kan ett högt pris löna sig. Med svagt förtroende kan en rabatt ge betydligt fler beställningar. Är lagret nästan slut kan beloppet per vara väga tyngre. Varje val gäller nya beställningar tills du ändrar pris eller byter produkt. Om du avstår ligger aktuellt pris kvar. I **First Show** får du tre erbjudanden med olika antal beställningar.
 
 Alla 30 produkter har åtta egna talade repliker med undertexter. **Settings → Voices** slår av och på talet. Under repliken dämpas musik och publik. Munnen följer ljudet. Om mikrofonen går sönder hör den som spelar Host fortfarande sin egen röst i studion, märkt **Off Mic**. Tittarna hör ingenting förrän mikrofonen har reparerats. Alla i vänrummet bör ha samma uppdaterade bygge.
 
@@ -41,7 +43,7 @@ I **Career → Grand Opening Night** sköter Doris lagret gratis om det är obem
 
 **Play with Friends** visar vad just din roll ska göra och vad hela laget ska klara innan sändningen börjar. Byter du roll får du motsvarande instruktion. Under sändning kan du läsa den igen med **Esc**. I solo pausar spelet då. I vänrum fortsätter klockan medan **Crew Board** är öppen.
 
-**Bjud in från ett testbygge.** Öppna samma bygge på alla datorer. När ni startar från en uppackad ZIP väljer värden **Copy Code**. De andra öppnar **Play with Friends**, fyller i de sex tecknen och väljer **Join Room**. På webben finns även **Copy Invite** som ger en länk. Rummen i v0.8.0 (TV7) är skilda från äldre versioners rum, även vid **Direct Pairing**.
+**Bjud in från ett testbygge.** Öppna samma bygge på alla datorer. När ni startar från en uppackad ZIP väljer värden **Copy Code**. De andra öppnar **Play with Friends**, fyller i de sex tecknen och väljer **Join Room**. På webben finns även **Copy Invite** som ger en länk. Rummen i v0.8.0 (TV8) är skilda från äldre versioners rum, även vid **Direct Pairing**.
 
 **Telethon med vänner** finns under **Play with Friends**. Rumsvärden växlar från **Quick Show** via **Career** till **Telethon**. Alla delar tiden och samma hypemätare. **Rotating Host** byter programledare vid varje ny produkt. Rumsvärden kan öppna **Crew Board** med **Esc**, välja **Sign Off** och bekräfta för att visa lagets resultat utan att stänga rummet. Solorekordet är separat.
 
@@ -259,7 +261,7 @@ Klicka på ett rollnamn eller använd Tab. Ett byte tar en sekund. En anställd 
 
 | Roll | Uppgift |
 | --- | --- |
-| Host | Välj tonläge med 1–8 och pris med 1–3. Visa produkten med E i närbild. |
+| Host | Välj tonläge med 1–8 och pris med 1–5. Visa produkten med E i närbild. |
 | Props | Följ den gula ringen från lagret via arbetsbordet till disken. Använd E vid varje stopp. |
 | Cleanup | Ta bort röra och släck bränder med E. Börja med det som syns i rutan. |
 | Phones | Läs frågan och svara med 1–3 innan kön växer. |
@@ -290,7 +292,8 @@ Alla versioner går att starta direkt i webbläsaren. För att spela offline pac
 | Välj i menyn | Piltangenter, Enter eller klick | Styrkors, A |
 | Gå eller spring | WASD eller klick på golvet, Shift | Vänster spak, RT |
 | Välj tonläge | 1–8 eller klick | X, Y, B, ↑ eller samma knappar med RT |
-| Välj pris eller stationsknapp | 1, 2, 3 eller klick | X, Y, B |
+| Sätt pris | 1–5 eller klick | X, Y, B, ↑, RT + X |
+| Stationsknapp | 1, 2, 3 eller klick | X, Y, B |
 | Visa produkt, hämta, förbered, leverera eller städa | E eller klick på åtgärden | A |
 | Välj tema som Host före Quick Show | 1–8 eller klick | Använd tangentbord eller mus |
 | Packa om, sälja specialvara, lugna kund eller filma olycka | T eller klick | Använd tangentbord eller mus |
@@ -346,7 +349,7 @@ npm run build
 
 ### Tonlägen för Host
 
-De 240 nya engelska replikerna har en syntetisk amerikansk programledarröst. Manuset finns i `src/pitch-book.js`. Klippen är förproducerade med [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), Praat och en kort simulerad rumsklang. `src/host/cuts.json` anger starttid och längd i sekunder för varje tonläge. En MP3 per vara hämtas från samma webbplats vid behov. Det lokala bygget bäddar in samtliga ljud. Inga rösttjänster behövs vid spel. Introt, priserna och vissa omtag använder fortfarande de befintliga inspelningarna.
+De 240 nya engelska replikerna har en syntetisk amerikansk programledarröst. Manuset finns i `src/pitch-book.js`. Klippen är förproducerade med [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), Praat och en kort simulerad rumsklang. `src/host/cuts.json` anger starttid och längd i sekunder för varje tonläge. En MP3 per vara hämtas från samma webbplats vid behov. Det lokala bygget bäddar in samtliga ljud. Inga rösttjänster behövs vid spel. Introt, ordinarie pris och vissa omtag använder de befintliga inspelningarna. Vid andra prisval hörs produktens köpuppmaning medan det nya priset syns i bild.
 
 För att spela in ett nytt klipp, ändra texten i manuset och kontrollera eventuella uttalsanvisningar i `host_takes.py`. Hämta `kokoro-v1.0.onnx` och `voices-v1.0.bin` från [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) till en lokal modellkatalog. Kör följande i en separat Python-miljö från projektroten. Här är produkt 0 mixern.
 

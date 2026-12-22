@@ -244,7 +244,7 @@ export function stagePresence(host, M, mat) {
   return (s, t, speechLevel) => {
     const recent = s.lastLine?.key === s.pitchKey && s.phase === "live" && s.answered && s.pitchKey;
     const age = recent ? t - s.lastLine.at : 10;
-    const n = s.beat === 8 ? 0 : s.choice;
+    const n = s.beat === 5 || s.beat === 8 ? 0 : s.choice;
     const strength = n >= 0 && n < 8 ? Math.max(0, Math.min(1, age * 8, (2.65 - age) * 3)) : 0;
     const wave = Math.sin(t * 11);
     const blink = Math.max(0, 1 - Math.abs(t % 3.65 - 2.73) * 11);

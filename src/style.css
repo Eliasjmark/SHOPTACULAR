@@ -2909,6 +2909,21 @@ h3 {
   vertical-align: 2px;
 }
 #ui:has(.toneKeys) #tasks { bottom: 455px; }
+#ui:has(.offerKeys) #tasks { bottom: 405px; }
+.trustLine { font-size: 19px; line-height: 1.3; }
+.trustLine b { background: #186c65; padding: 3px 6px; margin-right: 5px; }
+#choices .offerKeys button {
+  padding: 5px 8px;
+  margin-top: 6px;
+  border: 0;
+  box-shadow: 0 3px #935031;
+  font-size: 21px;
+  letter-spacing: 0;
+}
+.offerKeys strong { display: inline-block; min-width: 76px; }
+.offerKeys span { float: right; color: #155750; }
+.offerKeys .cool span { color: #95391d; }
+.offerKeys { margin-bottom: 10px; }
 #choices .toneKeys button:nth-child(2n) kbd { background: #803954; }
 #choices .toneKeys button:nth-child(3n) kbd { background: #944219; }
 #choices .toneKeys button:is(:hover, :focus-visible) { background: var(--y); transform: translateY(-2px); }

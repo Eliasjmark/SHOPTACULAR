@@ -6,6 +6,8 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 
 ## Klart
 
+- **codex/host-pricing** – Två prisbeslut per vara, fem nivåer, ordertakt utifrån förtroende och tre fria val i övningen. Testat 30 produkter, prisbyte med restorder, gäst som Host, övningsalternativen, mus och handkontroll. Vänrum använder TV8. Rollkorten finns på main via #30.
+
 - **codex/crew-jobs** – Åtta rollkort med två bockar, automatisk förnyelse, orderbonus och 24 följdfrågor. Test för alla roller, prioriterade larm, bonus och placering i Chromium. Startmenyn publicerad via #29.
 
 - **codex/live-title** – Tyst sändning i tv:n, försiktiga reflexer och fasta kontroller. Test av bildbyte, stillastående meny och minskad rörelse.
@@ -62,7 +64,9 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 
 ## Pågår
 
-- Egen prissättning för Host och kontroll av vad kunden faktiskt betalar.
+- Jämförelse av prisstrategier i Quick Show. Första produkten med 180 enheter i startlager och frö 1–12. Från första prisvalet till reklam, inklusive bonusar, gav Saver i båda valen i snitt 6 820 dollar mot 1 614 för Top shelf när Host bara träffade två tonval och hoppade över demonstrationerna. Med bra tonval och demonstrationer gav Saver 8 666 mot 10 425 för Top shelf. Detta är simuleringar.
+
+- Balans efter prisändringen. Med fröna 1, 4, 9 och 12 gav passiv premiär 9 228–9 413 dollar och varannan lyckad replik 13 412–13 622 dollar. Nästa speltest bör jämföra högt pris med lågt förtroende och lågt pris med nästan tomt lager.
 
 - Kontroll av Host efter #25. I en ny Chromium-session på GitHub Pages utan testläge gick det att göra ett omtag i First Show, slutföra övningen och välja bland åtta tonlägen i Career. Be serious gav +8 hype när tittarna bad om fakta. Kontrollerade även att inbjudan till ett vänrum öppnar rätt kod.
 
@@ -76,7 +80,7 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 
 ## Härnäst
 
-1. Provspela med ovana spelare. Be dem förklara sin roll, första handlingen, vad som ger pengar och när banan är klar utan hjälp av testledaren. Se om de förstår skillnaden mellan produktens stjärna, publikens önskemål och symbolen för upprepning.
+1. Kontrollera om provspelare kan förutsäga hur priset påverkar ordertakten och hittar nästa kort efter ett rollbyte. Provspela med ovana spelare. Be dem förklara sin roll, första handlingen, vad som ger pengar och när banan är klar utan hjälp av testledaren. Se om de förstår skillnaden mellan produktens stjärna, publikens önskemål och symbolen för upprepning.
 2. Spela Versus över olika internetanslutningar. Kontrollera försäljning, kundtakt och lagbyte med tre deltagare på varje sida.
 3. I M4 återstår slagord och segerdans. En topplista för olika datorer skulle behöva gemensam lagring och ett separat beslut om vad som ska skickas.
 
@@ -110,4 +114,5 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 | [27](https://github.com/Eliasjmark/SHOPTACULAR/pull/27) | Stilla startmeny | Låt musiken spela, växla mellan knappar och öppna First Show |
 | [28](https://github.com/Eliasjmark/SHOPTACULAR/pull/28) | Host i studion | Prova Tell a story och Bluff. Kontrollera rösten när en kund avbryter och testa Settings → Voices |
 | [29](https://github.com/Eliasjmark/SHOPTACULAR/pull/29) | Tv i menyn | Jämför med minskad rörelse |
-| `codex/crew-jobs` | Rollkort | Växla mellan Sound och Cleanup, se båda bockarna och vänta på nästa kort |
+| [30](https://github.com/Eliasjmark/SHOPTACULAR/pull/30) | Rollkort | Växla mellan Sound och Cleanup, se båda bockarna och vänta på nästa kort |
+| `codex/host-pricing` | Pris | Jämför fem priser vid 55 s och 88 s. Kontrollera priset på tv och en restorder |

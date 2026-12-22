@@ -43,7 +43,7 @@ export function order(g, count) {
   const s = g.s;
   for (let n = 0; n < count; n++) {
     s.orders++;
-    const entry = { price: g.product.price, index: s.index, due: s.time + 22 };
+    const entry = { price: g.unitPrice, index: s.index, due: s.time + 22 };
     if (s.supply > 0) ship(s, entry, false);
     else {
       s.streak = 0;

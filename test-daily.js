@@ -7,26 +7,22 @@ import { products, Show } from "./src/game.js";
 import { showGoal } from "./src/goals.js";
 import lines from "./src/lines.json" with { type: "json" };
 
-// Samma produktval används av knapparna och de redan inspelade replikerna.
-// Alla tre positioner på säljkortet ska fungera, även med en fjärde gästvara.
+// Alla produkter har egna erbjudanden, även i program med krockande listpriser.
 function checkPrices(ids) {
   const game = new Show(false, 34);
   const s = game.s;
   Object.assign(s, { ids: [...ids], beat: 8, hostIn: true, phase: "live" });
   for (let index = 0; index < ids.length; index++) {
     s.index = index;
-    for (let answer = 0; answer < 3; answer++) {
-      s.answer = answer;
-      const options = game.options();
-      assert.equal(new Set(options).size, 3);
-      assert.equal(options[answer], "Tonight only, $" + products[ids[index]].price + "!");
-      for (let choice = 0; choice < 3; choice++) {
-        s.answered = false;
-        game.command("say" + choice);
-        assert.equal(s.deal, choice === answer);
-        assert.equal(lines[s.lastLine.key], options[choice]);
-        if (s.deal) assert.equal(s.lastLine.key, "p" + ids[index] + ".5");
-      }
+    assert.equal(new Set(game.options()).size, 5);
+    assert.equal(game.options()[2], "$" + products[ids[index]].price);
+    for (let choice = 0; choice < 5; choice++) {
+      s.answered = false;
+      game.command("say" + choice);
+      assert.equal(s.deal.text, game.options()[choice]);
+      assert.equal(s.lastLine.key, "p" + ids[index] + (choice === 2 ? ".5" : ".4"));
+      if (choice === 2) assert.equal(lines[s.lastLine.key], "Tonight only, " + s.deal.text + "!");
+      else assert.ok(!lines[s.lastLine.key].includes("$"));
     }
   }
   assert.deepEqual(s.ids, ids);

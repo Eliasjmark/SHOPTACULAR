@@ -108,7 +108,7 @@ export function cardView(g, r, name, cuts, names) {
   const s = g.s, c = s.cards[r], dest = floorTarget(g, r);
   const target = dest?.title || names[dest?.kind] || "Follow the gold ring";
   const next = [
-    ["Land a good pitch", "Pitch well again or demo"],
+    [s.beat === 5 || s.beat === 8 ? "Win buyers with a price" : "Land a good pitch", "Pitch well again or demo"],
     [target, c.first ? target : "Prep the next display"],
     [target, c.first ? target : "Clear a spill or patrol"],
     ["Help a caller", s.calls || s.claim ? "Help the next caller" : "Take a special request"],
