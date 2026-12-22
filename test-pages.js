@@ -46,6 +46,15 @@ try {
     await page.waitForFunction(() => !!window.pilot, null, { timeout: 20000 });
     assert.ok((await page.locator("#edition").innerText()).includes("V" + version));
   };
+  // Även innan JavaScript hunnit starta ska laddningstexten rymmas.
+  const slow = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  await slow.goto(url + "play/");
+  for (const [width, height] of [[390, 844], [720, 405]]) {
+    await slow.setViewportSize({ width, height });
+    const box = await slow.locator("#load").boundingBox();
+    assert.ok(box.x === 0 && box.y === 0 && box.width === width && box.height === height);
+  }
+  await slow.close();
   await start(url + "?test=1&audio=1");
   assert.ok(page.url().startsWith(url + "play/"));
   await page.evaluate(() => pilot.advance(0));
@@ -57,7 +66,7 @@ try {
   await page.waitForFunction(() => pilot.voice.ready && pilot.music.tracks.some((t) => t.currentTime > 0),
     null, { timeout: 16000 });
   await page.evaluate(() => document.fonts.ready);
-  for (const resource of ["src/voices.mp3", "lib/three.module.js", "lib/three.core.js", "chars/c0-wave.png",
+  for (const resource of ["src/voices.mp3", "lib/three.module.js", "lib/three.core.js", "fonts/barlow-semi-condensed-latin-500-normal.woff2",
     "fonts/barlow-semi-condensed-latin-700-normal.woff2"])
     assert.ok(loaded.has(resource), "Kunde inte läsa " + resource);
   await start(url + "?test=1#room=QWERT2");

@@ -6,6 +6,8 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 
 ## Klart
 
+- **codex/quiet-title** – Ny stilla startmeny i Channel 34:s färger. En bild från studion ritas en gång i tv:n. Inga hopp, pulser, pekareffekter, konfettiskurar eller rullande texter. Test av 11 menyval, förstagångsval, sparad repetition, musik, laddning och flera skärmstorlekar.
+
 - **codex/studio-details** – Nya ytor på scengolv och disk, fyra steg i ljussättningen och 3D-detaljer på mixern, brödrosten och robotdammsugaren. Programledaren gestikulerar och höjer ögonbrynen efter tonvalet. Åtta olika poser kontrolleras i samma kameravinkel i test-scenic.js. Garderobstestet jämför pixlarna i figurens bildyta före och efter vridning.
 
 - **codex/host-tones** – Åtta tonlägen och 240 nya engelska textrader för 30 produkter. Valen bedöms utifrån publik, vara, haveri och upprepning. Röstbanken är oförändrad. Vid simulering av premiären med frö 1–8, rätt pris och inga demonstrationer vann upprepad Be serious 2 av 8 gånger. Check in vann 5 av 8, bäst av de åtta tonlägena vid upprepning. Att välja det bästa eller näst bästa tonläget varje gång gav 8 av 8 vinster i båda fallen. I First Show får spelaren öva med tre tonlägen och sedan avslöja priset. TV7 skiljer vänrum från den förra uppsättningen repliker.
@@ -56,7 +58,7 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 
 - Kontroll av Host efter #25. I en ny Chromium-session på GitHub Pages utan testläge gick det att göra ett omtag i First Show, slutföra övningen och välja bland åtta tonlägen i Career. Be serious gav +8 hype när tittarna bad om fakta. Kontrollerade även att inbjudan till ett vänrum öppnar rätt kod.
 
-- Efter #23 har jag jämfört både den vanliga länken och en länk med versionsnummer på GitHub Pages med webbbygget i `main`. Kontrollsummorna stämmer. På långsamma anslutningar kan laddningstexten före menyn hamna utanför fönstret. Återskapat vid 720 × 405 och 390 × 844. Kontrollera laddningsskärmen i nästa webbändring.
+- Ljud till de åtta tonlägena för alla produkter. Testa också klipp som väljs mitt under ett haveri eller precis när en kund hör av sig. ElevenLabs-banken och äldre utgåvor hålls oförändrade.
 
 - Publik kontroll efter #21. GitHub Pages visade v0.8.0 och filens kontrollsumma stämde med `main`. I en ny Chromium-session utan testläge fungerade omtag, demo, rollbyte, städning, pris och övergången till Career. En rumslänk från huvuddomänen fyllde i rätt kod.
 
@@ -96,4 +98,5 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 | [23](https://github.com/Eliasjmark/SHOPTACULAR/pull/23) | Reklam under avbrott | Klocka, tv-bild och nästa produkt efter noll hype |
 | [24](https://github.com/Eliasjmark/SHOPTACULAR/pull/24) | Kvitto | Leveransbonus efter övningen och förändring på kontot i Career |
 | [25](https://github.com/Eliasjmark/SHOPTACULAR/pull/25) | Host väljer ton | Prova Tell a story, jämför två tonlägen under haveri och upprepa ett val |
-| `codex/studio-details` | Studio och mimik | Tryck V, jämför Get mad med Tell a story och se vad som händer under en lyckad demo |
+| [26](https://github.com/Eliasjmark/SHOPTACULAR/pull/26) | Studio och mimik | Tryck V, jämför Get mad med Tell a story och se vad som händer under en lyckad demo |
+| `codex/quiet-title` | Stilla startmeny | Låt musiken spela, växla mellan knappar och öppna First Show |

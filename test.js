@@ -64,8 +64,6 @@ try {
   };
   const step = async (n) => page.evaluate((n) => window.pilot.advance(n), n);
   const key = (k) => page.keyboard.press(k);
-  // Startmenyns entré tar drygt en sekund. Bilden används i versionsarkivet.
-  await page.waitForTimeout(1600);
   await snap("title");
   await page.keyboard.press("m");
   await page.locator("#nowPlaying").click();
