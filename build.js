@@ -46,7 +46,7 @@ function documentFor(result, online) {
 const offline = await build({ ...opts, loader: { ".mp3": "binary" } });
 mkdirSync("dist", { recursive: true });
 write("dist/index.html", documentFor(offline, false));
-for (const file of ["shop-tacular.mp3", "sandningen-1974.mp3"]) {
+for (const file of ["shop-tacular.mp3", "sandningen-1974.mp3", "shoptacular-treblo.mp3"]) {
   mkdirSync("dist/music", { recursive: true });
   write("dist/music/" + file, read("music/" + file));
 }

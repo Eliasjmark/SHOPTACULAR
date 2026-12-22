@@ -1,6 +1,6 @@
 // Bara den egna webbläsaren spelar musik. Första klicket låser upp ljudet även med spärrad autostart.
 export function soundtrack() {
-  const tracks = ["shop-tacular", "sandningen-1974"].map((name) => {
+  const tracks = ["shop-tacular", "sandningen-1974", "shoptacular-treblo"].map((name) => {
     const audio = new Audio();
     audio.preload = "none";
     audio.loop = true;
@@ -9,7 +9,7 @@ export function soundtrack() {
     return audio;
   });
   let level = 2,
-    target = 0,
+    target = 2,
     fade = 0,
     muted = false,
     unlocked = false,
@@ -60,14 +60,13 @@ export function soundtrack() {
   return {
     tracks,
     label,
-    scene(play) {
-      const next = play ? 1 : 0;
-      if (next !== target) {
+    scene(screen) {
+      const next = screen === "title" ? 2 : screen === "play" ? 1 : 0;
+      if (next !== target || tracks[next].paused) {
         target = next;
         sync();
       }
     },
-    start: sync,
     duck(active) {
       if (active === speaking) return;
       speaking = active;

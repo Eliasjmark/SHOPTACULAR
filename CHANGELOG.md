@@ -4,6 +4,10 @@
 
 Huvudadressen öppnar `play/`, som byggs från samma källa som den fristående versionen. Rumskoder och webblänkar använder den aktuella versionen. Det befintliga arkivet ligger kvar i `docs/`.
 
+**Startmusik**
+
+- På startskärmen spelas nu den nya inspelningen av *Shoptacular!* från Hearth of the Hollow med Treblo. Övriga menyer, lobbyn och sändningarna har kvar sin musik.
+
 **Minispel i studion**
 
 - Var och en av de åtta rollerna får ett eget spel i en liten tv mellan rollpanelen och sändningsbilden. Spela med G/H, mus eller RT och styrkorset. Vanliga rolluppgifter, försäljning och tid fortsätter.
