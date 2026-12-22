@@ -10,7 +10,7 @@ Tryck **V** i en sändning för att se tv-bilden i helskärm. Se hur programleda
 
 Som **Host** väljer du ton med **1–8** eller musen. På handkontroll används **X, Y, B, ↑** och samma knappar med **RT** nedtryckt. Läs **Crowd** och variera dig. ★ markerar en ton som brukar passa varan. ↻ visar ditt förra val. En upprepad ton sänker hype och halverar inflödet av nya beställningar för resten av repliken. Vid ett haveri kan **Bluff** eller **Get silly** rädda sändningen. Vid prisavslöjandet gäller fortfarande tre konkreta priser.
 
-Alla 30 produkter har åtta nya egna repliker. Den valda meningen står kvar på ett kort även när en kund avbryter. Nya repliker är textade. De tidigare inspelade klippen används till motsvarande texter. Alla i vänrummet behöver samma uppdaterade bygge.
+Alla 30 produkter har åtta egna talade repliker med undertexter. **Settings → Voices** slår av och på talet. Under repliken dämpas musik och publik. Munnen följer ljudet. Om mikrofonen går sönder hör den som spelar Host fortfarande sin egen röst i studion, märkt **Off Mic**. Tittarna hör ingenting förrän mikrofonen har reparerats. Alla i vänrummet bör ha samma uppdaterade bygge.
 
 Välj **First Show** för att öva i garaget. Regissören ger dig en uppgift åt gången. Du spelar Host, säljer mixern för sammanlagt minst 500 dollar och byter till Cleanup när skummet hamnar i bild. Klockan väntar medan du läser. **Esc** öppnar pausmenyn. Du kan alltid hoppa direkt till **Career** eller spela om repetitionen. Den ger varken pengar eller stjärnor till karriären.
 
@@ -173,7 +173,7 @@ Utanför Studio Mayhem börjar ni med 90 varor och har plats för 180. Betalning
 | Smart Fridge 1977 | Kylskåpet avbryter värden och slår ut mikrofonen. |
 | Garden Gnome Guard | Tomten smyger när den är utanför bild och kan stjäla sju varor. |
 
-**Röster** · Slå av eller på tal under Settings → Voices. Textremsorna syns också utan ljud. Spelet har 646 engelska röstklipp från ElevenLabs (Eleven v4) med 19 olika röster. Programledaren, studiopersonalen, sex personer på första raden, sex kunder i telefon, polisen, MegaMart och Royal Hotel har var sin röst. Varje produkt har egna intro-, pris-, räddnings-, reaktions- och kundrepliker, ofta i flera tagningar. Klippen ingår i HTML-filen, så spelet behöver ingen rösttjänst när det körs.
+**Röster** · Slå av eller på tal under Settings → Voices. Textremsorna syns också utan ljud. Den ursprungliga röstbanken har 646 engelska röstklipp från ElevenLabs (Eleven v4) med 19 olika röster. Dessutom finns 240 nya syntetiska tonrepliker. Programledaren, studiopersonalen, sex personer på första raden, sex kunder i telefon, polisen, MegaMart och Royal Hotel har var sin röst. Varje produkt har egna intro-, pris-, räddnings-, reaktions- och kundrepliker, ofta i flera tagningar. Det fristående bygget innehåller klippen i HTML-filen. Webbversionen läser dem från spelets egna filer.
 
 [Se larmet](docs/v0.5.0/alarm.jpg) · [Kundklagomål](docs/v0.5.0/stockout.jpg) · [Leverans](docs/v0.5.0/dispatch.jpg) · [Katalog](docs/v0.5.0/office.jpg)
 
@@ -231,7 +231,7 @@ Dela bara inbjudningar och svar med personer ni litar på. Spelarna ser varandra
 ## Spela själv
 
 1. Öppna spelet på dator med WebGL 2. Välj **THE OFFICE** och anställ Doris om du vill ha hjälp på lagret. Välj sedan **GO LIVE**. **QUICK SHOW** ger en fristående omgång med full bemanning. **WATCH THE CREW** låter dig titta på bottarna och hoppa in när du vill.
-2. Börja som Host och låt Maja hämta mixern. Tryck Enter när **GO LIVE** visas för att korta ned förberedelserna. Välj repliken som passar produkten med 1, 2 eller 3. Tryck E när **NOW!** visas i närbild.
+2. Börja som Host och låt Maja hämta mixern. Tryck Enter när **GO LIVE** visas för att korta ned förberedelserna. Läs **Crowd** och välj ett tonläge med 1–8. Tryck E när **NOW!** visas i närbild.
 3. När locket flyger av, jämför studion med tv-rutan. Skum och personal kostar hype när de hamnar i bild. Välj **CLEANUP**, gå fram till skummet och tryck E. Vince tar över försäljningen så länge.
 4. Sälj för minst 10 500 dollar för att låsa upp nästa sändning. Prova att utbilda personalen i **THE OFFICE**. Två produkter är bokade i varje avsnitt. Den tredje väljer du själv.
 
@@ -252,7 +252,7 @@ Klicka på ett rollnamn eller använd Tab. Ett byte tar en sekund. En anställd 
 
 | Roll | Uppgift |
 | --- | --- |
-| Host | Välj rätt replik med 1–3. Visa produkten med E i närbild. |
+| Host | Välj tonläge med 1–8 och pris med 1–3. Visa produkten med E i närbild. |
 | Props | Följ den gula ringen från lagret via arbetsbordet till disken. Använd E vid varje stopp. |
 | Cleanup | Ta bort röra och släck bränder med E. Börja med det som syns i rutan. |
 | Phones | Läs frågan och svara med 1–3 innan kön växer. |
@@ -282,7 +282,8 @@ Alla versioner går att starta direkt i webbläsaren. För att spela offline pac
 | --- | --- | --- |
 | Välj i menyn | Piltangenter, Enter eller klick | Styrkors, A |
 | Gå eller spring | WASD eller klick på golvet, Shift | Vänster spak, RT |
-| Välj replik eller stationsknapp | 1, 2, 3 eller klick | X, Y, B |
+| Välj tonläge | 1–8 eller klick | X, Y, B, ↑ eller samma knappar med RT |
+| Välj pris eller stationsknapp | 1, 2, 3 eller klick | X, Y, B |
 | Visa produkt, hämta, förbered, leverera eller städa | E eller klick på åtgärden | A |
 | Välj tema som Host före Quick Show | 1–8 eller klick | Använd tangentbord eller mus |
 | Packa om, sälja specialvara, lugna kund eller filma olycka | T eller klick | Använd tangentbord eller mus |
@@ -320,7 +321,7 @@ npx playwright install chromium
 npm test
 ```
 
-Bygget skapar `dist/index.html` och `dist/music/` för lokalt spel samt `play/index.html` för GitHub Pages. Webben använder även `chars/`, `fonts/`, `lib/`, `music/` och den befintliga `src/voices.mp3`. Ta med `play/index.html` i PR:n när spelkoden ändras. `test-pages.js` startar webbbygget från samma sökväg som på GitHub och kontrollerar ljud, grafik, First Show och rumslänkar. Testerna kör 24 avsnitt med styrda knapptryckningar och kontrollerar även upplåsning, bonusförsäljning och lokalt sparande. Webbläsartestet använder Playwright med ett styrt spelur, spelar en hel botsändning, kontrollerar rollbyten, synlig röra, försäljning, omstart och sparar bilder i `.test/`. Miljövariabeln `CHROMIUM` kan ange en befintlig Chromium-fil. Det går också att välja **WATCH THE CREW** för att se en sändning i normal hastighet.
+Bygget skapar `dist/index.html` och `dist/music/` för lokalt spel samt `play/index.html` för GitHub Pages. Webben använder även `chars/`, `fonts/`, `lib/`, `music/`, `src/host/` och den befintliga `src/voices.mp3`. Ta med `play/index.html` i PR:n när spelkoden ändras. `test-pages.js` startar webbbygget från samma sökväg som på GitHub och kontrollerar ljud, grafik, First Show och rumslänkar. Testerna kör 24 avsnitt med styrda knapptryckningar och kontrollerar även upplåsning, bonusförsäljning och lokalt sparande. Webbläsartestet använder Playwright med ett styrt spelur, spelar en hel botsändning, kontrollerar rollbyten, synlig röra, försäljning, omstart och sparar bilder i `.test/`. Miljövariabeln `CHROMIUM` kan ange en befintlig Chromium-fil. Det går också att välja **WATCH THE CREW** för att se en sändning i normal hastighet.
 
 ### Produkter, lager och röster
 
@@ -336,9 +337,22 @@ python3 voices.py voices/script.json /sökväg/till/klippen
 npm run build
 ```
 
+### Tonlägen för Host
+
+De 240 nya engelska replikerna har en syntetisk amerikansk programledarröst. Manuset finns i `src/pitch-book.js`. Klippen är förproducerade med [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), Praat och en kort simulerad rumsklang. `src/host/cuts.json` anger starttid och längd i sekunder för varje tonläge. En MP3 per vara hämtas från samma webbplats vid behov. Det lokala bygget bäddar in samtliga ljud. Inga rösttjänster behövs vid spel. Introt, priserna och vissa omtag använder fortfarande de befintliga inspelningarna.
+
+För att spela in ett nytt klipp, ändra texten i manuset och kontrollera eventuella uttalsanvisningar i `host_takes.py`. Hämta `kokoro-v1.0.onnx` och `voices-v1.0.bin` från [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) till en lokal modellkatalog. Kör följande i en separat Python-miljö från projektroten. Här är produkt 0 mixern.
+
+```bash
+python -m pip install kokoro-onnx==0.6.1 onnxruntime==1.32.0 soundfile==0.14.0 scipy numpy praat-parselmouth==0.4.7 imageio-ffmpeg==0.8.2
+python host_takes.py MODEL_DIR .test/host-preview --product 0
+```
+
+Utelämna `--product 0` för att göra om alla produkter. Lyssna på materialet och uppdatera motsvarande MP3 och `cuts.json` tillsammans i `src/host/`. Bygg spelet och kör testerna. `test-voice.js` kontrollerar att alla 240 klipp spelas upp med rätt klippgränser samt att kunder, olyckor, trasig mikrofon och avstängda röster hanteras.
+
 ### Startmenyn
 
-Startmenyn pulserar i takt med `music/shop-tacular.mp3`. Basslagen ligger förberäknade i `src/beat.json`, 30 värden per sekund, så att ingen ljudanalys behövs i webbläsaren. Byter du menylåt, kör `python3 beat.py` före bygget. Det kräver FFmpeg och NumPy. Animationerna finns i `src/title.js` och stängs av när systemet ber om minskad rörelse.
+Startmenyn använder en stillbild från spelstudion. Den ritas en gång när spelet startar. Varken muspekaren eller `music/shop-tacular.mp3` ändrar bilden.
 
 ### Nätverkstest för utvecklare
 
@@ -368,7 +382,7 @@ Versionsmenyn i `docs/index.html` fungerar även efter nedladdning av hela repot
 ## Material och licenser
 
 - Spelidé, referensmaterial, figurbilder och ursprunglig studioskiss kommer från Elias SHOPTACULAR-paket. Nya spelmodeller, animationer, gränssnitt, effekter och korta ljudsignaler skapas i projektet med kod. Ingen fri licens för själva spelet eller dess grafik har angivits. Rättigheterna förbehålls respektive rättighetshavare.
-- Dialogen är skriven för spelet och röstsatt med ElevenLabs Eleven v4 (röster ur ElevenLabs röstbibliotek), sedan klippt och normaliserad med FFmpeg.
+- Ursprungliga röster från ElevenLabs Eleven v4. De nya tonvalen använder separat syntetiskt tal från Kokoro med betoning och klang bearbetade i Praat och SciPy. Ljudet har kodats med FFmpeg.
 - Musiken kommer från de bifogade originalfilerna från Hearth of the Hollow med Treblo. *Shop-tacular!* och *Sändningen från 1974* ligger i spelet i full längd som MP3 i 160 kbit/s stereo.
 - Three.js, MIT. Se [licenstext](lib/THREE-LICENSE).
 - Barlow Semi Condensed 500 och 700, SIL Open Font License 1.1. Se [licenstext](fonts/barlow-semi-condensed-LICENSE.txt). Båda licenstexterna är även inbäddade i spelbygget.

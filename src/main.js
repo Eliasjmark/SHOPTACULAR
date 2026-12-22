@@ -13,10 +13,10 @@ import { mixer, subtitle } from "./voices.js";
 import { hostLine, pitchPanel } from "./pitch-view.js";
 import { themes } from "./mishaps.js";
 import { jobs } from "./dispatch.js";
-const voice = mixer();
 import { soundtrack } from "./music.js";
 import { mobile } from "./motion.js";
 const music = soundtrack();
+const voice = mixer(music.duck);
 let pointer = null,
   pointerId = 0,
   rightStick = [0, 0],
@@ -1336,7 +1336,10 @@ function hud() {
               ? "LOADER"
               : "CUSTOMER"
             : "HOST");
-  html("caption", quote ? "<b>" + who + "</b> “" + quote + "”" : "");
+  const spoken = voice.speaking;
+  if (spoken && spoken.id === onAir && on)
+    html("caption", "<b>" + (spoken.offAir ? "OFF MIC" : "HOST") + "</b> “" + hostLine(spoken, onAir) + "”");
+  else html("caption", quote ? "<b>" + who + "</b> “" + quote + "”" : "");
   html(
     "alarm",
     crash
@@ -1800,7 +1803,7 @@ function update(dt) {
     const looks = net ? crewLooks(game.s, net.board.players)
       : wardrobe.look && !game.s.auto && !(game instanceof Rehearsal)
         ? { [game.s.role]: wardrobe.look } : null;
-    stage.draw(game, opts, looks);
+    stage.draw(game, opts, looks, voice.level);
     hud();
   } else if (screen === "wardrobe" && stamp - prior >= 1000 / 30) {
     prior = stamp;

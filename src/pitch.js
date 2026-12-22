@@ -61,8 +61,8 @@ export function startPitch(s, draw) {
   setMood(s, mood);
 }
 
-// Behåll inspelade varupresentationer och återanvänd bara ett ljudklipp
-// när det motsvarar texten. Övriga repliker är skrivna för tv-rutan.
+// Bevara de gamla tagningarna för öppning, avslut och omtag.
+// Alla tone-nycklar har egna klipp per vara i src/host.
 export function pitchKey(s, i) {
   const id = s.ids[s.index];
   const repeat = s.spoken & (1 << i);

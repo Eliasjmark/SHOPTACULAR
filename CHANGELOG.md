@@ -15,8 +15,9 @@ Huvudadressen öppnar `play/`, som byggs från samma källa som den fristående 
 
 **Host**
 
+- Alla 240 tonrepliker har nu ljud. Programledaren har företräde vid haverier och samtidiga kundkommentarer. Ljudnivån styr munnen och musiken dämpas under tal. Med trasig mikrofon hör spelaren repliken i studion som OFF MIC. De befintliga ElevenLabs-klippen ligger kvar.
 - Välj ett av åtta tonlägen. Publikens önskemål, produktens karaktär och haverier påverkar vilka repliker som ger hype. Den som använder samma ton igen får färre nya beställningar tills nästa replik.
-- 240 nya produktrepliker i text. Den valda repliken, responsen och ett råd syns efter valet. Prisfrågan har kvar tre priser. First Show lär ut tonvalet med tre knappar.
+- Den valda repliken, responsen och ett råd syns efter valet. Prisfrågan har kvar tre priser. First Show lär ut tonvalet med tre knappar.
 - Alla åtta valen fungerar med mus, tangentbord och handkontroll i solo och vänrum. Nya vänrum använder TV7.
 
 **Wardrobe**

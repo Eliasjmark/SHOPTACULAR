@@ -30,7 +30,7 @@ export function pitchPanel(game, pad, button, gain) {
     return { note, body: anchor + (s.answered ? controls.replaceAll("<button ", "<button disabled ") : controls) };
   }
   if (s.answered) {
-    const quote = s.pitchKey ? "“" + hostLine({ key: s.pitchKey, at: s.lastLine?.at }, s.ids[s.index]) + "”"
+    const quote = s.pitchKey ? "“" + hostLine({ key: s.pitchKey, at: s.hostCue?.at ?? s.lastLine?.at }, s.ids[s.index]) + "”"
       : "Mic out! The viewers can’t hear you.";
     const review = hit ? "That’s what they wanted!" : "Try " + tones[s.answer] + " for this crowd.";
     return { note, body: anchor + `<div class="airCopy"><b>${tones[s.choice]}</b>

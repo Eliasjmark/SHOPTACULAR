@@ -1,4 +1,5 @@
 import { build } from "esbuild";
+import { basename } from "node:path";
 import { readFileSync as read, writeFileSync as write, mkdirSync } from "node:fs";
 const v = JSON.parse(read("package.json")).version;
 const opts = {
@@ -58,6 +59,10 @@ const pages = await build({
   plugins: [{
     name: "pages-assets",
     setup(context) {
+      context.onLoad({ filter: /[\\/]host[\\/]\d+\.mp3$/ }, ({ path }) => ({
+        contents: "export default " + JSON.stringify("./src/host/" + basename(path)),
+        loader: "js",
+      }));
       context.onResolve({ filter: /\/lib\/three\.module\.js$/ }, () =>
         ({ path: "./lib/three.module.js", external: true }));
       context.onLoad({ filter: /voices\.mp3$/ }, () => ({

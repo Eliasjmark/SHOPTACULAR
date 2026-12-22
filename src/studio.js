@@ -1438,7 +1438,7 @@ export function studio() {
     return [(v.x + 1) * 960, (1 - v.y) * 540];
   }
   const drawSet = sets(scene, M, mat, person, PAL, signTex);
-  function draw(game, opts, looks) {
+  function draw(game, opts, looks, speechLevel) {
     const { s, shot } = game,
       t = s.time;
     const scale = opts.quality === 0 ? 0.55 : opts.quality === 1 ? 0.8 : 1;
@@ -1601,7 +1601,7 @@ export function studio() {
         u.armR.rotation.z = s.flash > 0 ? 2.45 + 0.32 * Math.sin(t * 18) : 0.65 + 0.42 * Math.cos(t * 3);
         u.armL.rotation.x = -1 + 0.24 * Math.cos(t * 5);
         u.head.rotation.x = -0.09 + 0.1 * Math.sin(t * 5);
-        perform(s, t);
+        perform(s, t, speechLevel);
       }
       if (i === 1) {
         parcel.visible = s.step > 0;

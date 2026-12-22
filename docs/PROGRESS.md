@@ -6,6 +6,8 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 
 ## Klart
 
+- **codex/host-microphone** – 240 syntetiska röstklipp för de åtta tonerna på alla 30 produkter, mixade med kort rumsklang. Repliken prioriteras vid kommentarer och haverier. Musik och effekter dämpas under tal. Munrörelsen använder ljudnivån. Alla 240 klipp är kontrollerade i Chromium. Samma fil för mixern har kunnat återskapas med `host_takes.py`. De gamla klippen ligger kvar.
+
 - **codex/quiet-title** – Ny stilla startmeny i Channel 34:s färger. En bild från studion ritas en gång i tv:n. Inga hopp, pulser, pekareffekter, konfettiskurar eller rullande texter. Test av 11 menyval, förstagångsval, sparad repetition, musik, laddning och flera skärmstorlekar.
 
 - **codex/studio-details** – Nya ytor på scengolv och disk, fyra steg i ljussättningen och 3D-detaljer på mixern, brödrosten och robotdammsugaren. Programledaren gestikulerar och höjer ögonbrynen efter tonvalet. Åtta olika poser kontrolleras i samma kameravinkel i test-scenic.js. Garderobstestet jämför pixlarna i figurens bildyta före och efter vridning.
@@ -58,7 +60,7 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 
 - Kontroll av Host efter #25. I en ny Chromium-session på GitHub Pages utan testläge gick det att göra ett omtag i First Show, slutföra övningen och välja bland åtta tonlägen i Career. Be serious gav +8 hype när tittarna bad om fakta. Kontrollerade även att inbjudan till ett vänrum öppnar rätt kod.
 
-- Ljud till de åtta tonlägena för alla produkter. Testa också klipp som väljs mitt under ett haveri eller precis när en kund hör av sig. ElevenLabs-banken och äldre utgåvor hålls oförändrade.
+- Lyssningsprov och balans. Det automatiska testet mäter ljudnivå och klippgränser. Vid nästa speltest, lyssna efter övergångar mellan de nya tonvalen och de äldre jinglarna, öppningsreplikerna och priserna. Prova både högtalare och hörlurar.
 
 - Publik kontroll efter #21. GitHub Pages visade v0.8.0 och filens kontrollsumma stämde med `main`. I en ny Chromium-session utan testläge fungerade omtag, demo, rollbyte, städning, pris och övergången till Career. En rumslänk från huvuddomänen fyllde i rätt kod.
 
@@ -99,4 +101,5 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 | [24](https://github.com/Eliasjmark/SHOPTACULAR/pull/24) | Kvitto | Leveransbonus efter övningen och förändring på kontot i Career |
 | [25](https://github.com/Eliasjmark/SHOPTACULAR/pull/25) | Host väljer ton | Prova Tell a story, jämför två tonlägen under haveri och upprepa ett val |
 | [26](https://github.com/Eliasjmark/SHOPTACULAR/pull/26) | Studio och mimik | Tryck V, jämför Get mad med Tell a story och se vad som händer under en lyckad demo |
-| `codex/quiet-title` | Stilla startmeny | Låt musiken spela, växla mellan knappar och öppna First Show |
+| [27](https://github.com/Eliasjmark/SHOPTACULAR/pull/27) | Stilla startmeny | Låt musiken spela, växla mellan knappar och öppna First Show |
+| `codex/host-microphone` | Host i studion | Prova Tell a story och Bluff. Kontrollera rösten när en kund avbryter och testa Settings → Voices |

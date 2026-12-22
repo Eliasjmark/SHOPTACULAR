@@ -12,7 +12,8 @@ export function soundtrack() {
     target = 0,
     fade = 0,
     muted = false,
-    unlocked = false;
+    unlocked = false,
+    speaking = false;
   const volumes = [0, 0.14, 0.31, 0.52, 0.76];
   try {
     const v = localStorage.getItem("channel34.music");
@@ -29,7 +30,7 @@ export function soundtrack() {
       then = now;
       let moving = false;
       tracks.forEach((t, i) => {
-        const volume = i === wanted ? volumes[level] : 0;
+        const volume = i === wanted ? volumes[level] * (speaking && i === 1 ? 0.32 : 1) : 0;
         t.volume =
           Math.abs(t.volume - volume) <= step ? volume : t.volume + Math.sign(volume - t.volume) * step;
         if (!t.volume && !volume && !t.paused) t.pause();
@@ -67,6 +68,11 @@ export function soundtrack() {
       }
     },
     start: sync,
+    duck(active) {
+      if (active === speaking) return;
+      speaking = active;
+      sync();
+    },
     listen() {
       if (!level) level = 2;
       muted = false;
