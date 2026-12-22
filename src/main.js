@@ -1805,6 +1805,8 @@ function update(dt) {
         ? { [game.s.role]: wardrobe.look } : null;
     stage.draw(game, opts, looks, voice.level);
     hud();
+  } else if (screen === "title" && !document.hidden) {
+    previewShow(dt);
   } else if (screen === "wardrobe" && stamp - prior >= 1000 / 30) {
     prior = stamp;
     stage.fitting($("model"), wardrobe.draft, wardrobe.turn, stamp / 1000);
@@ -1824,21 +1826,34 @@ function frame(now) {
 }
 let hadLoss = false,
   phoneCount = 0;
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+let promo, airtime = 0, lastPicture = -1;
+function previewShow(dt) {
+  if (!still.matches) airtime += dt;
+  if (lastPicture >= 0 && airtime - lastPicture < 1 / 15) return;
+  lastPicture = airtime;
+  // En egen stum sändning. Varken ljud, sparning eller spelur påverkas.
+  const s = promo.s, cue = Math.floor(airtime / 4.5);
+  const age = airtime % 4.5 + 0.25;
+  s.time = 3.8 + airtime;
+  s.ids[0] = Math.floor(cue / 2) % 3;
+  s.choice = [7, 0, 3, 5, 6, 2][cue % 6];
+  s.pitchKey = "tone" + s.choice;
+  s.lastLine = { key: s.pitchKey, at: s.time - age };
+  s.flash = cue % 2 ? Math.max(0, 1.1 - age) : 0;
+  stage.draw(promo, { ...opts, quality: 0, full: true });
+  const preview = $("preview");
+  preview.getContext("2d").drawImage(stage.canvas, 0, 0, preview.width, preview.height);
+}
 async function start() {
   await Promise.all([document.fonts.load("700 48px Barlow"), document.fonts.load("500 24px Barlow")]);
   stage = studio();
   game = new Show();
-  // Ett stillbildsfoto av den riktiga studion, taget en gång efter laddning.
-  const promo = new Show(true, 1);
+  promo = new Show(true, 1);
   promo.s.studio = 0;
   promo.s.stock = 1;
   promo.go();
-  promo.s.time = 3.8;
-  promo.s.flash = 0;
-  Object.assign(promo.s, { answered: true, choice: 7, pitchKey: "tone7", lastLine: { key: "tone7", at: 3.1 } });
-  stage.draw(promo, { ...opts, quality: 1, full: true });
-  const preview = $("preview");
-  preview.getContext("2d").drawImage(stage.canvas, 0, 0, preview.width, preview.height);
+  promo.s.answered = true;
   html("edition", "CHANNEL 34　 /　 V" + VERSION);
   const track = music.tracks[0];
   const songText = () =>

@@ -4,7 +4,7 @@
 
 ## Nytt i v0.8.0
 
-Startmenyn är ett stilla programblad med en träklädd tv. Musiken kan spelas utan att bilden eller texten rör sig. Använd pilarna och Enter, mus eller handkontroll.
+Startmenyn visar en liten sändning från garaget. Logotyp och menyval står stilla. Använd pilarna och Enter, mus eller handkontroll.
 
 Tryck **V** i en sändning för att se tv-bilden i helskärm. Se hur programledarens gester förändras med tonen och håll utkik efter sockelns mässingslist, mixerns bubblor, brödrostens spak och robotens lysande ögon. **V** igen tar dig tillbaka till studion.
 
@@ -352,7 +352,7 @@ Utelämna `--product 0` för att göra om alla produkter. Lyssna på materialet 
 
 ### Startmenyn
 
-Startmenyn använder en stillbild från spelstudion. Den ritas en gång när spelet startar. Varken muspekaren eller `music/shop-tacular.mp3` ändrar bilden.
+Tv:n visar en separat ljudlös studiovy med högst 15 bilder per sekund. Systemets inställning för minskad rörelse stoppar både sändning och glitter.
 
 ### Nätverkstest för utvecklare
 
