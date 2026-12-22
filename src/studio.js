@@ -358,10 +358,9 @@ export function studio() {
     haircut(hair, o.hairStyle ?? "cap", hairM);
     originals.push(hair);
     if (o.headset) {
-      const hs2 = M(new THREE.TorusGeometry(0.47, 0.03, 8, 24, Math.PI), mat(PAL.dark), 0, 0.03, 0, head, {
+      M(new THREE.TorusGeometry(0.47, 0.03, 8, 24, Math.PI), mat(PAL.dark), 0, 0.03, 0, head, {
         noLine: true,
       });
-      hs2.rotation.y = Math.PI / 2;
       M(new THREE.SphereGeometry(0.09, 10, 8), mat(PAL.dark), 0.46, 0, 0, head);
       M(new THREE.CylinderGeometry(0.015, 0.015, 0.35), mat(PAL.dark), 0.4, -0.2, 0.15, head, {
         noLine: true,
@@ -1072,7 +1071,8 @@ export function studio() {
     1200,
   );
   scene.add(dots);
-  let lastShot = null;
+  let lastShot = null,
+    casting = null;
   const runner = person({
     skin: PAL.skin[1],
     shirt: C2.orange,
@@ -1096,14 +1096,13 @@ export function studio() {
   const model = [host, loader, prop, bot, op, runner, director, cohost];
   const wear = model.map((p) => dresser(p, M, mat, haircut));
   let preview;
-  function fitting(canvas, look, turn, time, portrait = false) {
+  function fitting(canvas, look, turn, time, portrait = false, opts = {}) {
+    film.set(opts.cinema ?? film.on);
     if (!preview) {
       const actor = person({ skin: PAL.skin[0], shirt: PAL.shirts[0], hair: PAL.hair[3], mouth: "grin", brow: 1 });
-      preview = fittingStage(renderer, actor, dresser(actor, M, mat, haircut));
+      preview = fittingStage(renderer, actor, dresser(actor, M, mat, haircut), mat, film);
     }
-    film.neutral(true);
     preview(canvas, look, turn, time, portrait);
-    film.neutral(false);
   }
   const crate = parcel.clone();
   oops.add(crate);
@@ -1449,21 +1448,27 @@ export function studio() {
     ambient, sun, beam, floor, stage: stageFloor, counter: counterFront, classicRamp: G,
     backdrops: [logo, ...scenery.children.filter((o) => o.material === panelMat)],
     signs: [onairFace, applauseFace],
+    hot: [[fire, 0.12], [ember, 0.2], [sparks, 1.6], [neon, 1.1]],
+    flames: [[fire, 0xff4a04, 1.9], [ember, 0xffa012, 2.6]],
   });
   film.register();
   function draw(game, opts, looks, speechLevel) {
     const { s, shot } = game,
       t = s.time;
     film.set(!!opts.cinema);
-    film.dust(t);
+    if (film.on) film.atmosphere(s);
     const scale = opts.quality === 0 ? 0.55 : opts.quality === 1 ? 0.8 : 1;
     if (renderer.domElement.width !== W * scale) renderer.setSize(W * scale, H * scale, false);
-    // I dagens spel saknar golv, scen och programledare skuggor, eftersom
-    // startmenyn först ritar dem i låg kvalitet och materialen inte byggs om.
-    // CLASSIC i provet visar samma bild. Det nya läget har alltid skuggor.
-    renderer.shadowMap.enabled = film.on || (opts.quality > 0 && !TRIAL);
+    // Materialen byggs om när skuggorna slås av eller på. Annars behåller de
+    // valet från första bilden, och golv och programledare förblir utan skugga.
+    const cast = film.on || opts.quality > 0;
+    if (cast !== casting) {
+      casting = cast;
+      scene.traverse((o) => o.material && (o.material.needsUpdate = true));
+    }
+    renderer.shadowMap.enabled = cast;
     renderer.shadowMap.autoUpdate = false;
-    renderer.shadowMap.needsUpdate = renderer.shadowMap.enabled;
+    renderer.shadowMap.needsUpdate = cast;
     if (s.rig || lastShot !== s.cut) {
       lastShot = s.rig ? -1 : s.cut;
       dots.count = 0;
@@ -1476,7 +1481,7 @@ export function studio() {
     }
     dots.visible = opts.field && game.live;
     onair.visible = game.live;
-    drawSet(s);
+    drawSet(s, film.on);
     extras.animate(t);
     footlights.forEach((bulb, j) => {
       bulb.visible = s.demoLight > t || (s.ids[s.index] === 8 && game.live && s.ready);
@@ -1485,7 +1490,7 @@ export function studio() {
       bulb.position.x = Math.cos(angle) * 5;
       bulb.position.z = 1 + Math.sin(angle) * 1.58;
       bulb.scale.setScalar(0.6 + 0.4 * Math.sin(j + t * 5));
-      bulb.material.color.setHSL((j / 14 + t * 0.22) % 1, 0.96, 0.62);
+      bulb.material.color.setHSL((j / 14 + t * 0.22) % 1, 0.96, 0.62).multiplyScalar(film.on ? 1.8 : 1);
     });
     shoulder.rotation.x = -(s.rig?.pitch || 0);
     aimArrow.visible = !!s.rig;
@@ -1800,7 +1805,7 @@ export function studio() {
     renderer.setViewport(0, 0, W * scale, H * scale);
     scenery.visible = false;
     aimArrow.visible = !!s.rig;
-    const quality = opts.quality;
+    const quality = opts.detail ?? opts.quality;
     if (!opts.full && film.on)
       film.render("room", camera, [0, 0, Math.round(W * scale), Math.round(H * scale)],
         { focus: distance, blur: 0.85, radius: 2, haze: 0.75, time: t, quality });

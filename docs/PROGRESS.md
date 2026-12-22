@@ -6,6 +6,8 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 
 ## Klart
 
+- **nya-utseendet** – Studioljus, skuggor, skärpedjup, glöd och följande kamera i hela spelet (`src/cinema.js`). CLASSIC finns kvar i inställningarna. `test-look.js` kontrollerar åtta roller i bild, golvklick, sparat val och att bildvalet inte ändrar speltillståndet.
+
 - **codex/title-music** – Ny original-MP3 för startskärmen. Testar spårbyte mellan startsida, hjälpmeny och studio. Övrig musik är oförändrad.
 
 - **codex/studio-arcade** – Åtta frivilliga minispel under direktsändning med två knappar, egen grafik, ljudsignaler och rollbonusar. Vänrum använder TV9. 32 testomgångar per roll och webbläsartester för grafiken, handkontroll, mus och tangentbord. Även provspelat hela vägen till vinst i alla åtta minispel i det lokala Quick Show-bygget med Playwright utan spelets testläge. Prisändringen publicerad via #31.
@@ -68,7 +70,7 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 
 ## Pågår
 
-- **provscen-studioljus** – Prov av nytt utseende i sändningsstudion: studioljus, mjuka skuggor, skärpedjup, glöd och kamera som följer spelaren (`src/cinema.js`). Avstängt i vanliga byggen. Bygg provet med `TRIAL=studio npm run build` och växla utseende med 0. Kör sedan `npm run build` igen före en vanlig PR. Elias väljer väg innan det slås på i spelet.
+- Prestanda i nya bilden. Testad i Chromium med programvarurendering, inte på riktiga grafikkort. Kontrollera flyt på en vanlig bärbar dator och om den automatiska sänkningen (under cirka 20 bilder per sekund i tre sekunder) slår till för sent.
 
 - Balans i minispelen. Kontrollera framför allt om spelare hinner svara på inkommande samtal under Party Line och om träfffönstret på ±0,36 sekunder i Groove Box känns bra på olika nätverk.
 

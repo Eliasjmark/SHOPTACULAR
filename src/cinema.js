@@ -1,8 +1,8 @@
 import * as T from "../lib/three.module.js";
 
-// Provscen: ny bild för sändningsstudion. Samma modeller och samma spel, men
-// med studioljus, skuggning mellan föremål, skärpedjup, glöd och kameraåkning.
-// Det klassiska utseendet ritas exakt som förut när läget är avstängt.
+// Spelets bild: studioljus, skuggning mellan föremål, skärpedjup, glöd och
+// kameraåkning. Samma modeller och samma regler som i det klassiska utseendet,
+// som finns kvar i inställningarna för datorer med svag grafik.
 const look = { value: 0 };
 const direct = `
 uniform float uLook;
@@ -86,8 +86,8 @@ export function cinema(renderer, scene, M, mat, parts) {
   key.shadow.bias = -0.0006;
   key.shadow.normalBias = 0.025;
   key.shadow.radius = 4;
-  spot(0x59d4cf, 0.95, [10, 7.5, 9], [0.5, 1, 0.6], 0.5, 0.9);
-  spot(0xff8a4c, 1.35, [2.5, 9.5, -8], [0, 1.2, 1.5], 0.55, 0.7);
+  const fill = spot(0x59d4cf, 0.95, [10, 7.5, 9], [0.5, 1, 0.6], 0.5, 0.9);
+  const back = spot(0xff8a4c, 1.35, [2.5, 9.5, -8], [0, 1.2, 1.5], 0.55, 0.7);
   rig.add(new T.HemisphereLight(0xffc48c, 0x4a2140, 0.62));
   for (const [color, power, x, y, z, reach] of [
     [0x35d6c4, 5, -10.9, 2.3, -0.6, 8], // kontrollrummets skärmar
@@ -100,6 +100,26 @@ export function cinema(renderer, scene, M, mat, parts) {
     const l = new T.PointLight(color, power, reach, 1.35);
     l.position.set(x, y, z);
     rig.add(l);
+  }
+
+  // Eld och explosioner lyser upp golvet. Lamporna finns alltid i scenen, så
+  // att ett haveri inte tvingar fram en ny kompilering mitt i sändningen.
+  const flame = new T.PointLight(0xff7a26, 0, 7, 1.2), blast = new T.PointLight(0xffc46a, 0, 13, 1);
+  blast.position.set(0.9, 2.6, 1.3);
+  rig.add(flame, blast);
+  // Varje studio har sin egen färgton: garaget, Channel 34, gallerian och MegaMart.
+  const moods = [[0x59d4cf, 0xff8a4c], [0x59d4cf, 0xff8a4c], [0x6fb4ff, 0xff5fa8], [0x5b8dff, 0xff3b30]]
+    .map((m) => m.map((c) => new T.Color(c)));
+  function atmosphere(s) {
+    const t = s.time, mood = moods[s.boss ? 3 : s.studio] ?? moods[1];
+    fill.color.copy(mood[0]);
+    back.color.copy(mood[1]);
+    dust.position.set(Math.sin(t * 0.13) * 0.5, Math.sin(t * 0.21) * 0.25, 0);
+    const fire = s.mess.find((m) => m.kind === "FIRE");
+    flame.intensity = fire ? 1.7 + 0.5 * Math.sin(t * 17) + 0.3 * Math.sin(t * 29) : 0;
+    if (fire) flame.position.set(fire.x, 1.5, fire.z + 0.3);
+    const age = s.burst == null ? 9 : t - s.burst;
+    blast.intensity = age >= 0 && age < 0.9 ? 8 * (1 - age / 0.9) ** 2 : 0;
   }
 
   // Takrigg med lampor ovanför scenen. Den ger parallax när kameran åker.
@@ -168,6 +188,7 @@ export function cinema(renderer, scene, M, mat, parts) {
   lit(counter, 0.7);
   for (const wall of parts.backdrops) lit(wall, 0.05);
   const glows = parts.signs.map((m) => [m.material, m.material.color.clone(), 1.5]);
+  for (const [mesh, power] of parts.hot) glows.push([mesh.material, mesh.material.color.clone(), power]);
   function register() {
     // Lampor, skärmar och fönster ska glöda. Övriga ytor får den mjuka rampen.
     scene.traverse((o) => {
@@ -178,7 +199,7 @@ export function cinema(renderer, scene, M, mat, parts) {
   }
   const panes = [];
   scene.traverse((o) => {
-    if (o.material?.isMeshToonMaterial && o.material.color.getHex() === 0xffd493) panes.push(o.material);
+    if (o.material?.isMeshToonMaterial && !o.isInstancedMesh && o.material.color.getHex() === 0xffd493) panes.push(o.material);
   });
 
   // ---------- Efterbehandling ----------
@@ -240,7 +261,7 @@ void main() {
   float far = smoothstep(0.08, 0.75, abs(z - focus) / focus);
   c = mix(c, texture2D(soft, uv0).rgb, far * blur);
   c *= mix(vec3(0.24, 0.13, 0.17), vec3(1.0), smoothstep(0.05, 0.95, dark));
-  c = mix(c, vec3(0.16, 0.07, 0.075), haze * smoothstep(1.05, 1.7, z / focus));
+  c = mix(c, vec3(0.075, 0.034, 0.038), haze * smoothstep(1.05, 1.7, z / focus));
   c += texture2D(glow, uv0).rgb * vec3(0.62, 0.52, 0.44);
   c *= exposure;
   c = mix(c, c * c * (3.0 - 2.0 * min(c, vec3(1.0))), 0.16 * step(max(c.r, max(c.g, c.b)), 1.0));
@@ -281,7 +302,7 @@ void main() {
     u.cut.value = 0;
     run(spread, a);
   }
-  function render(name, camera, rect, o) {
+  function render(name, camera, rect, o, stageScene = scene) {
     const f = film(name), [x, y, w, h] = rect;
     const half = [Math.ceil(w / 2), Math.ceil(h / 2)], small = [Math.ceil(w / 5), Math.ceil(h / 5)];
     f.main.setSize(w, h);
@@ -293,7 +314,7 @@ void main() {
     f.glow2.setSize(...small);
     renderer.setScissorTest(false);
     renderer.setRenderTarget(f.main);
-    renderer.render(scene, camera);
+    renderer.render(stageScene, camera);
     u.depth.value = f.main.depthTexture;
     u.project.value.copy(camera.projectionMatrix);
     u.unproject.value.copy(camera.projectionMatrixInverse);
@@ -327,24 +348,21 @@ void main() {
 
   // ---------- Kameran ----------
   const eye = { x: 0, z: 1, pitch: 0.65, far: 29, fresh: true };
-  let clock = 0, opened = -10, phase = "", owner = null;
+  let clock = 0, wall = 0, opened = -10, owner = null;
   const point = new T.Vector3();
   function follow(camera, game) {
     const { s } = game, t = s.time;
     const a = s.crew[s.role], to = game.destination(s.role);
-    let dt = t - clock;
-    // Hoppa direkt till målet efter ett tidshopp.
-    if (dt < 0 || dt > 1) eye.fresh = true;
-    if (owner !== s) {
-      owner = s;
+    // En rumsgäst får tiden i paket. Klockan på väggen håller kameran mjuk däremellan.
+    const now = performance.now(), passed = Math.min(0.1, (now - wall) / 1000);
+    const step = t - clock, dt = Math.max(step, passed);
+    wall = now;
+    if (owner !== game || step < -2) {
+      owner = game;
       eye.fresh = true;
       opened = t;
-    }
+    } else if (step > 1) eye.fresh = true;
     clock = t;
-    if (phase !== s.phase) {
-      phase = s.phase;
-      if (phase === "live") opened = Math.min(opened, t - 10);
-    }
     let x = a ? a.x : 0, z = a ? a.z : 1;
     if (a && to) {
       x = x * 0.6 + to.x * 0.4;
@@ -364,7 +382,6 @@ void main() {
     const ease = eye.fresh || calm.matches ? 1 : 1 - Math.exp(-dt * 2.3);
     for (const k in goal) eye[k] += (goal[k] - eye[k]) * ease;
     eye.fresh = false;
-    truss.visible = eye.pitch < 0.8;
     // Öppningen börjar nära golvet och åker upp till spelvyn.
     const f = calm.matches ? 1 : Math.max(0, Math.min(1, (t - opened) / 3.2));
     const start = (1 - f) ** 3;
@@ -383,6 +400,7 @@ void main() {
     camera.lookAt(point);
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld(true);
+    truss.visible = pitch < 0.8;
     return far;
   }
   // Tv-bilden glider några centimeter runt samma utsnitt som reglerna räknar med.
@@ -399,6 +417,14 @@ void main() {
     return tv;
   }
 
+  // Äldre och nya ytor delar material. Bara skuggtrappan byts.
+  function shade(root) {
+    const next = on ? ramp : classicRamp;
+    root.traverse((o) => {
+      const m = o.material;
+      if (m?.isMeshToonMaterial && (m.gradientMap === classicRamp || m.gradientMap === ramp)) m.gradientMap = next;
+    });
+  }
   function set(next) {
     if (next === on) return;
     on = next;
@@ -411,18 +437,21 @@ void main() {
     sun.color.setHex(on ? 0xffc9a0 : 0xffe2b8);
     for (const [mesh, old, fresh] of swaps) mesh.material = on ? fresh : old;
     for (const [m, color, power] of glows) m.color.copy(color).multiplyScalar(on ? power : 1);
+    // Lågor lyser själva. Annars bleknar de till rosa i scenljuset.
+    for (const [mesh, color, power] of parts.flames) {
+      mesh.material.emissive.setHex(on ? color : 0);
+      mesh.material.emissiveIntensity = on ? power : 1;
+    }
     for (const m of panes) {
       m.emissive.setHex(on ? 0xffa84a : 0);
       m.emissiveIntensity = on ? 0.3 : 1;
     }
-    scene.traverse((o) => {
-      const m = o.material;
-      if (m?.isMeshToonMaterial && (m.gradientMap === classicRamp || m.gradientMap === ramp))
-        m.gradientMap = on ? ramp : classicRamp;
-    });
+    shade(scene);
     eye.fresh = true;
   }
-  return { set, follow, broadcast, render, register, rig, neutral: (n) => (look.value = n ? 0 : on ? 1 : 0),
-    dust: (t) => (dust.position.set(Math.sin(t * 0.13) * 0.5, Math.sin(t * 0.21) * 0.25, 0)),
-    get ramp() { return on ? ramp : classicRamp; }, get on() { return on; } };
+  return {
+    set, follow, broadcast, render, register, shade, atmosphere,
+    get ramp() { return on ? ramp : classicRamp; },
+    get on() { return on; },
+  };
 }

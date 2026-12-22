@@ -1,7 +1,7 @@
 import * as THREE from "../lib/three.module.js";
 
 // Samma karaktär och renderare som i studion, men med egen kamera och ljussättning.
-export function fittingStage(renderer, actor, wear) {
+export function fittingStage(renderer, actor, wear, mat, film) {
   const room = new THREE.Scene();
   const scenery = new THREE.Group();
   room.add(scenery);
@@ -13,7 +13,30 @@ export function fittingStage(renderer, actor, wear) {
   key.position.set(-4, 6, 6);
   const rim = new THREE.DirectionalLight(0xffc880, 1.5);
   rim.position.set(3, 5, -4);
-  room.add(actor, key, rim, new THREE.AmbientLight(0xffede4, 1.02));
+  const base = new THREE.AmbientLight(0xffede4, 1.02);
+  room.add(actor, key, rim, base);
+  // Studioljuset i provrummet: mjuk skugga, turkos motfärg och varm kant bakifrån.
+  const rig = new THREE.Group();
+  room.add(rig);
+  const lamp3 = (color, power, x, y, z) => {
+    const l = new THREE.SpotLight(color, power, 0, 0.42, 0.8, 0);
+    l.position.set(x, y, z);
+    l.target.position.set(0, 1.2, 0);
+    rig.add(l, l.target);
+    return l;
+  };
+  const main = lamp3(0xffe6c4, 2.5, -4.5, 6.4, 7);
+  main.castShadow = true;
+  main.shadow.mapSize.set(1024, 1024);
+  main.shadow.bias = -0.0005;
+  main.shadow.normalBias = 0.02;
+  main.shadow.radius = 4;
+  main.shadow.camera.near = 2;
+  main.shadow.camera.far = 18;
+  lamp3(0x59d4cf, 0.9, 6, 3.4, 5);
+  lamp3(0xff8a4c, 2, 2.4, 6, -5);
+  rig.add(new THREE.HemisphereLight(0xffc48c, 0x4a2140, 0.7));
+  const surfaces = [];
   const paint = (color) => new THREE.MeshBasicMaterial({ color });
   const put = (shape, material, x, y, z, group = scenery) => {
     const m = new THREE.Mesh(shape, material);
@@ -54,9 +77,36 @@ export function fittingStage(renderer, actor, wear) {
   const beam = new THREE.MeshBasicMaterial({ color: 0xffe6a1, transparent: true, opacity: 0.095,
     depthWrite: false, blending: THREE.AdditiveBlending });
   put(new THREE.CylinderGeometry(0.23, 1.42, 5, 48, 1, true), beam, 0, 2.45, 0);
+  // Målade ytor tar emot ljus och skugga i nya bilden. Glödlamporna lyser själva.
+  scenery.traverse((o) => {
+    if (!o.isMesh || o.material === beam || o === shadow) return;
+    o.receiveShadow = true;
+    if (!o.material.isMeshBasicMaterial) return;
+    const old = o.material;
+    if (o.geometry === lamp) {
+      surfaces.push([o, old, new THREE.MeshBasicMaterial({ color: old.color.clone().multiplyScalar(2) })]);
+      return;
+    }
+    const fresh = mat(old.color.getHex());
+    fresh.userData = { gloss: 0.6, rim: 0 };
+    surfaces.push([o, old, fresh]);
+  });
+  let cinema = null;
+  function setLook() {
+    film.shade(room);
+    if (cinema === film.on) return;
+    cinema = film.on;
+    rig.visible = cinema;
+    key.visible = rim.visible = !cinema;
+    base.intensity = cinema ? 0.4 : 1.02;
+    beam.opacity = cinema ? 0.02 : 0.095;
+    for (const [mesh, old, fresh] of surfaces) mesh.material = cinema ? fresh : old;
+    film.shade(room);
+  }
   const u = actor.userData;
   return (canvas, look, turn, t, portrait = false) => {
     wear(look);
+    setLook();
     scenery.visible = !portrait;
     room.background.setHex(portrait ? 0xf4a640 : 0x371b18);
     actor.position.y = look[8] >= 2 ? -0.118 : -0.2;
@@ -73,10 +123,13 @@ export function fittingStage(renderer, actor, wear) {
       renderer.setSize(width, height, false);
     renderer.setScissorTest(false);
     renderer.setViewport(0, 0, width, height);
-    renderer.shadowMap.enabled = false;
+    renderer.shadowMap.enabled = renderer.shadowMap.needsUpdate = cinema;
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
-    renderer.render(room, camera);
+    if (cinema)
+      film.render("fitting", camera, [0, 0, width, height],
+        { focus: 8.45, blur: 0.7, radius: 1.5, haze: 0, time: 0, quality: 1 }, room);
+    else renderer.render(room, camera);
     canvas.getContext("2d").drawImage(renderer.domElement, 0, 0);
   };
 }
