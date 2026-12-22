@@ -4,6 +4,12 @@
 
 Huvudadressen öppnar `play/`, som byggs från samma källa som den fristående versionen. Rumskoder och webblänkar använder den aktuella versionen. Det befintliga arkivet ligger kvar i `docs/`.
 
+**Ingen går genom någon annan**
+
+- Du kan inte längre gå genom kamrater, medspelare i vänrum, kunder, passerande eller poliser. Går du in i någon glider du runt.
+- Bottarna går runt spelarna. Står någon i vägen i en trång gång kan du sakta knuffa undan dem, så ingen blir instängd.
+- Klickar du på en plats där någon redan står stannar du bredvid.
+
 **Ny bild i hela spelet**
 
 - Studioljus med strålkastare, mjuka skuggor, skärpedjup och glöd i alla studior, sändningar, startmenyn, TV Guide och garderoben. Eld, explosioner, disco och polisrazzian lyser upp scenen. Garaget, Channel 34, gallerian och MegaMart har egna färgtoner.

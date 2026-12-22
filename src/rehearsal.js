@@ -2,6 +2,7 @@ import { Show } from "./game.js";
 import { setMood } from "./pitch.js";
 import { order } from "./dispatch.js";
 import { dist } from "./path.js";
+import { separate } from "./crowd.js";
 
 // En kort repetition i garaget. Regissören styr när klockan, kameran och
 // beställningarna går vidare. Spelaren gör samma handlingar som i en sändning.
@@ -109,10 +110,12 @@ export class Rehearsal extends Show {
     }
     if (this.cueCard === "clean") {
       this.runCrew(dt, input);
+      separate(this);
       if (this.withinReach) this.hint = "";
     } else if (this.cueCard === "price" || this.cueCard === "wrap") {
       // Låt städaren gå ur bild igen medan programledaren står kvar vid disken.
       this.runCrew(dt, {});
+      separate(this);
     }
   }
 }
