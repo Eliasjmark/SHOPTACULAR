@@ -1,4 +1,5 @@
 import { channel, channelTick, suppliers } from "./network.js";
+import { floorTarget, handleFollowUp, mark, startCards, tickCards } from "./crew-jobs.js";
 import {
   chains,
   liveState,
@@ -185,6 +186,9 @@ export class Show {
   staffed(i) {
     return this.human(i) || this.s.ranks[i] > 0 || (i === 5 && this.guestLoader);
   }
+  destination(r) {
+    return floorTarget(this, r);
+  }
   get freight() {
     const m = this.s.crateEvent;
     if (m?.phase === "reroute" && m.picked) return { x: -4.3, z: -3, title: "Repack at workbench" };
@@ -216,6 +220,7 @@ export class Show {
     const s = this.s,
       r = s.role;
     if (s.swap > 0 || i < 0 || i > 2 || (!this.live && r !== 4 && r !== 5)) return;
+    if (!bot && handleFollowUp(this, r, i)) return;
     if (r === 5 && s.manifest >= 0) {
       if (i === s.manifest) {
         s.manifest = -1;
@@ -229,7 +234,10 @@ export class Show {
       return;
     }
     if (r === 3 && s.claim) {
-      if (i === s.apology) credit(this, 3, 3);
+      if (i === s.apology) {
+        credit(this, 3, 3);
+        mark(this, 3, "Saved a back order", bot);
+      }
       handleComplaint(this, i === s.apology);
       return;
     }
@@ -247,6 +255,11 @@ export class Show {
       this.frame(i);
       if (i === this.desired && !s.cameraPoint) {
         s.cameraPoint = true;
+        const card = s.cards?.[4];
+        if (card && !card.first && !bot) {
+          mark(this, 4, cuts[i]);
+          card.angle = i;
+        }
         credit(this, 4, 3);
         this.note("PERFECT CUT!", 4);
       } else this.note(cuts[i].toUpperCase());
@@ -295,6 +308,7 @@ export class Show {
         complete(this, 7);
       }
     }
+    if (hit && !s.cards?.[r].first) mark(this, r, (isSound ? sounds : crowd)[i], bot);
     if (bot) {
       if (hit) s.hype = clamp(s.hype + (s.career ? 0.62 : 0.35) * s.ranks[r]);
       return;
@@ -313,6 +327,7 @@ export class Show {
       solve(this, 3);
       if (s.vip && !s.vip.won) s.vip.call = true;
       s.picked++;
+      mark(this, 3, replies[s.caller], bot);
       const n = bot ? 1 : 3;
       order(this, n);
       complete(this, 3);
@@ -537,6 +552,7 @@ export class Show {
 
     if (good) {
       s.good++;
+      mark(this, 0, price ? "Closed the deal" : tones[i], bot);
       credit(this, 0, 2);
       if (s.vip && !s.vip.won) s.vip.pitch = true;
     }
@@ -565,6 +581,7 @@ export class Show {
       s.used = true;
       s.flash = 1.5;
       s.wows++;
+      if (s.cards?.[0].first) mark(this, 0, "Demo on air", bot);
       credit(this, 0, 2);
       const hit = this.perfectTiming;
       s.perfectDemo = hit;
@@ -619,13 +636,17 @@ export class Show {
         if (s.crateEvent?.phase === "correct") s.crateEvent = null;
         delivered(this, saved);
         s.loaded++;
+        if (!s.cards?.[5].first) mark(this, 5, "Delivered a crate", bot);
         s.manifest = -1;
         s.express = false;
         complete(this, 5);
         if (!bot) this.note(saved ? "HYPE • BACK ORDERS SHIPPED!" : "HYPE • STOCK " + s.supply, 2);
       } else {
         if (s.supply >= 180) {
-          if (!bot) this.note("WAREHOUSE FULL");
+          if (!bot && !s.cards?.[5].first && this.live) {
+            mark(this, 5, "Inspected the depot");
+            this.note("STOCK CHECKED");
+          } else if (!bot) this.note("WAREHOUSE FULL");
           return;
         }
         s.express = null;
@@ -635,12 +656,23 @@ export class Show {
       s.carrying = !s.carrying;
       a.wait = 0.5;
     }
+    if (!bot && (role === 1 || role === 2)) {
+      const t = this.destination(role);
+      if (t?.extra) {
+        if (dist(a, t) > 1.65) return this.note("FOLLOW THE GOLD RING");
+        mark(this, role, t.title);
+        a.wait = 0.5;
+        this.note("✓ " + t.title);
+        return;
+      }
+    }
     if (role === 1) {
       const t = this.prep;
       if (!t || dist(a, t) > 1.65) {
         if (!bot) this.note(t ? "MOVE TO THE MARKER" : "ALL SET!");
         return;
       }
+      mark(this, 1, t.repair ? "Fixed the demo" : ["Box collected", "Sample prepared", "Product delivered"][s.step], bot);
       a.wait = 0.6;
       if (t.repair) {
         s.fixUntil = 0;
@@ -671,6 +703,7 @@ export class Show {
       }
       s.mess.splice(s.mess.indexOf(t), 1);
       s.cleaned++;
+      mark(this, 2, names[t.kind] || "Spill cleared", bot);
       credit(this, 2, 2);
       solve(this, 2, t);
       if (t.kind === "CHAIR") s.rattle = 0;
@@ -714,6 +747,7 @@ export class Show {
     if (s.supplier === 1) s.crashAt -= 7;
     s.crashTwo = 61 + this.random() * 10;
     s.lastLine = null;
+    if (!this.cueCard) startCards(s);
     s.hostCue = null;
     startSegment(this);
     if (this.openingNight) {
@@ -879,6 +913,7 @@ export class Show {
     const body = (a) => this.shot.visible({ ...a, height: 2.7 });
     s.hostIn = body(s.crew[0]);
     s.productIn = this.shot.sees(0.9, 2.04, 0.55);
+    tickCards(this, dt);
     const interval = s.specialEnd > s.time && s.special === "break";
     if (interval && s.rig && this.shot.sees(10.3, 1.9, 1.5)) s.hype = clamp(s.hype + dt * 1.1);
     const staff = (s.rig ? [1, 2, 3, 5, 6, 7] : [1, 2, 5]).filter(

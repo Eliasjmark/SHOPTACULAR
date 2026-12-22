@@ -4,6 +4,11 @@
 
 Huvudadressen öppnar `play/`, som byggs från samma källa som den fristående versionen. Rumskoder och webblänkar använder den aktuella versionen. Det befintliga arkivet ligger kvar i `docs/`.
 
+**Rollkort**
+
+- Åtta roller får egna uppgifter i direktsändning. Två bockar ger högre ordertakt och ett nytt kort. Bonusen löper minst åtta sekunder och förlänger en aktiv bonus med fyra sekunder upp till 16 sekunder kvar.
+- Extra uppgifter på studiogolvet, kamerahållning och 24 situationer för ljud, telefon, medvärd och lager.
+
 **Startmenyn**
 
 - Tv:n rör sig sakta och visar programledaren med tre olika varor. Diskreta reflexer runt menyn. Minskad rörelse ger stillbild.

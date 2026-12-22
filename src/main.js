@@ -3,6 +3,7 @@ import { showGoal, viewerPercent } from "./goals.js";
 import { Rehearsal } from "./rehearsal.js";
 import { cueCard } from "./cue-card.js";
 import { roleTip } from "./crew-card.js";
+import { cardView, followUp } from "./crew-jobs.js";
 import { dailyPlan, dailyBoard, DailyShow, DailyScores } from "./daily.js";
 import { Telethon, TelethonBest } from "./telethon.js";
 import { telethonIntro, telethonMeter, telethonPause, telethonResult } from "./telethon-board.js";
@@ -1430,6 +1431,7 @@ function hud() {
   }
   html(
     "tasks",
+    (on && s.cards?.[r] ? cardView(game, r, roles[r], cuts, names) :
     "<b>CREW TASKS</b>" +
       (s.mess.length
         ? s.mess
@@ -1451,7 +1453,7 @@ function hud() {
       "OOPS " +
       s.boxes +
       " · Crowd " +
-      Math.round(s.audience) +
+      Math.round(s.audience)) +
       (!run && !match && goal.won ? "<br>★ " + (game.goals[goal.stars] ? "Next star at " + dollars(game.goals[goal.stars]) : "All stars earned!") : ""),
   );
   let label = r < 0 ? "ALL BOTS" : "YOU · " + roles[r],
@@ -1474,7 +1476,7 @@ function hud() {
         : '<div class="response">Demo' + gain(s.demoHype) + ' · Aim for NOW next time</div>';
     }
   } else if (r === 1 || r === 2 || r === 5) {
-    const t = r === 1 ? game.prep : r === 5 ? game.freight : game.target;
+    const t = game.destination(r);
     body = t
       ? "<p>Follow the gold ring · " +
         dist(t, s.crew[r]).toFixed(1) +
@@ -1488,7 +1490,7 @@ function hud() {
       label += " · " + step + "/3";
       const depot = s.carrying ? "storage" : s.studio === 0 ? "the garage" : "the truck";
       body = near
-        ? button("use", t.title, k, "yes")
+        ? button("use", on && s.supply >= 180 && !s.carrying ? "Inspect the depot" : t.title, k, "yes")
         : "<p>" + (pad ? "Stick" : "WASD") + " · Follow the gold ring</p>" +
           button("walkFreight", "Walk to " + depot + " · " + dist(t, s.crew[5]).toFixed(1) + " m");
       if (step === 3 && s.express != null)
@@ -1578,6 +1580,18 @@ function hud() {
               " Reach " + dollars(goal.target) + " across all " + s.ids.length + " segments."
             : "Next up · " + p.name) +
       "</p>";
+  const request = followUp(game, r);
+  if (request) {
+    const retry = s.cards[r].retry > s.time;
+    const buttons = request.choices.map((v, i) =>
+      button("say" + i, v, pad ? ["X", "Y", "B"][i] : i + 1)).join("");
+    const extra = "<p>" + (retry ? "Try again · " : "") + request.prompt + "</p>" + buttons;
+    if (r === 5 || (r === 6 && (s.muteUntil > s.time || s.outage))) {
+      // Behåll E-handlingen även under en extrafråga.
+      body = extra + (r === 5 ? (dist(game.freight, s.crew[5]) > 1.65 ? button("walkFreight", "Walk to pickup") : button("use", s.supply >= 180 ? "Inspect the depot" : game.freight.title, k))
+        : button("use", "Restore sound", k, "yes"));
+    } else body = extra;
+  }
   if (pre)
     body += !s.ready
       ? "<p>Preparing " + p.name + "…</p>"
@@ -1727,7 +1741,7 @@ function hud() {
     )
     .join("");
 
-  const dest = r === 1 ? game.prep : r === 2 ? game.target : r === 5 ? game.freight : null;
+  const dest = game.destination(r);
   if (dest && dist(dest, s.crew[r]) > 1.65) tags += tag(dest, 1.3, "▼ " + (dest.kind || "HERE"), "target");
   if (s.visitor && !s.visitor.leaving) tags += tag(s.visitor, 3.8, "!　CUSTOMER", "complaint");
   if (s.crateEvent?.phase === "choice" || (s.crateEvent?.phase === "reroute" && !s.crateEvent.picked))

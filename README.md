@@ -4,6 +4,13 @@
 
 ## Nytt i v0.8.0
 
+**Rollkort** finns till vänster under direktsändning. Byt med **Tab** eller klicka på en roll. Gör båda uppgifterna för att öka ordertakten. Efter 2,4 sekunder får rollen ett nytt kort. Framstegen stannar hos rollen vid byten inom samma segment.
+
+- **Props och Cleanup** följer guldringen med WASD och arbetar med E. När produkterna är klara och golvet rent finns bland annat skyltning, påfyllning av städmaterial och avtorkning. Reparationer och spill går först.
+- **Phones, Sound och Co-Host** får följdfrågor med 1–3 efter samtal och lyckade signaler. Hantera exempelvis dubbelbeställningar, rundgång och en sömnig publik.
+- **Camera** väljer efterfrågad bild med 1–3 och står still i två sekunder. **Loader** löser packproblem efter leverans och kan kontrollera ett fullt lager vid hämtningen.
+- **Host** får en bock för ett bra tonval och nästa för ett till eller en demonstration. First Show har kvar sina egna steg.
+
 Startmenyn visar en liten sändning från garaget. Logotyp och menyval står stilla. Använd pilarna och Enter, mus eller handkontroll.
 
 Tryck **V** i en sändning för att se tv-bilden i helskärm. Se hur programledarens gester förändras med tonen och håll utkik efter sockelns mässingslist, mixerns bubblor, brödrostens spak och robotens lysande ögon. **V** igen tar dig tillbaka till studion.
