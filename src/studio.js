@@ -1643,16 +1643,7 @@ export function studio() {
       const a = s.crew[s.role];
       ring.position.set(a.x, ground(a.x, a.z) + 0.037, a.z);
     }
-    const dest =
-      s.role === 1
-        ? game.prep
-        : s.role === 2
-          ? game.target
-          : s.role === 5
-            ? game.freight
-            : s.role === 7 && v && !v.leaving
-              ? v
-              : null;
+    const dest = s.role === 7 && v && !v.leaving ? v : game.destination(s.role);
     targetRing.visible = !!dest;
     if (dest) {
       targetRing.position.set(dest.x, ground(dest.x, dest.z) + 0.045, dest.z);

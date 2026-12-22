@@ -6,6 +6,8 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 
 ## Klart
 
+- **codex/crew-jobs** – Åtta rollkort med två bockar, automatisk förnyelse, orderbonus och 24 följdfrågor. Test för alla roller, prioriterade larm, bonus och placering i Chromium. Startmenyn publicerad via #29.
+
 - **codex/live-title** – Tyst sändning i tv:n, försiktiga reflexer och fasta kontroller. Test av bildbyte, stillastående meny och minskad rörelse.
 
 - **codex/host-microphone** – 240 syntetiska röstklipp för de åtta tonerna på alla 30 produkter, mixade med kort rumsklang. Repliken prioriteras vid kommentarer och haverier. Musik och effekter dämpas under tal. Munrörelsen använder ljudnivån. Alla 240 klipp är kontrollerade i Chromium. Samma fil för mixern har kunnat återskapas med `host_takes.py`. De gamla klippen ligger kvar.
@@ -60,7 +62,7 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 
 ## Pågår
 
-- Fler arbetsuppgifter för varje roll och egen prissättning för Host.
+- Egen prissättning för Host och kontroll av vad kunden faktiskt betalar.
 
 - Kontroll av Host efter #25. I en ny Chromium-session på GitHub Pages utan testläge gick det att göra ett omtag i First Show, slutföra övningen och välja bland åtta tonlägen i Career. Be serious gav +8 hype när tittarna bad om fakta. Kontrollerade även att inbjudan till ett vänrum öppnar rätt kod.
 
@@ -107,4 +109,5 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 | [26](https://github.com/Eliasjmark/SHOPTACULAR/pull/26) | Studio och mimik | Tryck V, jämför Get mad med Tell a story och se vad som händer under en lyckad demo |
 | [27](https://github.com/Eliasjmark/SHOPTACULAR/pull/27) | Stilla startmeny | Låt musiken spela, växla mellan knappar och öppna First Show |
 | [28](https://github.com/Eliasjmark/SHOPTACULAR/pull/28) | Host i studion | Prova Tell a story och Bluff. Kontrollera rösten när en kund avbryter och testa Settings → Voices |
-| `codex/live-title` | Tv i menyn | Jämför med minskad rörelse |
+| [29](https://github.com/Eliasjmark/SHOPTACULAR/pull/29) | Tv i menyn | Jämför med minskad rörelse |
+| `codex/crew-jobs` | Rollkort | Växla mellan Sound och Cleanup, se båda bockarna och vänta på nästa kort |

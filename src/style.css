@@ -428,7 +428,13 @@ h3 {
 .response.miss {
   color: #ffac92;
 }
-#ui.debut #tasks,
+#tasks:has(.checked), #tasks:has(small) {
+  width: 438px;
+  line-height: 1.28;
+}
+#tasks .checked { color: #97e6c6; }
+#tasks small { color: #ffda84; font-size: 19px; }
+#ui.debut #tasks:not(:has(small)),
 #ui.debut #opportunity {
   display: none;
 }

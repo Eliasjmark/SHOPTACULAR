@@ -28,7 +28,7 @@ export function talk(s, key, customer = false) {
   else s.lastLine = v;
 }
 export function perk(s, role, seconds) {
-  s.boosts[role] = s.time + seconds;
+  s.boosts[role] = Math.max(s.boosts[role], s.time + seconds);
 }
 function ship(s, entry, rescue) {
   const bonus = rescue ? 0 : ++s.streak % 10 === 0 ? Math.round(entry.price) : 0;
