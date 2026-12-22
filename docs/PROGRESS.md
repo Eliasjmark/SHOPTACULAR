@@ -6,6 +6,8 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 
 ## Klart
 
+- **krockar** – Spelarna går inte längre genom andra figurer (`src/crowd.js`). Bottarna krockar inte med varandra, eftersom de då stod längre i bild och sista karriärbanan blev för svår. `test-crowd.js` springer mot varje kamrat från sexton håll, provar två medspelare mot varandra, den en meter breda gången vid lastplatsen, vägen ut under razzian och åtta hela sändningar utan att någon fastnar.
+
 - **nya-utseendet** – Studioljus, skuggor, skärpedjup, glöd och följande kamera i hela spelet (`src/cinema.js`). CLASSIC finns kvar i inställningarna. `test-look.js` kontrollerar åtta roller i bild, golvklick, sparat val och att bildvalet inte ändrar speltillståndet.
 
 - **codex/title-music** – Ny original-MP3 för startskärmen. Testar spårbyte mellan startsida, hjälpmeny och studio. Övrig musik är oförändrad.
