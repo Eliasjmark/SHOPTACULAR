@@ -2174,6 +2174,32 @@ h3 {
 #title .one { right: 180px; top: 95px; }
 #title .two { right: 135px; top: 185px; scale: .46; background: #ffedba; }
 #title .three { right: 760px; top: 168px; scale: .55; background: #fff0b8; }
+#title .dust i {
+  position: absolute;
+  width: 23px;
+  height: 34px;
+  background: #d58421;
+  clip-path: polygon(50% 0,60% 41%,100% 50%,60% 59%,50% 100%,40% 59%,0 50%,40% 41%);
+  opacity: 0;
+}
+.dust i:nth-child(1) { left: 36px; top: 105px; animation-delay: -2s; }
+.dust i:nth-child(2) { left: 788px; top: 65px; animation-delay: -6s; }
+.dust i:nth-child(3) { left: 799px; top: 567px; animation-delay: -4s; }
+.dust i:nth-child(4) { left: 47px; top: 827px; animation-delay: -7s; }
+.dust i:nth-child(5) { right: 63px; top: 650px; animation-delay: -1s; }
+.dust i:nth-child(6) { right: 363px; top: 919px; animation-delay: -5s; }
+.dust i:nth-child(7) { right: 517px; top: 124px; animation-delay: -3s; }
+.dust i:nth-child(8) { left: 877px; top: 891px; }
+#title .dust i:nth-child(n+5) { background: #fff6c2; }
+@media (prefers-reduced-motion: no-preference) {
+  #title .receiver { animation: studioSway 10s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+  #title .dust i { animation-name: glisten; animation-duration: 8s; animation-iteration-count: infinite; }
+  #title .starburst { animation: sparkle 5s ease-in-out infinite alternate; }
+  #title .two { animation-delay: -3s; }
+}
+@keyframes studioSway { from { transform: rotate(-.42deg); } to { transform: rotate(.42deg); } }
+@keyframes glisten { 0%, 38%, 100% { opacity: 0; transform: scale(.35); } 19% { opacity: .73; transform: scale(1); } }
+@keyframes sparkle { from { opacity: .62; } to { opacity: 1; } }
 #title .receiver {
   position: absolute;
   width: 994px;

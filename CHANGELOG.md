@@ -6,6 +6,8 @@ Huvudadressen öppnar `play/`, som byggs från samma källa som den fristående 
 
 **Startmenyn**
 
+- Tv:n rör sig sakta och visar programledaren med tre olika varor. Diskreta reflexer runt menyn. Minskad rörelse ger stillbild.
+
 - Fast logotyp, stillbild från Mom’s Garage och tydlig markering av det valda programmet. Knapparna ligger kvar när man för pekaren över dem. Laddningsbilden ryms även i små fönster före spelstart.
 
 **Studion**

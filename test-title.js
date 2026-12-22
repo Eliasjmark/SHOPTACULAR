@@ -9,6 +9,7 @@ const browser = await chromium.launch({executablePath: process.env.CHROMIUM,
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 810 } });
   const errors = [];
+  await page.emulateMedia({reducedMotion: "no-preference"});
   page.on("pageerror", e => errors.push(e.message));
   await page.goto(pathToFileURL("dist/index.html").href + "?test=1");
   await page.waitForFunction(() => window.pilot);
@@ -31,16 +32,22 @@ try {
   assert.equal(before.selected, "rehearse");
   assert.equal(before.count, 11);
   assert.ok(before.inside && before.preview.length > 20000);
-  assert.equal(before.moving, 0);
+  assert.ok(before.moving > 0);
+  const nav = await page.locator("#nav").boundingBox();
   await page.mouse.move(900, 410);
   await page.evaluate(() => pilot.advance(14));
-  assert.ok((await check()).preview === before.preview);
+  assert.ok((await check()).preview !== before.preview);
+  assert.deepEqual(await page.locator("#nav").boundingBox(), nav);
+  await shot("live");
   for (const [k, item] of [["ArrowDown", "guide"], ["ArrowDown", "mp-door"], ["ArrowDown", "start"],
     ["ArrowRight", "versus"], ["ArrowDown", "telethon"], ["ArrowLeft", "daily"]]) {
     await page.keyboard.press(k);
     assert.equal((await check()).selected, item);
   }
   await page.emulateMedia({reducedMotion: "reduce"});
+  const frozen = (await check()).preview;
+  await page.evaluate(() => pilot.advance(14));
+  assert.ok((await check()).preview === frozen);
   for (const [width, height] of [[720, 405], [390, 844], [1280, 800]]) {
     await page.setViewportSize({width, height});
     await page.waitForFunction(() => Math.abs(document.querySelector("#wrap").getBoundingClientRect().width -
