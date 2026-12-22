@@ -1,4 +1,5 @@
 import * as T from "../lib/three.module.js";
+import { cops as patrol } from "./crowd.js";
 import { ground } from "./shot.js";
 import { garageSign } from "./scenic.js";
 // Kulisserna använder samma mått som kamerans siktprov och arbetsstationerna.
@@ -195,11 +196,9 @@ export function sets(scene, M, mat, person, PAL, signTex) {
     siren.visible = cinema || raid.visible;
     if (!s.raid) for (const l of glow) l.intensity = 0;
     if (s.raid) {
-      const elapsed = t - s.raid.at;
+      const places = patrol(s);
       cops.forEach((p, i) => {
-        const f = Math.max(0, Math.min(1, (elapsed - 0.195 * i) / 2.31, (s.raid.end - t) / 1.77));
-        const x = (i % 2 ? 1 : -1) * (7.95 - (i < 2 ? 7.04 : 5.52) * f),
-          z = i < 2 ? 2.85 : 2.08;
+        const { x, z, f } = places[i];
         p.position.set(x, ground(x, z) + Math.abs(Math.sin(t * 14 + i)) * (f < 1 ? 0.135 : 0.039), z);
         p.rotation.y = (i % 2 ? -1 : 1) * (f < 1 ? 1.46 : 0.17);
         const u = p.userData,

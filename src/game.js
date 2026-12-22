@@ -31,6 +31,7 @@ import data from "./show.json" with { type: "json" };
 import { createShot } from "./shot.js";
 import { boxes, drive, film, shove, tussle, leap } from "./motion.js";
 import { dist, approach } from "./path.js";
+import { bodies, separate } from "./crowd.js";
 import { quickGoals } from "./goals.js";
 import { tones, ratings, setMood, startPitch, pitchKey } from "./pitch.js";
 export const { products, roles, levels } = data;
@@ -819,8 +820,12 @@ export class Show {
     for (const m of s.mess.slice(first)) m.batch = s.incident;
   }
   runCrew(dt, input) {
-    const s = this.s;
+    const s = this.s,
+      all = bodies(this),
+      players = s.crew.filter((_, i) => this.human(i));
     s.crew.forEach((a, i) => {
+      const go = (t, speed, range) =>
+        approach(a, t, dt, speed, range, this.human(i) ? all.filter((b) => b !== a) : players);
       if (!this.staffed(i) || [3, 6].includes(i)) return;
       if (a.heldBy != null || a.stagger > 0) {
         a.walk = false;
@@ -847,7 +852,7 @@ export class Show {
         const v = (controls.run ? 7.9 : 4.7) * (slip ? 0.7 : 1) * (a.grip == null ? 1 : 0.74);
         if (!controls.x && !controls.z && controls.to) {
           a.dx = a.dz = 0;
-          approach(a, controls.to, dt, v, 0.23);
+          go(controls.to, v, 0.23);
         } else {
           drive(a, controls, dt, v);
           if (controls.x || controls.z) a.path = [];
@@ -855,9 +860,9 @@ export class Show {
         }
       } else if (i === 4 || i === 7) {
         const position = i === 4 ? pos(-3.4, 6) : pos(7.2, 1.7);
-        if (approach(a, position, dt, 3.8, 0.34)) a.rot = i === 4 ? Math.PI - 0.5 : 1.57;
+        if (go(position, 3.8, 0.34)) a.rot = i === 4 ? Math.PI - 0.5 : 1.57;
       } else if (i === 0) {
-        if (approach(a, home, dt, 3.8, 0.33)) {
+        if (go(home, 3.8, 0.33)) {
           a.rot = 0.26;
           if (this.live && s.stage % 11 > 3.1) this.pitch(s.botAnswer, true);
           if (this.wow && s.stage % 11 > 6 && s.beat !== 4) this.action(0, true);
@@ -865,9 +870,9 @@ export class Show {
       } else if (i === 1) {
         const t = this.prep;
         if (t && (t.repair || !s.ready || s.stage > 67 || s.phase === "break")) {
-          if (approach(a, t, dt, (s.career ? 2.95 : 2.5) + 0.55 * (s.ranks[1] - 1), 1.1))
+          if (go(t, (s.career ? 2.95 : 2.5) + 0.55 * (s.ranks[1] - 1), 1.1))
             this.action(1, true);
-        } else if (approach(a, pos(-5.5, -2.5), dt, 3)) a.rot = 0.5;
+        } else if (go(pos(-5.5, -2.5), 3)) a.rot = 0.5;
       } else if (i === 5) {
         if (
           s.supply < 42 ||
@@ -877,13 +882,13 @@ export class Show {
           s.crateEvent?.phase === "correct"
         ) {
           const rank = s.ranks[5] || 1;
-          if (approach(a, this.freight, dt, 3.8 + 0.65 * (rank - 1), 1.2)) this.action(5, true);
-        } else approach(a, pos(7.6, -5.7), dt, 3);
+          if (go(this.freight, 3.8 + 0.65 * (rank - 1), 1.2)) this.action(5, true);
+        } else go(pos(7.6, -5.7), 3);
       } else {
         const t = this.target;
         if (t && t.age > (s.career ? 2.28 : 2.7) - 0.35 * (s.ranks[2] - 1)) {
-          if (approach(a, t, dt, 2.6, 1.15)) this.action(2, true);
-        } else if (approach(a, wing, dt, 3)) a.rot = -1.25;
+          if (go(t, 2.6, 1.15)) this.action(2, true);
+        } else if (go(wing, 3)) a.rot = -1.25;
       }
     });
   }
@@ -1142,6 +1147,7 @@ export class Show {
     }
     this.runCrew(dt, input);
     tussle(this, input, dt);
+    separate(this);
     film(this, input, dt);
     this.score(dt);
   }
