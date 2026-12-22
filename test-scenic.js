@@ -63,10 +63,18 @@ try {
       s.pitchPoints = points;
       pilot.advance(0);
       ctx.drawImage(pilot.stage.canvas, 0, 0, c.width, c.height);
-      return new Uint32Array(ctx.getImageData(0, 0, c.width, c.height).data.buffer);
+      return ctx.getImageData(0, 0, c.width, c.height).data;
     };
-    const before = read(2), after = read(8);
-    return before.filter((v, i) => v !== after[i]).length;
+    // Glöden sprider en knappt synlig ton runt reflexen. Räkna synliga skillnader.
+    const before = read(2), after = read(8), again = read(2);
+    let count = 0, left = 0;
+    for (let i = 0; i < before.length; i += 4) {
+      const gap = (b) => Math.max(...[0, 1, 2].map((k) => Math.abs(before[i + k] - b[i + k])));
+      count += gap(after) > 10;
+      left += gap(again) > 10;
+    }
+    if (left) throw new Error("Reflexen ligger kvar: " + left);
+    return count;
   });
   assert.ok(changed > 10 && changed < 1200, "Reflexernas yta " + changed);
   await shot("glints");

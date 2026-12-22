@@ -328,7 +328,7 @@ Alla versioner går att starta direkt i webbläsaren. För att spela offline pac
 | Växla till tv-bilden | V eller klick på bilden | View |
 | Pausa i solo, öppna rolltavlan online, gå tillbaka | Esc | Menu, B i menyer |
 
-Vid låg bildfrekvens väljer du **SETTINGS → QUALITY → LOW**.
+Vid låg bildfrekvens väljer du **SETTINGS → QUALITY → LOW**. Räcker det inte väljer du **PICTURE → CLASSIC**.
 
 ## Hjälp till att provspela
 

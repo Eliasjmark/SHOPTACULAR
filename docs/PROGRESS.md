@@ -6,6 +6,8 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 
 ## Klart
 
+- **nya-utseendet** – Studioljus, skuggor, skärpedjup, glöd och följande kamera i hela spelet (`src/cinema.js`). CLASSIC finns kvar i inställningarna. `test-look.js` kontrollerar åtta roller i bild, golvklick, sparat val och att bildvalet inte ändrar speltillståndet.
+
 - **codex/title-music** – Ny original-MP3 för startskärmen. Testar spårbyte mellan startsida, hjälpmeny och studio. Övrig musik är oförändrad.
 
 - **codex/studio-arcade** – Åtta frivilliga minispel under direktsändning med två knappar, egen grafik, ljudsignaler och rollbonusar. Vänrum använder TV9. 32 testomgångar per roll och webbläsartester för grafiken, handkontroll, mus och tangentbord. Även provspelat hela vägen till vinst i alla åtta minispel i det lokala Quick Show-bygget med Playwright utan spelets testläge. Prisändringen publicerad via #31.
@@ -67,6 +69,8 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 - **codex/show-goals** – TV Guide, paus, studio och tv-vy visar försäljningsmål. Mätaren visar första stjärnan genom hela sändningen. MegaMart kräver dessutom minst 50 % av tittarna vid slutet. Resultatet visar seger eller förlust, varför och vad spelaren kan göra härnäst. Testfall täcker alla 24 mål, avrundning, uteblivna stjärnor och helskärm.
 
 ## Pågår
+
+- Prestanda i nya bilden. Testad i Chromium med programvarurendering, inte på riktiga grafikkort. Kontrollera flyt på en vanlig bärbar dator och om den automatiska sänkningen (under cirka 20 bilder per sekund i tre sekunder) slår till för sent.
 
 - Balans i minispelen. Kontrollera framför allt om spelare hinner svara på inkommande samtal under Party Line och om träfffönstret på ±0,36 sekunder i Groove Box känns bra på olika nätverk.
 
