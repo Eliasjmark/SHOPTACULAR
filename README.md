@@ -4,6 +4,21 @@
 
 ## Nytt i v0.8.0
 
+**Åtta minispel i studion.** Starta Quick Show, gå live och välj en roll. Spela direkt i den lilla tv:n nedtill med **G / H**, klick eller **RT + ← / →**. Sändningen fortsätter under tiden. Minispelen är frivilliga. Efter en vinst får du två poäng i lagets individuella poängtabell och en ny omgång efter tio sekunder. First Show har kvar regissörens övning. I premiären dyker programledarens minispel upp efter den första repliken eller när nästa börjar.
+
+| Roll | Minispel | Så spelar du | Belöning |
+| --- | --- | --- | --- |
+| Host | Hype or Bust | G ökar potten, H säkrar den. Första försöket är riskfritt. Fem lyckade försök ger automatisk vinst. | Upp till 5 hype |
+| Props | Prop Shop | Vrid med G och spegelvänd med H för att passa i konturen. | Högre ordertakt |
+| Cleanup | Suds Alert | Töm vänster och höger balja innan någon svämmar över. Pilen visar var nästa skum landar. | 3 hype |
+| Phones | Party Line | Tryck på valfri linje, lyssna och se lamporna blinka. Upprepa sedan sekvensen. | Två nya beställningar |
+| Camera | Focus Pull | Flytta fokus närmare eller längre bort och nå 100 % två gånger. | 3 hype |
+| Loader | Load & Roll | Placera de fem lådorna så att vågen blir jämn. Vid obalans får du samma last igen. | Upp till åtta varor eller 2 hype vid fullt lager |
+| Sound | Groove Box | Starta med valfri knapp. Träffa tre av fem slag när Kick eller Clap passerar guldfältet. | Högre ordertakt |
+| Co-Host | Copy Cat | Härma figuren vid COPY, gör tvärtom vid OPPOSITE. Klara fem i rad. | Upp till 10 i publikmätaren |
+
+När rollen står tom stannar tidtagningen i pågående minispel. En annan spelare som tar rollen i samma produktsegment kan fortsätta där du slutade. Välj V för att återgå från tv-bild i helskärm till studion.
+
 **Rollkort** finns till vänster under direktsändning. Byt med **Tab** eller klicka på en roll. Gör båda uppgifterna för att öka ordertakten. Efter 2,4 sekunder får rollen ett nytt kort. Framstegen stannar hos rollen vid byten inom samma segment.
 
 - **Props och Cleanup** följer guldringen med WASD och arbetar med E. När produkterna är klara och golvet rent finns bland annat skyltning, påfyllning av städmaterial och avtorkning. Reparationer och spill går först.
@@ -43,7 +58,7 @@ I **Career → Grand Opening Night** sköter Doris lagret gratis om det är obem
 
 **Play with Friends** visar vad just din roll ska göra och vad hela laget ska klara innan sändningen börjar. Byter du roll får du motsvarande instruktion. Under sändning kan du läsa den igen med **Esc**. I solo pausar spelet då. I vänrum fortsätter klockan medan **Crew Board** är öppen.
 
-**Bjud in från ett testbygge.** Öppna samma bygge på alla datorer. När ni startar från en uppackad ZIP väljer värden **Copy Code**. De andra öppnar **Play with Friends**, fyller i de sex tecknen och väljer **Join Room**. På webben finns även **Copy Invite** som ger en länk. Rummen i v0.8.0 (TV8) är skilda från äldre versioners rum, även vid **Direct Pairing**.
+**Bjud in från ett testbygge.** Öppna samma bygge på alla datorer. När ni startar från en uppackad ZIP väljer värden **Copy Code**. De andra öppnar **Play with Friends**, fyller i de sex tecknen och väljer **Join Room**. På webben finns även **Copy Invite** som ger en länk. Rummen i v0.8.0 (TV9) är skilda från äldre versioners rum, även vid **Direct Pairing**.
 
 **Telethon med vänner** finns under **Play with Friends**. Rumsvärden växlar från **Quick Show** via **Career** till **Telethon**. Alla delar tiden och samma hypemätare. **Rotating Host** byter programledare vid varje ny produkt. Rumsvärden kan öppna **Crew Board** med **Esc**, välja **Sign Off** och bekräfta för att visa lagets resultat utan att stänga rummet. Solorekordet är separat.
 
@@ -294,6 +309,7 @@ Alla versioner går att starta direkt i webbläsaren. För att spela offline pac
 | Välj tonläge | 1–8 eller klick | X, Y, B, ↑ eller samma knappar med RT |
 | Sätt pris | 1–5 eller klick | X, Y, B, ↑, RT + X |
 | Stationsknapp | 1, 2, 3 eller klick | X, Y, B |
+| Minispel under sändning | G / H eller klick | Håll RT och tryck ← / → |
 | Visa produkt, hämta, förbered, leverera eller städa | E eller klick på åtgärden | A |
 | Välj tema som Host före Quick Show | 1–8 eller klick | Använd tangentbord eller mus |
 | Packa om, sälja specialvara, lugna kund eller filma olycka | T eller klick | Använd tangentbord eller mus |

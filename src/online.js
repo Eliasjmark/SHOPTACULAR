@@ -1,5 +1,5 @@
 import { Peer } from "peerjs";
-import { Room } from "./room.js";
+import { Room, guestAction } from "./room.js";
 import { Show } from "./game.js";
 import { channel, inviteLink } from "./invite.js";
 import { validLook } from "./wardrobe.js";
@@ -228,9 +228,7 @@ export class Online {
       if (
         typeof m.action === "string" &&
         m.round === this.board.round &&
-        /^(ready|team|role[0-7]|use|drop|sale|boost|break|shove|strike|leap|extra|sendback|say[0-7])$/.test(
-          m.action,
-        )
+        (guestAction.test(m.action) || /^(ready|team|role[0-7])$/.test(m.action))
       ) {
         this.room.command(id, m.action);
         this.publish();

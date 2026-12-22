@@ -6,6 +6,8 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 
 ## Klart
 
+- **codex/studio-arcade** – Åtta frivilliga minispel under direktsändning med två knappar, egen grafik, ljudsignaler och rollbonusar. Vänrum använder TV9. 32 testomgångar per roll och webbläsartester för grafiken, handkontroll, mus och tangentbord. Även provspelat hela vägen till vinst i alla åtta minispel i det lokala Quick Show-bygget med Playwright utan spelets testläge. Prisändringen publicerad via #31.
+
 - **codex/host-pricing** – Två prisbeslut per vara, fem nivåer, ordertakt utifrån förtroende och tre fria val i övningen. Testat 30 produkter, prisbyte med restorder, gäst som Host, övningsalternativen, mus och handkontroll. Vänrum använder TV8. Rollkorten finns på main via #30.
 
 - **codex/crew-jobs** – Åtta rollkort med två bockar, automatisk förnyelse, orderbonus och 24 följdfrågor. Test för alla roller, prioriterade larm, bonus och placering i Chromium. Startmenyn publicerad via #29.
@@ -64,6 +66,8 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 
 ## Pågår
 
+- Balans i minispelen. Kontrollera framför allt om spelare hinner svara på inkommande samtal under Party Line och om träfffönstret på ±0,36 sekunder i Groove Box känns bra på olika nätverk.
+
 - Jämförelse av prisstrategier i Quick Show. Första produkten med 180 enheter i startlager och frö 1–12. Från första prisvalet till reklam, inklusive bonusar, gav Saver i båda valen i snitt 6 820 dollar mot 1 614 för Top shelf när Host bara träffade två tonval och hoppade över demonstrationerna. Med bra tonval och demonstrationer gav Saver 8 666 mot 10 425 för Top shelf. Detta är simuleringar.
 
 - Balans efter prisändringen. Med fröna 1, 4, 9 och 12 gav passiv premiär 9 228–9 413 dollar och varannan lyckad replik 13 412–13 622 dollar. Nästa speltest bör jämföra högt pris med lågt förtroende och lågt pris med nästan tomt lager.
@@ -115,4 +119,5 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 | [28](https://github.com/Eliasjmark/SHOPTACULAR/pull/28) | Host i studion | Prova Tell a story och Bluff. Kontrollera rösten när en kund avbryter och testa Settings → Voices |
 | [29](https://github.com/Eliasjmark/SHOPTACULAR/pull/29) | Tv i menyn | Jämför med minskad rörelse |
 | [30](https://github.com/Eliasjmark/SHOPTACULAR/pull/30) | Rollkort | Växla mellan Sound och Cleanup, se båda bockarna och vänta på nästa kort |
-| `codex/host-pricing` | Pris | Jämför fem priser vid 55 s och 88 s. Kontrollera priset på tv och en restorder |
+| [31](https://github.com/Eliasjmark/SHOPTACULAR/pull/31) | Pris | Jämför fem priser vid 55 s och 88 s. Kontrollera priset på tv och en restorder |
+| `codex/studio-arcade` | Minispel | Välj Quick Show, gå live och spela med G/H. Byt roll mitt i en sekvens och gå tillbaka |

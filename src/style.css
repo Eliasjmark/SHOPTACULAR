@@ -2939,4 +2939,62 @@ h3 {
 #choices .airCopy p { margin: 0; font-size: 25px; font-weight: 700; }
 .airCopy small { color: #86411c; }
 #caption { width: max-content; max-width: 780px; white-space: normal; }
+
+/* Två bakelitknappar och ett eget bildrör mellan rollpanelen och tv:n. */
+#arcade:empty { display: none; }
+#arcade {
+  bottom: 88px;
+  left: 549px;
+  width: 795px;
+  height: 162px;
+  padding: 10px 15px;
+  display: grid;
+  grid-template-columns: 220px 316px 1fr;
+  gap: 14px;
+  align-items: center;
+  background: linear-gradient(160deg, #794932, #482a1d 56%, #683f25);
+  border: 4px solid #351f16;
+  border-radius: 17px;
+  box-shadow: inset 0 3px #ab7449, inset 0 -4px #392016, 4px 6px #24170f66;
+}
+.gameCopy small { color: #ffce68; letter-spacing: 2px; font-size: 17px; }
+.gameCopy b { display: block; font-size: 30px; font-style: italic; line-height: 1.1; color: #fff3cc; }
+.gameCopy p { margin: 5px 0 0; font-size: 19px; line-height: 1.12; font-weight: 500; }
+#tube {
+  background: radial-gradient(ellipse, #244745, #102524);
+  border: 5px solid #241813;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px #c19665, inset 0 0 18px #091a1a;
+}
+#tube svg { width: 100%; display: block; }
+.gameKeys { display: grid; gap: 12px; text-align: center; }
+.gameKeys button {
+  padding: 7px;
+  border-radius: 8px;
+  font-size: 23px;
+  white-space: nowrap;
+  letter-spacing: 0;
+  border: 2px solid #ffe4a8;
+  box-shadow: 0 5px #ac5824, 0 8px #2b1912;
+  background: #fbbc55;
+}
+.gameKeys button + button { background: #96dfc5; box-shadow: 0 5px #28635c, 0 8px #241912; }
+.gameKeys button:hover, .gameKeys button:focus-visible { transform: none; background: #fff4d8; }
+.gameKeys button:active { transform: translateY(3px); }
+.gameKeys kbd {
+  display: inline-block;
+  margin: 0 9px 0 0;
+  padding: 3px 7px;
+  background: #412919;
+  color: #fff3cc;
+  font-size: 19px;
+  min-width: 29px;
+  text-align: center;
+}
+#nextReel { font-size: 25px; letter-spacing: 1px; color: var(--y); }
+#ui:not(.tvonly):has(#arcade:not(:empty)) #caption { bottom: 264px; font-size: 25px; }
+#ui:not(.tvonly):has(#arcade:not(:empty)) #station { bottom: auto; top: 218px; }
+#ui:has(#arcade:not(:empty)) #foot { bottom: 6px; padding-block: 8px; }
+#ui:has(#arcade:not(:empty)) #sale { bottom: auto; top: 330px; }
 #ui.tvonly #caption { max-width: 1230px; }
