@@ -3,6 +3,7 @@ import { paintSet, appliances, stagePresence, highlights } from "./scenic.js";
 import { makeProducts } from "./props.js";
 import { dresser } from "./costume.js";
 import { fittingStage } from "./fitting-stage.js";
+import { cinema, SetMaterial } from "./cinema.js";
 import * as THREE from "../lib/three.module.js";
 export function studio() {
   const STYLE = "C";
@@ -62,6 +63,7 @@ export function studio() {
     return t;
   }
   const G = STYLE === "A" ? gradMap([110, 190, 255]) : gradMap([98, 148, 212, 255]);
+  let film = null;
   function mat(color, o = {}) {
     if (o.basic)
       return new THREE.MeshBasicMaterial({
@@ -80,9 +82,9 @@ export function studio() {
         opacity: o.opacity ?? 1,
         emissive: o.emis ?? 0x000000,
       });
-    return new THREE.MeshToonMaterial({
+    return new SetMaterial({
       color,
-      gradientMap: G,
+      gradientMap: film?.ramp ?? G,
       transparent: !!o.opacity,
       opacity: o.opacity ?? 1,
       emissive: o.emis ?? 0x000000,
@@ -100,16 +102,14 @@ export function studio() {
   }
 
   // ---------- Ljus ----------
-  {
-    scene.add(new THREE.AmbientLight(STYLE === "C" ? 0xffd9b0 : 0xb9c0ff, STYLE === "C" ? 1.0 : 1.1));
-    const sun = new THREE.DirectionalLight(STYLE === "C" ? 0xffe2b8 : 0xffffff, 2.0);
-    sun.position.set(-6, 16, 10);
-    sun.castShadow = true;
-    sun.shadow.mapSize.set(1024, 1024);
-    Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 12, bottom: -12, near: 1, far: 50 });
-    sun.shadow.bias = -0.0008;
-    scene.add(sun);
-  }
+  const ambient = new THREE.AmbientLight(STYLE === "C" ? 0xffd9b0 : 0xb9c0ff, STYLE === "C" ? 1.0 : 1.1);
+  const sun = new THREE.DirectionalLight(STYLE === "C" ? 0xffe2b8 : 0xffffff, 2.0);
+  sun.position.set(-6, 16, 10);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 12, bottom: -12, near: 1, far: 50 });
+  sun.shadow.bias = -0.0008;
+  scene.add(ambient, sun);
 
   // ---------- Studion ----------
   const floor = M(new THREE.BoxGeometry(31, 0.2, 21), mat(PAL.floor), 0, -0.1, -0.5, scene, {
@@ -153,7 +153,7 @@ export function studio() {
     t.anisotropy = 8;
     return t;
   }
-  M(
+  const logo = M(
     new THREE.PlaneGeometry(5.6, 1.64),
     new THREE.MeshBasicMaterial({ map: logoTex(), transparent: true }),
     -1.6,
@@ -183,7 +183,7 @@ export function studio() {
   onair.position.set(4.4, 3.4, -1.15);
   scene.add(onair);
   M(new THREE.BoxGeometry(1.5, 0.6, 0.2), mat(PAL.dark), 0, 0, 0, onair);
-  M(
+  const onairFace = M(
     new THREE.PlaneGeometry(1.36, 0.48),
     new THREE.MeshBasicMaterial({
       map: signTex("ON AIR", "#" + new THREE.Color(PAL.onair).getHexString(), "#ffffff"),
@@ -198,7 +198,7 @@ export function studio() {
   M(new THREE.BoxGeometry(3.2, 1.0, 1.1), mat(PAL.counter), 0.6, 0.9, 0.5);
   M(new THREE.BoxGeometry(3.25, 0.16, 1.15), mat(PAL.counterStripe), 0.6, 0.75, 0.5, scene, { noLine: true });
   M(new THREE.BoxGeometry(3.4, 0.08, 1.25), mat(PAL.counterStripe), 0.6, 1.44, 0.5);
-  paintSet(scene, M, mat, floor, stageFloor);
+  const counterFront = paintSet(scene, M, mat, floor, stageFloor);
 
   // ---------- Figurer ----------
   function haircut(head, hs, hairM) {
@@ -985,7 +985,7 @@ export function studio() {
   applause.rotation.y = -Math.PI / 2;
   scene.add(applause);
   M(new THREE.BoxGeometry(3.0, 0.8, 0.2), mat(PAL.dark), 0, 0, 0, applause);
-  M(
+  const applauseFace = M(
     new THREE.PlaneGeometry(2.8, 0.65),
     new THREE.MeshBasicMaterial({ map: signTex("APPLAUSE", "#d9341c", "#ffe9c7") }),
     0,
@@ -1016,8 +1016,13 @@ export function studio() {
   ).rotation.x = -0.5;
   // ---------- Kameror och rendering ----------
   const camera = new THREE.PerspectiveCamera(36, W / H, 0.1, 100);
-  camera.position.set(-1.5, 30.5, 19.5);
-  camera.lookAt(0.0, 0, -1.6);
+  function classicView() {
+    camera.fov = 36;
+    camera.position.set(-1.5, 30.5, 19.5);
+    camera.lookAt(0.0, 0, -1.6);
+    camera.updateProjectionMatrix();
+  }
+  classicView();
   // Produkter, kläder och rörliga föremål
   const toaster = new THREE.Group();
   scene.add(toaster);
@@ -1096,7 +1101,9 @@ export function studio() {
       const actor = person({ skin: PAL.skin[0], shirt: PAL.shirts[0], hair: PAL.hair[3], mouth: "grin", brow: 1 });
       preview = fittingStage(renderer, actor, dresser(actor, M, mat, haircut));
     }
+    film.neutral(true);
     preview(canvas, look, turn, time, portrait);
+    film.neutral(false);
   }
   const crate = parcel.clone();
   oops.add(crate);
@@ -1438,14 +1445,25 @@ export function studio() {
     return [(v.x + 1) * 960, (1 - v.y) * 540];
   }
   const drawSet = sets(scene, M, mat, person, PAL, signTex);
+  film = cinema(renderer, scene, M, mat, {
+    ambient, sun, beam, floor, stage: stageFloor, counter: counterFront, classicRamp: G,
+    backdrops: [logo, ...scenery.children.filter((o) => o.material === panelMat)],
+    signs: [onairFace, applauseFace],
+  });
+  film.register();
   function draw(game, opts, looks, speechLevel) {
     const { s, shot } = game,
       t = s.time;
+    film.set(!!opts.cinema);
+    film.dust(t);
     const scale = opts.quality === 0 ? 0.55 : opts.quality === 1 ? 0.8 : 1;
     if (renderer.domElement.width !== W * scale) renderer.setSize(W * scale, H * scale, false);
-    renderer.shadowMap.enabled = opts.quality > 0;
+    // I dagens spel saknar golv, scen och programledare skuggor, eftersom
+    // startmenyn först ritar dem i låg kvalitet och materialen inte byggs om.
+    // CLASSIC i provet visar samma bild. Det nya läget har alltid skuggor.
+    renderer.shadowMap.enabled = film.on || (opts.quality > 0 && !TRIAL);
     renderer.shadowMap.autoUpdate = false;
-    renderer.shadowMap.needsUpdate = opts.quality > 0;
+    renderer.shadowMap.needsUpdate = renderer.shadowMap.enabled;
     if (s.rig || lastShot !== s.cut) {
       lastShot = s.rig ? -1 : s.cut;
       dots.count = 0;
@@ -1774,28 +1792,39 @@ export function studio() {
       }
     }
     for (const p of batches) p.instanceMatrix.needsUpdate = true;
+    let distance = 36;
+    if (film.on) distance = film.follow(camera, game);
+    else if (camera.fov !== 36) classicView();
     camera.updateMatrixWorld();
     renderer.setScissorTest(false);
     renderer.setViewport(0, 0, W * scale, H * scale);
     scenery.visible = false;
     aimArrow.visible = !!s.rig;
-    if (!opts.full) renderer.render(scene, camera);
+    const quality = opts.quality;
+    if (!opts.full && film.on)
+      film.render("room", camera, [0, 0, Math.round(W * scale), Math.round(H * scale)],
+        { focus: distance, blur: 0.85, radius: 2, haze: 0.75, time: t, quality });
+    else if (!opts.full) renderer.render(scene, camera);
     dots.visible = ring.visible = targetRing.visible = false;
     const box = opts.full ? [0, 0, W, H] : [1390, 34, 496, 279];
     const rect = box.map((v) => Math.round(v * scale));
     renderer.setScissorTest(true);
     renderer.setScissor(...rect);
     renderer.setViewport(...rect);
-    const ambient = scene.children.find((c) => c.isAmbientLight);
-    const power = ambient?.intensity;
-    if (ambient && s.outage > 0) ambient.intensity = 0.03;
+    const power = ambient.intensity;
+    if (s.outage > 0) ambient.intensity = 0.03;
     scenery.visible = true;
     aimArrow.visible = false;
     const showOp = op.visible;
     if (s.rig) op.visible = false;
-    renderer.render(scene, shot.cam);
+    if (film.on) {
+      const cam = film.broadcast(shot.cam, t, !!s.rig);
+      const focus = s.crew[0] ? Math.hypot(s.crew[0].x - cam.position.x, s.crew[0].z - cam.position.z) : 7;
+      film.render("tv", cam, rect,
+        { focus: s.rig ? Math.max(3, focus) : focus, blur: 0.8, radius: 1.5, haze: 0, time: t, quality, dark: s.outage > 0 });
+    } else renderer.render(scene, shot.cam);
     op.visible = showOp;
-    if (ambient) ambient.intensity = power;
+    ambient.intensity = power;
     renderer.setScissorTest(false);
   }
   return { draw, fitting, project, floorPoint, canvas: renderer.domElement };

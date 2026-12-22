@@ -60,7 +60,7 @@ const html = (id, str) => {
 const dollars = (n) => "$" + Math.round(n).toLocaleString("en-US");
 const time = (n) =>
   [Math.floor(Math.ceil(n) / 60), Math.ceil(n) % 60].map((i) => ("0" + i).slice(-2)).join(":");
-const opts = { quality: 1, retro: true, field: true, sound: true, voices: true, full: false };
+const opts = { quality: 1, retro: true, field: true, sound: true, voices: true, full: false, cinema: TRIAL };
 const speeds = [100, 75, 50];
 const speedKey = "channel34.soloSpeed.v1";
 let speed = 100;
@@ -945,6 +945,16 @@ function act(a) {
     menu(screen, items.findIndex((item) => item[1] === a));
     return;
   }
+  if (TRIAL && a === "look") {
+    opts.cinema = !opts.cinema;
+    $("look").textContent = "LOOK: " + (opts.cinema ? "NEW" : "CLASSIC") + "  [0]";
+    return;
+  }
+  if (TRIAL && a === "enterTrial") {
+    $("trial").remove();
+    act("start");
+    return;
+  }
   if (a === "music") {
     music.cycle();
     menu("settings", 1);
@@ -1044,6 +1054,7 @@ function key(k) {
     }
     return;
   }
+  if (TRIAL && k === "0") return act("look");
   const s = game.s;
   if (k === "l" && !net && !(game instanceof Rehearsal) && (s.role === 0 || s.role === 5))
     return act(s.role === 0 ? "role5" : "role0");
@@ -1841,14 +1852,19 @@ function update(dt) {
     menu("daily", selection);
   } else if (screen === "guide" && dirty) {
     dirty = false;
-    stage.draw(teaser, { ...opts, quality: 0, full: true });
+    stage.draw(teaser, { ...opts, quality: 0, full: true, cinema: false });
     $("teaser").getContext("2d").drawImage(stage.canvas, 0, 0, 640, 360);
   }
 }
+let pace = 0.016;
 function frame(now) {
   const dt = Math.min(0.35, (now - stamp) / 1000);
   stamp = now;
   update(test ? 0 : dt);
+  if (TRIAL && screen === "play" && opts.cinema && opts.quality === 1) {
+    pace += (dt - pace) * 0.02;
+    if (pace > 0.055) opts.quality = 0;
+  }
   requestAnimationFrame(frame);
 }
 let hadLoss = false,
@@ -1868,7 +1884,7 @@ function previewShow(dt) {
   s.pitchKey = "tone" + s.choice;
   s.lastLine = { key: s.pitchKey, at: s.time - age };
   s.flash = cue % 2 ? Math.max(0, 1.1 - age) : 0;
-  stage.draw(promo, { ...opts, quality: 0, full: true });
+  stage.draw(promo, { ...opts, quality: 0, full: true, cinema: false });
   const preview = $("preview");
   preview.getContext("2d").drawImage(stage.canvas, 0, 0, preview.width, preview.height);
 }
@@ -1891,6 +1907,11 @@ async function start() {
   menu(pin.length === 6 ? "door" : "title");
   update(0);
   $("load").textContent = "";
+  // Provbygget går direkt till studion och har en knapp för att jämföra.
+  if (TRIAL)
+    $("wrap").insertAdjacentHTML("beforeend", `<button id="look" data-act="look">LOOK: NEW  [0]</button>
+      <button id="trial" data-act="enterTrial"><b>STUDIO TEST</b><span>Same game. New lights, shadows, depth and camera moves.</span>
+      <i>CLICK TO ENTER THE STUDIO</i><small>Press 0 at any time to switch between NEW and CLASSIC</small></button>`);
   if (test)
     window.pilot = {
       career,

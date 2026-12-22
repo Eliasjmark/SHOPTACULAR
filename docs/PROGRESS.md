@@ -68,6 +68,8 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 
 ## Pågår
 
+- **provscen-studioljus** – Prov av nytt utseende i sändningsstudion: studioljus, mjuka skuggor, skärpedjup, glöd och kamera som följer spelaren (`src/cinema.js`). Avstängt i vanliga byggen. Bygg provet med `TRIAL=studio npm run build` och växla utseende med 0. Kör sedan `npm run build` igen före en vanlig PR. Elias väljer väg innan det slås på i spelet.
+
 - Balans i minispelen. Kontrollera framför allt om spelare hinner svara på inkommande samtal under Party Line och om träfffönstret på ±0,36 sekunder i Groove Box känns bra på olika nätverk.
 
 - Jämförelse av prisstrategier i Quick Show. Första produkten med 180 enheter i startlager och frö 1–12. Från första prisvalet till reklam, inklusive bonusar, gav Saver i båda valen i snitt 6 820 dollar mot 1 614 för Top shelf när Host bara träffade två tonval och hoppade över demonstrationerna. Med bra tonval och demonstrationer gav Saver 8 666 mot 10 425 för Top shelf. Detta är simuleringar.

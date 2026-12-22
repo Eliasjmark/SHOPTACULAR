@@ -9,7 +9,7 @@ const opts = {
   minify: true,
   legalComments: "inline",
   target: "es2022",
-  define: { VERSION: JSON.stringify(v) },
+  define: { VERSION: JSON.stringify(v), TRIAL: String(process.env.TRIAL === "studio") },
 };
 
 function documentFor(result, online) {
