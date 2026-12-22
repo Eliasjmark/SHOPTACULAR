@@ -4,6 +4,8 @@
 
 ## Nytt i v0.8.0
 
+Startmenyn är ett stilla programblad med en träklädd tv. Musiken kan spelas utan att bilden eller texten rör sig. Använd pilarna och Enter, mus eller handkontroll.
+
 Tryck **V** i en sändning för att se tv-bilden i helskärm. Se hur programledarens gester förändras med tonen och håll utkik efter sockelns mässingslist, mixerns bubblor, brödrostens spak och robotens lysande ögon. **V** igen tar dig tillbaka till studion.
 
 Som **Host** väljer du ton med **1–8** eller musen. På handkontroll används **X, Y, B, ↑** och samma knappar med **RT** nedtryckt. Läs **Crowd** och variera dig. ★ markerar en ton som brukar passa varan. ↻ visar ditt förra val. En upprepad ton sänker hype och halverar inflödet av nya beställningar för resten av repliken. Vid ett haveri kan **Bluff** eller **Get silly** rädda sändningen. Vid prisavslöjandet gäller fortfarande tre konkreta priser.

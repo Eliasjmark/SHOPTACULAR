@@ -28,7 +28,6 @@ import { Online, cleanCode } from "./online.js";
 import { cleanName } from "./room.js";
 import { door, board, displayCode, awards } from "./lobby.js";
 import { studio } from "./studio.js";
-import { titleFx } from "./title.js";
 import { Show, products, roles, names, cuts, sounds, crowd, callers, replies } from "./game.js";
 import { Career, levels, money, changeInCash, progress, bonusMet } from "./career.js";
 import { office } from "./office.js";
@@ -402,8 +401,6 @@ function button(a, t, k = "", cls = "") {
   );
 }
 function menu(next, sel = 0) {
-  const fresh = next !== screen || !menu.seen;
-  menu.seen = true;
   $("wrap").dataset.net = net ? "yes" : "no";
   $("panel").classList.toggle("online", screens.includes(next));
   if (next !== "play") voice.reset();
@@ -461,7 +458,6 @@ function menu(next, sel = 0) {
     return;
   }
   if (next === "title") {
-    if (fresh) fx.enter();
     const lesson = ["FIRST SHOW", "rehearse", "Tutorial · Be the Host and sell on live TV"];
     items = [
       ...(newPlayer ? [lesson] : []),
@@ -743,13 +739,6 @@ function menu(next, sel = 0) {
       "</h3>" +
       (info ? '<div class="sheet">' + info + "</div>" : "");
   html("panel", panel);
-  // Knapparna glider bara in när man kommer till startmenyn, inte när kontrollen byts.
-  if (!fresh || next !== "title") $("nav").classList.remove("enter");
-  else {
-    $("nav").classList.remove("enter");
-    void $("nav").offsetWidth;
-    $("nav").classList.add("enter");
-  }
   html(
     "nav",
     items
@@ -1046,7 +1035,6 @@ function key(k) {
       selection = (selection + delta + items.length) % items.length;
       Array.from($("nav").children).forEach((b, i) => b.classList.toggle("sel", selection === i));
       sound(225, 0.07);
-      if (screen === "title") sparkle($("nav").children[selection]);
     }
     return;
   }
@@ -1823,18 +1811,6 @@ function update(dt) {
     dirty = false;
     stage.draw(teaser, { ...opts, quality: 0, full: true });
     $("teaser").getContext("2d").drawImage(stage.canvas, 0, 0, 640, 360);
-  } else if (screen === "title") {
-    fx.frame(stamp, dt);
-    // Tv-rutan visar studion i 20 bilder per sekund.
-    if (dirty || stamp - prior > 50) {
-      prior = stamp;
-      dirty = false;
-      demo.s.time = stamp * 0.001;
-      demo.s.flash = 0.2;
-      stage.draw(demo, { ...opts, quality: 0, full: true });
-      const c = $("preview").getContext("2d");
-      c.drawImage(stage.canvas, 0, 0, 496, 279);
-    }
   }
 }
 function frame(now) {
@@ -1843,27 +1819,24 @@ function frame(now) {
   update(test ? 0 : dt);
   requestAnimationFrame(frame);
 }
-// Konfetti från knappen man pekar på i startmenyn.
-function sparkle(b) {
-  if (b) fx.burst($("nav").offsetLeft + b.offsetLeft + b.offsetWidth, $("nav").offsetTop + b.offsetTop + 20);
-}
-let demo,
-  fx,
-  hadLoss = false,
+let hadLoss = false,
   phoneCount = 0;
 async function start() {
   await Promise.all([document.fonts.load("700 48px Barlow"), document.fonts.load("500 24px Barlow")]);
   stage = studio();
   game = new Show();
-  demo = new Show(true, 1);
-  demo.s.stock = 1;
-  demo.go();
-  fx = titleFx($("title"), music.tracks[0], products);
-  $("nav").addEventListener("mouseover", (e) => {
-    const b = e.target.closest("button");
-    if (screen === "title" && b && !b.contains(e.relatedTarget)) sparkle(b);
-  });
-  html("edition", "CHANNEL 34   /   LATE NIGHT DEALS   •   V" + VERSION);
+  // Ett stillbildsfoto av den riktiga studion, taget en gång efter laddning.
+  const promo = new Show(true, 1);
+  promo.s.studio = 0;
+  promo.s.stock = 1;
+  promo.go();
+  promo.s.time = 3.8;
+  promo.s.flash = 0;
+  Object.assign(promo.s, { answered: true, choice: 7, pitchKey: "tone7", lastLine: { key: "tone7", at: 3.1 } });
+  stage.draw(promo, { ...opts, quality: 1, full: true });
+  const preview = $("preview");
+  preview.getContext("2d").drawImage(stage.canvas, 0, 0, preview.width, preview.height);
+  html("edition", "CHANNEL 34　 /　 V" + VERSION);
   const track = music.tracks[0];
   const songText = () =>
     ($("nowPlaying").textContent = track.paused
