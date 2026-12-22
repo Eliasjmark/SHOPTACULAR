@@ -12,7 +12,7 @@ const server = createServer((req, res) => {
   const path = new URL(req.url, "http://localhost").pathname;
   if (!path.startsWith(folder)) return res.writeHead(404).end();
   const file = path.slice(folder.length) || "index.html";
-  if (!/^(?:index\.html|play\/(?:index\.html)?|(?:music|chars|lib|fonts)\/[\w.-]+|src\/voices\.mp3|docs\/v[\d.]+\/title\.jpg)$/.test(file))
+  if (!/^(?:index\.html|play\/(?:index\.html)?|(?:music|chars|lib|fonts)\/[\w.-]+|src\/(?:voices|host\/\d\d)\.mp3|docs\/v[\d.]+\/title\.jpg)$/.test(file))
     return res.writeHead(404).end();
   try {
     const name = file === "play/" ? "play/index.html" : file;
@@ -66,6 +66,9 @@ try {
   await page.waitForFunction(() => pilot.voice.ready && pilot.music.tracks.some((t) => t.currentTime > 0),
     null, { timeout: 16000 });
   await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => { pilot.act("use"); pilot.act("say1"); });
+  await page.waitForFunction(() => { pilot.advance(0); return pilot.voice.speaking?.key === "tone1"; });
+  assert.deepEqual([...loaded].filter(p => p.startsWith("src/host/")), ["src/host/00.mp3"]);
   for (const resource of ["src/voices.mp3", "lib/three.module.js", "lib/three.core.js", "fonts/barlow-semi-condensed-latin-500-normal.woff2",
     "fonts/barlow-semi-condensed-latin-700-normal.woff2"])
     assert.ok(loaded.has(resource), "Kunde inte läsa " + resource);

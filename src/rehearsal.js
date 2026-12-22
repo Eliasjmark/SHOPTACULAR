@@ -44,6 +44,10 @@ export class Rehearsal extends Show {
           : "Try again. Read the price on the TV strip.";
         this.note("TRY AGAIN");
         s.choice = choice;
+        if (this.cueCard === "pitch") {
+          s.hostCue = { key: "tone" + choice, at: s.time, id: s.ids[s.index] };
+          s.lastLine = s.hostCue;
+        }
         return;
       }
       this.pitch(choice);

@@ -530,6 +530,9 @@ export class Show {
     const key = price ? "p" + this.cueIds[idx] + ".5" : pitchKey(s, i);
     if (!price) s.lastTone = i;
     s.pitchKey = s.muteUntil <= s.time ? key : "";
+    // Olyckor och kunder kan ändra undertexten före nästa bildruta.
+    // Spara därför programledarens val separat, också i vänrum.
+    s.hostCue = { key, at: s.time, id: s.ids[s.index], offAir: !s.pitchKey };
     if (s.pitchKey) talk(s, key);
 
     if (good) {
@@ -711,6 +714,7 @@ export class Show {
     if (s.supplier === 1) s.crashAt -= 7;
     s.crashTwo = 61 + this.random() * 10;
     s.lastLine = null;
+    s.hostCue = null;
     startSegment(this);
     if (this.openingNight) {
       // Låt spelaren sälja i fred innan sidouppdragen börjar.
@@ -1051,6 +1055,7 @@ export class Show {
           s.recovery = null;
           s.shockUntil = 0;
           s.lastLine = null;
+          s.hostCue = null;
           this.note("COMMERCIAL BREAK");
         }
       }

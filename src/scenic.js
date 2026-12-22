@@ -241,7 +241,7 @@ export function stagePresence(host, M, mat) {
   const lift = [2.77, 0.5, 1.94, 2.56, 1.28, 2.82, 1.19, 0.88];
   const lean = [0.14, 0, -0.23, -0.15, 0.22, -0.06, 0.16, -0.11];
   const arch = [0.24, 0.04, -0.34, 0.2, -0.26, 0.54, -0.14, -0.08];
-  return (s, t) => {
+  return (s, t, speechLevel) => {
     const recent = s.lastLine?.key === s.pitchKey && s.phase === "live" && s.answered && s.pitchKey;
     const age = recent ? t - s.lastLine.at : 10;
     const n = s.beat === 8 ? 0 : s.choice;
@@ -249,7 +249,9 @@ export function stagePresence(host, M, mat) {
     const wave = Math.sin(t * 11);
     const blink = Math.max(0, 1 - Math.abs(t % 3.65 - 2.73) * 11);
     u.eyes.scale.y = 1 - blink * 0.94;
-    u.smile.scale.y = 1 - strength * (0.32 + 0.3 * Math.sin(t * 26));
+    u.smile.scale.y = speechLevel == null
+      ? 1 - strength * (0.32 + 0.3 * Math.sin(t * 26))
+      : 0.31 + speechLevel * 0.82;
     for (const [index, brow] of u.brows.entries()) {
       const k = index === 0 ? -1 : 1;
       brow.rotation.z = k * (strength ? arch[n] * strength : 0.08);
