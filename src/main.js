@@ -34,6 +34,8 @@ import { studio } from "./studio.js";
 import { Show, products, roles, names, cuts, sounds, crowd, callers, replies } from "./game.js";
 import { Career, levels, money, changeInCash, progress, bonusMet } from "./career.js";
 import { office } from "./office.js";
+import { shiftScreen, shiftClock } from "./shift-view.js";
+import { mayTake, pause, secondsLeft } from "./shifts.js";
 import { Wardrobe, crewLooks } from "./wardrobe.js";
 import { fittingView, browse, navigate } from "./wardrobe-view.js";
 const career = new Career();
@@ -100,6 +102,8 @@ let net = null,
   roomConfirmation = "",
   phase = "",
   lastRole = -1,
+  lastShift = 0,
+  lastTick = 0,
   identity = "";
 try {
   alias = cleanName(localStorage.getItem("channel34.nickname"));
@@ -151,6 +155,20 @@ function change() {
       menu("results");
     }
   }
+  if (b.swap && b.swap.n !== lastShift) {
+    lastShift = b.swap.n;
+    lastTick = 0;
+    roomConfirmation = "";
+    if (screen !== "play") menu("play");
+    opts.full = false;
+    jingle();
+  }
+  if (!b.swap && lastTick) {
+    lastTick = 0;
+    sound(588, 0.4, "triangle", 0.12);
+  }
+  if (b.phase !== "show") lastShift = 0;
+  shiftHUD();
   if (screen === "lobby") {
     const stamp = JSON.stringify([
       b.players.map((p) => [p.id, p.team, p.role, p.name, p.ready, p.ask, p.look]),
@@ -158,6 +176,9 @@ function change() {
       b.mode,
       b.level,
       b.rotating,
+      b.shifts,
+      b.players.map((p) => p.jobs),
+      !!b.swap,
       net.retry,
       net.signalLost,
       roomConfirmation,
@@ -170,6 +191,22 @@ function change() {
     }
   }
 }
+// Skiftet täcker studion hos alla tills värdens nedräkning är slut.
+function shiftHUD() {
+  const swap = net?.board?.swap, open = !!swap && screen === "play";
+  $("shift").hidden = !open;
+  if (!open) {
+    html("shiftBody", "");
+    return;
+  }
+  html("shiftBody", shiftScreen(net, pad, game.s.studio === 0));
+  html("shiftClock", shiftClock(net, button, pad));
+  const left = Math.ceil(swap.left);
+  if (left <= 3 && left > 0 && left !== lastTick) {
+    lastTick = left;
+    sound(392, 0.13, "triangle", 0.1);
+  }
+}
 function disconnect(msg = "") {
   portraits.clear();
   if (dialog.open) dialog.close();
@@ -179,6 +216,7 @@ function disconnect(msg = "") {
   phase = "";
   identity = "";
   lastRole = -1;
+  lastShift = lastTick = 0;
   roomConfirmation = "";
   status = msg;
   menu(msg ? "door" : "title");
@@ -424,6 +462,7 @@ function menu(next, sel = 0) {
   opts.full = false;
   $("ui").hidden = next !== "play";
   $("title").hidden = next !== "title";
+  shiftHUD();
   let panel = "",
     title = "",
     info = "",
@@ -978,6 +1017,7 @@ function act(a) {
     return;
   }
   if (screen !== "play") return;
+  if (net?.board.swap) return;
   const s = game.s;
   if (game instanceof Rehearsal && a === "tv") return;
   if (a === "walkFreight" && s.role === 5) {
@@ -993,7 +1033,7 @@ function act(a) {
   if (s.role === 4 && /^(say[0-2]|use|extra)$/.test(a)) pointer = null;
   if (a.startsWith("role")) {
     pointer = null;
-    if (net?.board.locks.includes(+a.slice(-1))) return;
+    if (net && !mayTake(net.board, net.me, +a.slice(-1))) return;
     to = null;
   }
   if (a === "skip") jingle();
@@ -1054,6 +1094,11 @@ function key(k) {
     }
     return;
   }
+  // Den som råkar trycka just när skiftet kommer ska hinna läsa sina nya roller.
+  if (net?.board.swap) {
+    if ((k === "Enter" || (pad && k === "e")) && net.board.swap.left < pause - 1) act("mp-ready");
+    return;
+  }
   const s = game.s;
   if (k === "l" && !net && !(game instanceof Rehearsal) && (s.role === 0 || s.role === 5))
     return act(s.role === 0 ? "role5" : "role0");
@@ -1064,7 +1109,7 @@ function key(k) {
   if (net && (k === "Tab" || k === "[")) {
     for (let n = 1; n < 8; n++) {
       const i = (s.role + (k === "[" ? 7 : 1) * n) % 8;
-      if (!net.board.locks.includes(i) && !game.human(i)) return act("role" + i);
+      if (mayTake(net.board, net.me, i) && !game.human(i)) return act("role" + i);
     }
     return;
   }
@@ -1317,11 +1362,15 @@ function hud() {
           "role" + i,
           role,
           "",
-          r === i ? "active" : net?.board.locks.includes(i) ? "reserved" : game.staffed(i) ? "" : "vacant",
+          r === i ? "active" : net && !mayTake(net.board, net.me, i) ? "reserved" : net?.board.shifts ? "yours" : game.staffed(i) ? "" : "vacant",
         ),
       )
       .join(""),
   );
+  // Förvarna sista halvminuten så att ingen blir överraskad mitt i en replik.
+  const until = net && !net.board.swap ? secondsLeft(net.board, game) : Infinity;
+  html("nextShift", until <= 30 ? "JOB SWITCH IN " + time(Math.max(0, until)) : "");
+  $("nextShift").classList.toggle("soon", until <= 10);
   // Larmet ligger kvar även när någon annan utför en handling på samma bildruta.
   voice.tick(s, opts);
   const crash = !lesson && on && s.burst != null && s.time - s.burst < 4.6;

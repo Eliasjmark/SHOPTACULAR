@@ -3042,3 +3042,345 @@ h3 {
 .slots:has(+ .episode) .portrait {
   height: 220px;
 }
+
+/* Rollskift i vänrum */
+#roles .yours {
+  background: #246b68;
+  color: #fff;
+}
+.online button.swapOn,
+.online button.swapOn:disabled {
+  background: var(--t);
+  color: #fff;
+  border-color: var(--y);
+}
+#nextShift {
+  position: absolute;
+  left: 50%;
+  top: 205px;
+  transform: translateX(-50%);
+  background: var(--t);
+  color: #fff;
+  padding: 7px 20px;
+  border-radius: 4px;
+  letter-spacing: 2px;
+  box-shadow: 4px 5px #311b1299;
+}
+#nextShift:empty {
+  display: none;
+}
+#nextShift.soon {
+  background: var(--y);
+  color: var(--b);
+}
+#shift {
+  z-index: 8;
+  overflow: hidden;
+  color: var(--b);
+  background: #f2b04a;
+}
+#shift[hidden] {
+  display: none;
+}
+.shiftRays {
+  position: absolute;
+  left: -240px;
+  top: -660px;
+  width: 2400px;
+  height: 2400px;
+  background: repeating-conic-gradient(#f6c566 0deg 9deg, #ee9f45 9deg 18deg);
+}
+.shiftStripes {
+  position: absolute;
+  left: -60px;
+  right: -60px;
+  top: 118px;
+  height: 126px;
+  transform: rotate(-2.2deg);
+  display: grid;
+}
+.shiftStripes i:nth-child(1) {
+  background: var(--r);
+}
+.shiftStripes i:nth-child(2) {
+  background: var(--o);
+}
+.shiftStripes i:nth-child(3) {
+  background: var(--t);
+}
+#shift header {
+  position: absolute;
+  inset: 34px 0 auto;
+  text-align: center;
+}
+#shift header span {
+  display: inline-block;
+  background: var(--b);
+  color: var(--y);
+  font-size: 30px;
+  letter-spacing: 6px;
+  padding: 8px 28px;
+  border-radius: 4px;
+}
+#shift h1 {
+  font: italic 700 172px/1 Barlow;
+  letter-spacing: -3px;
+  margin: 6px 0 0;
+  color: #fff3dd;
+  text-shadow: 0 5px #46261c, 0 11px #46261c, 0 18px #46261c55;
+}
+#shift header p {
+  margin: 30px 0 0;
+  font-size: 34px;
+}
+.shiftCards {
+  position: absolute;
+  inset: 382px 80px auto;
+  height: 382px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 420px);
+  justify-content: center;
+  gap: 26px;
+}
+.shiftCards.n1 {
+  grid-auto-columns: 760px;
+}
+.shiftCards.n2,
+.shiftCards.n3 {
+  grid-auto-columns: 540px;
+}
+.shiftCards article {
+  position: relative;
+  background: var(--c);
+  border: 6px solid var(--b);
+  border-radius: 14px;
+  box-shadow: 10px 12px #46261c66;
+  padding: 26px 26px 76px;
+  text-align: center;
+  overflow: hidden;
+}
+.shiftCards article > i {
+  display: inline-grid;
+  place-items: center;
+  width: 122px;
+  height: 122px;
+  border-radius: 50%;
+  background: var(--t);
+}
+.shiftCards svg {
+  width: 74px;
+  fill: none;
+  stroke: #fff3dd;
+  stroke-width: 4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.shiftCards h2 {
+  margin: 10px 0 6px;
+  font-size: 46px;
+  line-height: 1;
+  letter-spacing: 2px;
+  color: #a63617;
+}
+.shiftCards p {
+  margin: 0;
+  font: 500 25px/1.2 Barlow;
+}
+.shiftCards article > b {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 11px;
+  font-size: 23px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: var(--ink);
+  color: #fff;
+}
+/* Ensam i sitt lag: alla åtta roller i två rader utan den långa texten. */
+.shiftCards.n8 {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(4, 380px);
+}
+.shiftCards.n8 article {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 20px;
+}
+.shiftCards.n8 article > i {
+  width: 92px;
+  height: 92px;
+  flex: none;
+}
+.shiftCards.n8 svg {
+  width: 56px;
+}
+.shiftCards.n8 h2 {
+  font-size: 36px;
+}
+.shiftCards.n8 p,
+.shiftCards.n8 article > b {
+  display: none;
+}
+.shiftCrew {
+  position: absolute;
+  inset: 802px 80px auto;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.shiftCrew > div {
+  flex: 1;
+  max-width: 420px;
+  min-width: 0;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 8px;
+  padding: 12px 16px;
+  border: 4px solid #0000;
+}
+.shiftCrew .me {
+  border-color: #fff3dd;
+}
+.shiftCrew strong,
+.shiftCrew span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.shiftCrew strong {
+  font-size: 27px;
+  text-transform: uppercase;
+}
+.shiftCrew span {
+  font: 500 21px/1.35 Barlow;
+}
+.shiftCrew em {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.shiftCrew em i {
+  flex: 1;
+  height: 9px;
+  border-radius: 5px;
+  background: #0000004d;
+}
+.shiftCrew em .done {
+  background: #ffe9c7b0;
+}
+.shiftCrew em .now {
+  background: var(--y);
+}
+#shiftClock {
+  position: absolute;
+  inset: auto 0 0;
+  height: 128px;
+  background: var(--b);
+  color: var(--c);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 34px;
+}
+#shiftClock p {
+  margin: 0;
+  width: 270px;
+  font-size: 34px;
+  letter-spacing: 2px;
+}
+#shiftClock button {
+  background: var(--y);
+  font-size: 34px;
+  padding: 16px 34px;
+  min-width: 330px;
+  text-align: center;
+}
+#shiftClock button:disabled {
+  background: var(--t);
+  color: #fff;
+  transform: none;
+  cursor: default;
+}
+.shiftTime {
+  width: 102px;
+  height: 102px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(closest-side, var(--b) 77%, #0000 79%),
+    conic-gradient(var(--y) var(--part), #6b4632 0);
+}
+.shiftTime b {
+  font-size: 58px;
+  line-height: 1;
+}
+.shiftTime.soon {
+  background:
+    radial-gradient(closest-side, var(--r) 77%, #0000 79%),
+    conic-gradient(var(--y) var(--part), #6b4632 0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shiftRays {
+    animation: shiftSpin 90s linear infinite;
+  }
+  .shiftStripes i {
+    animation: shiftSwipe 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+  }
+  .shiftStripes i:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .shiftStripes i:nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  #shift h1 {
+    animation: shiftSlam 0.45s 0.15s cubic-bezier(0.2, 1.5, 0.4, 1) backwards;
+  }
+  .shiftCards article {
+    animation: shiftFlip 0.5s calc(0.4s + var(--n) * 0.12s) cubic-bezier(0.2, 1.2, 0.4, 1) backwards;
+  }
+  .shiftCrew {
+    animation: shiftRise 0.4s 0.9s ease-out backwards;
+  }
+}
+@keyframes shiftSpin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes shiftSwipe {
+  from {
+    transform: translateX(-110%);
+  }
+}
+@keyframes shiftSlam {
+  from {
+    transform: scale(2.4) rotate(-7deg);
+    opacity: 0;
+  }
+}
+@keyframes shiftFlip {
+  from {
+    transform: perspective(900px) rotateY(95deg) translateY(40px);
+    opacity: 0;
+  }
+}
+@keyframes shiftRise {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+}
+.shiftCards article > em {
+  position: absolute;
+  top: 26px;
+  right: -62px;
+  width: 250px;
+  transform: rotate(38deg);
+  background: var(--y);
+  font: 700 20px/1.8 Barlow;
+  letter-spacing: 1px;
+}

@@ -2,6 +2,14 @@
 
 ## Kommande
 
+**Rollbyte i vänrum**
+
+- Rumsvärden väljer **Job Swap → All Jobs** i lobbyn. Rollerna delas mellan spelarna och byts tills alla har spelat alla åtta. Fungerar för 2–6 spelare i alla fyra spelformer.
+- Sändningen stannar vid varje byte. En helskärm visar nya roller, vem du tar över från och hur långt alla har kommit. Den fortsätter efter tolv sekunder eller när alla är redo.
+- Den som lämnar lämnar sina roller fria. Den som kommer in mitt i får en del av rollerna direkt.
+- Det tidigare **Rotating Host** finns kvar som **Job Swap → Host Only**.
+- Nya vänrum använder TV12.
+
 **Tre egna varor på varje bana**
 
 - 39 nya varor på bana 12–24. Katalogen har 72 varor och alla 24 banor säljer tre som ingen annan bana har.

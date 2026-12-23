@@ -144,6 +144,8 @@ for (let n = 1; n <= 6; n++) {
   room.command(0, "mode");
   assert.equal(room.board.mode, "TELETHON");
   room.command(0, "rotate");
+  room.command(0, "rotate");
+  assert(room.board.rotating && !room.board.shifts);
   for (let i = 1; i < n; i++) room.command(i, "ready");
   room.command(0, "begin");
   const g = room.game, s = g.s;
@@ -225,6 +227,8 @@ for (let n = 1; n <= 6; n++) {
     room.command(2, "role1");
   }
   room.command(0, "rotate");
+  room.command(0, "rotate");
+  assert(room.board.rotating && !room.board.shifts);
   for (const p of room.players.slice(1)) room.command(p.id, "ready");
   room.command(0, "begin");
   const a = room.game, b = a.rival;

@@ -4,7 +4,8 @@ import { roleTip } from "./crew-card.js";
 import { quickGoals } from "./goals.js";
 import { teams } from "./versus.js";
 import { roomProtocol } from "./invite.js";
-const colors = ["#ac371e", "#226f70", "#774275", "#345783", "#8b5512", "#44682a"];
+import { deal, mayTake } from "./shifts.js";
+export const colors = ["#ac371e", "#226f70", "#774275", "#345783", "#8b5512", "#44682a"];
 const btn = (a, t, cls = "", disabled = false) =>
   '<button class="' +
   cls +
@@ -34,6 +35,14 @@ export function board(net, confirm, pad = false) {
     all = b.players.every((p) => p.ready);
   const sides = teams.map((_, team) => b.players.filter((p) => p.team === team));
   const crew = versus ? sides[me.team] : b.players;
+  // Under sändning gäller skiftets fördelning. I lobbyn visas hur första skiftet blir.
+  const hands = new Map();
+  if (b.shifts) for (const side of versus ? sides : [b.players]) {
+    const first = live ? [] : deal(side);
+    side.forEach((p, i) => hands.set(p.id, live ? p.jobs : first[i]));
+  }
+  const owner = (i) => crew.find((p) => hands.get(p.id)?.includes(i));
+  const starting = (p) => !live && b.shifts && !hands.get(p.id).includes(p.role) ? hands.get(p.id)[0] : p.role;
   const slots = Array.from({ length: 6 }, (_, slot) => {
     const side = Math.floor(slot / 3);
     const p = versus ? sides[side][slot % 3] : b.players.find((q) => q.id === slot);
@@ -47,7 +56,7 @@ export function board(net, confirm, pad = false) {
       ? `<article style="--ink:${ink}">
           <div class="portrait av${id}">${outfit}<b>${badge}${id === net.id ? "　YOU" : ""}</b></div>
           <strong>${cleanName(p.name)}</strong>
-          <small>${roles[p.role]}　·　${live ? "ON AIR" : p.ready ? "READY" : "CHOOSING"}</small>
+          <small>${roles[starting(p)]}${b.shifts && hands.get(p.id).length > 1 ? " +" + (hands.get(p.id).length - 1) : ""}　·　${live ? "ON AIR" : p.ready ? "READY" : "CHOOSING"}</small>
         </article>`
       : btn(
           "copy",
@@ -59,8 +68,12 @@ export function board(net, confirm, pad = false) {
   const jobs = roles
     .map((r, i) => {
       const p = crew.find((q) => q.role === i),
-        locked = b.locks.includes(i);
-      const tag = p
+        locked = b.locks.includes(i) || !mayTake(b, me, i),
+        holder = b.shifts ? owner(i) : p,
+        mine = b.shifts && !live ? holder === me && i === starting(me) : p === me;
+      const tag = holder && (b.shifts && !mine)
+        ? holder === me ? "ALSO YOURS" : cleanName(holder.name)
+        : p
         ? p.id === net.id
           ? "YOU"
           : cleanName(p.name)
@@ -70,15 +83,15 @@ export function board(net, confirm, pad = false) {
       const swap = p && p.ask === me.role ? "ACCEPT SWAP" : me.ask === i ? "REQUESTED" : tag;
       return (
         '<div class="job" style="--ink:' +
-        (p ? colors[p.id] : "#654125") +
+        (holder ? colors[holder.id] : "#654125") +
         '">' +
         btn(
           "role" + i,
           r + "<small>" + swap + "</small>",
-          p === me ? "mine" : locked ? "locked" : "",
+          mine ? "mine" : locked ? "locked" : "",
           locked,
         ) +
-        (!versus && !live && net.host && !p && b.staff[i]
+        (!versus && !live && !b.shifts && net.host && !p && b.staff[i]
           ? btn(
               "lock" + i,
               locked ? "UNLOCK" : "LOCK",
@@ -120,6 +133,13 @@ export function board(net, confirm, pad = false) {
         ? cleanName(pending.name) + " wants to swap. Select " + roles[pending.role] + " to accept."
         : me.ask >= 0
           ? "Swap requested. Select your current job to cancel."
+          : b.shifts && live && crew.length > 1
+            ? "Switch freely between your own jobs. The show pauses when everyone swaps."
+          : b.shifts && !live
+            ? crew.length > 1
+              ? marathon ? "The show pauses and jobs swap all night long. Pick a job to choose your first group."
+                : "The show pauses at each swap until everyone has played all 8 jobs. Pick a job to choose your first group."
+              : "Job swap starts when there are at least two of you" + (versus ? " on a team." : ".")
           : versus
             ? "More viewers bring more orders. Bots cover open jobs." + (live ? " The clock is running." : "")
             : live
@@ -129,7 +149,8 @@ export function board(net, confirm, pad = false) {
   const otherFull = sides[1 - me.team].length >= 3;
   const placement = versus && !live && !net.host
     ? btn("team", "JOIN " + teams[1 - me.team] + (otherFull ? " · FULL" : ""), "", otherFull)
-    : btn("rotate", "ROTATING HOST　" + (b.rotating ? "ON" : "OFF"), "", live || !net.host || b.locks.includes(0));
+    : btn("rotate", "JOB SWAP　" + (b.shifts ? "ALL JOBS" : b.rotating ? "HOST ONLY" : "OFF") + (!live && net.host ? "　›" : ""),
+      b.shifts ? "swapOn" : "", live || !net.host);
   const count = b.players.length;
   const scale = versus
     ? 'GOLD vs TEAL<small>' + (sides[0].length || "Bots") + " vs " + (sides[1].length || "Bots") + " · 3 products"
@@ -144,8 +165,8 @@ export function board(net, confirm, pad = false) {
    ${net.host ? btn("later", b.more ? "▶" : "▶ LOCKED", "", !b.more) : ""}</div>` : ""}
  <div class="roleline"><h2>${versus ? teams[me.team] + "　/　" : ""}CHOOSE YOUR ROLE</h2><p id="roomNote">${note}</p></div>
  <div class="jobs">${jobs}</div>
- <div class="crewBrief" role="status"><b>YOU · ${roles[me.role]}</b>
-   <span>${roleTip(me.role, pad, episode?.studio === 0)}</span>
+ <div class="crewBrief" role="status"><b>YOU · ${roles[starting(me)]}</b>
+   <span>${roleTip(starting(me), pad, episode?.studio === 0)}</span>
    <strong>TEAM GOAL　${goal}</strong>
  </div>
  <div class="roomBar">${
