@@ -31,6 +31,9 @@ const palette = [
   "#356581",
   "#c33166",
   "#ac581b",
+  "#7a3b2e",
+  "#2c6e8f",
+  "#b8476f",
 ];
 const codes = [
   "UB",
@@ -63,6 +66,9 @@ const codes = [
   "OJ",
   "LL",
   "HE",
+  "SD",
+  "CN",
+  "PB",
 ];
 export function office(screen, c, feedback) {
   const d = c.data,
@@ -212,7 +218,7 @@ export function office(screen, c, feedback) {
     .join("");
   const catalog = products
     .map((p, i) => {
-      if (c.more ? i < 20 : i >= 20) return "";
+      if ((i < 20 ? 0 : i < 30 ? 1 : 2) !== Number(c.more || 0)) return "";
       const locked = list.slice(0, 2).includes(i),
         chosen = i === list[2];
       return button(
@@ -273,7 +279,8 @@ export function office(screen, c, feedback) {
     '</h2><div class="team">' +
     crew +
     "</div></div><div><h2>" +
-    (c.more ? "PRODUCTS　21–30" : "PRODUCTS　01–20") +
+    ["PRODUCTS　01–20", "PRODUCTS　21–30", "PRODUCTS　31–" + products.length][Number(c.more || 0)] +
+    (c.more === true ? button("newest", "NEW ARRIVALS ▶", "swapPage") : "") +
     button(
       c.more ? "catalog" : "contracts",
       c.more ? "◀ BACK TO CATALOG" : "MORE + CONTRACTS ▶",
@@ -282,7 +289,7 @@ export function office(screen, c, feedback) {
     '</h2><div class="catalog">' +
     catalog +
     "</div>" +
-    (c.more ? deals : "") +
+    (c.more === true ? deals : "") +
     "</div></div>";
   return {
     actions,

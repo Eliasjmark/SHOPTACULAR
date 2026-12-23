@@ -19,6 +19,9 @@ export const freshHazards = {
   TRAY: "Catch the tray",
   FRIDGE: "Silence the fridge",
   GNOME: "Catch the gnome",
+  DIAL: "Hang up the phone",
+  COUPON: "Unload the cannon",
+  PIGGY: "Corner the pig",
   CUP: "Collect cups",
 };
 export const themes = [
@@ -68,6 +71,7 @@ export function incident(g) {
   if (h === "CASH") for (let j = 0; j < 4; j++) g.add("PAPER", -2 + j * 1.35, 2.38);
   if (h === "POP" || h === "CITRUS") for (let j = 0; j < 3; j++) g.add("BALL", j - 1, 2.24);
   if (h === "BELL") s.muteUntil = s.time + 6;
+  if (h === "PIGGY") s.muteUntil = s.time + 5;
   if (h === "BEE") s.audience = Math.max(0, s.audience - 15);
   if (freshHazards[h]) {
     g.add(h, h === "GNOME" ? 4.65 : 1.55, 2.22);
@@ -119,5 +123,41 @@ export function animateHazard(g, m, dt) {
   }
   if (m.kind === "CUP") m.y = Math.max(0, 1.85 - t * 2) * Math.abs(Math.cos(t * 6));
   if (m.kind === "TENT") m.r = Math.min(1.4, 0.34 + t * 2.8);
+  if (m.kind === "DIAL") {
+    // Luren ringer in till den egna växeln tills någon lägger på.
+    m.y = 0.16 * Math.abs(Math.sin(t * 16)) * (t % 2 < 1.2 ? 1 : 0);
+    if (g.live && t >= (m.next ?? 1.5)) {
+      m.next = t + 1.8;
+      if (s.calls < 6) {
+        s.calls++;
+        s.pranks++;
+      }
+    }
+  }
+  if (m.kind === "COUPON") {
+    m.angle = Math.sin(t * 1.7) * 1.1;
+    if (g.live && t >= (m.next ?? 1.2) && (m.shots ?? 0) < 8) {
+      m.next = t + 1.5;
+      m.shots = (m.shots ?? 0) + 1;
+      m.fired = s.time;
+      g.add("PAPER", Math.min(4.4, Math.max(-4.4, m.x + Math.sin(m.angle) * 2.6)), 2.35);
+    }
+  }
+  if (m.kind === "PIGGY") {
+    // Springer från närmaste kamrat. Gå in från två håll eller vänta tills grisen tröttnar.
+    const nearest = s.crew
+      .filter((_, i) => g.staffed(i))
+      .sort((a, b) => dist(a, m) - dist(b, m))[0];
+    if (nearest && dist(nearest, m) < 3.4) {
+      if (Math.abs(m.x) > 4.5 && t >= (m.turn || 0)) {
+        m.run = -Math.sign(m.x);
+        m.turn = t + 1.6;
+      } else if (t >= (m.turn || 0)) m.run = Math.sign(m.x - nearest.x) || 1;
+      m.x = Math.min(4.7, Math.max(-4.7, m.x + (m.run || 1) * dt * (t < 7 ? 4 : 1.3)));
+      m.angle = (m.run || 1) * 1.35;
+      m.y = 0.2 * Math.abs(Math.sin(t * 13));
+    } else m.y = 0;
+    s.audience = Math.max(0, s.audience - dt * 0.8);
+  }
   if (m.kind === "ROCK") m.y = 0.65 * Math.max(0, Math.sin(t * 4));
 }

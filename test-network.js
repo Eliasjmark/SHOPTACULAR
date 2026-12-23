@@ -64,6 +64,17 @@ old.mastery[18] = 7;
 const migrated = new Career({ getItem: () => JSON.stringify(old) });
 assert.equal(migrated.data.mastery[18], 7);
 assert.equal(migrated.data.best.length, 24);
+// En sparning från före bana 11 behåller allt och får de nya varorna i tablån.
+const before = new Career(memory).data;
+before.mastery.length = before.owned.length = 30;
+before.finale[10] = 2;
+before.cash = 4321;
+const updated = new Career({ getItem: () => JSON.stringify(before) });
+assert.equal(updated.status, "AUTO-SAVE");
+assert.equal(updated.data.cash, 4321);
+assert.equal(updated.data.owned.length, 33);
+assert.deepEqual(levels[10].ids, [30, 31, 32]);
+assert.equal(updated.data.finale[10], 32);
 const room = new Room(new Career(memory), "Host");
 room.join("Guest", 2);
 room.command(1, "ready");

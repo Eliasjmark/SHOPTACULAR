@@ -1,0 +1,30 @@
+{
+  "voices": {
+    "jen": "af_bella", "terry": "am_echo", "amanda": "af_sarah", "jimbo": "am_eric",
+    "bob": "am_onyx", "gigi": "bf_emma", "bubba": "am_adam", "morganna": "bf_isabella",
+    "lyan": "af_nova", "vinnie": "am_liam", "surfer": "am_puck", "chloe": "af_sky"
+  },
+  "products": {
+    "30": {
+      "intro": ["Please hold for the Self-Dialing Phone!", "Is that for me? It's always for me! The Self-Dialing Phone!"],
+      "save": ["We've hung up, folks. It took it rather well!", "No more prank calls. Until the next one!"],
+      "oops": [["terry", "Who is it calling now?"], ["gigi", "It just asked for me by name!"], ["bob", "Somebody hang up that thing!"]],
+      "ask": [["bubba", "My new phone called to say it's late. Where is it?"], ["chloe", "I ordered a phone. So who keeps calling me?"]],
+      "thanks": [["morganna", "The phone arrived. It rang to tell me so!"]]
+    },
+    "31": {
+      "intro": ["Heads down, wallets out! It's the Coupon Cannon!", "Who wants savings at high speed? The Coupon Cannon!"],
+      "save": ["Cannon's empty, folks. Your pockets shouldn't be!", "Cease fire! The bargains have landed!"],
+      "oops": [["amanda", "I've been hit by a bargain!"], ["jimbo", "Take cover! Ten percent off!"], ["jen", "There's a coupon in my hairdo!"]],
+      "ask": [["vinnie", "I've got the coupons. Where's the cannon?"], ["lyan", "The sale ends tonight! Where's my Coupon Cannon?"]],
+      "thanks": [["surfer", "Got the cannon, man. The neighbors got the coupons!"]]
+    },
+    "32": {
+      "intro": ["Lock up your nickels! It's the Piggy Bank Alarm!", "He's pink, he's loud, he's loaded. The Piggy Bank Alarm!"],
+      "save": ["We've got him! And he's still got my nickels!", "This little piggy came all the way home!"],
+      "oops": [["bob", "That pig just ran over my foot!"], ["jen", "Make it stop squealing!"], ["terry", "He went that way! No, that way!"]],
+      "ask": [["morganna", "My savings are unguarded! Where is my pig?"], ["bubba", "I bought a pig from you folks. Did he run off?"]],
+      "thanks": [["chloe", "The pig is here. My brother's hands are off my money!"]]
+    }
+  }
+}

@@ -349,6 +349,91 @@ export function makeProducts(scene, M, mat, C) {
   sphere(bee, gold, 0, 0, 0, 0.133);
   drum(bee, dark, 0, 0.14, 0.059);
   for (const i of [-1, 1]) sphere(bee, cream, i * 0.12, 0.12, 0, 0.092);
+  // Bana 11: varorna som börjar leva sitt eget liv
+  const [phone, cannon, piggy] = Array.from({ length: 3 }, base);
+  const chrome = 0xd8dde0;
+  // Telefon med egen arm som slår numren
+  box(phone, dark, 0, 0.06, 0, 1.12, 0.12, 0.92);
+  box(phone, red, 0, 0.3, 0.02, 1.04, 0.4, 0.84);
+  box(phone, red, 0, 0.6, -0.14, 0.84, 0.3, 0.52);
+  const dial = new T.Group();
+  phone.add(dial);
+  dial.position.set(0, 0.5, 0.4);
+  dial.rotation.x = -0.42;
+  const plate = new T.Group();
+  dial.add(plate);
+  face(plate, cream, 0, 0, 0, 0.36, 0.1);
+  for (let i = 0; i < 9; i++) {
+    const a = 0.9 + i * 0.56;
+    face(plate, dark, Math.cos(a) * 0.255, Math.sin(a) * 0.255, 0.04, 0.062, 0.05);
+  }
+  face(dial, mustard, 0, 0, 0.06, 0.135, 0.05);
+  for (const i of [-1, 1]) box(phone, chrome, i * 0.27, 0.82, -0.14, 0.09, 0.18, 0.34);
+  const receiver = new T.Group();
+  phone.add(receiver);
+  receiver.position.set(0, 1.02, -0.14);
+  box(receiver, red, 0, 0.06, 0, 0.96, 0.15, 0.2);
+  for (const i of [-1, 1]) {
+    M(new T.CylinderGeometry(0.2, 0.235, 0.2, 18), mat(red), i * 0.47, -0.04, 0, receiver);
+    M(new T.CylinderGeometry(0.17, 0.17, 0.03, 18), mat(dark), i * 0.47, -0.15, 0, receiver);
+  }
+  const finger = new T.Group();
+  phone.add(finger);
+  finger.position.set(0.6, 0.62, 0.1);
+  sphere(finger, chrome, 0, 0, 0, 0.1);
+  box(finger, chrome, 0.05, 0.2, 0.12, 0.08, 0.42, 0.08).rotation.x = 0.55;
+  sphere(finger, mustard, 0.05, 0.4, 0.24, 0.085);
+  box(finger, chrome, -0.13, 0.31, 0.42, 0.075, 0.075, 0.44).rotation.set(0.42, -0.72, 0);
+  sphere(finger, cream, -0.3, 0.2, 0.6, 0.1);
+  // Kanon på vagnshjul med kuponger i mynningen
+  box(cannon, brown, 0, 0.3, -0.08, 0.5, 0.2, 0.98);
+  for (const i of [-1, 1]) {
+    const wheel = new T.Group();
+    cannon.add(wheel);
+    wheel.position.set(i * 0.4, 0.35, 0.04);
+    wheel.rotation.y = Math.PI / 2;
+    M(new T.TorusGeometry(0.29, 0.06, 8, 24), mat(mustard), 0, 0, 0, wheel);
+    for (let j = 0; j < 4; j++) box(wheel, mustard, 0, 0, 0, 0.05, 0.56, 0.05).rotation.z = (j * Math.PI) / 4;
+    face(wheel, red, 0, 0, 0, 0.09, 0.14);
+  }
+  const barrel = new T.Group();
+  cannon.add(barrel);
+  barrel.position.set(0, 0.62, -0.1);
+  barrel.rotation.x = 0.82;
+  const tube = (c, y, a, b, h) => M(new T.CylinderGeometry(a, b, h, 24), mat(c), 0, y, 0, barrel);
+  sphere(barrel, teal, 0, -0.22, 0, 0.31);
+  tube(teal, 0.15, 0.27, 0.31, 0.74);
+  tube(cream, 0.02, 0.306, 0.316, 0.1);
+  tube(cream, 0.3, 0.286, 0.296, 0.1);
+  tube(teal, 0.6, 0.31, 0.27, 0.2);
+  tube(mustard, 0.72, 0.35, 0.33, 0.1);
+  tube(dark, 0.775, 0.25, 0.25, 0.02);
+  const coupons = [0, 1, 2, 3, 4].map((i) => {
+    const slip = new T.Group();
+    barrel.add(slip);
+    slip.position.set(0.13 * Math.cos(i * 1.26), 0.86, 0.13 * Math.sin(i * 1.26));
+    slip.rotation.set(0.22 * Math.sin(i * 2), i * 1.26, 0.32 * Math.cos(i * 1.7));
+    box(slip, i % 2 ? cream : 0xffe06a, 0, 0, 0, 0.25, 0.36, 0.018);
+    box(slip, red, 0, 0.05, 0, 0.15, 0.09, 0.026);
+    return slip;
+  });
+  // Spargris med blåljus i rött, myntspringa och skruv på svansen
+  sphere(piggy, pink, 0, 0.62, 0, 0.5).scale.set(1.02, 0.86, 1.08);
+  for (const i of [-1, 1]) {
+    for (const j of [-1, 1])
+      M(new T.CylinderGeometry(0.115, 0.13, 0.3, 14), mat(0xd92f69), i * 0.27, 0.15, j * 0.29, piggy);
+    const ear = M(new T.ConeGeometry(0.15, 0.3, 4), mat(0xd92f69), i * 0.27, 1.03, 0.27, piggy);
+    ear.rotation.set(0.35, 0, -i * 0.38);
+  }
+  face(piggy, 0xff9dbd, 0, 0.6, 0.58, 0.19, 0.16);
+  for (const i of [-1, 1]) sphere(piggy, dark, i * 0.075, 0.6, 0.655, 0.042);
+  eyes(piggy, 0.83, 0.42);
+  const curl = M(new T.TorusGeometry(0.1, 0.035, 8, 16, 5), mat(0xd92f69), 0, 0.72, -0.57, piggy);
+  curl.rotation.y = Math.PI / 2;
+  box(piggy, dark, 0, 1.045, -0.12, 0.3, 0.03, 0.07);
+  M(new T.CylinderGeometry(0.17, 0.19, 0.07, 18), mat(chrome), 0, 1.08, 0.09, piggy);
+  const siren = M(new T.CapsuleGeometry(0.12, 0.09, 5, 14), mat(0xff3b22, { basic: true }), 0, 1.2, 0.09, piggy);
+  const beam = box(piggy, 0xfff0a0, 0, 1.2, 0.09, 0.4, 0.045, 0.045);
   return {
     models: [
       dryer,
@@ -369,8 +454,22 @@ export function makeProducts(scene, M, mat, C) {
       fridge,
       gnome,
       ...newcomers,
+      phone,
+      cannon,
+      piggy,
     ],
     animate(t) {
+      // Skivan vrids fram i ryck och rullar tillbaka som på en riktig telefon.
+      const turn = (t * 0.9) % 1;
+      plate.rotation.z = -2.4 * (turn < 0.45 ? turn / 0.45 : (1 - turn) / 0.55);
+      finger.rotation.y = 0.22 * Math.sin(t * 5.6);
+      receiver.rotation.z = t % 3 < 1 ? 0.09 * Math.sin(t * 42) : 0;
+      coupons.forEach((v, i) => (v.position.y = 0.86 + 0.07 * Math.sin(t * 4 + i * 1.3)));
+      barrel.rotation.x = 0.82 + 0.05 * Math.sin(t * 2.2);
+      beam.rotation.y = t * 7;
+      siren.scale.setScalar(1 + 0.09 * Math.sin(t * 12));
+      curl.rotation.z = t * 3;
+      piggy.rotation.z = 0.035 * Math.sin(t * 19);
       bee.position.set(0.56 * Math.cos(t * 3), 1.25 + 0.14 * Math.sin(t * 7), 0.58 * Math.sin(t * 3));
       blobs.forEach((v, i) => (v.position.y = 0.81 + 0.334 * Math.sin(t * 1.52 + i * 1.55)));
       wig.rotation.y = t * 1.8;

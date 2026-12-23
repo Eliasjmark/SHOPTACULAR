@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import { Show, products } from "./src/game.js";
 import { Career } from "./src/career.js";
 import { order, restock, trackOrders } from "./src/dispatch.js";
-import voices from "./src/voices.json" with { type: "json" };
+import bank from "./src/voices.json" with { type: "json" };
+import extra from "./src/host/extra.json" with { type: "json" };
+const voices = { ...bank, ...Object.fromEntries(Object.entries(extra).map(([key, v]) => [key, v.slice(1, 3)])) };
 
 // Ingen försäljning när lagerhyllorna är tomma, även vid samtal eller rabatt.
 const g = new Show(false, 3),
@@ -82,7 +84,7 @@ prev.owned[11] = true;
 prev.finale[0] = 11;
 prev.mastery[11] = 2;
 const c = new Career({ getItem: () => JSON.stringify(prev) });
-assert.equal(c.data.owned.length, 30);
+assert.equal(c.data.owned.length, 33);
 assert.equal(c.data.finale[0], 11);
 assert.equal(c.data.mastery[11], 2);
 

@@ -58,7 +58,7 @@ I **Career → Grand Opening Night** sköter Doris lagret gratis om det är obem
 
 **Play with Friends** visar vad just din roll ska göra och vad hela laget ska klara innan sändningen börjar. Byter du roll får du motsvarande instruktion. Under sändning kan du läsa den igen med **Esc**. I solo pausar spelet då. I vänrum fortsätter klockan medan **Crew Board** är öppen.
 
-**Bjud in från ett testbygge.** Öppna samma bygge på alla datorer. När ni startar från en uppackad ZIP väljer värden **Copy Code**. De andra öppnar **Play with Friends**, fyller i de sex tecknen och väljer **Join Room**. På webben finns även **Copy Invite** som ger en länk. Rummen i v0.8.0 (TV9) är skilda från äldre versioners rum, även vid **Direct Pairing**.
+**Bjud in från ett testbygge.** Öppna samma bygge på alla datorer. När ni startar från en uppackad ZIP väljer värden **Copy Code**. De andra öppnar **Play with Friends**, fyller i de sex tecknen och väljer **Join Room**. På webben finns även **Copy Invite** som ger en länk. Rummen i v0.8.0 (TV10) är skilda från äldre versioners rum, även vid **Direct Pairing**.
 
 **Telethon med vänner** finns under **Play with Friends**. Rumsvärden växlar från **Quick Show** via **Career** till **Telethon**. Alla delar tiden och samma hypemätare. **Rotating Host** byter programledare vid varje ny produkt. Rumsvärden kan öppna **Crew Board** med **Esc**, välja **Sign Off** och bekräfta för att visa lagets resultat utan att stänga rummet. Solorekordet är separat.
 
@@ -72,7 +72,7 @@ Kör `npm ci` och `npm run build` och öppna `dist/index.html` för att spela k�
 
 [Spela v0.7.0](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.7.0/) · [Lyssna på rösterna](https://eliasjmark.github.io/SHOPTACULAR/docs/v0.7.0/voices-sample.mp3) · [Se kontoret](docs/v0.7.0/contracts.jpg)
 
-**Career** har nu 24 sändningar och 72 stjärnor. För att spela med andra väljer rumsvärden först avsnitt i **Career**, går tillbaka till menyn och väljer **Play with Friends → Create Room → Career**. Det är värdens sparning som används. Alla behöver samma version.
+**Career** har nu 24 sändningar och 72 stjärnor. För att spela med andra väljer rumsvärden **Play with Friends → Create Room**, byter till **Career** och bläddrar till ett upplåst avsnitt med pilarna. Det är värdens sparning som används. Alla behöver samma version.
 
 ![Orbit Junior i gallerian med en förbipasserande kund](docs/v0.7.0/atrium.jpg)
 
@@ -265,7 +265,7 @@ Dela bara inbjudningar och svar med personer ni litar på. Spelarna ser varandra
 
 - **TV GUIDE** har 24 avsnitt och 72 stjärnor. Varje avsnitt har tre försäljningsmål, ett bonusmål och en egen kombination av händelser. Pausa med Esc för att följa målen. Vid noll hype avbryts sändningen i tio sekunder och du tappar tittare.
 - **THE OFFICE** har åtta tjänster. Fem är tillsatta från start. Du har 1 400 dollar att använda. En anställning kostar 600 och utbildning kostar 450 respektive 850. Du får 12 % av försäljningen och 500 i eventuell bonus. Lönerna dras efter sändningen och saldot kan aldrig bli negativt.
-- **Katalogen** har 30 produkter. Köp en ny finalprodukt för 400 dollar eller lås upp den genom att sälja den i ett avsnitt. Varje sändning med försäljning av produkten höjer dess försäljningstakt med 3,5 % upp till tre steg.
+- **Katalogen** har 33 produkter. Köp en ny finalprodukt för 400 dollar eller lås upp den genom att sälja den i ett avsnitt. Varje sändning med försäljning av produkten höjer dess försäljningstakt med 3,5 % upp till tre steg.
 - **Studion** kan drabbas av telefonrusning, strömfel, brand och flygande manus. Städar du upp exempelvis bröd eller en trasig robot kan du sälja fynden för 145 dollar styck under de sista elva sekunderna. Tryck O när **OOPS SALE** visas.
 
 ![Sändning med alla åtta rollerna och tv-bilden i hörnet](docs/v0.4.0/studio.jpg)
@@ -365,7 +365,9 @@ npm run build
 
 ### Tonlägen för Host
 
-De 240 nya engelska replikerna har en syntetisk amerikansk programledarröst. Manuset finns i `src/pitch-book.js`. Klippen är förproducerade med [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), Praat och en kort simulerad rumsklang. `src/host/cuts.json` anger starttid och längd i sekunder för varje tonläge. En MP3 per vara hämtas från samma webbplats vid behov. Det lokala bygget bäddar in samtliga ljud. Inga rösttjänster behövs vid spel. Introt, ordinarie pris och vissa omtag använder de befintliga inspelningarna. Vid andra prisval hörs produktens köpuppmaning medan det nya priset syns i bild.
+De 264 engelska tonreplikerna har en syntetisk amerikansk programledarröst. Manuset finns i `src/pitch-book.js`. Klippen är förproducerade med [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), Praat och en kort simulerad rumsklang. `src/host/cuts.json` anger starttid och längd i sekunder för varje tonläge. En MP3 per vara hämtas från samma webbplats vid behov. Det lokala bygget bäddar in samtliga ljud. Inga rösttjänster behövs vid spel. Introt, ordinarie pris och vissa omtag använder de befintliga inspelningarna. Vid andra prisval hörs produktens köpuppmaning medan det nya priset syns i bild.
+
+Från produkt 30 ligger även öppning, pris, publik och kunder i varans egen fil. Manuset till dem finns i `voices/kokoro.json` och starttider och undertexter i `src/host/extra.json`.
 
 För att spela in ett nytt klipp, ändra texten i manuset och kontrollera eventuella uttalsanvisningar i `host_takes.py`. Hämta `kokoro-v1.0.onnx` och `voices-v1.0.bin` från [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) till en lokal modellkatalog. Kör följande i en separat Python-miljö från projektroten. Här är produkt 0 mixern.
 
@@ -374,7 +376,7 @@ python -m pip install kokoro-onnx==0.6.1 onnxruntime==1.32.0 soundfile==0.14.0 s
 python host_takes.py MODEL_DIR .test/host-preview --product 0
 ```
 
-Utelämna `--product 0` för att göra om alla produkter. Lyssna på materialet och uppdatera motsvarande MP3 och `cuts.json` tillsammans i `src/host/`. Bygg spelet och kör testerna. `test-voice.js` kontrollerar att alla 240 klipp spelas upp med rätt klippgränser samt att kunder, olyckor, trasig mikrofon och avstängda röster hanteras.
+Utelämna `--product 0` för att göra om alla produkter. Lyssna på materialet och uppdatera motsvarande MP3, `cuts.json` och `extra.json` tillsammans i `src/host/`. Bygg spelet och kör testerna. `test-voice.js` kontrollerar att alla 264 klipp spelas upp med rätt klippgränser samt att kunder, olyckor, trasig mikrofon och avstängda röster hanteras.
 
 ### Startmenyn
 

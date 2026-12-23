@@ -57,6 +57,17 @@ export class Career {
         }
         Object.assign(c, { version: 4, xp: initial.xp, stress: initial.stress, supplier: 0, sponsor: 0 });
       }
+      // Nya varor läggs sist i katalogen. Sparningar från tidigare byggen behåller allt.
+      const known = c.mastery?.length;
+      if (c.version === 4 && known >= 30 && known < products.length && c.owned?.length === known) {
+        while (c.mastery.length < products.length) {
+          c.mastery.push(0);
+          c.owned.push(false);
+        }
+        levels.forEach((l, i) => {
+          if (l.ids.some((id) => id >= known)) c.finale[i] = l.ids[2];
+        });
+      }
       const arr = (key, size, max) =>
         Array.isArray(c[key]) &&
         c[key].length === size &&

@@ -15,6 +15,9 @@ export const chains = {
   ORBIT: ["Rocket lights a curtain", "fire", "FIRE"],
   WAX: ["Wax melts the display", "bench", "PAINT"],
   BEE: ["Bees chase the audience", "fans", "SUDS"],
+  DIAL: ["Phone dials every line at once", "lines", "PAPER"],
+  COUPON: ["Coupons bury the display", "bench", "PAPER"],
+  PIGGY: ["Squeals rattle the front row", "fans", "BALL"],
   FOAM: ["Foam floods the power strip", "power", "FIRE"],
   TOAST: ["Toast ignites the curtains", "fire", "FIRE"],
   ROBOT: ["Vacuum eats the mic cable", "mic", "STATIC"],
@@ -46,6 +49,7 @@ export const fixes = {
 };
 export const liveState = () => ({
   merit: {},
+  pranks: 0,
   visits: 0,
   helped: 0,
   walkouts: 0,
@@ -77,6 +81,7 @@ export function leaderboard(s) {
 }
 export function startSegment(g) {
   const s = g.s;
+  s.pranks = 0;
   s.chain = null;
   s.tv = null;
   s.vip = null;

@@ -2,6 +2,19 @@
 
 ## Kommande
 
+**Tre nya varor på bana 11**
+
+- **Dial for Dollars** säljer nu Self-Dialing Phone, Coupon Cannon och Piggy Bank Alarm. Alla tre har egna modeller och egna haverier.
+- Telefonen busringer den egna växeln tills Cleanup lägger på. Busringningar ger inga order. Riktiga kunder får svar först.
+- Kanonen skjuter kuponger över scenen tills någon tömmer den. Grisen flyr från närmaste kamrat och tröttnar efter sju sekunder.
+- Säljmålen på banan är höjda till 21 000, 31 000 och 40 000 dollar.
+- 78 nya repliker med Kokoro. Öppning, pris, publik och kunder för de nya varorna ligger i varans egen ljudfil och hämtas först när varan visas.
+- Kontorets katalog har en egen sida för de nya varorna. Sparade karriärer behåller allt. Varorna kan även dyka upp i Quick Show, Daily Show, Telethon och Versus.
+
+**Välj bana i lobbyn**
+
+- Rumsvärden bläddrar bland sina upplåsta karriärbanor direkt i **Play with Friends**. Alla i rummet ser banans nummer, namn och varor. Nya vänrum använder TV10.
+
 **Mer naturliga röster**
 
 - Röstklippen från ElevenLabs behandlas mjukare. Den mjuka distorsionen är borttagen, och volymen jämnas ut med ren förstärkning. Andetaget före en replik och efterklangen efter den behålls.

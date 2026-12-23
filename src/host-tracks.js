@@ -1,4 +1,8 @@
 import cuts from "./host/cuts.json" with { type: "json" };
+// Senare varor har även öppning, pris, publik och kunder i sin egen fil.
+// Nyckel: [vara, starttid, längd, undertext].
+import extra from "./host/extra.json" with { type: "json" };
+export { extra };
 
 // En fil per vara. Webbspelet hämtar bara de varor som faktiskt visas.
 // I den fristående versionen bakar esbuild in samma filer i index.html.
@@ -32,6 +36,11 @@ export function hostTracks(context) {
       const entry = cuts[id]?.[tone];
       const buffer = prepare(id)?.buffer;
       return entry && buffer ? [buffer, ...entry] : null;
+    },
+    line(key) {
+      const [id, offset, length] = extra[key];
+      const buffer = prepare(id)?.buffer;
+      return buffer ? [buffer, offset, length] : null;
     },
   };
 }

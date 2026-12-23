@@ -5,7 +5,9 @@ import { chromium } from "playwright";
 import { dailyPlan, DailyShow, DailyScores } from "./src/daily.js";
 import { products, Show } from "./src/game.js";
 import { showGoal } from "./src/goals.js";
-import lines from "./src/lines.json" with { type: "json" };
+import bank from "./src/lines.json" with { type: "json" };
+import extra from "./src/host/extra.json" with { type: "json" };
+const lines = { ...bank, ...Object.fromEntries(Object.entries(extra).map(([key, v]) => [key, v[3]])) };
 
 // Alla produkter har egna erbjudanden, även i program med krockande listpriser.
 function checkPrices(ids) {

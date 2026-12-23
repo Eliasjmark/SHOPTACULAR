@@ -1,5 +1,5 @@
 """Render the separate Channel 34 tone tracks. Run from the repository root.
-python host_takes.py MODEL_DIR OUTPUT_DIR [--product 0]
+python host_takes.py MODEL_DIR OUTPUT_DIR [--product 30 31 32]
 See README for Python dependencies. Never writes to the original voice bank.
 """
 import argparse
@@ -104,8 +104,41 @@ def pcm(x):
     wave.seek(0)
     return sf.read(wave)[0]
 
-def render(k, product, lines, path):
-    parts, row = [], []
+def cast(k, voice, text, tone):
+    # Publik och kunder har egna röster. Bara programledaren får tonlägenas satsmelodi.
+    if voice:
+        x, rate = k.create(text, voice=voice, speed=1.06, lang="en-us")
+        tone = 1
+    else:
+        x, rate = k.create(text, voice=style(k, tone), speed=[1.035, .967, 1.005, .96, 1.001, 1.025, .972, .994][tone], lang="en-us")
+    assert rate == sr
+    return pcm(mix(pcm(x), tone))
+
+def spoken_price(price):
+    # Beloppet skrivs ut för jämnt uttal.
+    tens = {20: "twenty", 30: "thirty", 40: "forty", 50: "fifty", 60: "sixty", 70: "seventy", 80: "eighty", 90: "ninety"}
+    ones = ["", "-one", "-two", "-three", "-four", "-five", "-six", "-seven", "-eight", "-nine"]
+    whole, cents = divmod(round(price * 100), 100)
+    assert 20 <= whole < 100 and cents == 99
+    return tens[whole // 10 * 10] + ones[whole % 10] + " ninety-nine"
+
+def extras(product, item, extra, voices):
+    """(nyckel, röst eller None för Host, text, uttal, tonläge)"""
+    price, say = f"${item['price']:.2f}", spoken_price(item["price"])
+    out = [(f"p{product}.{j}", None, t, t, [0, 3, 2, 3, 0][j]) for j, t in enumerate(item["lines"])]
+    for n, (t, tone) in enumerate([("Tonight only, {}!", 0), ("All of this... for just {}!", 3),
+                                   ("Only {}! Operators are standing by!", 0)]):
+        out.append((f"p{product}.5" + (f"~{n}" if n else ""), None, t.format(price), t.format(say), tone))
+    for name, tones in [("intro", [0, 3]), ("save", [2, 0])]:
+        for n, t in enumerate(extra[name]):
+            out.append((f"{name}{product}" + (f"~{n}" if n else ""), None, t, t, tones[n]))
+    for name in ["oops", "ask", "thanks"]:
+        for n, (who, t) in enumerate(extra[name]):
+            out.append((f"{name}{product}" + (f"~{n}" if n else ""), voices[who], t, t, 1))
+    return out
+
+def render(k, product, lines, path, more=()):
+    parts, row, clips = [], [], {}
     gap = np.zeros(3600)
     offset = 0
     for tone, text in enumerate(lines):
@@ -120,6 +153,12 @@ def render(k, product, lines, path):
         row.append([round(offset / sr, 5), round(len(y) / sr, 5)])
         parts.extend([gap, y])
         offset += len(y)
+    for key, voice, text, take, tone in more:
+        y = cast(k, voice, take.replace("mic ", "mike "), tone)
+        offset += len(gap)
+        clips[key] = [product, round(offset / sr, 5), round(len(y) / sr, 5), text]
+        parts.extend([gap, y])
+        offset += len(y)
     raw = np.concatenate([*parts, gap])
     subprocess.run([ff.get_ffmpeg_exe(), "-hide_banner", "-loglevel", "error", "-y",
                     "-ar", str(sr), "-ac", "1", "-f", "f32le", "-i", "-",
@@ -127,25 +166,25 @@ def render(k, product, lines, path):
                    input=raw.astype("<f4").tobytes(), check=True)
     decoded, rate = sf.read(path)
     assert rate == sr and abs(len(decoded) - len(raw)) <= 1152
-    for at, duration in row:
+    for at, duration in row + [c[1:3] for c in clips.values()]:
         start, end = round(at * sr), round((at + duration) * sr)
         part = decoded[start:end]
         assert np.isfinite(part).all() and .04 < part.std() < .18
         assert max(abs(part)) <= 1.02 and 1 < duration < 7
         assert np.corrcoef(part, raw[start:end])[0, 1] > .95
-    return row
+    return row, clips
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("models", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--product", type=int)
+    parser.add_argument("--product", type=int, nargs="+")
     args = parser.parse_args()
     book = json.loads(subprocess.check_output([
         "node", "--input-type=module", "-e",
         "import {scripts} from './src/pitch-book.js'; console.log(JSON.stringify(scripts))"
     ]))
-    if args.product is not None and args.product not in range(len(book)):
+    if args.product is not None and any(i not in range(len(book)) for i in args.product):
         parser.error("Unknown product")
     args.output.mkdir(parents=True, exist_ok=True)
     opt = rt.SessionOptions()
@@ -155,12 +194,25 @@ def main():
     session = rt.InferenceSession(str(args.models / "kokoro-v1.0.onnx"), opt, providers=["CPUExecutionProvider"])
     k = Kokoro.from_session(session, str(args.models / "voices-v1.0.bin"))
     cuts = json.loads(Path("src/host/cuts.json").read_text()) if args.product is not None else [None] * len(book)
+    # De 30 första varorna har sina övriga repliker i src/voices.mp3.
+    # Senare varor har alla repliker i sin egen fil, från samma rösttjänst.
+    show = json.loads(Path("src/show.json").read_text())["products"]
+    script = json.loads(Path("voices/kokoro.json").read_text())
+    extra_path = Path("src/host/extra.json")
+    bank = json.loads(extra_path.read_text()) if extra_path.exists() else {}
     for i, row in enumerate(book):
-        if args.product is None or i == args.product:
+        if args.product is None or i in args.product:
             path = args.output / f"{i:02d}.mp3"
-            cuts[i] = render(k, i, row[1:], path)
+            extra = script["products"].get(str(i))
+            more = extras(i, show[i], extra, script["voices"]) if extra else []
+            while len(cuts) <= i:
+                cuts.append(None)
+            cuts[i], clips = render(k, i, row[1:], path, more)
+            bank = {key: v for key, v in bank.items() if v[0] != i} | clips
             print(path, flush=True)
     (args.output / "cuts.json").write_text("[\n  " + ",\n  ".join(json.dumps(row) for row in cuts) + "\n]\n")
+    (args.output / "extra.json").write_text("{\n" + ",\n".join(
+        json.dumps(key) + ": " + json.dumps(v, ensure_ascii=False) for key, v in bank.items()) + "\n}\n")
 
 if __name__ == "__main__":
     main()

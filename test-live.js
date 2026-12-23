@@ -3,6 +3,7 @@ import { Career } from "./src/career.js";
 import assert from "node:assert/strict";
 import { Show, products } from "./src/game.js";
 import { chains, fixes, tickLive, credit, leaderboard } from "./src/live.js";
+import { animateHazard } from "./src/mishaps.js";
 import { order, restock } from "./src/dispatch.js";
 function start(id) {
   const g = new Show(false, 3),
@@ -16,7 +17,7 @@ function after(g, time) {
   g.s.time = time + 0.01;
   tickLive(g, 1 / 30);
 }
-assert.equal(products.length, 30);
+assert.equal(products.length, 33);
 for (const [id, p] of products.entries()) {
   const h = p.hazard,
     [, effect, final] = chains[h];
@@ -55,6 +56,47 @@ for (const [id, p] of products.entries()) {
   after(g, s.chain.end);
   assert.equal(s.chain.phase, "spill", h);
   assert.equal(s.mess.at(-1).kind, final, h);
+}
+// Bana 11. Telefonen busringer tills någon lägger på, kanonen skjuter tills
+// den töms och grisen flyr från den som kommer närmast.
+{
+  const g = start(30), s = g.s;
+  g.accident();
+  const m = s.mess.find((m) => m.kind === "DIAL");
+  s.calls = 1;
+  for (let i = 0; i < 90; i++) { m.age += 1 / 30; animateHazard(g, m, 1 / 30); }
+  assert.ok(s.pranks > 0 && s.calls === s.pranks + 1);
+  const queue = s.calls, orders = s.orders;
+  s.role = 3;
+  g.command("say" + s.caller);
+  assert.equal(s.picked, 1, "Den riktiga kunden får svar först");
+  assert.ok(s.orders > orders);
+  const sold = s.orders;
+  g.command("say" + s.caller);
+  assert.equal(s.orders, sold, "Busringningar säljer inget");
+  assert.equal(s.picked, 1);
+  assert.equal(s.calls, queue - 2);
+  s.role = 2;
+  Object.assign(s.crew[2], { x: m.x, z: m.z, wait: 0 });
+  g.command("use");
+  assert.ok(!s.mess.includes(m) && s.pranks === 0 && s.calls === 0);
+}
+{
+  const g = start(31), s = g.s;
+  g.accident();
+  const m = s.mess.find((m) => m.kind === "COUPON");
+  for (let i = 0; i < 900; i++) { m.age += 1 / 30; animateHazard(g, m, 1 / 30); }
+  assert.equal(s.mess.filter((m) => m.kind === "PAPER").length, 8);
+}
+{
+  const g = start(32), s = g.s;
+  g.accident();
+  const m = s.mess.find((m) => m.kind === "PIGGY"), x = m.x;
+  s.crew.forEach((c) => (c.x = 9));
+  Object.assign(s.crew[2], { x: x + 1, z: m.z });
+  for (let i = 0; i < 15; i++) { m.age += 1 / 30; animateHazard(g, m, 1 / 30); }
+  assert.ok(m.x < x - 1.5);
+  for (let i = 0; i < 600; i++) { m.age += 1 / 30; animateHazard(g, m, 1 / 30); assert.ok(Math.abs(m.x) <= 4.7); }
 }
 for (const option of ["calm", "ship", "ignore", "cancel"]) {
   const g = start(2),
@@ -119,7 +161,7 @@ assert.deepEqual(
     [4, 1],
   ],
 );
-console.log("30 kedjor förebyggda, reparerade och eskalerade • kund, retur, tv-bild och personliga poäng OK");
+console.log(products.length + " kedjor förebyggda, reparerade och eskalerade • kund, retur, tv-bild och personliga poäng OK");
 
 // En ny gäst får inte föregående spelares poäng när platsen återanvänds.
 const storage = { getItem() {}, setItem() {} };

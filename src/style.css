@@ -2998,3 +2998,47 @@ h3 {
 #ui:has(#arcade:not(:empty)) #foot { bottom: 6px; padding-block: 8px; }
 #ui:has(#arcade:not(:empty)) #sale { bottom: auto; top: 330px; }
 #ui.tvonly #caption { max-width: 1230px; }
+/* Avsnittsväljaren i lobbyn */
+.episode {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin: 0 0 20px;
+  padding: 10px 18px;
+  border: 3px solid #81583b;
+  background: #32180870;
+}
+.episode h2 {
+  margin: 0;
+  white-space: nowrap;
+}
+.episode div {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+.episode strong {
+  display: block;
+  font-size: 32px;
+  line-height: 1.1;
+  color: var(--y);
+}
+.episode small {
+  font-size: 20px;
+  color: var(--c);
+}
+.episode button {
+  min-width: 96px;
+  padding: 10px 18px;
+  font-size: 24px;
+}
+.episode button:disabled {
+  opacity: 0.45;
+}
+.slots:has(+ .episode) {
+  height: 316px;
+  margin: 30px 0 20px;
+}
+.slots:has(+ .episode) .portrait {
+  height: 220px;
+}

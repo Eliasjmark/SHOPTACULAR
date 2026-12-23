@@ -136,7 +136,7 @@ legacy.mastery[6] = 7;
 legacy.finale[0] = 6;
 legacy.best[0] = 15300;
 const migrated = new Career({ getItem: () => JSON.stringify(legacy) }).data;
-assert.equal(migrated.owned.length, 30);
+assert.equal(migrated.owned.length, 33);
 assert.equal(migrated.owned[6], true);
 assert.equal(migrated.owned[11], false);
 assert.equal(migrated.mastery[6], 7);

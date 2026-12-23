@@ -1,4 +1,4 @@
-import { roles, levels, staff, money } from "./career.js";
+import { roles, levels, products, staff, money } from "./career.js";
 import { cleanName } from "./room.js";
 import { roleTip } from "./crew-card.js";
 import { quickGoals } from "./goals.js";
@@ -138,6 +138,10 @@ export function board(net, confirm, pad = false) {
   return `<div class="topline"><div><h1>${live ? "CREW BOARD" : "PLAY WITH FRIENDS"}</h1><h3>${b.players.length} / 6 ONLINE　 ·　 ROOM HOST　 ${cleanName(b.players[0].name)}　 /　 ${live ? "LIVE　·　CLOCK RUNNING" : show}</h3></div>
  <div class="invite">${net.direct ? (net.host ? btn("copy", "PAIR FRIEND") : "") : btn("copy", net.link === net.code ? "COPY CODE" : "COPY INVITE")}<div><h2>${net.direct ? "CONNECTION" : "ROOM CODE"}</h2><strong>${net.direct ? "DIRECT" : displayCode(net.code)}</strong></div></div></div>
  <div class="slots">${slots}</div>
+ ${episode && !live ? `<div class="episode"><h2>LEVEL ${b.level + 1} / ${levels.length}</h2>
+   ${net.host ? btn("earlier", "◀", "", b.level === 0) : ""}
+   <div><strong>${episode.name}</strong><small>${b.ids.map((i) => products[i].name).join("　·　")}</small></div>
+   ${net.host ? btn("later", b.more ? "▶" : "▶ LOCKED", "", !b.more) : ""}</div>` : ""}
  <div class="roleline"><h2>${versus ? teams[me.team] + "　/　" : ""}CHOOSE YOUR ROLE</h2><p id="roomNote">${note}</p></div>
  <div class="jobs">${jobs}</div>
  <div class="crewBrief" role="status"><b>YOU · ${roles[me.role]}</b>

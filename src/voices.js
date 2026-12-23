@@ -1,14 +1,15 @@
 import bank from "./voices.mp3";
-import { hostTracks } from "./host-tracks.js";
+import { hostTracks, extra } from "./host-tracks.js";
 import cuts from "./voices.json" with { type: "json" };
 import lines from "./lines.json" with { type: "json" };
 
 // Klipp spelas lokalt från en gemensam ljudfil. Bara händelser och tidpunkter synkas.
 // Varje replik kan ha flera tagningar ("late~3") med olika röster. Valet styrs av
 // händelsens tidpunkt så att alla datorer visar samma text och spelar samma röst.
+const recorded = (key) => Object.hasOwn(cuts, key) || Object.hasOwn(extra, key);
 const takes = (key) => {
   const list = [];
-  for (let n = 0; Object.hasOwn(cuts, n ? key + "~" + n : key); n++) list.push(n ? key + "~" + n : key);
+  for (let n = 0; recorded(n ? key + "~" + n : key); n++) list.push(n ? key + "~" + n : key);
   return list;
 };
 const pools = new Map();
@@ -34,7 +35,7 @@ export function voiceKey(event, id = 0) {
 export function subtitle(event, id = 0) {
   if (!event) return "";
   const key = voiceKey(event, id);
-  return Object.hasOwn(lines, key) ? lines[key] : "";
+  return Object.hasOwn(lines, key) ? lines[key] : Object.hasOwn(extra, key) ? extra[key][3] : "";
 }
 export function mixer(duck) {
   let ctx,
@@ -79,6 +80,7 @@ export function mixer(duck) {
   function clip(key, vol, rate = 1, delay = 0, solo = false, cue = null) {
     const take = /^tone[0-7]$/.test(key) && cue
       ? tracks.clip(cue.id, Number(key[4]))
+      : Object.hasOwn(extra, key) ? tracks.line(key)
       : decoded && Object.hasOwn(cuts, key) && [decoded, ...cuts[key]];
     if (!take) return false;
     if (solo && current) {
@@ -151,7 +153,11 @@ export function mixer(duck) {
   function tick(s, opts) {
     if (!ctx || ctx.state !== "running") return;
     const id = s.ids[s.index];
-    if (opts.voices) tracks.prepare(id);
+    if (opts.voices) {
+      tracks.prepare(id);
+      // En felmärkt låda kan innehålla en annan vara med egen ljudfil.
+      if (["reroute", "pitch"].includes(s.crateEvent?.phase)) tracks.prepare(s.crateEvent.id);
+    }
     const cue = s.hostCue;
     if (!cue) announced = "";
     let waiting = false;

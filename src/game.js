@@ -325,6 +325,13 @@ export class Show {
     const s = this.s;
     if (!s.calls) return;
     s.calls--;
+    // Riktiga kunder får svar först. De sista i kön är telefonens egna busringningar.
+    if (s.pranks > s.calls) {
+      s.pranks = s.calls;
+      if (!bot) this.note("PRANK CALL • HANG UP THAT PHONE!");
+      s.caller = Math.floor(this.random() * 3);
+      return;
+    }
     if (ok) {
       credit(this, 3);
       solve(this, 3);
@@ -700,6 +707,10 @@ export class Show {
       solve(this, 2, t);
       if (t.kind === "CHAIR") s.rattle = 0;
       if (t.kind === "FRIDGE") s.muteUntil = 0;
+      if (t.kind === "DIAL") {
+        s.calls = Math.max(0, s.calls - s.pranks);
+        s.pranks = 0;
+      }
       if (t.urgent) complete(this, 2);
       if (t.batch === s.incident) recover(this, 2);
       if (t.age <= 12) {
@@ -931,7 +942,8 @@ export class Show {
       m.visible = yes;
       if (yes)
         mess +=
-          { FIRE: 3.5, ROBOT: 2.6, FOAM: 1.55, CHOCO: 1.6, STATIC: 1.7, SUDS: 1.45, BALL: 1.3 }[m.kind] ??
+          { FIRE: 3.5, ROBOT: 2.6, FOAM: 1.55, CHOCO: 1.6, STATIC: 1.7, SUDS: 1.45, BALL: 1.3,
+            DIAL: 1.8, COUPON: 1.8, PIGGY: 2.4 }[m.kind] ??
           0.84;
     }
     for (const box of s.loose) if (box.touched && this.shot.visible(box)) mess += 1.2;
@@ -963,6 +975,7 @@ export class Show {
     }
     if (s.calls > 6) {
       s.calls--;
+      s.pranks = Math.min(s.pranks, s.calls);
       s.hype = clamp(s.hype - 3);
     }
     if (!s.eventFired && s.stage >= s.eventAt) {
@@ -1025,6 +1038,7 @@ export class Show {
       (s.shockUntil > s.time ? 0.68 : 1) *
       (s.rattle > s.time ? 0.65 : 1) *
       (s.mess.some((m) => m.kind === "TENT" && m.visible) ? 0.5 : 1) *
+      (s.mess.some((m) => m.kind === "PIGGY" && m.visible) ? 0.7 : 1) *
       (1 + s.boosts.filter((t) => t > s.time).length * 0.13) *
       (s.outage > 0 ? 0.45 : 1) *
       (1 + Math.min(s.mastery[s.ids[s.index]], 3) * 0.035) *
@@ -1060,7 +1074,7 @@ export class Show {
         // I gruppläget röjer studion scenen under nödsändningen. Ingen får poäng för detta.
         if (s.humans) {
           s.mess = s.mess.filter((m) => !m.visible && m.kind !== "FIRE");
-          s.calls = 0;
+          s.calls = s.pranks = 0;
           s.recovered = s.time;
         }
       }

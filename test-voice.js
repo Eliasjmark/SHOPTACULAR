@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { pathToFileURL } from "node:url";
 import { scripts } from "./src/pitch-book.js";
+import extra from "./src/host/extra.json" with { type: "json" };
 import cuts from "./src/host/cuts.json" with { type: "json" };
 
 assert.equal(cuts.length, scripts.length);
@@ -10,6 +11,16 @@ for (const [id, row] of cuts.entries()) {
   let end = 0;
   for (const [offset, duration] of row) {
     assert.ok(offset > end && duration > 1 && duration < 7);
+    end = offset + duration;
+  }
+}
+// Varor efter den gamla banken har alla 18 övriga repliker i sin egen fil.
+for (let id = 30; id < scripts.length; id++) {
+  const own = Object.entries(extra).filter(([, v]) => v[0] === id);
+  assert.equal(own.length, 18);
+  let end = cuts[id].at(-1)[0] + cuts[id].at(-1)[1];
+  for (const [key, [, offset, duration, text]] of own) {
+    assert.ok(offset > end && duration > 1 && duration < 7 && text.length > 5, key);
     end = offset + duration;
   }
 }
@@ -84,10 +95,39 @@ try {
     voice.tick(s, {sound: false, voices: false});
     return {unique: seen.size, silent: !voice.speaking && audioLog.length === before};
   }, cuts);
-  assert.deepEqual(result, {unique: 240, silent: true});
-  console.log("Ljud • 240 unika spelade klipp, klippgränser, ljudnivå, kund, haveri och avstängda röster OK");
+  assert.deepEqual(result, {unique: 264, silent: true});
+  console.log("Ljud • 264 unika spelade klipp, klippgränser, ljudnivå, kund, haveri och avstängda röster OK");
+  // Öppning, pris, publik och kund ska höras för de nya varorna.
+  assert.equal(await page.evaluate(async rows => {
+    const { game: g, voice } = pilot, s = g.s, opts = { sound: false, voices: true };
+    let heard = 0;
+    for (const [key, [id, offset, duration]] of Object.entries(rows)) {
+      // voiceKey väljer tagning efter tidpunkt. Stega tills den sökta kommer.
+      voice.reset();
+      s.ids[s.index] = id;
+      s.hostCue = s.callout = s.burst = null;
+      const deadline = performance.now() + 6000;
+      for (let hit = false; !hit;) {
+        if (performance.now() > deadline) throw Error("Tyst: " + key);
+        s.time += 0.371;
+        s.lastLine = { key: key.split("~")[0], at: s.time };
+        const before = audioLog.length;
+        voice.tick(s, opts);
+        const clip = audioLog.at(-1);
+        if (audioLog.length === before) await new Promise(r => setTimeout(r, 12));
+        else if ((hit = clip.offset === offset && clip.duration === duration)) {
+          if (!(clip.rms > 0.045 && clip.rms < 0.19)) throw Error(key + " " + clip.rms);
+          heard++;
+        }
+        voice.reset();
+      }
+    }
+    return heard;
+  }, extra), Object.keys(extra).length);
+  console.log("Ljud • alla övriga repliker för de nya varorna OK");
   await page.evaluate(() => {
     const {game: g} = pilot, s = g.s;
+    s.ids[s.index] = 29;
     s.time += 11;
     s.spoken = 0;
     s.muteUntil = s.time + 8;
@@ -95,6 +135,11 @@ try {
     g.pitch(7);
     pilot.advance(0);
   });
+  // Varans ljudfil har bytts ut ur minnet och får avkodas igen.
+  await page.waitForFunction(() => {
+    pilot.advance(0);
+    return pilot.voice.speaking;
+  }, null, {timeout: 6000});
   assert.match(await page.locator("#caption").innerText(), /OFF MIC.*bread bin/);
   assert.equal(await page.evaluate(() => pilot.game.s.pitchKey), "");
   await page.waitForFunction(() => pilot.voice.level > 0.1, null, {timeout: 4000});

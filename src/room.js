@@ -149,6 +149,8 @@ export class Room {
   config() {
     const b = this.board;
     b.level = this.career.data.selected;
+    b.more = this.career.open(b.level + 1);
+    b.ids = this.career.lineup;
     b.staff = b.mode === "CAREER" ? this.career.data.staff.slice() : Array(8).fill(1);
     b.locks = b.locks.filter((i) => b.staff[i]);
     this.players.forEach((p) => (p.ready = p.id === 0));
@@ -167,6 +169,14 @@ export class Room {
         p.role = wasMatch ? i : Math.floor(i / 2);
       });
     }
+    this.config();
+  }
+  // Värden bläddrar bland sina upplåsta avsnitt utan att lämna rummet.
+  changeEpisode(step) {
+    const next = this.career.data.selected + step;
+    if (this.board.mode !== "CAREER" || !this.career.open(next)) return;
+    this.career.data.selected = next;
+    this.career.save();
     this.config();
   }
   changeTeam(p) {
@@ -233,6 +243,8 @@ export class Room {
       if (id !== 0) return;
       if (a === "begin") this.start();
       if (a === "mode") this.changeMode();
+      if (a === "earlier") this.changeEpisode(-1);
+      if (a === "later") this.changeEpisode(1);
       if (a === "rotate" && !b.locks.includes(0)) b.rotating = !b.rotating;
       if (b.mode !== "VERSUS" && /^lock[0-7]$/.test(a)) {
         const i = +a[4];

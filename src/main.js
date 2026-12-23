@@ -156,6 +156,7 @@ function change() {
       b.players.map((p) => [p.id, p.team, p.role, p.name, p.ready, p.ask, p.look]),
       b.locks,
       b.mode,
+      b.level,
       b.rotating,
       net.retry,
       net.signalLost,
@@ -844,8 +845,8 @@ function act(a) {
     menu(a, a === "guide" ? -1 : 0);
     return;
   }
-  if (a === "contracts" || a === "catalog") {
-    career.more = a === "contracts";
+  if (a === "contracts" || a === "catalog" || a === "newest") {
+    career.more = a === "newest" ? 2 : a === "contracts";
     menu("staff", 0);
     return;
   }
@@ -1564,7 +1565,8 @@ function hud() {
             ),
           )
         : s.calls
-          ? "<p>“" + callers[s.caller] + "”　•　" + s.calls + " waiting</p>" + controls(replies)
+          ? "<p>“" + callers[s.caller] + "”　•　" + s.calls + " waiting" +
+            (s.pranks ? "　•　" + s.pranks + " PRANK" : "") + "</p>" + controls(replies)
           : "<p>Lines clear　•　" +
             s.picked +
             " calls handled</p><small>Next caller in " +

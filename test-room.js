@@ -1,5 +1,6 @@
 import { Room } from "./src/room.js";
 import { Career, levels, money, roles } from "./src/career.js";
+
 import { board } from "./src/lobby.js";
 import { roleTip } from "./src/crew-card.js";
 import { crewLooks, newLook } from "./src/wardrobe.js";
@@ -305,4 +306,36 @@ console.log("Versus • två lag, 1–6 spelare, separata roller, återanslutnin
   Object.assign(b, { x: a.x - 1, z: a.z });
   r.command(0, "shove");
   assert.ok(b.kx < 0);
+}
+
+// Värden bläddrar bland upplåsta avsnitt. Gästen ser valet men kan inte ändra det.
+{
+  const c = new Career({ getItem() {}, setItem() {} });
+  c.data.best[0] = 20000;
+  const r = new Room(c, "Host");
+  r.join("Guest", 1, "token");
+  r.command(0, "later");
+  assert.equal(r.board.level, 0, "Bara i Career");
+  r.command(0, "mode");
+  assert.equal(r.board.mode, "CAREER");
+  r.command(1, "ready");
+  r.command(1, "later");
+  assert.equal(r.board.level, 0);
+  assert.ok(r.board.more);
+  r.command(0, "later");
+  assert.equal(r.board.level, 1);
+  assert.deepEqual(r.board.ids, levels[1].ids);
+  assert.ok(!r.board.more && !r.at(1).ready);
+  r.command(0, "later");
+  assert.equal(r.board.level, 1, "Nästa bana är låst");
+  r.command(0, "earlier");
+  r.command(0, "earlier");
+  assert.equal(r.board.level, 0);
+  r.command(0, "later");
+  r.command(1, "ready");
+  r.command(0, "begin");
+  assert.equal(r.game.s.level, 1);
+  r.command(0, "earlier");
+  assert.equal(r.board.level, 1, "Inte under sändning");
+  console.log("Avsnittsval i lobbyn • behörighet, låsta banor och start OK");
 }
