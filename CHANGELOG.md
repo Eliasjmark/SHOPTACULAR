@@ -1,5 +1,12 @@
 # Ändringslogg
 
+## Kommande
+
+**Mer naturliga röster**
+
+- Röstklippen från ElevenLabs behandlas mjukare. Den mjuka distorsionen är borttagen, och volymen jämnas ut med ren förstärkning. Andetaget före en replik och efterklangen efter den behålls.
+- Rösterna har högre ljudkvalitet: 32 kHz och 40 kbit/s i stället för 24 kHz och 32 kbit/s. Röstbanken är 10,7 MB.
+
 ## 0.8.0 på GitHub Pages
 
 Huvudadressen öppnar `play/`, som byggs från samma källa som den fristående versionen. Rumskoder och webblänkar använder den aktuella versionen. Det befintliga arkivet ligger kvar i `docs/`.
