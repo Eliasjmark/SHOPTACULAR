@@ -1,6 +1,6 @@
 // Byt beteckning när två byggen med samma versionsnummer inte längre
 // kan läsa varandras rolltavlor. Gäller både rumskoder och direktparning.
-export const roomProtocol = "TV11";
+export const roomProtocol = "TV12";
 export const channel = (version, code) =>
   "shoptacular-" + version.replaceAll(".", "-") + "-" + roomProtocol + "-" + code;
 export const compatible = (value) => value.replace(/\s/g, "").startsWith(roomProtocol + "-");

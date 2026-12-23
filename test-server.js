@@ -96,6 +96,9 @@ try {
   assert.equal(await host.locator(".invite button").innerText(), "COPY INVITE");
   console.log("Lobby", code);
   await click(host, "rotate");
+  await wait(host, () => /ALL JOBS/.test(document.querySelector('[data-act="mp-rotate"]').textContent));
+  await click(host, "rotate");
+  await wait(host, () => /HOST ONLY/.test(document.querySelector('[data-act="mp-rotate"]').textContent));
   await click(host, "lock7");
   const guests = [];
   for (const name of ["Sam", "Alex", "Kim", "Zoe", "Rio"]) {
@@ -369,6 +372,45 @@ try {
   await wait(rejoin, () => pilot.screen === "lobby");
   await click(host, "mode");
   await wait(rejoin, () => pilot.online.board.mode === "QUICK SHOW");
+  // Rollbyte med sex riktiga anslutningar: alla ser pausen, sina nya roller och samma start.
+  await click(host, "rotate");
+  await click(host, "rotate");
+  await wait(rejoin, () => pilot.online.board.shifts);
+  await Promise.all(team.map((p) => click(p, "ready")));
+  await wait(host, () => pilot.online.board.players.every((p) => p.ready));
+  await click(host, "begin");
+  const shiftOpen = (p) => wait(p, () => pilot.screen === "play" && !document.querySelector("#shift").hidden);
+  const shiftOver = (p) => wait(p, () => document.querySelector("#shift").hidden && !pilot.online.board.swap);
+  await Promise.all(players.map(shiftOpen));
+  await Promise.all(players.map((p) => click(p, "ready")));
+  await Promise.all(players.map(shiftOver));
+  const jobs = () => Promise.all(players.map((p) => p.evaluate(() => pilot.online.me.jobs)));
+  const before = await jobs();
+  assert.deepEqual(before.flat().sort(), [0, 1, 2, 3, 4, 5, 6, 7]);
+  await host.evaluate(() => {
+    const r = pilot.online.room;
+    for (let i = 0; i < 9000 && !r.board.swap; i++) {
+      r.game.s.hype = 70;
+      r.tick();
+    }
+    pilot.online.publish();
+  });
+  await Promise.all(players.map(shiftOpen));
+  const after = await jobs();
+  assert.deepEqual(after.flat().sort(), [0, 1, 2, 3, 4, 5, 6, 7]);
+  for (const [i, own] of after.entries()) assert(!own.some((job) => before[i].includes(job)));
+  assert.match(await rejoin.locator("#shift").innerText(), /SHIFT 2 OF 6.*SWITCH!/s);
+  await rejoin.waitForTimeout(1600);
+  await shot(rejoin, "job-switch");
+  await Promise.all(players.map((p) => click(p, "ready")));
+  await Promise.all(players.map(shiftOver));
+  const mine = await rejoin.evaluate(() => pilot.online.me.role);
+  await rejoin.evaluate((i) => pilot.online.command("role" + i), after[0][0]);
+  await rejoin.waitForTimeout(300);
+  assert.equal(await rejoin.evaluate(() => pilot.online.me.role), mine);
+  await host.keyboard.press("Escape");
+  await wait(host, () => pilot.screen === "lobby");
+  console.log("Rollbyte • sex anslutningar pausar, byter roller och fortsätter tillsammans");
   console.log("Versus • tre mot tre, en cent avgör trots lägre tittarandel, alla sex ser rätt lag och besked");
   await click(host, "confirm");
   await click(host, "leave");

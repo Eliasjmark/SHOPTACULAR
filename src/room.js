@@ -2,6 +2,7 @@ import { Show, roles } from "./game.js";
 import { Telethon } from "./telethon.js";
 import { Versus } from "./versus.js";
 import { validLook } from "./wardrobe.js";
+import { deal, mayTake, nextShift, pause, position, remaining } from "./shifts.js";
 const modes = ["QUICK SHOW", "CAREER", "TELETHON", "VERSUS"];
 export const cleanName = (v) =>
   String(v || "")
@@ -22,6 +23,9 @@ export class Room {
       players: [],
       locks: [],
       rotating: false,
+      shifts: false,
+      swap: null,
+      next: null,
       mode: "QUICK SHOW",
       staff: Array(8).fill(1),
       level: career.data.selected,
@@ -75,6 +79,7 @@ export class Room {
     // Den som återansluter till samma plats ska behålla sin tur i rotationen.
     if (b.mode === "VERSUS") this.players.sort((a, b) => a.id - b.id);
     const game = this.studio(team);
+    if (b.shifts && game) this.cover(p, previous?.team === team ? previous : null);
     if (previous) {
       if (previous.team === team) {
         if (previous.merit) game.s.merit[id] = previous.merit;
@@ -99,10 +104,12 @@ export class Room {
       const s = game.s;
       if (token) this.departed.set(token, {
         role: p.role, team: p.team, merit: s.merit[id], sold: p.sold, clean: p.clean,
+        jobs: p.jobs, turns: p.turns,
       });
       delete s.merit[id];
       s.crew[p.role].until = 0;
       game.note(roles[p.role] + (this.board.staff[p.role] ? " · BOT TOOK OVER" : " · OPEN"));
+      if (this.board.shifts) this.board.next = nextShift(this.game, [this.crew(0), this.crew(1)]);
     }
   }
   sync() {
@@ -126,6 +133,7 @@ export class Room {
       p.ask = -1;
       return;
     }
+    if (!force && !mayTake(b, p, i)) return;
     if (b.locks.includes(i) || (!force && s && [i, old].some((r) => s.crew[r].until > s.time))) return;
     if (other && !force && other.ask !== old) {
       p.ask = i;
@@ -134,6 +142,8 @@ export class Room {
     }
     if (other) other.role = old;
     p.role = i;
+    // Ingen ansvarar för rollen sedan någon lämnat rummet.
+    if (b.shifts && s && !p.jobs.includes(i)) this.own(p, [...p.jobs, i]);
     for (const q of this.crew(p.team)) if (q === p || q === other || [i, old].includes(q.ask)) q.ask = -1;
     for (const r of [i, old]) {
       delete this.controls[p.team][r];
@@ -194,6 +204,69 @@ export class Room {
     const next = (players.indexOf(this.at(0, team)) + 1) % players.length;
     this.switchTo(players[next], 0, true);
   }
+  own(p, jobs) {
+    for (const i of jobs) if (!p.jobs.includes(i)) p.turns[i]++;
+    p.jobs = jobs;
+  }
+  // Programledaren först, sedan roller som saknar personal.
+  opening(p) {
+    if (p.jobs.includes(0)) return 0;
+    return p.jobs.find((i) => !this.board.staff[i]) ?? p.jobs[0];
+  }
+  // Den som kommer in mitt i ett skift får lediga roller eller halva den största gruppen.
+  cover(p, previous) {
+    const crew = this.crew(p.team).filter((q) => q !== p);
+    const free = roles.map((_, i) => i).filter((i) => !crew.some((q) => q.jobs.includes(i)));
+    p.turns = previous?.turns || Array(8).fill(0);
+    p.jobs = [];
+    let jobs = previous?.jobs.filter((i) => free.includes(i)) || [];
+    if (!jobs.length) jobs = free;
+    if (!jobs.length) {
+      const giver = crew.reduce((a, q) => (q.jobs.length > a.jobs.length ? q : a));
+      jobs = giver.jobs.filter((i) => i !== giver.role).slice(-Math.floor(giver.jobs.length / 2));
+      giver.jobs = giver.jobs.filter((i) => !jobs.includes(i));
+    }
+    if (previous) p.jobs = previous.jobs.filter((i) => jobs.includes(i));
+    this.own(p, jobs);
+    p.role = previous && jobs.includes(previous.role) ? previous.role : this.opening(p);
+    this.board.next = nextShift(this.game, [this.crew(0), this.crew(1)]);
+  }
+  // Dela ut nästa skift i båda lagen och håll sändningen stilla medan alla läser.
+  shift(first = false) {
+    const b = this.board, crews = [this.crew(0), this.crew(1)];
+    for (const [team, crew] of crews.entries()) {
+      const hands = deal(crew);
+      for (const [i, p] of crew.entries()) {
+        const wanted = p.role;
+        p.before = p.jobs;
+        p.jobs = [];
+        this.own(p, hands[i]);
+        p.role = first && p.jobs.includes(wanted) ? wanted : this.opening(p);
+        p.ask = -1;
+        p.ready = false;
+      }
+      this.controls[team] = {};
+      const s = this.studio(team)?.s;
+      if (!s) continue;
+      for (const a of s.crew) {
+        a.path = [];
+        a.until = 0;
+      }
+      s.manualCut = s.cut;
+    }
+    this.sync();
+    b.next = nextShift(this.game, crews);
+    if (Math.max(...crews.map((crew) => crew.length)) < 2) {
+      for (const p of this.players) p.ready = true;
+      return;
+    }
+    b.shift = first ? 1 : b.shift + 1;
+    b.swap = {
+      n: b.shift,
+      of: this.game.s.telethon ? 0 : b.shift + (b.next == null ? 0 : Math.max(...crews.map(remaining))),
+      left: pause,
+    };
+  }
   start() {
     const b = this.board;
     if (b.phase !== "lobby" || this.players.some((p) => !p.ready)) return;
@@ -208,13 +281,18 @@ export class Room {
       p.clean = 0;
       p.sold = 0;
       p.ask = -1;
+      p.jobs = [];
+      p.turns = Array(8).fill(0);
     }
+    b.swap = b.next = null;
+    b.shift = 0;
     this.sync();
     // En större grupp får ett extra segment och ytterligare en vara att förbereda.
     if (s.count >= 4 && !s.telethon) {
       s.ids.push([4, 3, 7, 5].find((i) => !s.ids.includes(i)));
       s.by.push(0);
     }
+    if (b.shifts) this.shift(true);
     if (b.rotating && !this.at(0)) this.rotate(0);
     if (b.rotating && this.game.rival && !this.at(0, 1)) this.rotate(1);
   }
@@ -233,6 +311,11 @@ export class Room {
       }
       return;
     }
+    // Under skiftet står studion stilla. När alla är redo räcker en kort nedräkning.
+    if (b.swap) {
+      if (a === "ready") p.ready = true;
+      if (a !== "signOff") return;
+    }
     if (/^role[0-7]$/.test(a)) {
       this.switchTo(p, +a[4]);
       return;
@@ -245,8 +328,14 @@ export class Room {
       if (a === "mode") this.changeMode();
       if (a === "earlier") this.changeEpisode(-1);
       if (a === "later") this.changeEpisode(1);
-      if (a === "rotate" && !b.locks.includes(0)) b.rotating = !b.rotating;
-      if (b.mode !== "VERSUS" && /^lock[0-7]$/.test(a)) {
+      // Av, alla roller, bara programledaren, av.
+      if (a === "rotate") {
+        const all = !b.shifts && !b.rotating;
+        b.rotating = b.shifts && !b.locks.includes(0);
+        b.shifts = all;
+        if (all) b.locks = [];
+      }
+      if (b.mode !== "VERSUS" && !b.shifts && /^lock[0-7]$/.test(a)) {
         const i = +a[4];
         if (b.locks.includes(i)) b.locks = b.locks.filter((v) => v !== i);
         else if (!this.at(i) && b.staff[i] && b.locks.length < 2 && !(i === 0 && b.rotating)) b.locks.push(i);
@@ -254,6 +343,7 @@ export class Room {
       return;
     }
     if (a === "signOff" && id === 0 && s.telethon?.air) {
+      b.swap = null;
       this.game.end(true);
       b.phase = "results";
       return;
@@ -314,7 +404,15 @@ export class Room {
   tick() {
     const now = Date.now();
     for (const p of this.players) if (p.ask >= 0 && now > p.expires) p.ask = -1;
-    if (this.board.phase !== "show") return;
+    const b = this.board;
+    if (b.phase !== "show") return;
+    if (b.swap) {
+      if (this.players.every((p) => p.ready)) b.swap.left = Math.min(b.swap.left, 3);
+      b.swap.left -= 1 / 30;
+      if (b.swap.left > 0) return;
+      b.swap = null;
+      for (const p of this.players) p.ready = true;
+    }
     for (const inputs of this.controls)
       for (const [role, input] of Object.entries(inputs))
         if (now - input.at > 700) delete inputs[role];
@@ -329,6 +427,6 @@ export class Room {
     if (g.s.phase === "done") {
       this.career.finish(g.s);
       this.board.phase = "results";
-    }
+    } else if (b.next != null && position(g) >= b.next) this.shift();
   }
 }
