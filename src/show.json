@@ -603,6 +603,708 @@
         "Call and bring home the bacon!"
       ],
       "reaction": "That pig just ran over my foot!"
+    },
+    {
+      "name": "MUSTACHE GROWER",
+      "price": 34.99,
+      "rate": 1.99,
+      "task": "Fill the tonic",
+      "wow": "Grow a handlebar",
+      "hazard": "STACHE",
+      "alert": "MUSTACHES EVERYWHERE!",
+      "quirk": "Grows whiskers on the whole crew",
+      "lines": [
+        "Say goodbye to the naked lip!",
+        "Ten seconds to a full handlebar!",
+        "It works on everyone. Even the cameraman!",
+        "Distinguished by dinnertime!",
+        "Call now and grow with us!"
+      ],
+      "reaction": "I think I just grew a mustache!"
+    },
+    {
+      "name": "INSTANT TAN BOOTH",
+      "price": 74.99,
+      "rate": 0.93,
+      "task": "Fill the bronzer",
+      "wow": "Bake a golden glow",
+      "hazard": "TAN",
+      "alert": "TAN SPRAY EVERYWHERE!",
+      "quirk": "Turns the whole floor orange",
+      "lines": [
+        "Two weeks in Miami, in thirty seconds!",
+        "Not a cloud in this booth!",
+        "A little extra for the floor!",
+        "Golden on both sides, like good toast!",
+        "Call and get your glow!"
+      ],
+      "reaction": "Why is the floor orange?"
+    },
+    {
+      "name": "HONEST MIRROR",
+      "price": 42.99,
+      "rate": 1.63,
+      "task": "Polish the glass",
+      "wow": "Ask who's fairest",
+      "hazard": "MIRROR",
+      "alert": "THE MIRROR IS INSULTING VINCE!",
+      "quirk": "Insults the host on live TV",
+      "lines": [
+        "Finally, a mirror with an opinion!",
+        "Ask it anything. Be brave!",
+        "It means that in a nice way!",
+        "No more spinach surprises!",
+        "Call today. Honestly, call!"
+      ],
+      "reaction": "Did that mirror just boo him?"
+    },
+    {
+      "name": "POCKET POOL",
+      "price": 59.99,
+      "rate": 1.09,
+      "task": "Unfold the pool",
+      "wow": "Make a splash",
+      "hazard": "POOL",
+      "alert": "THE POOL IS OVERFLOWING!",
+      "quirk": "Swallows more of the floor each second",
+      "lines": [
+        "A swimming pool that fits in your pants!",
+        "From pocket to pool in three seconds!",
+        "Life jackets are sold separately!",
+        "No digging. No permit. No kidding!",
+        "Call before the tide comes in!"
+      ],
+      "reaction": "Is this floor supposed to be wet?"
+    },
+    {
+      "name": "SNOWMAN BUTLER",
+      "price": 64.99,
+      "rate": 1.02,
+      "task": "Pack the snow",
+      "wow": "Serve a cold drink",
+      "hazard": "SNOWMAN",
+      "alert": "THE BUTLER IS MELTING!",
+      "quirk": "Melts if the demo takes too long",
+      "lines": [
+        "The coolest help you'll ever hire!",
+        "Ice in your glass, sir? He is the ice!",
+        "We need to speed this up a little!",
+        "Never late. Sometimes liquid!",
+        "Call now, while he's solid!"
+      ],
+      "reaction": "Oh no, he's losing his face!"
+    },
+    {
+      "name": "CLOUD IN A CAN",
+      "price": 27.99,
+      "rate": 2.13,
+      "task": "Shake the can",
+      "wow": "Make it rain",
+      "hazard": "CLOUD",
+      "alert": "A CLOUD IS LOOSE INDOORS!",
+      "quirk": "Follows people and rains on them",
+      "lines": [
+        "Rain on demand, right from the can!",
+        "Listen to that tiny thunder!",
+        "It follows you home, for free!",
+        "Perfect for plants and boring picnics!",
+        "Call for a chance of showers!"
+      ],
+      "reaction": "Why is it only raining on me?"
+    },
+    {
+      "name": "JETPACK SLIPPERS",
+      "price": 79.99,
+      "rate": 0.7,
+      "task": "Fuel the heels",
+      "wow": "Take off from the sofa",
+      "hazard": "SLIPPERS",
+      "alert": "THE SLIPPERS LEFT WITHOUT US!",
+      "quirk": "Fly around with nobody in them",
+      "lines": [
+        "Comfort at two hundred miles an hour!",
+        "Fleece on the inside, fire on the outside!",
+        "They do that when they're happy!",
+        "Your feet have never been so free!",
+        "Call before they fly off the shelf!"
+      ],
+      "reaction": "Those slippers nearly took my hat!"
+    },
+    {
+      "name": "MOON IN A JAR",
+      "price": 54.99,
+      "rate": 1.04,
+      "task": "Loosen the lid",
+      "wow": "Dim the sun",
+      "hazard": "MOON",
+      "alert": "WHO OPENED THE MOON?",
+      "quirk": "Makes your stock float away",
+      "lines": [
+        "The night light that runs the tides!",
+        "One small jar for man!",
+        "Everything's lighter tonight, even the prices!",
+        "No batteries. No astronauts!",
+        "Call by the light of the moon!"
+      ],
+      "reaction": "Hey! My handbag is floating!"
+    },
+    {
+      "name": "METEOR MAGNET",
+      "price": 67.99,
+      "rate": 0.83,
+      "task": "Charge the magnet",
+      "wow": "Catch a falling star",
+      "hazard": "METEOR",
+      "alert": "INCOMING! HEADS UP!",
+      "quirk": "Pulls small rocks down from space",
+      "lines": [
+        "Why wish on a star when you can own it?",
+        "Straight from space to your yard!",
+        "Please keep your helmets on!",
+        "Every rock is one of a kind!",
+        "Call now, and stand clear of the window!"
+      ],
+      "reaction": "Something just landed in my popcorn!"
+    },
+    {
+      "name": "INVISIBLE LAMP",
+      "price": 45.99,
+      "rate": 1.05,
+      "task": "Find the switch",
+      "wow": "Light up nothing",
+      "hazard": "LAMP",
+      "alert": "WE LOST THE LAMP!",
+      "quirk": "Only the camera can find it",
+      "lines": [
+        "The lamp that goes with everything!",
+        "You can't see it, but you'll feel it!",
+        "It was here a minute ago!",
+        "Never clashes with the curtains!",
+        "Call now. Look for it later!"
+      ],
+      "reaction": "I think I just sat on it!"
+    },
+    {
+      "name": "SHADOW CLEANER",
+      "price": 36.99,
+      "rate": 1.3,
+      "task": "Shake the brush",
+      "wow": "Scrub a silhouette",
+      "hazard": "SHADOW",
+      "alert": "VINCE'S SHADOW ESCAPED!",
+      "quirk": "Sets shadows free to run",
+      "lines": [
+        "Because your shadow deserves better!",
+        "Gets out grass, gravel and gloom!",
+        "Hey! You come back here at once!",
+        "Dark, crisp and lemon fresh!",
+        "Call from a well lit room!"
+      ],
+      "reaction": "That shadow has nobody in it!"
+    },
+    {
+      "name": "DREAM RECORDER",
+      "price": 88.99,
+      "rate": 0.54,
+      "task": "Fluff the pillow",
+      "wow": "Play last night's dream",
+      "hazard": "DREAM",
+      "alert": "WE'RE BROADCASTING DREAMS!",
+      "quirk": "Lets counting sheep onto the set",
+      "lines": [
+        "Never forget a good dream again!",
+        "Now showing, the inside of your head!",
+        "Whose dream is this, anyway?",
+        "Also records naps!",
+        "Call before you wake up!"
+      ],
+      "reaction": "Is that a sheep? Is that my sheep?"
+    },
+    {
+      "name": "COPYCAT COPIER",
+      "price": 72.99,
+      "rate": 0.97,
+      "task": "Load the paper",
+      "wow": "Copy the host's tie",
+      "hazard": "COPIER",
+      "alert": "IT'S COPYING OUR STOCK!",
+      "quirk": "Prints fakes that eat your stock",
+      "lines": [
+        "Why have one when you can have six?",
+        "It even copies the smile!",
+        "Which one was the real one?",
+        "Good, better, the same again!",
+        "Call us. Call us. Call us!"
+      ],
+      "reaction": "Wait, wasn't there just one of those?"
+    },
+    {
+      "name": "REVERSE VACUUM",
+      "price": 49.99,
+      "rate": 1.42,
+      "task": "Empty in the dust",
+      "wow": "Blow a dust storm",
+      "hazard": "DUST",
+      "alert": "DUST STORM ON THE SET!",
+      "quirk": "Blows out more than it takes in",
+      "lines": [
+        "For homes that are just too clean!",
+        "All the dust you ever lost, back again!",
+        "Cover your ears, eyes and nose!",
+        "Antique look in one minute!",
+        "Call before we lose sight of the phone!"
+      ],
+      "reaction": "I just washed this suit!"
+    },
+    {
+      "name": "HYPNO CLOCK",
+      "price": 58.99,
+      "rate": 1.2,
+      "task": "Wind the spiral",
+      "wow": "Swing the pendulum",
+      "hazard": "HYPNO",
+      "alert": "DON'T LOOK AT THE CLOCK!",
+      "quirk": "Puts the bots to sleep",
+      "lines": [
+        "You are getting very interested!",
+        "Follow the pendulum with your wallet!",
+        "Hey! Wake up over there!",
+        "Bedtime has never been so easy!",
+        "When I snap my fingers, you will call!"
+      ],
+      "reaction": "I am a chicken. I am a chicken."
+    },
+    {
+      "name": "ESCALATOR FOR ONE",
+      "price": 94.99,
+      "rate": 0.82,
+      "task": "Oil the steps",
+      "wow": "Ride to the top",
+      "hazard": "ESCALATOR",
+      "alert": "VINCE IS GOING UP!",
+      "quirk": "Carries the host out of shot",
+      "lines": [
+        "Why climb stairs that can climb for you?",
+        "One rider, seven steps, no waiting!",
+        "I'll be right back, folks!",
+        "Fits any home without a ceiling!",
+        "Call and move up in the world!"
+      ],
+      "reaction": "Where is it taking him?"
+    },
+    {
+      "name": "ECHO BOX",
+      "price": 31.99,
+      "rate": 2.42,
+      "task": "Shout in the box",
+      "wow": "Hear it twice",
+      "hazard": "ECHO",
+      "alert": "THE BOX WON'T STOP TALKING!",
+      "quirk": "Repeats everything the host says",
+      "lines": [
+        "The perfect listener, with a reply!",
+        "Everything sounds better twice!",
+        "I heard you the first time!",
+        "Never lose an argument alone!",
+        "Call us! Call us! Call us!"
+      ],
+      "reaction": "He just said that. He just said that!"
+    },
+    {
+      "name": "INDOOR UMBRELLA",
+      "price": 29.99,
+      "rate": 2.51,
+      "task": "Open it slowly",
+      "wow": "Rain on cue",
+      "hazard": "UMBRELLA",
+      "alert": "IT'S RAINING UNDER THERE!",
+      "quirk": "Rains on the inside",
+      "lines": [
+        "Bring the outdoors in, one drop at a time!",
+        "Singing in the rain, without the walk!",
+        "That's a bit more than a drizzle!",
+        "Now you can puddle jump in the parlor!",
+        "Call for a little shower!"
+      ],
+      "reaction": "I'm wetter with it than without it!"
+    },
+    {
+      "name": "FACE SWAPPER",
+      "price": 69.99,
+      "rate": 0.86,
+      "task": "Dust the powder",
+      "wow": "Trade two smiles",
+      "hazard": "FACES",
+      "alert": "WHO IS WHO?",
+      "quirk": "Swaps the host and Cleanup",
+      "lines": [
+        "A brand new you, or a slightly used one!",
+        "Two faces for the price of one!",
+        "That's not my nose!",
+        "Skip the photo. Send your face!",
+        "Call us, whoever you are!"
+      ],
+      "reaction": "Hold on, who is that in the suit?"
+    },
+    {
+      "name": "BITING WIG",
+      "price": 39.99,
+      "rate": 1.51,
+      "task": "Brush the teeth",
+      "wow": "Feed the wig",
+      "hazard": "BITER",
+      "alert": "THE WIG IS HUNGRY!",
+      "quirk": "Chases people and nips at them",
+      "lines": [
+        "Big hair with a big appetite!",
+        "It holds its shape, and your finger!",
+        "It's only playing, folks!",
+        "No thief will ever touch your hair!",
+        "Call now, with your good hand!"
+      ],
+      "reaction": "It's got my sleeve!"
+    },
+    {
+      "name": "MONDAY PERFUME",
+      "price": 33.99,
+      "rate": 1.78,
+      "task": "Fill the atomizer",
+      "wow": "Spray a gray morning",
+      "hazard": "MONDAY",
+      "alert": "IT SMELLS LIKE MONDAY!",
+      "quirk": "Drains the mood from the room",
+      "lines": [
+        "For people who love the start of the week!",
+        "It lasts all day. All, all day!",
+        "Is anybody else a bit tired?",
+        "Now in five gray colors!",
+        "Call. Or call tomorrow. Whatever!"
+      ],
+      "reaction": "Suddenly I have to file something."
+    },
+    {
+      "name": "HAUNTED DOLLHOUSE",
+      "price": 77.99,
+      "rate": 1.17,
+      "task": "Dust the attic",
+      "wow": "Wake the residents",
+      "hazard": "DOLLHOUSE",
+      "alert": "THE FURNITURE IS MOVING!",
+      "quirk": "Sets tiny chairs loose",
+      "lines": [
+        "A dollhouse the dolls refuse to enter!",
+        "Look closely. Something waved!",
+        "Did you move that chair?",
+        "Fully furnished and fully occupied!",
+        "Call before the little clock strikes!"
+      ],
+      "reaction": "That little door just closed by itself!"
+    },
+    {
+      "name": "GROW-A-DINO",
+      "price": 56.99,
+      "rate": 1.6,
+      "task": "Water the egg",
+      "wow": "Hatch a dinosaur",
+      "hazard": "DINO",
+      "alert": "FEED IT! FEED IT NOW!",
+      "quirk": "Grows until somebody feeds it",
+      "lines": [
+        "The pet that's been away for ages!",
+        "From egg to eek in ten seconds!",
+        "Does anyone have a sandwich?",
+        "House trained for very large houses!",
+        "Call before he eats the phone!"
+      ],
+      "reaction": "It was this big a minute ago!"
+    },
+    {
+      "name": "JACK WITHOUT A BOX",
+      "price": 26.99,
+      "rate": 2.8,
+      "task": "Coil the spring",
+      "wow": "Wait for the pop",
+      "hazard": "JACK",
+      "alert": "JACK COULD BE ANYWHERE!",
+      "quirk": "Pops up anywhere",
+      "lines": [
+        "We saved money on the box!",
+        "Nobody knows when. Nobody knows where!",
+        "Boo! Oh, he got me again!",
+        "Hours of fun and no sleep!",
+        "Call us. He may answer!"
+      ],
+      "reaction": "He was behind me the whole time!"
+    },
+    {
+      "name": "STARING SOUP",
+      "price": 38.99,
+      "rate": 2.21,
+      "task": "Stir the eyes",
+      "wow": "Win a staring match",
+      "hazard": "STARE",
+      "alert": "DON'T LOOK AWAY!",
+      "quirk": "Boils over when it feels ignored",
+      "lines": [
+        "The only soup that cares how you're doing!",
+        "Eight eyes of vegetable in every bowl!",
+        "I'm looking! I'm looking!",
+        "Dinner that keeps an eye on you!",
+        "Call now. It's watching!"
+      ],
+      "reaction": "It blinked! The soup blinked!"
+    },
+    {
+      "name": "BOTTOMLESS SANDWICH",
+      "price": 44.99,
+      "rate": 2.21,
+      "task": "Butter the bottom",
+      "wow": "Take the first bite",
+      "hazard": "SANDWICH",
+      "alert": "IT WON'T STOP STACKING!",
+      "quirk": "Buries the counter in slices",
+      "lines": [
+        "One sandwich. All of your lunches!",
+        "Top slice, bottom slice. Well, top slice!",
+        "We're going to need a bigger plate!",
+        "Feeds four, or forty, or Friday!",
+        "Call us with your mouth full!"
+      ],
+      "reaction": "I took one bite and it got bigger!"
+    },
+    {
+      "name": "SCREAMING PICKLES",
+      "price": 36.99,
+      "rate": 2.21,
+      "task": "Tap the lid",
+      "wow": "Open the jar",
+      "hazard": "PICKLES",
+      "alert": "SOUND! QUIET THOSE PICKLES!",
+      "quirk": "Only Sound can shut them up",
+      "lines": [
+        "So fresh they're shouting about it!",
+        "Listen to that crunch!",
+        "What? I can't hear you!",
+        "The snack that scares off burglars!",
+        "Call and speak up, please!"
+      ],
+      "reaction": "My ears! My poor ears!"
+    },
+    {
+      "name": "CART WITH OPINIONS",
+      "price": 62.99,
+      "rate": 1.53,
+      "task": "Grease the wheels",
+      "wow": "Let it choose dinner",
+      "hazard": "CART",
+      "alert": "THE CART DISAGREES!",
+      "quirk": "Refuses every third order",
+      "lines": [
+        "Finally, a cart that cares!",
+        "Three good wheels and one strong opinion!",
+        "It says you don't need that!",
+        "It has never once bought the wrong ham!",
+        "Call us. The cart will allow it!"
+      ],
+      "reaction": "It just put back my groceries!"
+    },
+    {
+      "name": "DOOR TO AISLE TEN",
+      "price": 84.99,
+      "rate": 1.13,
+      "task": "Hang the hinges",
+      "wow": "Open to elsewhere",
+      "hazard": "DOOR",
+      "alert": "DON'T WALK THROUGH THE DOOR!",
+      "quirk": "Drops people off somewhere else",
+      "lines": [
+        "It's a door. What's the worst that could happen?",
+        "In here, out there, back by supper!",
+        "Has anyone seen our stagehand?",
+        "Works with walls you don't even have!",
+        "Knock, knock! Who's calling?"
+      ],
+      "reaction": "Where did he go?"
+    },
+    {
+      "name": "BOX OF BOXES",
+      "price": 23.99,
+      "rate": 2.8,
+      "task": "Open the box",
+      "wow": "Open the next box",
+      "hazard": "BOXES",
+      "alert": "THEY'RE MULTIPLYING!",
+      "quirk": "Every box brings more boxes",
+      "lines": [
+        "The gift that keeps on giving boxes!",
+        "Peel one open. Here comes the next!",
+        "We only brought one of these!",
+        "Free box with every box!",
+        "Call and think inside the box!"
+      ],
+      "reaction": "Mine had a box in it. With a box in it!"
+    },
+    {
+      "name": "TOMORROW'S TOASTER",
+      "price": 47.99,
+      "rate": 1.92,
+      "task": "Set it to Friday",
+      "wow": "Toast tomorrow's bread",
+      "hazard": "TOMORROW",
+      "alert": "TOMORROW'S TOAST IS HERE!",
+      "quirk": "Fires toast before the demo",
+      "lines": [
+        "Why wait for the morning to come?",
+        "It pops before you press!",
+        "We haven't put the bread in yet!",
+        "Always one breakfast ahead!",
+        "Call yesterday for best results!"
+      ],
+      "reaction": "I haven't even had dinner yet!"
+    },
+    {
+      "name": "PAUSE BUTTON",
+      "price": 66.99,
+      "rate": 1.38,
+      "task": "Test the click",
+      "wow": "Stop the clock",
+      "hazard": "PAUSE",
+      "alert": "WHO PRESSED PAUSE?",
+      "quirk": "Freezes one of the crew at a time",
+      "lines": [
+        "Life moves fast. Press here!",
+        "One click, and nobody blinks!",
+        "Hey! I was in the middle of a...",
+        "Now lunch lasts as long as you like!",
+        "Call now, and hold, please!"
+      ],
+      "reaction": "He stopped moving in the middle of a step!"
+    },
+    {
+      "name": "SECOND-HAND GHOST",
+      "price": 35.99,
+      "rate": 2.56,
+      "task": "Iron the sheet",
+      "wow": "Walk through a wall",
+      "hazard": "GHOST",
+      "alert": "THE GHOST HIT THE LIGHTS!",
+      "quirk": "Kills the lights",
+      "lines": [
+        "Pre-owned, pre-haunted and priced to go!",
+        "Only one owner, and he's still in it!",
+        "Who turned out the lights?",
+        "Doesn't eat, doesn't sleep, does moan!",
+        "Call us from this side!"
+      ],
+      "reaction": "Something cold just sat in my lap!"
+    },
+    {
+      "name": "LAST TUESDAY",
+      "price": 43.99,
+      "rate": 2.22,
+      "task": "Find last week",
+      "wow": "Live it again",
+      "hazard": "TUESDAY",
+      "alert": "WE'VE SEEN THIS BEFORE!",
+      "quirk": "Replays accidents from earlier shows",
+      "lines": [
+        "You enjoyed it once. Enjoy it again!",
+        "Same weather. Same soup. Same socks!",
+        "Oh no, I remember this part!",
+        "Slightly used, still very sunny!",
+        "Call us like you did last week!"
+      ],
+      "reaction": "Didn't this already happen?"
+    },
+    {
+      "name": "BOTTLED SILENCE",
+      "price": 37.99,
+      "rate": 2.56,
+      "task": "Hush the cork",
+      "wow": "Hear nothing at all",
+      "hazard": "SILENCE",
+      "alert": "WE'VE LOST ALL SOUND!",
+      "quirk": "Swallows every word on the set",
+      "lines": [
+        "The sound of nothing, now in a bottle!",
+        "Shh! Smell that quiet!",
+        "Hello? Is this thing on?",
+        "Goes well with fish and relatives!",
+        "Call, but don't say anything!"
+      ],
+      "reaction": "What? I can't hear myself!"
+    },
+    {
+      "name": "EMPTY BOX DELUXE",
+      "price": 99.99,
+      "rate": 0.97,
+      "task": "Check it's empty",
+      "wow": "Reveal nothing",
+      "hazard": "EMPTY",
+      "alert": "THEY WANT THEIR MONEY BACK!",
+      "quirk": "Makes viewers ask for refunds",
+      "lines": [
+        "Nothing beats it! And nothing's in it!",
+        "Look at that. Look at all of that!",
+        "No, that's really all there is!",
+        "Lined with genuine velvet air!",
+        "Call now for nothing!"
+      ],
+      "reaction": "There's nothing in it!"
+    },
+    {
+      "name": "POCKET BLACK HOLE",
+      "price": 96.99,
+      "rate": 0.58,
+      "task": "Hold it by the rim",
+      "wow": "Make a sofa vanish",
+      "hazard": "HOLE",
+      "alert": "IT'S EATING THE STOCK!",
+      "quirk": "Swallows your whole warehouse",
+      "lines": [
+        "The last trash can you will ever need!",
+        "Everything goes in. That's the feature!",
+        "Hold on to the furniture!",
+        "Bigger on the inside. Much bigger!",
+        "Call us before the phone goes in!"
+      ],
+      "reaction": "My popcorn just went around the corner!"
+    },
+    {
+      "name": "HOST-O-MATIC",
+      "price": 89.99,
+      "rate": 0.63,
+      "task": "Polish the teeth",
+      "wow": "Let it say hello",
+      "hazard": "HOSTBOT",
+      "alert": "THE ROBOT WANTS HIS JOB!",
+      "quirk": "Talks for the host if he's slow",
+      "lines": [
+        "All the charm and none of the lunch breaks!",
+        "Look at that smile! It's bolted on!",
+        "Hey! That was my line!",
+        "Never late, never tired, never me!",
+        "Call and ask for the human!"
+      ],
+      "reaction": "I like the new fellow better!"
+    },
+    {
+      "name": "THE THING",
+      "price": 93.99,
+      "rate": 0.59,
+      "task": "Don't look at it",
+      "wow": "Ask it to stop",
+      "hazard": "THING",
+      "alert": "IT CHANGED AGAIN!",
+      "quirk": "Becomes other products",
+      "lines": [
+        "You need one. It told us so!",
+        "Look! It's doing it again!",
+        "That's not what it looked like yesterday!",
+        "Fits every room, and then some!",
+        "Call now. It would like that!"
+      ],
+      "reaction": "What is it? What is it now?"
     }
   ],
   "staff": [
@@ -675,7 +1377,7 @@
       "ids": [
         3,
         5,
-        0
+        26
       ],
       "goals": [
         12500,
@@ -696,13 +1398,13 @@
       "time": "02:00",
       "ids": [
         7,
-        2,
-        5
+        18,
+        16
       ],
       "goals": [
-        14000,
-        21500,
-        28000
+        14500,
+        22000,
+        29500
       ],
       "events": [
         "POWER SURGE",
@@ -718,13 +1420,13 @@
       "time": "02:30",
       "ids": [
         6,
-        0,
-        1
+        17,
+        24
       ],
       "goals": [
-        15500,
-        23000,
-        29500
+        16000,
+        24000,
+        31500
       ],
       "events": [
         "STAGE FIRE",
@@ -741,13 +1443,13 @@
       "time": "03:00",
       "ids": [
         4,
-        7,
-        6
+        27,
+        28
       ],
       "goals": [
-        17500,
-        26000,
-        32000
+        19000,
+        29000,
+        38000
       ],
       "events": [
         "CALL RUSH",
@@ -768,9 +1470,9 @@
         19
       ],
       "goals": [
-        17000,
-        23500,
-        29000
+        20000,
+        31000,
+        41000
       ],
       "events": [
         "POWER SURGE",
@@ -791,9 +1493,9 @@
         11
       ],
       "goals": [
-        17800,
-        24300,
-        29800
+        20500,
+        29000,
+        38000
       ],
       "events": [
         "PAPER STORM",
@@ -810,13 +1512,13 @@
       "time": "04:30",
       "ids": [
         22,
-        13,
+        25,
         23
       ],
       "goals": [
-        18600,
-        25100,
-        30600
+        21000,
+        32000,
+        42000
       ],
       "events": [
         "STAGE FIRE",
@@ -837,9 +1539,9 @@
         10
       ],
       "goals": [
-        18000,
-        24500,
-        30000
+        19000,
+        25500,
+        32000
       ],
       "events": [
         "CALL RUSH",
@@ -857,13 +1559,13 @@
       "time": "06:30",
       "ids": [
         15,
-        13,
-        29
+        29,
+        13
       ],
       "goals": [
-        18800,
-        25300,
-        30800
+        22000,
+        32000,
+        42000
       ],
       "events": [
         "POWER SURGE",
@@ -885,9 +1587,9 @@
         32
       ],
       "goals": [
-        21000,
-        31000,
-        40000
+        24000,
+        34000,
+        43500
       ],
       "events": [
         "PAPER STORM",
@@ -904,14 +1606,14 @@
       "name": "Makeover Matinee",
       "time": "07:30",
       "ids": [
-        26,
-        3,
-        16
+        33,
+        34,
+        35
       ],
       "goals": [
-        20400,
-        26900,
-        32400
+        25000,
+        34500,
+        44000
       ],
       "events": [
         "STAGE FIRE",
@@ -928,14 +1630,14 @@
       "name": "Heat Wave",
       "time": "08:00",
       "ids": [
-        24,
-        5,
-        7
+        36,
+        37,
+        38
       ],
       "goals": [
-        21200,
-        27700,
-        33200
+        26000,
+        36000,
+        45500
       ],
       "events": [
         "CALL RUSH",
@@ -952,14 +1654,14 @@
       "name": "Rocket Hour",
       "time": "08:30",
       "ids": [
-        27,
-        4,
-        14
+        39,
+        40,
+        41
       ],
       "goals": [
-        22000,
-        28500,
-        34000
+        27000,
+        37000,
+        47000
       ],
       "events": [
         "POWER SURGE",
@@ -976,14 +1678,14 @@
       "name": "Glow After Dark",
       "time": "09:00",
       "ids": [
-        28,
-        10,
-        8
+        42,
+        43,
+        44
       ],
       "goals": [
-        22800,
-        29300,
-        34800
+        28000,
+        38500,
+        48500
       ],
       "events": [
         "PAPER STORM",
@@ -1000,14 +1702,14 @@
       "name": "MegaMart Strikes Back",
       "time": "09:30",
       "ids": [
-        25,
-        18,
-        11
+        45,
+        46,
+        47
       ],
       "goals": [
-        23600,
-        30100,
-        35600
+        29000,
+        40000,
+        50000
       ],
       "events": [
         "STAGE FIRE",
@@ -1024,14 +1726,14 @@
       "name": "Grand Atrium Opening",
       "time": "11:00",
       "ids": [
-        24,
-        20,
-        21
+        48,
+        49,
+        50
       ],
       "goals": [
-        23000,
-        29500,
-        35000
+        30000,
+        41000,
+        51500
       ],
       "events": [
         "CALL RUSH",
@@ -1048,14 +1750,14 @@
       "name": "The Beauty Counter",
       "time": "11:30",
       "ids": [
-        26,
-        28,
-        3
+        51,
+        52,
+        53
       ],
       "goals": [
-        23800,
-        30300,
-        35800
+        31000,
+        42500,
+        53000
       ],
       "events": [
         "POWER SURGE",
@@ -1072,14 +1774,14 @@
       "name": "Toy Store Live",
       "time": "12:00",
       "ids": [
-        27,
-        19,
-        15
+        54,
+        55,
+        56
       ],
       "goals": [
-        24600,
-        31100,
-        36600
+        32000,
+        44000,
+        54500
       ],
       "events": [
         "PAPER STORM",
@@ -1096,14 +1798,14 @@
       "name": "Mall Food Court",
       "time": "12:30",
       "ids": [
-        29,
-        6,
-        9
+        57,
+        58,
+        59
       ],
       "goals": [
-        25400,
-        31900,
-        37400
+        33000,
+        45000,
+        56000
       ],
       "events": [
         "STAGE FIRE",
@@ -1120,14 +1822,14 @@
       "name": "Aisle Nine",
       "time": "13:00",
       "ids": [
-        12,
-        22,
-        17
+        60,
+        61,
+        62
       ],
       "goals": [
-        26200,
-        32700,
-        38200
+        34000,
+        46000,
+        57000
       ],
       "events": [
         "CALL RUSH",
@@ -1144,14 +1846,14 @@
       "name": "The Midnight Rush",
       "time": "13:30",
       "ids": [
-        23,
-        4,
-        25
+        63,
+        64,
+        65
       ],
       "goals": [
-        27000,
-        33500,
-        39000
+        35000,
+        47000,
+        58500
       ],
       "events": [
         "POWER SURGE",
@@ -1168,14 +1870,14 @@
       "name": "Last Call at the Mall",
       "time": "14:00",
       "ids": [
-        18,
-        16,
-        24
+        66,
+        67,
+        68
       ],
       "goals": [
-        27800,
-        34300,
-        39800
+        36500,
+        48500,
+        60000
       ],
       "events": [
         "PAPER STORM",
@@ -1192,14 +1894,14 @@
       "name": "MegaMart Showdown",
       "time": "14:30",
       "ids": [
-        27,
-        25,
-        29
+        69,
+        70,
+        71
       ],
       "goals": [
-        28600,
-        35100,
-        40600
+        38000,
+        50000,
+        62000
       ],
       "events": [
         "STAGE FIRE",

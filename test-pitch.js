@@ -43,7 +43,7 @@ for (const id of products.keys()) {
   g.command("say7");
   assert(!s.answered);
 }
-assert.equal(lines.size, 264);
+assert.equal(lines.size, 576);
 
 // Håll hype, lager och tid lika för att isolera effekten på inflödet.
 function flow(repeat) {
@@ -98,7 +98,7 @@ assert.ok(!room.game.s.answered);
 room.command(1, "say7");
 assert.equal(room.game.s.lastLine.key, "tone7");
 assert.equal(moods.length, 8);
-console.log("Host • 264 unika repliker, humör, omväxling, haveri, pris och rollbyte OK");
+console.log("Host • 576 unika repliker, humör, omväxling, haveri, pris och rollbyte OK");
 
 mkdirSync(".test", { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM,

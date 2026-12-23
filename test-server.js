@@ -436,7 +436,7 @@ try {
   await wait(rejoin, () => pilot.screen === "results");
   for (const p of [host, rejoin]) {
     assert.equal(await p.locator("h1").innerText(), "SHOW LOST");
-    assert.match(await p.locator("#verdict").innerText(), /\$18,600 goal met.*49.9%.*need 50%/s);
+    assert.match(await p.locator("#verdict").innerText(), /\$21,000 goal met.*49.9%.*need 50%/s);
   }
   await shot(rejoin, "guest-close-loss");
   assert.equal(await host.evaluate(() => pilot.career.data.best[7]), 0);

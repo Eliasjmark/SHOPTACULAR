@@ -17,7 +17,7 @@ function after(g, time) {
   g.s.time = time + 0.01;
   tickLive(g, 1 / 30);
 }
-assert.equal(products.length, 33);
+assert.equal(products.length, 72);
 for (const [id, p] of products.entries()) {
   const h = p.hazard,
     [, effect, final] = chains[h];
@@ -30,8 +30,12 @@ for (const [id, p] of products.entries()) {
   );
   s.role = 2;
   for (const m of [...s.mess].filter((m) => m.kind === h)) {
-    Object.assign(s.crew[2], { x: m.x, z: m.z, wait: 0 });
-    g.command("use");
+    // Sena varor har egna villkor: lampan ska vara funnen, clownen uppe och gurkorna tysta.
+    Object.assign(m, { found: 1, up: true, age: 13, y: 0 });
+    for (let i = 0; i < 3 && s.mess.includes(m); i++) {
+      Object.assign(s.crew[2], { x: m.x, z: m.z, wait: 0 });
+      g.command("use");
+    }
   }
   tickLive(g, 1 / 30);
   assert.equal(s.chain.phase, "safe", h);

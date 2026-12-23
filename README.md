@@ -34,7 +34,7 @@ Som **Host** väljer du ton med **1–8** eller musen. På handkontroll används
 
 **Sätt ditt eget pris med 1–5** efter 55 sekunder av varje produktsegment och justera det efter 88 sekunder. Jämför beloppet per vara med ordertakten. **Trust** bygger på dina tonval och demonstrationer för just den här produkten. När tittarna litar på dig kan ett högt pris löna sig. Med svagt förtroende kan en rabatt ge betydligt fler beställningar. Är lagret nästan slut kan beloppet per vara väga tyngre. Varje val gäller nya beställningar tills du ändrar pris eller byter produkt. Om du avstår ligger aktuellt pris kvar. I **First Show** får du tre erbjudanden med olika antal beställningar.
 
-Alla 30 produkter har åtta egna talade repliker med undertexter. **Settings → Voices** slår av och på talet. Under repliken dämpas musik och publik. Munnen följer ljudet. Om mikrofonen går sönder hör den som spelar Host fortfarande sin egen röst i studion, märkt **Off Mic**. Tittarna hör ingenting förrän mikrofonen har reparerats. Alla i vänrummet bör ha samma uppdaterade bygge.
+Alla 72 produkter har åtta egna talade repliker med undertexter. **Settings → Voices** slår av och på talet. Under repliken dämpas musik och publik. Munnen följer ljudet. Om mikrofonen går sönder hör den som spelar Host fortfarande sin egen röst i studion, märkt **Off Mic**. Tittarna hör ingenting förrän mikrofonen har reparerats. Alla i vänrummet bör ha samma uppdaterade bygge.
 
 Välj **First Show** för att öva i garaget. Regissören ger dig en uppgift åt gången. Du spelar Host, säljer mixern för sammanlagt minst 500 dollar och byter till Cleanup när skummet hamnar i bild. Klockan väntar medan du läser. **Esc** öppnar pausmenyn. Du kan alltid hoppa direkt till **Career** eller spela om repetitionen. Den ger varken pengar eller stjärnor till karriären.
 
@@ -58,7 +58,7 @@ I **Career → Grand Opening Night** sköter Doris lagret gratis om det är obem
 
 **Play with Friends** visar vad just din roll ska göra och vad hela laget ska klara innan sändningen börjar. Byter du roll får du motsvarande instruktion. Under sändning kan du läsa den igen med **Esc**. I solo pausar spelet då. I vänrum fortsätter klockan medan **Crew Board** är öppen.
 
-**Bjud in från ett testbygge.** Öppna samma bygge på alla datorer. När ni startar från en uppackad ZIP väljer värden **Copy Code**. De andra öppnar **Play with Friends**, fyller i de sex tecknen och väljer **Join Room**. På webben finns även **Copy Invite** som ger en länk. Rummen i v0.8.0 (TV10) är skilda från äldre versioners rum, även vid **Direct Pairing**.
+**Bjud in från ett testbygge.** Öppna samma bygge på alla datorer. När ni startar från en uppackad ZIP väljer värden **Copy Code**. De andra öppnar **Play with Friends**, fyller i de sex tecknen och väljer **Join Room**. På webben finns även **Copy Invite** som ger en länk. Rummen i v0.8.0 (TV11) är skilda från äldre versioners rum, även vid **Direct Pairing**.
 
 **Telethon med vänner** finns under **Play with Friends**. Rumsvärden växlar från **Quick Show** via **Career** till **Telethon**. Alla delar tiden och samma hypemätare. **Rotating Host** byter programledare vid varje ny produkt. Rumsvärden kan öppna **Crew Board** med **Esc**, välja **Sign Off** och bekräfta för att visa lagets resultat utan att stänga rummet. Solorekordet är separat.
 
@@ -265,10 +265,59 @@ Dela bara inbjudningar och svar med personer ni litar på. Spelarna ser varandra
 
 - **TV GUIDE** har 24 avsnitt och 72 stjärnor. Varje avsnitt har tre försäljningsmål, ett bonusmål och en egen kombination av händelser. Pausa med Esc för att följa målen. Vid noll hype avbryts sändningen i tio sekunder och du tappar tittare.
 - **THE OFFICE** har åtta tjänster. Fem är tillsatta från start. Du har 1 400 dollar att använda. En anställning kostar 600 och utbildning kostar 450 respektive 850. Du får 12 % av försäljningen och 500 i eventuell bonus. Lönerna dras efter sändningen och saldot kan aldrig bli negativt.
-- **Katalogen** har 33 produkter. Köp en ny finalprodukt för 400 dollar eller lås upp den genom att sälja den i ett avsnitt. Varje sändning med försäljning av produkten höjer dess försäljningstakt med 3,5 % upp till tre steg.
+- **Katalogen** har 72 produkter. Köp en ny finalprodukt för 400 dollar eller lås upp den genom att sälja den i ett avsnitt. Varje sändning med försäljning av produkten höjer dess försäljningstakt med 3,5 % upp till tre steg.
 - **Studion** kan drabbas av telefonrusning, strömfel, brand och flygande manus. Städar du upp exempelvis bröd eller en trasig robot kan du sälja fynden för 145 dollar styck under de sista elva sekunderna. Tryck O när **OOPS SALE** visas.
 
 ![Sändning med alla åtta rollerna och tv-bilden i hörnet](docs/v0.4.0/studio.jpg)
+
+### Varorna på bana 11–24
+
+Varje karriärbana har tre egna varor. Från bana 11 får haverierna allt konstigare regler, och säljmålen stiger för varje bana. Med fyra eller fler spelare tillkommer en fjärde vara.
+
+| Bana | Vara | Så löser ni haveriet |
+| --- | --- | --- |
+| 11 | Self-Dialing Phone | Lägg på innan telefonen busringer växeln full |
+| 11 | Coupon Cannon | Töm kanonen |
+| 11 | Piggy Bank Alarm | Jaga ikapp grisen |
+| 12 | Mustache Grower | Raka laget innan allt hår hamnar i bild |
+| 12 | Instant Tan Booth | Dra ur sladden, bruna pölar gör golvet halt |
+| 12 | Honest Mirror | Täck över spegeln som följer efter Host |
+| 13 | Pocket Pool | Dra ur proppen innan poolen växer över golvet |
+| 13 | Snowman Butler | Lägg betjänten på is inom åtta sekunder, annars smälter den |
+| 13 | Cloud In A Can | Fånga molnet som regnar på närmaste kamrat |
+| 14 | Jetpack Slippers | Vänta tills tofflorna landar |
+| 14 | Moon In A Jar | Stäng locket, annars svävar lagret iväg |
+| 14 | Meteor Magnet | Stäng av magneten och ducka för stenarna |
+| 15 | Invisible Lamp | Bara kameran kan hitta lampan |
+| 15 | Shadow Cleaner | Hinn ikapp skuggan |
+| 15 | Dream Recorder | Väck spelaren innan publiken somnar |
+| 16 | Copycat Copier | Dra ur sladden innan kopiorna äter lagret |
+| 16 | Reverse Vacuum | Fånga dammsugaren som smutsar ned |
+| 16 | Hypno Clock | Stoppa pendeln som söver bottarna |
+| 17 | Escalator For One | Host får gå emot rulltrappan |
+| 17 | Echo Box | Stäng lådan som upprepar Hosts replik |
+| 17 | Indoor Umbrella | Vänta tills paraplyet dyker |
+| 18 | Face Swapper | Host och Cleanup byter plats med varandra |
+| 18 | Biting Wig | Tämj peruken som bits |
+| 18 | Monday Perfume | Sätt på korken innan stämningen sjunker |
+| 19 | Haunted Dollhouse | Stäng huset innan stolarna rymmer |
+| 19 | Grow-A-Dino | Mata dinon, ju större desto fler gånger |
+| 19 | Jack Without A Box | Slå till när clownen är uppe |
+| 20 | Staring Soup | Håll Host i bild och svara snabbt, annars kokar soppan över |
+| 20 | Bottomless Sandwich | Ta sista tuggan innan mackan växer |
+| 20 | Screaming Pickles | Sound tystar gurkorna, sedan stänger Cleanup burken |
+| 21 | Cart With Opinions | Vagnen vägrar var tredje order |
+| 21 | Door To Aisle Ten | Gå runt dörren, den skickar er till lagret |
+| 21 | Box Of Boxes | Stäng första lådan innan de blir fler |
+| 22 | Tomorrow's Toaster | Brödet kommer före demonstrationen |
+| 22 | Pause Button | En i laget fryser i taget |
+| 22 | Second-Hand Ghost | Vik ihop spöket som släcker lampan |
+| 23 | Last Tuesday | Gamla haverier kommer tillbaka |
+| 23 | Bottled Silence | Sätt i korken så att Host hörs igen |
+| 23 | Empty Box Deluxe | Hämta lådan innan alla vill ha pengarna tillbaka |
+| 24 | Pocket Black Hole | Stäng hålet innan lagret försvinner |
+| 24 | Host-O-Matic | Svara innan roboten tar repliken |
+| 24 | The Thing | Den byter skepnad och haveri hela tiden |
 
 ## Välj roll
 
@@ -365,7 +414,7 @@ npm run build
 
 ### Tonlägen för Host
 
-De 264 engelska tonreplikerna har en syntetisk amerikansk programledarröst. Manuset finns i `src/pitch-book.js`. Klippen är förproducerade med [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), Praat och en kort simulerad rumsklang. `src/host/cuts.json` anger starttid och längd i sekunder för varje tonläge. En MP3 per vara hämtas från samma webbplats vid behov. Det lokala bygget bäddar in samtliga ljud. Inga rösttjänster behövs vid spel. Introt, ordinarie pris och vissa omtag använder de befintliga inspelningarna. Vid andra prisval hörs produktens köpuppmaning medan det nya priset syns i bild.
+De 576 engelska tonreplikerna har en syntetisk amerikansk programledarröst. Manuset finns i `src/pitch-book.js`. Klippen är förproducerade med [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), Praat och en kort simulerad rumsklang. `src/host/cuts.json` anger starttid och längd i sekunder för varje tonläge. En MP3 per vara hämtas från samma webbplats vid behov. Det lokala bygget bäddar in samtliga ljud. Inga rösttjänster behövs vid spel. Introt, ordinarie pris och vissa omtag använder de befintliga inspelningarna. Vid andra prisval hörs produktens köpuppmaning medan det nya priset syns i bild.
 
 Från produkt 30 ligger även öppning, pris, publik och kunder i varans egen fil. Manuset till dem finns i `voices/kokoro.json` och starttider och undertexter i `src/host/extra.json`.
 
@@ -376,7 +425,7 @@ python -m pip install kokoro-onnx==0.6.1 onnxruntime==1.32.0 soundfile==0.14.0 s
 python host_takes.py MODEL_DIR .test/host-preview --product 0
 ```
 
-Utelämna `--product 0` för att göra om alla produkter. Lyssna på materialet och uppdatera motsvarande MP3, `cuts.json` och `extra.json` tillsammans i `src/host/`. Bygg spelet och kör testerna. `test-voice.js` kontrollerar att alla 264 klipp spelas upp med rätt klippgränser samt att kunder, olyckor, trasig mikrofon och avstängda röster hanteras.
+Utelämna `--product 0` för att göra om alla produkter. Lyssna på materialet och uppdatera motsvarande MP3, `cuts.json` och `extra.json` tillsammans i `src/host/`. Bygg spelet och kör testerna. `test-voice.js` kontrollerar att alla 576 klipp spelas upp med rätt klippgränser samt att kunder, olyckor, trasig mikrofon och avstängda röster hanteras.
 
 ### Startmenyn
 

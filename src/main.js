@@ -845,8 +845,8 @@ function act(a) {
     menu(a, a === "guide" ? -1 : 0);
     return;
   }
-  if (a === "contracts" || a === "catalog" || a === "newest") {
-    career.more = a === "newest" ? 2 : a === "contracts";
+  if (a === "contracts" || a === "catalog" || a === "newest" || /^shelf[34]$/.test(a)) {
+    career.more = a === "newest" ? 2 : a.startsWith("shelf") ? +a.at(-1) : a === "contracts";
     menu("staff", 0);
     return;
   }

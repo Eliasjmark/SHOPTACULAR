@@ -2,6 +2,15 @@
 
 ## Kommande
 
+**Tre egna varor på varje bana**
+
+- 39 nya varor på bana 12–24. Katalogen har 72 varor och alla 24 banor säljer tre som ingen annan bana har.
+- Varje ny vara har egen modell, 23 egna repliker och ett eget haveri. Reglerna blir konstigare för varje bana. Lampan hittas bara med kameran, gurkorna måste tystas av Sound och roboten tar repliken om Host dröjer.
+- Äldre varor har flyttats så att även bana 2–10 får egna. Sparade finaler som inte är ändrade följer med till den nya tablån.
+- Säljmålen är höjda från bana 3 och stiger för varje bana från bana 10. Finalbanan kräver 38 000, 50 000 och 62 000 dollar.
+- Kontorets katalog är uppdelad på fem sidor.
+- Nya vänrum använder TV11.
+
 **Tre nya varor på bana 11**
 
 - **Dial for Dollars** säljer nu Self-Dialing Phone, Coupon Cannon och Piggy Bank Alarm. Alla tre har egna modeller och egna haverier.
@@ -13,7 +22,7 @@
 
 **Välj bana i lobbyn**
 
-- Rumsvärden bläddrar bland sina upplåsta karriärbanor direkt i **Play with Friends**. Alla i rummet ser banans nummer, namn och varor. Nya vänrum använder TV10.
+- Rumsvärden bläddrar bland sina upplåsta karriärbanor direkt i **Play with Friends**. Alla i rummet ser banans nummer, namn och varor.
 
 **Mer naturliga röster**
 

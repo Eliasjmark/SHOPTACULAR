@@ -162,15 +162,16 @@ def render(k, product, lines, path, more=()):
     raw = np.concatenate([*parts, gap])
     subprocess.run([ff.get_ffmpeg_exe(), "-hide_banner", "-loglevel", "error", "-y",
                     "-ar", str(sr), "-ac", "1", "-f", "f32le", "-i", "-",
-                    "-b:a", "64k", "-map_metadata", "-1", str(path)],
+                    "-b:a", "64k" if product < 33 else "48k", "-map_metadata", "-1", str(path)],
                    input=raw.astype("<f4").tobytes(), check=True)
     decoded, rate = sf.read(path)
     assert rate == sr and abs(len(decoded) - len(raw)) <= 1152
-    for at, duration in row + [c[1:3] for c in clips.values()]:
+    names = [f"{product}.{tone}" for tone in range(len(row))] + list(clips)
+    for name, (at, duration) in zip(names, row + [c[1:3] for c in clips.values()]):
         start, end = round(at * sr), round((at + duration) * sr)
         part = decoded[start:end]
         assert np.isfinite(part).all() and .04 < part.std() < .18
-        assert max(abs(part)) <= 1.02 and 1 < duration < 7
+        assert max(abs(part)) <= 1.02 and 1 < duration < 7, (name, max(abs(part)), duration)
         assert np.corrcoef(part, raw[start:end])[0, 1] > .95
     return row, clips
 
@@ -210,9 +211,10 @@ def main():
             cuts[i], clips = render(k, i, row[1:], path, more)
             bank = {key: v for key, v in bank.items() if v[0] != i} | clips
             print(path, flush=True)
-    (args.output / "cuts.json").write_text("[\n  " + ",\n  ".join(json.dumps(row) for row in cuts) + "\n]\n")
-    (args.output / "extra.json").write_text("{\n" + ",\n".join(
-        json.dumps(key) + ": " + json.dumps(v, ensure_ascii=False) for key, v in bank.items()) + "\n}\n")
+            # Spara efter varje vara så att ett avbrott inte kostar det som redan är klart.
+            (args.output / "cuts.json").write_text("[\n  " + ",\n  ".join(json.dumps(row) for row in cuts) + "\n]\n")
+            (args.output / "extra.json").write_text("{\n" + ",\n".join(
+                json.dumps(key) + ": " + json.dumps(v, ensure_ascii=False) for key, v in bank.items()) + "\n}\n")
 
 if __name__ == "__main__":
     main()

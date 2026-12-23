@@ -44,7 +44,9 @@ export function order(g, count) {
   for (let n = 0; n < count; n++) {
     s.orders++;
     const entry = { price: g.unitPrice, index: s.index, due: s.time + 22 };
-    if (s.supply > 0) ship(s, entry, false);
+    // Kundvagnen ställer tillbaka var tredje vara tills någon parkerar den.
+    const refused = s.orders % 3 === 0 && s.mess.some((m) => m.kind === "CART");
+    if (s.supply > 0 && !refused) ship(s, entry, false);
     else {
       s.streak = 0;
       s.pending.push(entry);

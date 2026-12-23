@@ -1,30 +1,1698 @@
 {
-  "voices": {
-    "jen": "af_bella", "terry": "am_echo", "amanda": "af_sarah", "jimbo": "am_eric",
-    "bob": "am_onyx", "gigi": "bf_emma", "bubba": "am_adam", "morganna": "bf_isabella",
-    "lyan": "af_nova", "vinnie": "am_liam", "surfer": "am_puck", "chloe": "af_sky"
+ "voices": {
+  "jen": "af_bella",
+  "terry": "am_echo",
+  "amanda": "af_sarah",
+  "jimbo": "am_eric",
+  "bob": "am_onyx",
+  "gigi": "bf_emma",
+  "bubba": "am_adam",
+  "morganna": "bf_isabella",
+  "lyan": "af_nova",
+  "vinnie": "am_liam",
+  "surfer": "am_puck",
+  "chloe": "af_sky"
+ },
+ "products": {
+  "30": {
+   "intro": [
+    "Please hold for the Self-Dialing Phone!",
+    "Is that for me? It's always for me! The Self-Dialing Phone!"
+   ],
+   "save": [
+    "We've hung up, folks. It took it rather well!",
+    "No more prank calls. Until the next one!"
+   ],
+   "oops": [
+    [
+     "terry",
+     "Who is it calling now?"
+    ],
+    [
+     "gigi",
+     "It just asked for me by name!"
+    ],
+    [
+     "bob",
+     "Somebody hang up that thing!"
+    ]
+   ],
+   "ask": [
+    [
+     "bubba",
+     "My new phone called to say it's late. Where is it?"
+    ],
+    [
+     "chloe",
+     "I ordered a phone. So who keeps calling me?"
+    ]
+   ],
+   "thanks": [
+    [
+     "morganna",
+     "The phone arrived. It rang to tell me so!"
+    ]
+   ]
   },
-  "products": {
-    "30": {
-      "intro": ["Please hold for the Self-Dialing Phone!", "Is that for me? It's always for me! The Self-Dialing Phone!"],
-      "save": ["We've hung up, folks. It took it rather well!", "No more prank calls. Until the next one!"],
-      "oops": [["terry", "Who is it calling now?"], ["gigi", "It just asked for me by name!"], ["bob", "Somebody hang up that thing!"]],
-      "ask": [["bubba", "My new phone called to say it's late. Where is it?"], ["chloe", "I ordered a phone. So who keeps calling me?"]],
-      "thanks": [["morganna", "The phone arrived. It rang to tell me so!"]]
-    },
-    "31": {
-      "intro": ["Heads down, wallets out! It's the Coupon Cannon!", "Who wants savings at high speed? The Coupon Cannon!"],
-      "save": ["Cannon's empty, folks. Your pockets shouldn't be!", "Cease fire! The bargains have landed!"],
-      "oops": [["amanda", "I've been hit by a bargain!"], ["jimbo", "Take cover! Ten percent off!"], ["jen", "There's a coupon in my hairdo!"]],
-      "ask": [["vinnie", "I've got the coupons. Where's the cannon?"], ["lyan", "The sale ends tonight! Where's my Coupon Cannon?"]],
-      "thanks": [["surfer", "Got the cannon, man. The neighbors got the coupons!"]]
-    },
-    "32": {
-      "intro": ["Lock up your nickels! It's the Piggy Bank Alarm!", "He's pink, he's loud, he's loaded. The Piggy Bank Alarm!"],
-      "save": ["We've got him! And he's still got my nickels!", "This little piggy came all the way home!"],
-      "oops": [["bob", "That pig just ran over my foot!"], ["jen", "Make it stop squealing!"], ["terry", "He went that way! No, that way!"]],
-      "ask": [["morganna", "My savings are unguarded! Where is my pig?"], ["bubba", "I bought a pig from you folks. Did he run off?"]],
-      "thanks": [["chloe", "The pig is here. My brother's hands are off my money!"]]
-    }
+  "31": {
+   "intro": [
+    "Heads down, wallets out! It's the Coupon Cannon!",
+    "Who wants savings at high speed? The Coupon Cannon!"
+   ],
+   "save": [
+    "Cannon's empty, folks. Your pockets shouldn't be!",
+    "Cease fire! The bargains have landed!"
+   ],
+   "oops": [
+    [
+     "amanda",
+     "I've been hit by a bargain!"
+    ],
+    [
+     "jimbo",
+     "Take cover! Ten percent off!"
+    ],
+    [
+     "jen",
+     "There's a coupon in my hairdo!"
+    ]
+   ],
+   "ask": [
+    [
+     "vinnie",
+     "I've got the coupons. Where's the cannon?"
+    ],
+    [
+     "lyan",
+     "The sale ends tonight! Where's my Coupon Cannon?"
+    ]
+   ],
+   "thanks": [
+    [
+     "surfer",
+     "Got the cannon, man. The neighbors got the coupons!"
+    ]
+   ]
+  },
+  "32": {
+   "intro": [
+    "Lock up your nickels! It's the Piggy Bank Alarm!",
+    "He's pink, he's loud, he's loaded. The Piggy Bank Alarm!"
+   ],
+   "save": [
+    "We've got him! And he's still got my nickels!",
+    "This little piggy came all the way home!"
+   ],
+   "oops": [
+    [
+     "bob",
+     "That pig just ran over my foot!"
+    ],
+    [
+     "jen",
+     "Make it stop squealing!"
+    ],
+    [
+     "terry",
+     "He went that way! No, that way!"
+    ]
+   ],
+   "ask": [
+    [
+     "morganna",
+     "My savings are unguarded! Where is my pig?"
+    ],
+    [
+     "bubba",
+     "I bought a pig from you folks. Did he run off?"
+    ]
+   ],
+   "thanks": [
+    [
+     "chloe",
+     "The pig is here. My brother's hands are off my money!"
+    ]
+   ]
+  },
+  "33": {
+   "intro": [
+    "Hold on to your upper lip! The Mustache Grower!",
+    "From baby face to baron. It's the Mustache Grower!"
+   ],
+   "save": [
+    "One quick shave and we're back in business!",
+    "Everybody is smooth again. Almost everybody!"
+   ],
+   "oops": [
+    [
+     "jen",
+     "I think I just grew a mustache!"
+    ],
+    [
+     "terry",
+     "Get this thing off my lip!"
+    ],
+    [
+     "amanda",
+     "My wife looks like my father!"
+    ]
+   ],
+   "ask": [
+    [
+     "bubba",
+     "My face is still bare! Where is my tonic?"
+    ],
+    [
+     "morganna",
+     "I have a wedding on Sunday and no mustache. Hurry up!"
+    ]
+   ],
+   "thanks": [
+    [
+     "lyan",
+     "It arrived, and I look like a sea captain!"
+    ]
+   ]
+  },
+  "34": {
+   "intro": [
+    "Leave your sunscreen at home. The Instant Tan Booth!",
+    "It's always July in here! The Instant Tan Booth!"
+   ],
+   "save": [
+    "We mopped up the sunset, folks!",
+    "The floor is pale again. You don't have to be!"
+   ],
+   "oops": [
+    [
+     "gigi",
+     "Why is the floor orange?"
+    ],
+    [
+     "jen",
+     "My shoes have a suntan!"
+    ],
+    [
+     "terry",
+     "I'm orange! I'm completely orange!"
+    ]
+   ],
+   "ask": [
+    [
+     "chloe",
+     "I'm white as a sheet! Where's my tanning booth?"
+    ],
+    [
+     "bubba",
+     "Vacation starts Monday. I need that booth!"
+    ]
+   ],
+   "thanks": [
+    [
+     "morganna",
+     "The booth is here. My dog didn't recognize me!"
+    ]
+   ]
+  },
+  "35": {
+   "intro": [
+    "The truth, in a lovely gold frame. The Honest Mirror!",
+    "It never lies. I wish it would! The Honest Mirror!"
+   ],
+   "save": [
+    "We've covered it up. It's still mumbling!",
+    "The mirror says sorry. It didn't mean it!"
+   ],
+   "oops": [
+    [
+     "bob",
+     "Did that mirror just boo him?"
+    ],
+    [
+     "gigi",
+     "It called my husband a walnut!"
+    ],
+    [
+     "jen",
+     "Oh, that was a low blow!"
+    ]
+   ],
+   "ask": [
+    [
+     "surfer",
+     "I'm ready for the truth! Where's my mirror?"
+    ],
+    [
+     "chloe",
+     "You said Tuesday. The mirror would have been honest!"
+    ]
+   ],
+   "thanks": [
+    [
+     "bubba",
+     "The mirror came. It hates my wallpaper, and it's right!"
+    ]
+   ]
+  },
+  "36": {
+   "intro": [
+    "Everybody out of their shoes! It's the Pocket Pool!",
+    "Small pocket. Big splash. The Pocket Pool!"
+   ],
+   "save": [
+    "We've pulled the plug, folks. Towels for everyone!",
+    "The tide is out at Channel 34!"
+   ],
+   "oops": [
+    [
+     "jimbo",
+     "Is this floor supposed to be wet?"
+    ],
+    [
+     "bob",
+     "I came here dry!"
+    ],
+    [
+     "gigi",
+     "Somebody throw me a rope!"
+    ]
+   ],
+   "ask": [
+    [
+     "vinnie",
+     "I'm in my trunks already! Where's my pool?"
+    ],
+    [
+     "surfer",
+     "The kids are standing on the lawn in goggles. Hurry!"
+    ]
+   ],
+   "thanks": [
+    [
+     "chloe",
+     "The pool arrived. So did the whole neighborhood!"
+    ]
+   ]
+  },
+  "37": {
+   "intro": [
+    "Good evening, sir. Your Snowman Butler has arrived!",
+    "Polite, punctual and frozen solid. The Snowman Butler!"
+   ],
+   "save": [
+    "Back in the freezer, my good man. Splendid work!",
+    "We saved the hat, the carrot and the butler!"
+   ],
+   "oops": [
+    [
+     "amanda",
+     "Oh no, he's losing his face!"
+    ],
+    [
+     "jimbo",
+     "He dripped on my program!"
+    ],
+    [
+     "bob",
+     "Somebody get that man some ice!"
+    ]
+   ],
+   "ask": [
+    [
+     "lyan",
+     "It's a heat wave! Where's my butler?"
+    ],
+    [
+     "vinnie",
+     "My tea is warm and nobody is here to serve it!"
+    ]
+   ],
+   "thanks": [
+    [
+     "surfer",
+     "He's here, and he already folded the laundry!"
+    ]
+   ]
+  },
+  "38": {
+   "intro": [
+    "Tonight's forecast is savings! It's Cloud in a Can!",
+    "Umbrellas up! It's Cloud in a Can!"
+   ],
+   "save": [
+    "Cloud's back in the can. Clear skies ahead!",
+    "And that's the end of the weather, folks!"
+   ],
+   "oops": [
+    [
+     "terry",
+     "Why is it only raining on me?"
+    ],
+    [
+     "amanda",
+     "It's following me!"
+    ],
+    [
+     "jimbo",
+     "My perm! My beautiful perm!"
+    ]
+   ],
+   "ask": [
+    [
+     "morganna",
+     "My garden is a desert! Where's my cloud?"
+    ],
+    [
+     "lyan",
+     "It hasn't rained here in weeks. You promised me a can!"
+    ]
+   ],
+   "thanks": [
+    [
+     "vinnie",
+     "The cloud is here. It likes the dog best!"
+    ]
+   ]
+  },
+  "39": {
+   "intro": [
+    "Fasten your robes! It's the Jetpack Slippers!",
+    "Ready for takeoff in your pajamas? The Jetpack Slippers!"
+   ],
+   "save": [
+    "Both slippers are on the ground. Smooth landing!",
+    "Out of fuel and back in the box!"
+   ],
+   "oops": [
+    [
+     "jen",
+     "Those slippers nearly took my hat!"
+    ],
+    [
+     "terry",
+     "Duck! Here they come again!"
+    ],
+    [
+     "amanda",
+     "Do those things have a license?"
+    ]
+   ],
+   "ask": [
+    [
+     "bubba",
+     "My feet are grounded! Where are my slippers?"
+    ],
+    [
+     "morganna",
+     "I heard a whoosh over my house. Was that my order?"
+    ]
+   ],
+   "thanks": [
+    [
+     "lyan",
+     "The slippers landed right on my porch!"
+    ]
+   ]
+  },
+  "40": {
+   "intro": [
+    "We went and got it for you. The Moon in a Jar!",
+    "Good night, sky. Hello, savings! The Moon in a Jar!"
+   ],
+   "save": [
+    "Lid on, feet down. Gravity's back!",
+    "Everything that went up has come down!"
+   ],
+   "oops": [
+    [
+     "gigi",
+     "Hey! My handbag is floating!"
+    ],
+    [
+     "jen",
+     "My shoes just left without me!"
+    ],
+    [
+     "terry",
+     "I can see my house from up here!"
+    ]
+   ],
+   "ask": [
+    [
+     "chloe",
+     "It's pitch dark in here! Where's my moon?"
+    ],
+    [
+     "bubba",
+     "I cleared a shelf for the moon and it's still empty!"
+    ]
+   ],
+   "thanks": [
+    [
+     "morganna",
+     "The moon is here. The bed is on the ceiling!"
+    ]
+   ]
+  },
+  "41": {
+   "intro": [
+    "Look up, America! It's the Meteor Magnet!",
+    "The sky is falling, and it's on sale! The Meteor Magnet!"
+   ],
+   "save": [
+    "The magnet's off. The sky may relax!",
+    "All clear above, folks. Keep the pebbles!"
+   ],
+   "oops": [
+    [
+     "bob",
+     "Something just landed in my popcorn!"
+    ],
+    [
+     "gigi",
+     "It's raining rocks in here!"
+    ],
+    [
+     "jen",
+     "Where do I get one of those helmets?"
+    ]
+   ],
+   "ask": [
+    [
+     "surfer",
+     "I bought a helmet for this! Where's my magnet?"
+    ],
+    [
+     "chloe",
+     "The stars are out and I've got nothing to pull them with!"
+    ]
+   ],
+   "thanks": [
+    [
+     "bubba",
+     "The magnet works. I need a new roof!"
+    ]
+   ]
+  },
+  "42": {
+   "intro": [
+    "You won't believe your eyes, and you shouldn't! The Invisible Lamp!",
+    "Nothing to see here, folks! It's the Invisible Lamp!"
+   ],
+   "save": [
+    "Found it! Nobody move, and nobody put it down!",
+    "The camera never lies, folks. There it was!"
+   ],
+   "oops": [
+    [
+     "jimbo",
+     "I think I just sat on it!"
+    ],
+    [
+     "bob",
+     "Ow! Who left a lamp there?"
+    ],
+    [
+     "gigi",
+     "I still don't see it!"
+    ]
+   ],
+   "ask": [
+    [
+     "vinnie",
+     "Either it's not here or it works very well!"
+    ],
+    [
+     "surfer",
+     "My lamp didn't come. Or did it?"
+    ]
+   ],
+   "thanks": [
+    [
+     "chloe",
+     "I found it with my shin. Lovely lamp!"
+    ]
+   ]
+  },
+  "43": {
+   "intro": [
+    "You've dragged it around for years. Meet the Shadow Cleaner!",
+    "Darker than dark! Cleaner than clean! The Shadow Cleaner!"
+   ],
+   "save": [
+    "Got him! Sewn back on and good as new!",
+    "My shadow and I have talked it out, folks!"
+   ],
+   "oops": [
+    [
+     "amanda",
+     "That shadow has nobody in it!"
+    ],
+    [
+     "jimbo",
+     "It ran right over my lap!"
+    ],
+    [
+     "bob",
+     "Is my shadow still here?"
+    ]
+   ],
+   "ask": [
+    [
+     "lyan",
+     "My shadow is filthy! Where's my cleaner?"
+    ],
+    [
+     "vinnie",
+     "I left my shadow soaking. Now what do I do?"
+    ]
+   ],
+   "thanks": [
+    [
+     "surfer",
+     "My shadow is spotless. It waved at me!"
+    ]
+   ]
+  },
+  "44": {
+   "intro": [
+    "Shh! Someone's sleeping. It's the Dream Recorder!",
+    "Tonight's feature stars your pillow! The Dream Recorder!"
+   ],
+   "save": [
+    "Rise and shine! We're back to the regular show!",
+    "We've counted the sheep, and they're all home!"
+   ],
+   "oops": [
+    [
+     "terry",
+     "Is that a sheep? Is that my sheep?"
+    ],
+    [
+     "amanda",
+     "There's a sheep on my foot!"
+    ],
+    [
+     "jimbo",
+     "I'm not wearing pants in this one!"
+    ]
+   ],
+   "ask": [
+    [
+     "morganna",
+     "I had a wonderful dream and I missed it! Where's my recorder?"
+    ],
+    [
+     "lyan",
+     "I've been awake for two nights waiting for you people!"
+    ]
+   ],
+   "thanks": [
+    [
+     "vinnie",
+     "We watched Dad's dream. He sings beautifully!"
+    ]
+   ]
+  },
+  "45": {
+   "intro": [
+    "Here it is, and here it is again! The Copycat Copier!",
+    "You've seen nothing like it. Now see it twice! The Copycat Copier!"
+   ],
+   "save": [
+    "The fakes are gone. This is the real Channel 34!",
+    "We pulled the plug. Both of them!"
+   ],
+   "oops": [
+    [
+     "jen",
+     "Wait, wasn't there just one of those?"
+    ],
+    [
+     "terry",
+     "There's another me in row three!"
+    ],
+    [
+     "amanda",
+     "I'm seeing double!"
+    ]
+   ],
+   "ask": [
+    [
+     "bubba",
+     "I ordered one copier. I should have three by now!"
+    ],
+    [
+     "morganna",
+     "Where's my copier? Where's my copier?"
+    ]
+   ],
+   "thanks": [
+    [
+     "lyan",
+     "My copier arrived. My copier arrived!"
+    ]
+   ]
+  },
+  "46": {
+   "intro": [
+    "It doesn't suck, folks! It's the Reverse Vacuum!",
+    "You've had it too clean for too long. The Reverse Vacuum!"
+   ],
+   "save": [
+    "The dust has settled, and so have the prices!",
+    "Someone fetch the other vacuum. There we go!"
+   ],
+   "oops": [
+    [
+     "gigi",
+     "I just washed this suit!"
+    ],
+    [
+     "jen",
+     "I can't see the stage!"
+    ],
+    [
+     "terry",
+     "I've got dust in my dentures!"
+    ]
+   ],
+   "ask": [
+    [
+     "chloe",
+     "My house is still spotless! Where's my vacuum?"
+    ],
+    [
+     "bubba",
+     "The guests are coming and there's no dust at all!"
+    ]
+   ],
+   "thanks": [
+    [
+     "morganna",
+     "It arrived. We haven't seen the sofa since!"
+    ]
+   ]
+  },
+  "47": {
+   "intro": [
+    "Look into my eyes. Now look at the price! The Hypno Clock!",
+    "Tick. Tock. You want this clock! The Hypno Clock!"
+   ],
+   "save": [
+    "Three, two, one, and the crew is awake!",
+    "The clock's stopped. You remember nothing!"
+   ],
+   "oops": [
+    [
+     "bob",
+     "I am a chicken. I am a chicken."
+    ],
+    [
+     "gigi",
+     "So sleepy. So very sleepy."
+    ],
+    [
+     "jen",
+     "Why did I just buy nine of them?"
+    ]
+   ],
+   "ask": [
+    [
+     "surfer",
+     "I will wait for my clock. I will wait for my clock."
+    ],
+    [
+     "chloe",
+     "I can't sleep without it! Where's my Hypno Clock?"
+    ]
+   ],
+   "thanks": [
+    [
+     "bubba",
+     "The clock is here. I do whatever the cat says now!"
+    ]
+   ]
+  },
+  "48": {
+   "intro": [
+    "You're going places tonight! The Escalator for One!",
+    "Step aside, stairs! It's the Escalator for One!"
+   ],
+   "save": [
+    "We've found the off switch. Watch your step!",
+    "And I'm back on the ground floor!"
+   ],
+   "oops": [
+    [
+     "jimbo",
+     "Where is it taking him?"
+    ],
+    [
+     "bob",
+     "Come back! You forgot the show!"
+    ],
+    [
+     "gigi",
+     "Does it go down as well?"
+    ]
+   ],
+   "ask": [
+    [
+     "vinnie",
+     "I'm stuck downstairs! Where's my escalator?"
+    ],
+    [
+     "surfer",
+     "My stairs aren't moving! Send me the good ones!"
+    ]
+   ],
+   "thanks": [
+    [
+     "chloe",
+     "It's here! I've been up nine times today!"
+    ]
+   ]
+  },
+  "49": {
+   "intro": [
+    "It's the Echo Box! It's the Echo Box!",
+    "Tired of talking to yourself? Get an answer! The Echo Box!"
+   ],
+   "save": [
+    "The lid is on. Finally, the last word!",
+    "Quiet at last. Quiet at last!"
+   ],
+   "oops": [
+    [
+     "amanda",
+     "He just said that. He just said that!"
+    ],
+    [
+     "jimbo",
+     "Make it stop! Make it stop!"
+    ],
+    [
+     "bob",
+     "Is there an echo in here?"
+    ]
+   ],
+   "ask": [
+    [
+     "lyan",
+     "Where's my box? I said, where's my box?"
+    ],
+    [
+     "vinnie",
+     "I've been talking to an empty shelf for a week!"
+    ]
+   ],
+   "thanks": [
+    [
+     "surfer",
+     "The box came. It says thank you, thank you!"
+    ]
+   ]
+  },
+  "50": {
+   "intro": [
+    "Bad luck to open indoors? Not tonight! The Indoor Umbrella!",
+    "Dry outside. Wet inside. It's the Indoor Umbrella!"
+   ],
+   "save": [
+    "We folded it up. The forecast is dry!",
+    "Shaken, folded and back in the stand!"
+   ],
+   "oops": [
+    [
+     "terry",
+     "I'm wetter with it than without it!"
+    ],
+    [
+     "amanda",
+     "It's pouring on my popcorn!"
+    ],
+    [
+     "jimbo",
+     "Who opens an umbrella to get wet?"
+    ]
+   ],
+   "ask": [
+    [
+     "morganna",
+     "I'm bone dry in here! Where's my umbrella?"
+    ],
+    [
+     "lyan",
+     "I'm in my raincoat in the kitchen and nothing's happening!"
+    ]
+   ],
+   "thanks": [
+    [
+     "vinnie",
+     "It's here. The carpet has never been greener!"
+    ]
+   ]
+  },
+  "51": {
+   "intro": [
+    "Don't adjust your set. Adjust your face! The Face Swapper!",
+    "Tired of the same old mug? The Face Swapper!"
+   ],
+   "save": [
+    "Everybody has their own face back. I counted!",
+    "I'm me again. You can tell by the mustache!"
+   ],
+   "oops": [
+    [
+     "jen",
+     "Hold on, who is that in the suit?"
+    ],
+    [
+     "terry",
+     "Someone's wearing my face!"
+    ],
+    [
+     "amanda",
+     "Which one of them is the host?"
+    ]
+   ],
+   "ask": [
+    [
+     "bubba",
+     "I'm tired of this face! Where's my swapper?"
+    ],
+    [
+     "morganna",
+     "My passport photo is tomorrow. I need that thing!"
+    ]
+   ],
+   "thanks": [
+    [
+     "lyan",
+     "It works! My boss has no idea!"
+    ]
+   ]
+  },
+  "52": {
+   "intro": [
+    "Hide your fingers! It's the Biting Wig!",
+    "It's wild. It's wavy. It's had its shots! The Biting Wig!"
+   ],
+   "save": [
+    "It's back on its stand with a chew toy!",
+    "Good wig! Nice wig! Stay!"
+   ],
+   "oops": [
+    [
+     "gigi",
+     "It's got my sleeve!"
+    ],
+    [
+     "jen",
+     "It's after my ankles!"
+    ],
+    [
+     "terry",
+     "Give me back my hat, you animal!"
+    ]
+   ],
+   "ask": [
+    [
+     "chloe",
+     "My head is cold and unprotected! Where's my wig?"
+    ],
+    [
+     "bubba",
+     "I bought it a food bowl. Now where's the wig?"
+    ]
+   ],
+   "thanks": [
+    [
+     "morganna",
+     "The wig is here. The mailman is up a tree!"
+    ]
+   ]
+  },
+  "53": {
+   "intro": [
+    "Remember that feeling? We bottled it! Monday Perfume!",
+    "The weekend's over, folks. It's Monday Perfume!"
+   ],
+   "save": [
+    "Windows open! It smells like Friday again!",
+    "The cap is on. Smile, America!"
+   ],
+   "oops": [
+    [
+     "bob",
+     "Suddenly I have to file something."
+    ],
+    [
+     "gigi",
+     "I feel like I should be at the office!"
+    ],
+    [
+     "jen",
+     "What's the point of clapping?"
+    ]
+   ],
+   "ask": [
+    [
+     "surfer",
+     "It's Sunday night and I have nothing to dread! Where's my order?"
+    ],
+    [
+     "chloe",
+     "I'm far too cheerful. Send the perfume!"
+    ]
+   ],
+   "thanks": [
+    [
+     "bubba",
+     "It's here. I sighed all morning!"
+    ]
+   ]
+  },
+  "54": {
+   "intro": [
+    "They come with the house, folks! The Haunted Dollhouse!",
+    "Small rooms. Big secrets. The Haunted Dollhouse!"
+   ],
+   "save": [
+    "Everyone back inside, and wipe your tiny feet!",
+    "The house is quiet. A little too quiet!"
+   ],
+   "oops": [
+    [
+     "jimbo",
+     "That little door just closed by itself!"
+    ],
+    [
+     "bob",
+     "A tiny chair just ran past me!"
+    ],
+    [
+     "gigi",
+     "There's a light on in the attic!"
+    ]
+   ],
+   "ask": [
+    [
+     "vinnie",
+     "My dolls are bored! Where's their house?"
+    ],
+    [
+     "surfer",
+     "I hear knocking, but there's no dollhouse at the door!"
+    ]
+   ],
+   "thanks": [
+    [
+     "chloe",
+     "It's here. The dolls have moved in with us!"
+    ]
+   ]
+  },
+  "55": {
+   "intro": [
+    "He's back, and he's hungry! It's Grow-a-Dino!",
+    "Sixty-five million years in the making! Grow-a-Dino!"
+   ],
+   "save": [
+    "He's had his dinner and he's small again. Good boy!",
+    "One burp and he's back in the egg!"
+   ],
+   "oops": [
+    [
+     "amanda",
+     "It was this big a minute ago!"
+    ],
+    [
+     "jimbo",
+     "It's looking at my popcorn!"
+    ],
+    [
+     "bob",
+     "Can he see me if I don't move?"
+    ]
+   ],
+   "ask": [
+    [
+     "lyan",
+     "I've dug the whole yard for him! Where's my dino?"
+    ],
+    [
+     "vinnie",
+     "I bought forty pounds of ham. Where's the dinosaur?"
+    ]
+   ],
+   "thanks": [
+    [
+     "surfer",
+     "He's here! He ate the crate and the porch!"
+    ]
+   ]
+  },
+  "56": {
+   "intro": [
+    "Where is he? That's the fun of it! Jack Without a Box!",
+    "Look left! Look right! It's Jack Without a Box!"
+   ],
+   "save": [
+    "Got him by the spring! Now somebody find a box!",
+    "Jack's in the bag. The bag is closed!"
+   ],
+   "oops": [
+    [
+     "terry",
+     "He was behind me the whole time!"
+    ],
+    [
+     "amanda",
+     "He came out of my purse!"
+    ],
+    [
+     "jimbo",
+     "I can't take another surprise!"
+    ]
+   ],
+   "ask": [
+    [
+     "morganna",
+     "Has Jack arrived? I'm afraid to open the closet!"
+    ],
+    [
+     "lyan",
+     "I keep looking behind me and there's still no Jack!"
+    ]
+   ],
+   "thanks": [
+    [
+     "vinnie",
+     "We got Jack. We don't know where he is!"
+    ]
+   ]
+  },
+  "57": {
+   "intro": [
+    "Somebody at the table is watching you! It's Staring Soup!",
+    "Here's looking at you, folks! Staring Soup!"
+   ],
+   "save": [
+    "There, there. We see you, soup. We see you!",
+    "It closed its eyes. Everybody tiptoe!"
+   ],
+   "oops": [
+    [
+     "jen",
+     "It blinked! The soup blinked!"
+    ],
+    [
+     "terry",
+     "It's staring at me!"
+    ],
+    [
+     "amanda",
+     "I'll never eat soup again!"
+    ]
+   ],
+   "ask": [
+    [
+     "bubba",
+     "I have nobody to look at during dinner! Where's my soup?"
+    ],
+    [
+     "morganna",
+     "I've set out the spoon. Who's going to watch me eat?"
+    ]
+   ],
+   "thanks": [
+    [
+     "lyan",
+     "The soup came. We had a lovely evening!"
+    ]
+   ]
+  },
+  "58": {
+   "intro": [
+    "Bring your appetite, and a ladder! The Bottomless Sandwich!",
+    "It starts with bread. It never ends! The Bottomless Sandwich!"
+   ],
+   "save": [
+    "We found the counter! It was under the cheese!",
+    "Someone ate the bottom. We're saved!"
+   ],
+   "oops": [
+    [
+     "gigi",
+     "I took one bite and it got bigger!"
+    ],
+    [
+     "jen",
+     "A slice of ham hit me!"
+    ],
+    [
+     "terry",
+     "Is anybody going to finish that?"
+    ]
+   ],
+   "ask": [
+    [
+     "chloe",
+     "I skipped lunch for this! Where's my sandwich?"
+    ],
+    [
+     "bubba",
+     "It's noon, and then it'll be noon again. Hurry up!"
+    ]
+   ],
+   "thanks": [
+    [
+     "morganna",
+     "It's here. Tell my family I'm on the lettuce!"
+    ]
+   ]
+  },
+  "59": {
+   "intro": [
+    "Cover your ears and open your mouths! Screaming Pickles!",
+    "They're green, they're loud, they're Screaming Pickles!"
+   ],
+   "save": [
+    "The lid is on. Listen to that lovely silence!",
+    "Our sound man has pickled the pickles!"
+   ],
+   "oops": [
+    [
+     "bob",
+     "My ears! My poor ears!"
+    ],
+    [
+     "gigi",
+     "Put the lid back on!"
+    ],
+    [
+     "jen",
+     "What did they do to those poor pickles?"
+    ]
+   ],
+   "ask": [
+    [
+     "surfer",
+     "It's too quiet at my table! Where are my pickles?"
+    ],
+    [
+     "chloe",
+     "I can't hear any screaming. So they're not here yet!"
+    ]
+   ],
+   "thanks": [
+    [
+     "bubba",
+     "They're here! What? I said they're here!"
+    ]
+   ]
+  },
+  "60": {
+   "intro": [
+    "It's always right, and it always turns left! The Cart With Opinions!",
+    "Shopping with a second opinion! The Cart With Opinions!"
+   ],
+   "save": [
+    "We agreed to disagree. It's shipping again!",
+    "The cart is parked. It won the argument!"
+   ],
+   "oops": [
+    [
+     "jimbo",
+     "It just put back my groceries!"
+    ],
+    [
+     "bob",
+     "It told me I look hungry!"
+    ],
+    [
+     "gigi",
+     "That cart just rolled its eyes!"
+    ]
+   ],
+   "ask": [
+    [
+     "vinnie",
+     "I'm carrying everything by hand! Where's my cart?"
+    ],
+    [
+     "surfer",
+     "Did the cart decide not to come here?"
+    ]
+   ],
+   "thanks": [
+    [
+     "chloe",
+     "It came. It has thrown out half my kitchen!"
+    ]
+   ]
+  },
+  "61": {
+   "intro": [
+    "Aisle Nine ends here, folks. The Door to Aisle Ten!",
+    "Go on, open it. We dare you! The Door to Aisle Ten!"
+   ],
+   "save": [
+    "It's locked, and I've swallowed the key!",
+    "Everyone's back from Aisle Ten. We think!"
+   ],
+   "oops": [
+    [
+     "amanda",
+     "He walked in! Where did he go?"
+    ],
+    [
+     "jimbo",
+     "I saw myself in there!"
+    ],
+    [
+     "bob",
+     "Something in there said hello!"
+    ]
+   ],
+   "ask": [
+    [
+     "lyan",
+     "I've built the wall already! Where's my door?"
+    ],
+    [
+     "vinnie",
+     "There's a knock, but there's no door to open!"
+    ]
+   ],
+   "thanks": [
+    [
+     "surfer",
+     "It's up. We've lost the cat, but we found a horse!"
+    ]
+   ]
+  },
+  "62": {
+   "intro": [
+    "What's in the box? Take a guess! The Box of Boxes!",
+    "If you like boxes, sit down first! The Box of Boxes!"
+   ],
+   "save": [
+    "We've stacked them all in one box. Easy!",
+    "That's the last box. No, that one is!"
+   ],
+   "oops": [
+    [
+     "terry",
+     "Mine had a box in it. With a box in it!"
+    ],
+    [
+     "amanda",
+     "I'm surrounded by boxes!"
+    ],
+    [
+     "jimbo",
+     "I'll take the lid off. Oh, no!"
+    ]
+   ],
+   "ask": [
+    [
+     "morganna",
+     "I got the box, but where's the box?"
+    ],
+    [
+     "lyan",
+     "I have so much stuff and nowhere to put it! Send boxes!"
+    ]
+   ],
+   "thanks": [
+    [
+     "vinnie",
+     "It came in a very nice box!"
+    ]
+   ]
+  },
+  "63": {
+   "intro": [
+    "Coming up next, tomorrow! It's Tomorrow's Toaster!",
+    "Good morning from the day after this one! Tomorrow's Toaster!"
+   ],
+   "save": [
+    "It's back on today's date. Good evening!",
+    "We ate the evidence. See you tomorrow!"
+   ],
+   "oops": [
+    [
+     "jen",
+     "I haven't even had dinner yet!"
+    ],
+    [
+     "terry",
+     "That toast hit me before it popped!"
+    ],
+    [
+     "amanda",
+     "Hold on, what day is it?"
+    ]
+   ],
+   "ask": [
+    [
+     "bubba",
+     "It'll be here tomorrow? It was supposed to be here tomorrow!"
+    ],
+    [
+     "morganna",
+     "I've already eaten the toast. Now send the toaster!"
+    ]
+   ],
+   "thanks": [
+    [
+     "lyan",
+     "I'd like to thank you for next week's delivery!"
+    ]
+   ]
+  },
+  "64": {
+   "intro": [
+    "Stop everything! It's the Pause Button!",
+    "Wait for it. Wait for it! The Pause Button!"
+   ],
+   "save": [
+    "And we're moving again. Did we miss anything?",
+    "We took the batteries out. Carry on!"
+   ],
+   "oops": [
+    [
+     "gigi",
+     "He stopped moving in the middle of a step!"
+    ],
+    [
+     "jen",
+     "My husband's stuck!"
+    ],
+    [
+     "terry",
+     "Is he breathing? Oh, good!"
+    ]
+   ],
+   "ask": [
+    [
+     "chloe",
+     "Everything is going too fast! Where's my button?"
+    ],
+    [
+     "bubba",
+     "I've been on hold for the button that puts you on hold!"
+    ]
+   ],
+   "thanks": [
+    [
+     "morganna",
+     "It came. I've had the best nap in history!"
+    ]
+   ]
+  },
+  "65": {
+   "intro": [
+    "He's been around, and he'll be around! The Second-Hand Ghost!",
+    "Gently used! Barely visible! The Second-Hand Ghost!"
+   ],
+   "save": [
+    "Lights on, sheet folded. Rest in peace, pal!",
+    "He's back in the attic, and he took it well!"
+   ],
+   "oops": [
+    [
+     "bob",
+     "Something cold just sat in my lap!"
+    ],
+    [
+     "gigi",
+     "Who's holding my hand?"
+    ],
+    [
+     "jen",
+     "It went right through my popcorn!"
+    ]
+   ],
+   "ask": [
+    [
+     "surfer",
+     "My attic is dead quiet! Where's my ghost?"
+    ],
+    [
+     "chloe",
+     "The door opened by itself. Is that my delivery?"
+    ]
+   ],
+   "thanks": [
+    [
+     "bubba",
+     "He's here. He does the dishes at midnight!"
+    ]
+   ]
+  },
+  "66": {
+   "intro": [
+    "You may remember it from last week! Last Tuesday!",
+    "We found one more in the storeroom! Last Tuesday!"
+   ],
+   "save": [
+    "It's today again, and today looks fine!",
+    "Tuesday's back in the box, where it belongs!"
+   ],
+   "oops": [
+    [
+     "jimbo",
+     "Didn't this already happen?"
+    ],
+    [
+     "bob",
+     "I wore this on Tuesday!"
+    ],
+    [
+     "gigi",
+     "Haven't I already screamed at this?"
+    ]
+   ],
+   "ask": [
+    [
+     "vinnie",
+     "It's Thursday already! Where's my Tuesday?"
+    ],
+    [
+     "surfer",
+     "You said last Tuesday! I'm still waiting for it!"
+    ]
+   ],
+   "thanks": [
+    [
+     "chloe",
+     "It came. I finally won that argument!"
+    ]
+   ]
+  },
+  "67": {
+   "intro": [
+    "And now, a moment of it. Bottled Silence!",
+    "You heard it here last! Bottled Silence!"
+   ],
+   "save": [
+    "The cork is in. Oh, it's good to hear me again!",
+    "Sound is back! Sorry about that, everybody!"
+   ],
+   "oops": [
+    [
+     "amanda",
+     "What? I can't hear myself!"
+    ],
+    [
+     "jimbo",
+     "Why is nobody screaming? I'm screaming!"
+    ],
+    [
+     "bob",
+     "I can hear my own eyebrows!"
+    ]
+   ],
+   "ask": [
+    [
+     "lyan",
+     "The kids got drums! Where's my silence?"
+    ],
+    [
+     "vinnie",
+     "Can you hear that racket? That's why I need my bottle!"
+    ]
+   ],
+   "thanks": [
+    [
+     "surfer",
+     "It's here. I have nothing more to say!"
+    ]
+   ]
+  },
+  "68": {
+   "intro": [
+    "Nothing is certain, and we've got it! The Empty Box Deluxe!",
+    "We thought inside the box, and left! The Empty Box Deluxe!"
+   ],
+   "save": [
+    "No more refunds, folks. Nothing happened!",
+    "They took a second look. They love nothing!"
+   ],
+   "oops": [
+    [
+     "terry",
+     "There's nothing in it!"
+    ],
+    [
+     "amanda",
+     "I want my money back!"
+    ],
+    [
+     "jimbo",
+     "Is that all there is?"
+    ]
+   ],
+   "ask": [
+    [
+     "morganna",
+     "I ordered nothing and nothing came! Now where is it?"
+    ],
+    [
+     "lyan",
+     "My box is missing, and so is what's not in it!"
+    ]
+   ],
+   "thanks": [
+    [
+     "vinnie",
+     "It arrived empty. Not a scratch on it!"
+    ]
+   ]
+  },
+  "69": {
+   "intro": [
+    "It's small, it's dark and it's hungry! The Pocket Black Hole!",
+    "You'll be drawn to this one! The Pocket Black Hole!"
+   ],
+   "save": [
+    "Closed it! Count your fingers, everybody!",
+    "It burped up a sofa. We'll call it even!"
+   ],
+   "oops": [
+    [
+     "jen",
+     "My popcorn just went around the corner!"
+    ],
+    [
+     "terry",
+     "It took my hat, and I'm next!"
+    ],
+    [
+     "amanda",
+     "Why am I getting longer?"
+    ]
+   ],
+   "ask": [
+    [
+     "bubba",
+     "My garage is still full! Where's my black hole?"
+    ],
+    [
+     "morganna",
+     "I think my order fell into my order!"
+    ]
+   ],
+   "thanks": [
+    [
+     "lyan",
+     "It's here! Where is everybody?"
+    ]
+   ]
+  },
+  "70": {
+   "intro": [
+    "Ladies and gentlemen, my replacement. The Host-O-Matic!",
+    "He walks, he talks, he's after my parking space! The Host-O-Matic!"
+   ],
+   "save": [
+    "I pulled the plug. The job is still mine!",
+    "Nice try, tin man! This stage is taken!"
+   ],
+   "oops": [
+    [
+     "gigi",
+     "I like the new fellow better!"
+    ],
+    [
+     "jen",
+     "Wait, which one is Vince?"
+    ],
+    [
+     "terry",
+     "The robot remembered my birthday!"
+    ]
+   ],
+   "ask": [
+    [
+     "chloe",
+     "I need a host for my dinner party! Where's my robot?"
+    ],
+    [
+     "bubba",
+     "You sent me the old one! I ordered the robot!"
+    ]
+   ],
+   "thanks": [
+    [
+     "morganna",
+     "He arrived, and he sold me my own sofa!"
+    ]
+   ]
+  },
+  "71": {
+   "intro": [
+    "We don't know either, folks. It's The Thing!",
+    "It has no manual and no shadow. It's just The Thing!"
+   ],
+   "save": [
+    "It's a chair now. Nobody sit on it!",
+    "It's gone back to sleep. Whisper, please!"
+   ],
+   "oops": [
+    [
+     "bob",
+     "What is it? What is it now?"
+    ],
+    [
+     "gigi",
+     "It looked like my mother for a second!"
+    ],
+    [
+     "jen",
+     "Don't let it touch you!"
+    ]
+   ],
+   "ask": [
+    [
+     "surfer",
+     "I ordered the thing! You know, the thing! Where is it?"
+    ],
+    [
+     "chloe",
+     "Something is on my porch, but it's not what I ordered!"
+    ]
+   ],
+   "thanks": [
+    [
+     "bubba",
+     "It's here. We all love the thing. We all love the thing!"
+    ]
+   ]
   }
+ }
 }

@@ -6,6 +6,8 @@ Arbetet började på `main` vid `d716431` (v0.7.0). Bygg både `play/index.html`
 
 ## Klart
 
+- **nya-varor-bana-11** (fortsättning) – 39 varor till på bana 12–24, totalt 72. Haverierna finns i `src/oddities.js` och modellerna i `src/props-late.js`. Säljmålen är satta efter simulerade sändningar med full bemanning där Host väljer rätt ton varannan gång. `test-oddities.js` kontrollerar att varje vara säljs på exakt en bana, att botlaget klarar alla 39 haverier och att de särskilda lösningarna fungerar. Vänrum använder TV11.
+
 - **nya-varor-bana-11** – Prov inför tre nya varor per bana. Self-Dialing Phone, Coupon Cannon och Piggy Bank Alarm på bana 11, avsnittsval i lobbyn och sparningar som växer med katalogen. Nya varor har alla sina repliker i `src/host/NN.mp3`. Vänrum använder TV10.
 
 - **krockar** – Spelarna går inte längre genom andra figurer (`src/crowd.js`). Bottarna krockar inte med varandra, eftersom de då stod längre i bild och sista karriärbanan blev för svår. `test-crowd.js` springer mot varje kamrat från sexton håll, provar två medspelare mot varandra, den en meter breda gången vid lastplatsen, vägen ut under razzian och åtta hela sändningar utan att någon fastnar.

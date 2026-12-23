@@ -1,6 +1,7 @@
 import { sets } from "./sets.js";
 import { paintSet, appliances, stagePresence, highlights } from "./scenic.js";
 import { makeProducts } from "./props.js";
+import { makeLateProducts } from "./props-late.js";
 import { dresser } from "./costume.js";
 import { fittingStage } from "./fitting-stage.js";
 import { cinema, SetMaterial } from "./cinema.js";
@@ -1092,7 +1093,8 @@ export function studio() {
   const shipment = parcel.clone();
   runner.userData.body.add(shipment);
   const extras = makeProducts(scene, M, mat, C2);
-  const models = [blender, toaster, robo, ...extras.models];
+  const late = makeLateProducts(scene, M, mat, C2);
+  const models = [blender, toaster, robo, ...extras.models, ...late.models];
   const model = [host, loader, prop, bot, op, runner, director, cohost];
   const wear = model.map((p) => dresser(p, M, mat, haircut));
   let preview;
@@ -1149,6 +1151,8 @@ export function studio() {
     head = pool(new THREE.SphereGeometry(0.19, 12, 10), 0xd9e4ed, 20),
     handle = pool(new THREE.CylinderGeometry(0.11, 0.08, 0.46, 12), 0x622048, 20);
   neon.material.emissive.setHex(0x35cc98);
+  const spill = pool(new THREE.CylinderGeometry(1, 1, 0.07, 20), 0xffffff, 90);
+  const tint = new THREE.Color();
   const batches = [
     vinyl,
     sticker,
@@ -1166,6 +1170,7 @@ export function studio() {
     suds,
     fire,
     ember,
+    spill,
   ];
   function instance(p, x, y, z, r = 1, rx = 0, ry = 0) {
     obj.position.set(x, y, z);
@@ -1336,6 +1341,14 @@ export function studio() {
   });
   // Rörliga kopior hålls utanför grupperingen av statisk geometri.
   const wild = new Map();
+  for (const p of late.models) p.removeFromParent();
+  const beards = model.map((p) => {
+    const b = late.whiskers();
+    b.position.set(0, -0.09, 0.46);
+    b.visible = false;
+    p.userData.head.add(b);
+    return b;
+  });
   const wildIndex = {
     POP: 20,
     CITRUS: 21,
@@ -1350,6 +1363,45 @@ export function studio() {
     DIAL: 30,
     COUPON: 31,
     PIGGY: 32,
+    STACHE: 33,
+    TAN: 34,
+    MIRROR: 35,
+    POOL: 36,
+    SNOWMAN: 37,
+    CLOUD: 38,
+    SLIPPERS: 39,
+    MOON: 40,
+    METEOR: 41,
+    LAMP: 42,
+    SHADOW: 43,
+    DREAM: 44,
+    COPIER: 45,
+    DUST: 46,
+    HYPNO: 47,
+    ESCALATOR: 48,
+    ECHO: 49,
+    UMBRELLA: 50,
+    FACES: 51,
+    BITER: 52,
+    MONDAY: 53,
+    DOLLHOUSE: 54,
+    DINO: 55,
+    JACK: 56,
+    STARE: 57,
+    SANDWICH: 58,
+    PICKLES: 59,
+    CART: 60,
+    DOOR: 61,
+    BOXES: 62,
+    TOMORROW: 63,
+    PAUSE: 64,
+    GHOST: 65,
+    TUESDAY: 66,
+    SILENCE: 67,
+    EMPTY: 68,
+    HOLE: 69,
+    HOSTBOT: 70,
+    THING: 71,
     MOWER: 12,
     ROCK: 13,
     TENT: 14,
@@ -1486,6 +1538,7 @@ export function studio() {
     onair.visible = game.live;
     drawSet(s, film.on);
     extras.animate(t);
+    late.animate(t);
     footlights.forEach((bulb, j) => {
       bulb.visible = s.demoLight > t || (s.ids[s.index] === 8 && game.live && s.ready);
       if (!bulb.visible) return;
@@ -1680,6 +1733,8 @@ export function studio() {
       p.visible = s.ids[s.index] === i && s.ready && !(i === 2 && s.mess.some((m) => m.kind === "ROBOT"));
       if ((i >= 20 || [12, 14, 15, 17, 19].includes(i)) && s.mess.some((m) => wildIndex[m.kind] === i))
         p.visible = false;
+      // Sena varor ligger bara i scenen när de syns. Annars räknas alla om varje bildruta.
+      if (i >= 33 && p.visible !== !!p.parent) p.visible ? scene.add(p) : p.removeFromParent();
       p.rotation.y = 0.23 * Math.sin(t * 3) + (age < 1.3 ? Math.sin(age * 20) * 0.77 : 0);
       p.rotation.x = age < 1.5 ? 0.24 * Math.sin(age * 23) : 0;
       p.position.y =
@@ -1704,21 +1759,31 @@ export function studio() {
           age,
           j,
         );
+    const hairy = s.mess.find((m) => m.kind === "STACHE");
+    beards.forEach((b) => {
+      b.visible = !!hairy;
+      if (hairy) b.scale.setScalar(0.5 + Math.min(1, hairy.age * 0.13));
+    });
     for (const [id, p] of wild)
-      if (!s.mess.some((m) => m.id === id && m.kind === p.userData.kind)) {
+      if (!s.mess.some((m) => m.id === id && p.userData.kind === (m.shape || m.look || m.kind))) {
         p.removeFromParent();
         wild.delete(id);
       }
     for (const m of s.mess) {
       const y = ground(m.x, m.z) + m.y;
-      if (wildIndex[m.kind] != null || m.kind === "CUP") {
+      const kind = m.shape || m.look || m.kind;
+      if (wildIndex[kind] != null || m.kind === "CUP" || m.kind === "BIT") {
         let p = wild.get(m.id);
         if (!p) {
           p =
             m.kind === "CUP"
               ? new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.14, 0.33, 12), mat(C2.cream))
-              : models[wildIndex[m.kind]].clone();
-          p.userData.kind = m.kind;
+              : m.kind === "BIT"
+                ? late.bit(m.look)
+                : wildIndex[kind] >= 33
+                  ? late.loose(wildIndex[kind] - 33)
+                  : models[wildIndex[kind]].clone();
+          p.userData.kind = kind;
           p.visible = true;
           scene.add(p);
           wild.set(m.id, p);
@@ -1730,8 +1795,12 @@ export function studio() {
           m.kind === "CHAIR" ? 0.27 * Math.sin(t * 32) : m.kind === "CAT" ? m.y * 3.86 : 0,
         );
         p.scale.setScalar(
-          m.kind === "TENT" ? m.r * 1.41 : m.kind === "GNOME" ? 1.24 : m.kind === "ROCK" ? 0.62 : 1,
+          m.kind === "TENT" ? m.r * 1.41 : m.kind === "GNOME" ? 1.24 : m.kind === "ROCK" ? 0.62 : m.size || 1,
         );
+        if (m.tall) p.scale.y *= m.tall;
+        if (m.angry) p.rotation.z = 0.12 * Math.sin(t * 30);
+        // Den osynliga lampan syns först när kameran har hittat den.
+        p.visible = m.kind !== "LAMP" || m.found >= 1;
       }
       if (m.kind === "DISCO") {
         instance(vinyl, m.x, y + 0.21, m.z, 1, 0.35 * Math.sin(t * 7), t * 6);
@@ -1752,6 +1821,15 @@ export function studio() {
             m.z + Math.sin(j * 2 + m.id) * m.r,
             0.32 * m.r,
           );
+      }
+      if (m.kind === "SPILL") {
+        tint.setHex(m.tint);
+        for (let j = 0; j < 4; j++) {
+          spill.setColorAt(spill.count, tint);
+          const a = j * 2.1 + m.id;
+          instance(spill, m.x + (j ? Math.cos(a) * m.r * 0.8 : 0), y + 0.05 - j * 0.004, m.z + (j ? Math.sin(a) * m.r * 0.6 : 0), m.r * (j ? 0.4 : 1));
+        }
+        spill.instanceColor.needsUpdate = true;
       }
       if (m.kind === "FIRE") {
         for (let j = 0; j < 4; j++) {

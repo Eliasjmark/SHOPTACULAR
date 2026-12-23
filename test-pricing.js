@@ -154,4 +154,4 @@ try {
 } finally {
   await browser.close();
 }
-console.log("Prissättning • förtroende, 30 varor, omprissättning, vänrum, restorder, spelkontroll och övning OK");
+console.log("Prissättning • förtroende, 72 varor, omprissättning, vänrum, restorder, spelkontroll och övning OK");

@@ -95,8 +95,8 @@ try {
     voice.tick(s, {sound: false, voices: false});
     return {unique: seen.size, silent: !voice.speaking && audioLog.length === before};
   }, cuts);
-  assert.deepEqual(result, {unique: 264, silent: true});
-  console.log("Ljud • 264 unika spelade klipp, klippgränser, ljudnivå, kund, haveri och avstängda röster OK");
+  assert.deepEqual(result, {unique: 576, silent: true});
+  console.log("Ljud • 576 unika spelade klipp, klippgränser, ljudnivå, kund, haveri och avstängda röster OK");
   // Öppning, pris, publik och kund ska höras för de nya varorna.
   assert.equal(await page.evaluate(async rows => {
     const { game: g, voice } = pilot, s = g.s, opts = { sound: false, voices: true };

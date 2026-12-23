@@ -27,6 +27,7 @@ import {
   challenges,
 } from "./dispatch.js";
 import { freshHazards, themes, listings, incident, animateHazard } from "./mishaps.js";
+import { oddities, blocked, drag, settle } from "./oddities.js";
 import data from "./show.json" with { type: "json" };
 import { createShot } from "./shot.js";
 import { boxes, drive, film, shove, tussle, leap } from "./motion.js";
@@ -88,6 +89,9 @@ export class Show {
       ...warehouse(),
       ...liveState(),
       ...channel(config),
+      frozen: null,
+      dozing: 0,
+      hush: 0,
       loaded: 0,
       carrying: false,
       storm: 0,
@@ -189,6 +193,11 @@ export class Show {
   staffed(i) {
     return this.human(i) || this.s.ranks[i] > 0 || (i === 5 && this.guestLoader);
   }
+  // Pausknappen stoppar vem som helst. Hypnosklockan tar bara botarna.
+  halted(i) {
+    const s = this.s;
+    return s.frozen?.role === i || (s.dozing > s.time && i !== 2 && i !== 0 && !this.human(i));
+  }
   destination(r) {
     return floorTarget(this, r);
   }
@@ -223,6 +232,7 @@ export class Show {
     const s = this.s,
       r = s.role;
     if (s.swap > 0 || i < 0 || i > 2 || (!this.live && r !== 4 && r !== 5)) return;
+    if (this.halted(r)) return this.note("PAUSED! WAIT FOR CLEANUP");
     if (!bot && handleFollowUp(this, r, i)) return;
     if (r === 5 && s.manifest >= 0) {
       if (i === s.manifest) {
@@ -302,6 +312,7 @@ export class Show {
       s.audience = clamp(s.audience + (hit ? 12 : correct ? 3 : -10));
     }
     if (hit) {
+      if (isSound) this.hushPickles();
       credit(this, r, 3);
       if (r === 7) solve(this, r);
       perk(s, r, bot ? 4 : 8);
@@ -320,6 +331,14 @@ export class Show {
       hit ? "PERFECT TIMING!" : correct ? "RIGHT CUE, OFF BEAT" : "MISSED CUE!",
       hit ? 5 : correct ? 1 : -4,
     );
+  }
+  hushPickles() {
+    const s = this.s, jar = s.mess.find((m) => m.kind === "PICKLES");
+    if (!jar) return;
+    s.mess.splice(s.mess.indexOf(jar), 1);
+    s.muteUntil = 0;
+    credit(this, 6, 3);
+    this.note("PICKLES QUIET!", 3);
   }
   call(ok, bot = false) {
     const s = this.s;
@@ -404,7 +423,9 @@ export class Show {
       .filter((m) => m.heldBy == null || m.heldBy === 2)
       .sort(
         (x, y) =>
+          Number(!!blocked(this, x)) - Number(!!blocked(this, y)) ||
           Number(!!y.urgent) - Number(!!x.urgent) ||
+          Number(!!oddities[y.kind]) - Number(!!oddities[x.kind]) ||
           Number(y.visible) - Number(x.visible) ||
           dist(x, a) - dist(y, a),
       )[0];
@@ -528,6 +549,10 @@ export class Show {
       this.note("RETURN TO THE STAGE");
       return;
     }
+    if (this.halted(0)) {
+      if (!bot) this.note("PAUSED! WAIT FOR CLEANUP");
+      return;
+    }
     s.answered = true;
     s.choice = i;
     s.flash = 1;
@@ -543,7 +568,7 @@ export class Show {
     const key = price ? "p" + s.ids[s.index] + (offer.price === this.product.price ? ".5" : ".4")
       : s.beat === 9 && i === 0 && s.deal && s.deal.price !== this.product.price ? "tone0" : pitchKey(s, i);
     if (!price) s.lastTone = i;
-    s.pitchKey = s.muteUntil <= s.time ? key : "";
+    s.pitchKey = s.muteUntil <= s.time && !(s.hush > s.time) ? key : "";
     // Olyckor och kunder kan ändra undertexten före nästa bildruta.
     // Spara därför programledarens val separat, också i vänrum.
     s.hostCue = { key, at: s.time, id: s.ids[s.index], offAir: !s.pitchKey };
@@ -567,6 +592,10 @@ export class Show {
     const s = this.s,
       a = s.crew[role];
     if (!a || (s.swap > 0 && !bot) || a.wait > 0) return;
+    if (this.halted(role)) {
+      if (!bot) this.note("PAUSED! WAIT FOR CLEANUP");
+      return;
+    }
     if (role === 0) {
       if (s.phase === "prep" && s.ready) {
         this.requestLive();
@@ -600,6 +629,7 @@ export class Show {
       if (s.ids[s.index] >= 8) s.demoLight = s.time + 3;
     }
     if (role === 6 && s.muteUntil > s.time) {
+      this.hushPickles();
       s.muteUntil = 0;
       credit(this, 6, 2);
       solve(this, 6);
@@ -695,9 +725,18 @@ export class Show {
     if (role === 2) {
       const t = s.mess
         .filter((m) => m.heldBy == null || m.heldBy === 2)
-        .sort((x, y) => dist(x, a) - dist(y, a))[0];
+        .sort((x, y) => dist(x, a) + (blocked(this, x) ? 1.7 : 0) - dist(y, a) - (blocked(this, y) ? 1.7 : 0))[0];
       if (!t || dist(t, a) > 1.65) {
         if (!bot) this.note(t ? "MOVE CLOSER" : "SPOTLESS!");
+        return;
+      }
+      const wait = blocked(this, t);
+      if (wait) {
+        if (!bot) this.note(wait);
+        return;
+      }
+      if (oddities[t.kind]?.hold?.(this, t, bot)) {
+        a.wait = 0.45;
         return;
       }
       s.mess.splice(s.mess.indexOf(t), 1);
@@ -707,6 +746,7 @@ export class Show {
       solve(this, 2, t);
       if (t.kind === "CHAIR") s.rattle = 0;
       if (t.kind === "FRIDGE") s.muteUntil = 0;
+      oddities[t.kind]?.clean?.(this, t);
       if (t.kind === "DIAL") {
         s.calls = Math.max(0, s.calls - s.pranks);
         s.pranks = 0;
@@ -731,6 +771,7 @@ export class Show {
     s.left = 110;
     s.stage = 0;
     s.beat = -1;
+    s.drip = s.early = -1;
     s.deal = null;
     s.pitchPower = 0;
     s.ready = s.stock > s.index;
@@ -844,6 +885,7 @@ export class Show {
       }
       a.wait = Math.max(0, a.wait - dt);
       a.walk = false;
+      if (this.halted(i)) return;
       if ((s.humans ? (a.until || 0) > s.time : s.swap > 0) || a.wait > 0) return;
       if (
         !this.human(i) &&
@@ -856,7 +898,7 @@ export class Show {
         const controls = s.humans ? input[i] || {} : input;
         const slip = s.mess.some(
           (m) =>
-            ["FOAM", "SUDS", "CHOCO", "STATIC", "SOUP", "PAINT", "ICE", "WAX"].includes(m.kind) &&
+            ["FOAM", "SUDS", "CHOCO", "STATIC", "SOUP", "PAINT", "ICE", "WAX", "SPILL", "POOL"].includes(m.kind) &&
             dist(m, a) < m.r + 0.26,
         );
         a.skid = slip;
@@ -897,7 +939,9 @@ export class Show {
         } else go(pos(7.6, -5.7), 3);
       } else {
         const t = this.target;
-        if (t && t.age > (s.career ? 2.28 : 2.7) - 0.35 * (s.ranks[2] - 1)) {
+        // Boten måste först begripa sig på de konstigaste varorna. En medspelare kan agera direkt.
+        const puzzled = oddities[t?.kind] ? 3.5 - 0.7 * (s.ranks[2] - 1) : 0;
+        if (t && t.age > (s.career ? 2.28 : 2.7) - 0.35 * (s.ranks[2] - 1) + puzzled) {
           if (go(t, 2.6, 1.15)) this.action(2, true);
         } else if (go(wing, 3)) a.rot = -1.25;
       }
@@ -944,7 +988,7 @@ export class Show {
         mess +=
           { FIRE: 3.5, ROBOT: 2.6, FOAM: 1.55, CHOCO: 1.6, STATIC: 1.7, SUDS: 1.45, BALL: 1.3,
             DIAL: 1.8, COUPON: 1.8, PIGGY: 2.4 }[m.kind] ??
-          0.84;
+          (oddities[m.kind] ? 1.9 : 0.84);
     }
     for (const box of s.loose) if (box.touched && this.shot.visible(box)) mess += 1.2;
     const scandal = s.tv?.rolling && s.tv.end > s.time;
@@ -962,6 +1006,7 @@ export class Show {
       s.muteUntil > s.time &&
       !this.human(6) &&
       this.staffed(6) &&
+      !this.halted(6) &&
       s.muteUntil - s.time < (s.rush?.id === 2 ? 10 : 5)
     )
       this.action(6, true);
@@ -969,7 +1014,7 @@ export class Show {
       s.calls++;
       s.nextCall += (s.storm > 0 ? 1.25 : s.beat === 9 ? 1.65 : 4.7) / (1 + 0.14 * ((s.count || 1) - 1));
     }
-    if (s.calls && !this.human(3) && this.staffed(3) && s.stage >= s.nextPick) {
+    if (s.calls && !this.human(3) && this.staffed(3) && !this.halted(3) && s.stage >= s.nextPick) {
       s.nextPick = s.stage + (s.career ? 2.18 : 2.55) + s.stress[3] * 0.018 - 0.42 * (s.ranks[3] - 1);
       this.call(s.stress[3] < 65 || this.random() > 0.25, true);
     }
@@ -995,9 +1040,9 @@ export class Show {
     }
     tickLive(this, dt);
     channelTick(this, dt);
-    if (beatTime >= 4.5 && !this.human(6) && this.staffed(6))
+    if (beatTime >= 4.5 && !this.human(6) && this.staffed(6) && !this.halted(6))
       this.cueTeam(6, (this.soundIndex + (s.stress[6] >= 65 && s.beat % 3 === 0 ? 1 : 0)) % 3, true);
-    if (beatTime >= 5.5 && !this.human(7) && this.staffed(7))
+    if (beatTime >= 5.5 && !this.human(7) && this.staffed(7) && !this.halted(7))
       this.cueTeam(7, (this.crowdIndex + (s.stress[7] >= 65 && s.beat % 3 === 0 ? 1 : 0)) % 3, true);
     s.audience = clamp(s.audience - dt * 0.24);
     s.hype = clamp(
@@ -1039,6 +1084,7 @@ export class Show {
       (s.rattle > s.time ? 0.65 : 1) *
       (s.mess.some((m) => m.kind === "TENT" && m.visible) ? 0.5 : 1) *
       (s.mess.some((m) => m.kind === "PIGGY" && m.visible) ? 0.7 : 1) *
+      drag(s) *
       (1 + s.boosts.filter((t) => t > s.time).length * 0.13) *
       (s.outage > 0 ? 0.45 : 1) *
       (1 + Math.min(s.mastery[s.ids[s.index]], 3) * 0.035) *
@@ -1112,7 +1158,8 @@ export class Show {
         }
       }
     }
-    for (const m of s.mess) {
+    settle(this);
+    for (const m of [...s.mess]) {
       m.age += dt;
       if (m.heldBy != null || m.looseUntil > s.time || m.vy != null) continue;
       animateHazard(this, m, dt);

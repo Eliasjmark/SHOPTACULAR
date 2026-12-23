@@ -15,6 +15,8 @@ export const progress = (s) =>
 export const bonusMet = (s) => (s.level === 2 ? progress(s) === 0 : progress(s) >= levels[s.level].goal);
 export const wage = (i, rank) => (rank ? staff[i][1] + (rank - 1) * 25 : 0);
 export const payroll = (ranks) => ranks.reduce((v, r, i) => v + wage(i, r), 0);
+// Finalvarorna före bana 12–24, för sparningar som är äldre än katalogen.
+const earlier = [2, 0, 5, 1, 6, 19, 11, 23, 10, 29, 2, 16, 7, 14, 8, 11, 21, 3, 15, 9, 17, 25, 24, 29];
 const key = "shoptacular.channel34.career";
 const fresh = () => ({
   version: 4,
@@ -41,6 +43,8 @@ export class Career {
       const raw = this.storage.getItem(key);
       if (!raw) return;
       const c = JSON.parse(raw);
+      // Sändningarna fick egna varor. Ett val som spelaren aldrig ändrat följer med till den nya tablån.
+      const grown = c.mastery?.length < products.length || c.version < 4;
       if (
         [1, 2, 3].includes(c.version) &&
         c.mastery?.length === [0, 8, 12, 20][c.version] &&
@@ -64,10 +68,11 @@ export class Career {
           c.mastery.push(0);
           c.owned.push(false);
         }
-        levels.forEach((l, i) => {
-          if (l.ids.some((id) => id >= known)) c.finale[i] = l.ids[2];
-        });
       }
+      if (grown && Array.isArray(c.finale))
+        levels.forEach((l, i) => {
+          if (c.finale[i] === earlier[i] || l.ids.slice(0, 2).includes(c.finale[i])) c.finale[i] = l.ids[2];
+        });
       const arr = (key, size, max) =>
         Array.isArray(c[key]) &&
         c[key].length === size &&

@@ -127,7 +127,7 @@ try {
   await shot("duel");
   assert.ok(await p.evaluate(() => pilot.game.s.boss && pilot.game.s.crateEvent?.fake));
   await p.evaluate(() => {
-    Object.assign(pilot.game.s, { phase: "break", money: 32000, by: [12000, 11500, 8500], share: 49.999 });
+    Object.assign(pilot.game.s, { phase: "break", money: 39000, by: [14000, 13500, 11500], share: 49.999 });
     pilot.advance(0);
   });
   assert.match(await p.locator("#sales").innerText(), /Need 50%/);
@@ -137,7 +137,7 @@ try {
     pilot.advance(0);
   });
   assert.equal(await p.locator("h1").innerText(), "SHOW LOST");
-  assert.match(await p.locator(".sheet").innerText(), /12% of sales \+\$3,840.*Supplier \+\$180/s);
+  assert.match(await p.locator(".sheet").innerText(), /12% of sales \+\$4,680.*Supplier \+\$180/s);
   assert.match(await p.locator("#verdict").innerText(), /goal met.*49.9%.*need 50%/s);
   await shot("lost-duel");
   await key("Enter");

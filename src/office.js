@@ -69,7 +69,49 @@ const codes = [
   "SD",
   "CN",
   "PB",
+  "MG",
+  "IB",
+  "HO",
+  "PP",
+  "SB",
+  "CI",
+  "JS",
+  "MJ",
+  "MM",
+  "IL",
+  "SC",
+  "DR",
+  "CO",
+  "RE",
+  "HC",
+  "EO",
+  "EB",
+  "IU",
+  "FS",
+  "BW",
+  "MP",
+  "HD",
+  "GD",
+  "JB",
+  "SS",
+  "BS",
+  "SR",
+  "CW",
+  "DT",
+  "BO",
+  "TO",
+  "PA",
+  "SG",
+  "LT",
+  "BT",
+  "ED",
+  "PH",
+  "HS",
+  "TH",
 ];
+// Bokningarna delas upp så att varje hylla rymmer hela banor.
+export const shelves = [[0, 20], [20, 30], [30, 45], [45, 60], [60, 72]];
+const shade = (i) => palette[i] ?? `hsl(${Math.round((i * 137.5) % 360)} 46% 36%)`;
 export function office(screen, c, feedback) {
   const d = c.data,
     level = levels[d.selected],
@@ -216,15 +258,17 @@ export function office(screen, c, feedback) {
       );
     })
     .join("");
+  const page = Number(c.more || 0),
+    [from, to] = shelves[page];
   const catalog = products
     .map((p, i) => {
-      if ((i < 20 ? 0 : i < 30 ? 1 : 2) !== Number(c.more || 0)) return "";
+      if (i < from || i >= to) return "";
       const locked = list.slice(0, 2).includes(i),
         chosen = i === list[2];
       return button(
         "product" + i,
         '<div class="pack" style="background:' +
-          palette[i] +
+          shade(i) +
           '">' +
           codes[i] +
           "<small>$" +
@@ -279,17 +323,19 @@ export function office(screen, c, feedback) {
     '</h2><div class="team">' +
     crew +
     "</div></div><div><h2>" +
-    ["PRODUCTS　01–20", "PRODUCTS　21–30", "PRODUCTS　31–" + products.length][Number(c.more || 0)] +
-    (c.more === true ? button("newest", "NEW ARRIVALS ▶", "swapPage") : "") +
-    button(
-      c.more ? "catalog" : "contracts",
-      c.more ? "◀ BACK TO CATALOG" : "MORE + CONTRACTS ▶",
-      "swapPage",
-    ) +
+    "PRODUCTS　" + String(from + 1).padStart(2, "0") + "–" + to +
+    (page === shelves.length - 1
+      ? ""
+      : button(
+          page === 0 ? "contracts" : page === 1 ? "newest" : "shelf" + (page + 1),
+          ["MORE + CONTRACTS ▶", "NEW ARRIVALS ▶"][page] || "STRANGER ▶",
+          "swapPage",
+        )) +
+    (page ? button(page === 1 ? "catalog" : page === 2 ? "contracts" : "shelf" + (page - 1), "◀", "swapPage") : "") +
     '</h2><div class="catalog">' +
     catalog +
     "</div>" +
-    (c.more === true ? deals : "") +
+    (page === 1 ? deals : "") +
     "</div></div>";
   return {
     actions,

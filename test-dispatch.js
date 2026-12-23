@@ -84,7 +84,7 @@ prev.owned[11] = true;
 prev.finale[0] = 11;
 prev.mastery[11] = 2;
 const c = new Career({ getItem: () => JSON.stringify(prev) });
-assert.equal(c.data.owned.length, 33);
+assert.equal(c.data.owned.length, 72);
 assert.equal(c.data.finale[0], 11);
 assert.equal(c.data.mastery[11], 2);
 
@@ -110,6 +110,8 @@ for (const [id, p] of products.entries()) {
   v.role = 2;
   while (show.target) {
     const b = show.target;
+    // Lampan är funnen, clownen uppe och dinon har fått sina första tuggor.
+    if (id > 32) Object.assign(b, { found: 1, up: true, y: 0, fed: 3, age: b.kind === "PICKLES" ? 13 : 1 });
     Object.assign(v.crew[2], { x: b.x, z: b.z, wait: 0 });
     const n = v.mess.length;
     show.command("use");
@@ -118,7 +120,8 @@ for (const [id, p] of products.entries()) {
   assert.equal(v.comebacks, 1);
   assert.equal(v.sent, 12);
   assert.equal(v.orders, v.sent);
-  assert.ok(v.boosts[2] > 0);
+  // Gurkorna är Sounds jobb. Cleanup får bara nödstänga burken sent och då utan snabbhetsbonus.
+  assert.equal(v.boosts[2] > 0, p.hazard !== "PICKLES", p.hazard);
 }
 for (const theme of [0, 1, 2, 3, 4, 5, 6]) {
   const show = new Show(true, 31);

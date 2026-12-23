@@ -1,10 +1,12 @@
 // Värdens simulering äger val, tidsgränser, bonusar och personliga poäng.
 import { order, perk, talk } from "./dispatch.js";
 import { dist } from "./path.js";
+import { oddities } from "./oddities.js";
 import data from "./show.json" with { type: "json" };
 
 // Först stoppas den utlösande produkten. Därefter krävs en ny åtgärd vid följdfelet.
 export const chains = {
+  ...Object.fromEntries(Object.entries(oddities).map(([k, v]) => [k, v.chain])),
   POP: ["Kernels hit the hot lights", "fire", "FIRE"],
   CITRUS: ["Juice floods a socket", "power", "STATIC"],
   PHOTO: ["Flash blinds the front row", "fans", "PAPER"],

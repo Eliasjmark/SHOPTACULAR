@@ -72,7 +72,7 @@ before.cash = 4321;
 const updated = new Career({ getItem: () => JSON.stringify(before) });
 assert.equal(updated.status, "AUTO-SAVE");
 assert.equal(updated.data.cash, 4321);
-assert.equal(updated.data.owned.length, 33);
+assert.equal(updated.data.owned.length, 72);
 assert.deepEqual(levels[10].ids, [30, 31, 32]);
 assert.equal(updated.data.finale[10], 32);
 const room = new Room(new Career(memory), "Host");

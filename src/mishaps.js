@@ -1,5 +1,6 @@
 import { dist } from "./path.js";
 import { talk } from "./dispatch.js";
+import { oddities, animateBit } from "./oddities.js";
 export const freshHazards = {
   POP: "Catch the popper",
   CITRUS: "Stop the juicer",
@@ -23,6 +24,9 @@ export const freshHazards = {
   COUPON: "Unload the cannon",
   PIGGY: "Corner the pig",
   CUP: "Collect cups",
+  BIT: "Pick up the leftovers",
+  SPILL: "Mop the spill",
+  ...Object.fromEntries(Object.entries(oddities).map(([k, v]) => [k, v.job])),
 };
 export const themes = [
   "Classics",
@@ -76,6 +80,8 @@ export function incident(g) {
   if (freshHazards[h]) {
     g.add(h, h === "GNOME" ? 4.65 : 1.55, 2.22);
     const b = s.mess.at(-1);
+    if (oddities[h]) b.height = 1.1;
+    oddities[h]?.start?.(g, b);
     if (h === "TENT") {
       b.r = 1.2;
       b.height = 2.1;
@@ -89,6 +95,8 @@ export function incident(g) {
 export function animateHazard(g, m, dt) {
   const s = g.s,
     t = m.age;
+  if (m.kind === "BIT") return animateBit(g, m, dt);
+  if (oddities[m.kind]) return oddities[m.kind].tick(g, m, dt, t);
   if (m.kind === "MOWER") {
     const nearest = [0, 1, 2, 4, 5, 7]
       .filter((i) => g.staffed(i))
